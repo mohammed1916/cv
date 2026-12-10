@@ -1,5 +1,5 @@
 // Pure helpers for guided lesson progress. Local shape: { stage, [stageId]: stepIndex }.
-// Remote shape (users/{uid}/guidedProgress/{number}): { stage, steps: { [stageId]: stepIndex } }.
+// Remote shape (users/{uid}/progress/guided): { problems: { [number]: { stage, steps: { [stageId]: stepIndex }, done, updatedAt } } }.
 
 const validIndex = value => {
   const number = Number(value);
@@ -40,16 +40,24 @@ export function fromRemoteDoc(data) {
   return local;
 }
 
-// Converts the local shape into the stored document body (updatedAt is added by the writer).
-export function toRemoteDoc(progress = {}) {
+// Converts the local shape into one problem's stored entry (updatedAt is added by the writer).
+// done is true once the final step of the final stage has been reached; it never reverts.
+export function toRemoteDoc(progress = {}, done = false) {
   const steps = {};
   for (const [key, value] of Object.entries(progress)) {
     const index = validIndex(value);
     if (key !== 'stage' && index !== null) steps[key] = index;
   }
-  const doc = { steps };
+  const doc = { steps, done: Boolean(done) };
   if (typeof progress.stage === 'string' && progress.stage) doc.stage = progress.stage;
   return doc;
+}
+
+// The whole progress document is users/{uid}/progress/guided: { problems: { [number]: entry } }.
+// One read loads every lesson, and one write touches a single problem's entry.
+export function entryFor(doc, number) {
+  const entry = doc?.problems?.[String(number)];
+  return entry && typeof entry === 'object' ? entry : null;
 }
 
 // Share of the whole lesson finished, from 0 to 100. Completed stages count fully; the current stage counts by its step.
@@ -60,24 +68,21 @@ export function lessonPercent({ stageIndex = 0, stepIndex = 0, stepCount = 1, st
   return Math.max(0, Math.min(100, Math.round(fraction * 100)));
 }
 
-// Builds the rows for the progress page. docs: [{ number, data, updatedAtMs }]. problems: [{ number, title, slug }].
-// Lessons without a matching problem are skipped; the most recently studied come first.
-export function summarizeLessons(docs = [], problems = []) {
+// Builds the rows for the progress page. entries: { [number]: { stage, steps, done, updatedAtMs } }.
+// problems: [{ number, title, slug }]. Lessons without a matching problem are skipped; newest first.
+export function summarizeLessons(entries = {}, problems = []) {
   const byNumber = new Map(problems.map(problem => [String(problem.number), problem]));
   const rows = [];
-  for (const { number, data = {}, updatedAtMs = 0 } of docs) {
+  for (const [number, entry = {}] of Object.entries(entries)) {
     const problem = byNumber.get(String(number));
     if (!problem) continue;
-    const percent = Number.isInteger(data.percent) ? Math.max(0, Math.min(100, data.percent)) : 0;
     rows.push({
       number: String(number),
       title: problem.title,
       slug: problem.slug,
-      percent,
-      stage: typeof data.stage === 'string' ? data.stage : '',
-      stepsSaved: Object.values(fromRemoteDoc(data)).filter(value => Number.isInteger(value)).length,
-      updatedAtMs,
-      complete: percent >= 100,
+      stage: typeof entry.stage === 'string' ? entry.stage : '',
+      complete: entry.done === true,
+      updatedAtMs: Number(entry.updatedAtMs) || 0,
     });
   }
   return rows.sort((a, b) => b.updatedAtMs - a.updatedAtMs);

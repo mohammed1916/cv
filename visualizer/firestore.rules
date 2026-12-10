@@ -1,16 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Guided lesson progress: a signed-in user reads and writes only their own documents.
-    match /users/{userId}/guidedProgress/{number} {
+    // Guided lesson progress: one document per signed-in user, { problems: { [number]: { stage, steps, done, updatedAt } } }.
+    // A user reads and writes only their own document. Deletes are refused so progress cannot be wiped by a client.
+    match /users/{userId}/progress/guided {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow create, update: if request.auth != null && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['stage', 'steps', 'percent', 'stageCount', 'updatedAt'])
-        && request.resource.data.steps is map
-        && (!('stage' in request.resource.data) || request.resource.data.stage is string)
-        && (!('percent' in request.resource.data) || (request.resource.data.percent is int && request.resource.data.percent >= 0 && request.resource.data.percent <= 100))
-        && (!('stageCount' in request.resource.data) || (request.resource.data.stageCount is int && request.resource.data.stageCount >= 0 && request.resource.data.stageCount <= 100))
-        && request.resource.data.updatedAt == request.time;
+        && request.resource.data.keys().hasOnly(['problems'])
+        && request.resource.data.problems is map
+        && request.resource.data.problems.size() <= 5000;
       allow delete: if false;
     }
     // All access, usage and billing data is owned by the authenticated backend.

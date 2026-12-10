@@ -6,7 +6,7 @@ import { speakScene } from './narrationSpeech';
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { auth, firebaseApp } from '../../access/firebase';
-import { fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } from './guidedProgress';
+import { entryFor, fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } from './guidedProgress';
 import './GuidedLearningJourney.css';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
@@ -49,7 +49,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const [progress, setProgress] = useState(() => {
     try { return guide.navigation?.rememberProgress ? JSON.parse(localStorage.getItem(key)) || {} : {}; } catch { return {}; }
   });
-  // Signed-in learners also keep progress under users/{uid}/guidedProgress/{number}; local storage stays the cache.
+  // Signed-in learners also keep progress in users/{uid}/progress/guided, one entry per problem; local storage stays the cache.
   const [uid, setUid] = useState(() => auth.currentUser?.uid || null);
   const remember = Boolean(guide.navigation?.rememberProgress);
   const [playing, setPlaying] = useState(false);
@@ -139,9 +139,10 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   useEffect(() => {
     if (!uid || !remember) return undefined;
     let live = true;
-    getDoc(doc(getFirestore(firebaseApp), 'users', uid, 'guidedProgress', String(number)))
+    getDoc(doc(getFirestore(firebaseApp), 'users', uid, 'progress', 'guided'))
       .then(snap => {
-        if (live && snap.exists()) setProgress(previous => mergeProgress(previous, fromRemoteDoc(snap.data()), stageIds));
+        const entry = snap.exists() ? entryFor(snap.data(), number) : null;
+        if (live && entry) setProgress(previous => mergeProgress(previous, fromRemoteDoc(entry), stageIds));
       })
       .catch(() => { /* Local progress still applies. */ });
     return () => { live = false; };
@@ -152,22 +153,18 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   useEffect(() => {
     if (!uid || !remember) return undefined;
     const timer = setTimeout(() => {
-      const ref = doc(getFirestore(firebaseApp), 'users', uid, 'guidedProgress', String(number));
-      runTransaction(getFirestore(firebaseApp), async transaction => {
+      const db = getFirestore(firebaseApp);
+      const ref = doc(db, 'users', uid, 'progress', 'guided');
+      runTransaction(db, async transaction => {
         const snap = await transaction.get(ref);
-        const existing = snap.exists() ? fromRemoteDoc(snap.data()) : {};
-        const merged = mergeProgress(existing, progress, stageIds);
-        // Percent never moves backwards, even if this device is behind the server.
-        const percent = Math.max(
-          Number(snap.exists() ? snap.data().percent : 0) || 0,
-          lessonPercent({ stageIndex, stepIndex: index, stepCount: count, stageCount: stages.length }),
-        );
+        const existing = entryFor(snap.exists() ? snap.data() : null, number);
+        const merged = mergeProgress(existing ? fromRemoteDoc(existing) : {}, progress, stageIds);
+        // Done never reverts, even if this device is behind the server.
+        const reached = lessonPercent({ stageIndex, stepIndex: index, stepCount: count, stageCount: stages.length }) >= 100;
+        // Merging the nested field only rewrites this problem's entry; other problems in the document are untouched.
         transaction.set(ref, {
-          ...toRemoteDoc(merged),
-          percent,
-          stageCount: stages.length,
-          updatedAt: serverTimestamp(),
-        });
+          problems: { [String(number)]: { ...toRemoteDoc(merged, Boolean(existing?.done) || reached), updatedAt: serverTimestamp() } },
+        }, { merge: true });
       }).catch(() => { /* Retried on the next change; local progress is kept. */ });
     }, 800);
     return () => clearTimeout(timer);

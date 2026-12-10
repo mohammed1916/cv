@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { collection, getDocs, getFirestore } from 'firebase/firestore';
+import { doc, getDoc, getFirestore } from 'firebase/firestore';
 import { auth, firebaseApp } from '../../access/firebase';
 import { summarizeLessons } from './guidedProgress';
 import './ProgressPage.css';
@@ -15,23 +15,23 @@ export default function ProgressPage({ problems, onBack, utilityControls = null,
   useEffect(() => {
     if (!uid) return undefined;
     let live = true;
-    getDocs(collection(getFirestore(firebaseApp), 'users', uid, 'guidedProgress'))
+    // One read: the whole account's guided progress lives in users/{uid}/progress/guided.
+    getDoc(doc(getFirestore(firebaseApp), 'users', uid, 'progress', 'guided'))
       .then(snap => {
         if (!live) return;
         setFailed(false);
-        const docs = snap.docs.map(item => ({
-          number: item.id,
-          data: item.data(),
-          updatedAtMs: item.data().updatedAt?.toMillis?.() || 0,
-        }));
-        setRows(summarizeLessons(docs, problems));
+        const entries = {};
+        for (const [number, entry] of Object.entries(snap.exists() ? snap.data()?.problems || {} : {})) {
+          entries[number] = { ...entry, updatedAtMs: entry?.updatedAt?.toMillis?.() || 0 };
+        }
+        setRows(summarizeLessons(entries, problems));
       })
       .catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
   }, [uid, problems]);
-  const overall = useMemo(() => {
-    if (!rows?.length) return 0;
-    return Math.round(rows.reduce((sum, row) => sum + row.percent, 0) / rows.length);
+  const stats = useMemo(() => {
+    if (!rows?.length) return null;
+    return { started: rows.length, complete: rows.filter(row => row.complete).length };
   }, [rows]);
   const choose = row => {
     const problem = problems.find(item => item.slug === row.slug);
@@ -48,47 +48,62 @@ export default function ProgressPage({ problems, onBack, utilityControls = null,
             </button>
           )}
           <div>
-            <p className="progress-page-kicker">MY PROGRESS</p>
+            <p className="progress-page-kicker">My progress</p>
             <h2>Your lessons</h2>
           </div>
         </div>
         {utilityControls && <div className="progress-page-utilities">{utilityControls}</div>}
       </header>
       <div className="progress-page-body">
+        {stats && (
+          <dl className="progress-stats">
+            <div><dt>Started</dt><dd>{stats.started}</dd></div>
+            <div><dt>Complete</dt><dd>{stats.complete}</dd></div>
+          </dl>
+        )}
         {uid === null && (
-          <p className="progress-page-note">Sign in to see the lessons you have started. Progress is saved to your account and follows you across devices.</p>
+          <div className="progress-empty">
+            <h3>Sign in to see your progress</h3>
+            <p>Lessons you start are saved to your account and follow you across devices.</p>
+          </div>
         )}
         {uid && failed && (
-          <p className="progress-page-note">Could not load your progress right now. Try again in a moment.</p>
+          <div className="progress-empty">
+            <h3>Progress is unavailable</h3>
+            <p>Could not load your progress right now. Try again in a moment.</p>
+          </div>
         )}
-        {uid && !failed && rows === null && <p className="progress-page-note">Loading your progress…</p>}
+        {uid && !failed && rows === null && <p className="progress-loading">Loading your progress…</p>}
         {uid && rows && rows.length === 0 && (
-          <p className="progress-page-note">No lessons started yet. Open any lesson and press play; it is saved here.</p>
+          <div className="progress-empty">
+            <h3>No lessons started yet</h3>
+            <p>Open any lesson and press play. It will appear here.</p>
+          </div>
         )}
-        {uid && rows && rows.length > 0 && <>
-          <p className="progress-page-summary">
-            {rows.length} lesson{rows.length === 1 ? '' : 's'} started · {rows.filter(row => row.complete).length} complete · {overall}% average
-          </p>
-          <ul className="progress-page-list">
+        {uid && rows && rows.length > 0 && (
+          <ul className="progress-list">
             {rows.map(row => (
-              <li key={row.number} className="progress-row">
-                <div className="progress-row-head">
-                  <span className="progress-row-title">{row.number}. {row.title}</span>
-                  <span className="progress-row-percent">{row.complete ? 'Complete' : `${row.percent}%`}</span>
+              <li key={row.number} className={`progress-row${row.complete ? ' is-complete' : ''}`}>
+                <div className="progress-row-main">
+                  <div className="progress-row-head">
+                    <span className="progress-row-number">#{row.number}</span>
+                    <span className="progress-row-title">{row.title}</span>
+                  </div>
+                  <div className="progress-row-meta">
+                    <span className={`progress-stage${row.stage ? '' : ' is-muted'}`}>{row.stage ? `Stage: ${row.stage}` : 'Not started'}</span>
+                    {row.updatedAtMs > 0 && <span className="progress-updated">Updated {new Date(row.updatedAtMs).toLocaleDateString()}</span>}
+                  </div>
                 </div>
-                <div className="progress-bar" role="progressbar" aria-label={`${row.title} progress`}
-                  aria-valuemin={0} aria-valuemax={100} aria-valuenow={row.percent}>
-                  <span style={{ width: `${row.percent}%` }} />
-                </div>
-                <div className="progress-row-meta">
-                  <span>{row.stage ? `Stage: ${row.stage}` : 'Not started'}</span>
-                  <span>{row.updatedAtMs ? `Updated ${new Date(row.updatedAtMs).toLocaleDateString()}` : ''}</span>
-                  <button type="button" onClick={() => choose(row)}>{row.complete ? 'Review' : 'Continue'}</button>
+                <div className="progress-row-side">
+                  <span className={`progress-row-status${row.complete ? ' is-complete' : ''}`}>{row.complete ? 'Complete' : 'In progress'}</span>
+                  <button type="button" className="progress-row-action" onClick={() => choose(row)}>
+                    {row.complete ? 'Review' : 'Continue'}
+                  </button>
                 </div>
               </li>
             ))}
           </ul>
-        </>}
+        )}
       </div>
     </section>
   );

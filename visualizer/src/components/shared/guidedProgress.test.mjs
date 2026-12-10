@@ -34,13 +34,13 @@ test('ignores malformed indexes', () => {
 
 test('round-trips through the remote document shape', () => {
   const local = { stage: 'intuition', problem: 3, intuition: 1 };
-  const remote = toRemoteDoc(local);
-  assert.deepEqual(remote, { stage: 'intuition', steps: { problem: 3, intuition: 1 } });
+  const remote = toRemoteDoc(local, true);
+  assert.deepEqual(remote, { stage: 'intuition', steps: { problem: 3, intuition: 1 }, done: true });
   assert.deepEqual(fromRemoteDoc(remote), local);
 });
 
 test('remote conversion drops malformed data and tolerates empty documents', () => {
   assert.deepEqual(fromRemoteDoc(undefined), {});
   assert.deepEqual(fromRemoteDoc({ stage: 7, steps: { problem: 'a', intuition: 2, stage: 1 } }), { intuition: 2 });
-  assert.deepEqual(toRemoteDoc({}), { steps: {} });
+  assert.deepEqual(toRemoteDoc({}), { steps: {}, done: false });
 });
