@@ -72,7 +72,9 @@ export default function AdaptiveStage({visuals,run,step,previousStep,mode,beat,d
   const shownStep=focused && beat?.kind==='reason' && previousStep ? previousStep : step;
   const plans=planVisuals(visuals,{run,step,previousStep});
   const transfer=focused && beat?.kind!=='reason' ? planTransfer(visuals,{run,step,previousStep},plans) : null;
-  const line=definition.code.find(line=>line.line===step.activeLine);
+  // definition.code is either an array of { line, text } or the program as one string (one line per row).
+  const codeLines=Array.isArray(definition.code) ? definition.code : String(definition.code ?? '').split('\n').map((text,i)=>({line:i+1,text}));
+  const line=codeLines.find(item=>item.line===step.activeLine);
   return <section ref={root} className="adaptive-stage" data-mode={mode}>
     <header className="adaptive-caption" hidden={!focused} aria-live="polite">
       <small>{definition.phases.find(phase=>phase.id===step.phase)?.label || step.phase} · L{step.activeLine}</small>
