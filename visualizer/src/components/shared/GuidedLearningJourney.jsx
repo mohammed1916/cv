@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ProblemStatementLink } from '../ProblemNotes';
 import { createPortal } from 'react-dom';
 import { PHONE_QUERY } from './phoneDock';
@@ -236,6 +236,18 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // Compacting shrinks the stepper, which shortens the page. On a short stage (Patterns) that left almost no scroll
   // room, so the browser clamped the scroll to the top, the stepper expanded again and the page jumped back up.
   // The stepper compacts only when the page keeps real scroll room after it shrinks; short stages keep the full bar.
+  // The floating playback panel wraps onto two rows on some stages (108px or 154px tall). Its measured height is
+  // passed to the CSS as --guided-controls-h, so the page's bottom room always lets the stage footer scroll clear.
+  const controlsObserver = useRef(null);
+  const controlsRef = useCallback(node => {
+    controlsObserver.current?.disconnect();
+    controlsObserver.current = null;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    const host = node.closest('.guided-learning');
+    const observer = new ResizeObserver(() => host?.style.setProperty('--guided-controls-h', `${Math.ceil(node.getBoundingClientRect().height)}px`));
+    observer.observe(node);
+    controlsObserver.current = observer;
+  }, []);
   const COMPACT_CHAIN_HEIGHT = 64;
   // Measured on Patterns: 170px of room, a 140px shrink left 30px and the scroll fell from 170 to 29 in one frame.
   const MIN_ROOM_AFTER_COMPACT = 160;
@@ -455,7 +467,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         { id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
     {/* Step controls: see where you are, then play or step before reading. */}
-    {!execution && <div className="guided-learning__controls">{<><button onClick={() => seek(0)}><Glyph name="reset" />Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}><Glyph name="back" />Back</button><button aria-pressed={playing} title={playing ? "Pause this stage" : index === count - 1 ? "Replay this stage from the beginning" : "Play this stage step by step. It stops at the end of the stage."} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? <><Glyph name="pause" />Pause</> : index === count - 1 ? <><Glyph name="replay" />Replay</> : <><Glyph name="play" />Play</>}</button><button type="button" role="switch" aria-checked={autoNext} className="guided-autonext" onClick={() => setAutoNext(on => !on)} title="Auto next: when a stage ends during playback, start the next stage and keep playing.">
+    {!execution && <div ref={controlsRef} className="guided-learning__controls">{<><button onClick={() => seek(0)}><Glyph name="reset" />Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}><Glyph name="back" />Back</button><button aria-pressed={playing} title={playing ? "Pause this stage" : index === count - 1 ? "Replay this stage from the beginning" : "Play this stage step by step. It stops at the end of the stage."} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? <><Glyph name="pause" />Pause</> : index === count - 1 ? <><Glyph name="replay" />Replay</> : <><Glyph name="play" />Play</>}</button><button type="button" role="switch" aria-checked={autoNext} className="guided-autonext" onClick={() => setAutoNext(on => !on)} title="Auto next: when a stage ends during playback, start the next stage and keep playing.">
           <span className="guided-autonext__track" aria-hidden="true"><span /></span>Auto next
         </button>{index === count - 1 && stageIndex === stages.length - 1
   ? <button type="button" className="guided-transport__next-stage" onClick={onExit}>Open Interactive Lab<Glyph name="arrow" /></button>

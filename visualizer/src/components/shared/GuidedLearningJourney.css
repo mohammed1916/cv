@@ -1267,7 +1267,8 @@
    instead of the bottom, a left-aligned text-only lesson, and a neutral lesson accent. */
 .guided-learning--split {
   margin-inline: auto;
-  padding: 24px 32px calc(100px + env(safe-area-inset-bottom));
+  /* Bottom room for the floating playback panel: its measured height (--guided-controls-h, set in the JSX) plus its offset. */
+  padding: 24px 32px calc(var(--guided-controls-h, 150px) + 40px + env(safe-area-inset-bottom));
   grid-template-areas: "head head"
     "chain chain"
     "link link"
@@ -1316,7 +1317,7 @@
 
 @media (max-width: 900px) {
   .guided-learning--split {
-    padding: 12px 12px calc(100px + env(safe-area-inset-bottom));
+    padding: 12px 12px calc(var(--guided-controls-h, 150px) + 40px + env(safe-area-inset-bottom));
   }
 
   .guided-learning--split>h2,
@@ -2681,4 +2682,57 @@
 .guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='branch'] {
   flex: 1 0 auto;
   min-width: max-content;
+}
+
+/* Every screen size: the stage row takes the full width under the "Guided learning" title. On phones it had no
+   width rule, collapsed to 0px and the steps spilled over each other; now it is a full-width sideways scroller. */
+.guided-learning__chain:not(.is-scrolled) {
+  flex-wrap: wrap;
+}
+
+.guided-learning__chain:not(.is-scrolled) .guided-learning__chain-steps {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Narrow screens (900px and below) are meant to be one column (see the 900px block above), but the later base split
+   rule restored the two-column areas, giving a 0px first column. The stage bar landed in it and collapsed to 0px, so
+   its steps spilled over each other. Restated last, so narrow screens really are one column. */
+@media (max-width: 900px) {
+  .guided-learning--split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  /* The playback panel stays inside the column (it was 21px wider and cut off the Back button). */
+  .guided-learning--split>.guided-learning__controls {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Two buttons per row on narrow screens: four in one row squeezed each to about 75px and the labels overlapped. */
+  .guided-learning--split>.guided-learning__controls .guided-transport {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .guided-learning--split>.guided-learning__controls .guided-transport>button {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  /* The stage footer (Previous stage, completion card, next stage) wraps instead of running off the right edge. */
+  .guided-learning--split>.guided-learning__stage-nav {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .guided-learning--split>.guided-learning__stage-nav>* {
+    max-width: 100%;
+  }
 }
