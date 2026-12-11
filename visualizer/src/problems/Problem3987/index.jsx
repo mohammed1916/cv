@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import TankView from './TankView'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import TemplateStage from '../../components/shared/TemplateStage'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
   number: '3987',
@@ -18,6 +20,7 @@ const definition = {
   question: "A tank starts with k free units and each demand drains it; refills cost more each time. Find the minimum total cost.",
   approaches: [
     { name: "Buy only when needed", intuition: "Refill only when a demand cannot be covered, and add up the costs of the refills bought.", time: "O(n + r)", space: "O(1)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Three demands', input: '{"demands":[3,5,2],"k":4}' },
@@ -30,10 +33,13 @@ const definition = {
 }
 
 export default function MinimumTotalCost() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <TankView run={run} step={step} />}
-    renderReasoning={({ step }) => <>
-      <p>{step.message}</p>
-      <p>Refills are bought only when a demand cannot be met, and the n-th refill costs n, so buying late never costs more.</p>
-    </>} />
+  return <>
+    <AlgorithmWorkspace definition={definition}
+      renderVisual={({ run, step }) => <TankView run={run} step={step} />}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>Refills are bought only when a demand cannot be met, and the n-th refill costs n, so buying late never costs more.</p>
+      </>} />
+    <TemplateStage template={template} />
+  </>
 }

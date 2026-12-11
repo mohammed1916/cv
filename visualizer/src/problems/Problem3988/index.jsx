@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import KPathsGridView from './KPathsGridView'
-import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import TemplateStage from '../../components/shared/TemplateStage'
+import { buildTrace, parseInput, code, python, phases, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -10,6 +12,7 @@ const definition = {
   question: "Build an m by n grid of free and blocked cells with exactly k right-and-down routes, or report that it is impossible.",
   approaches: [
     { name: "Carve and count routes", intuition: "Carve the grid and count its routes with a DP table.", time: "O(m x n)", space: "O(m x n)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Strip of three', input: '{"m":4,"n":5,"k":3}' },
@@ -25,9 +28,12 @@ const definition = {
 }
 
 export default function CreateGridWithExactlyKPathsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <KPathsGridView run={run} step={step} />} renderReasoning={() => <>
+  return <>
+  <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <KPathsGridView run={run} step={step} />} renderReasoning={() => <>
     <p>Blocking a cell can only remove routes, so a free grid sets the ceiling. It holds one route for each way to arrange the downward steps among all the moves. If k is above that number, no grid exists.</p>
     <p>Two building blocks reach every k up to 4 below the ceiling. Routes add when a strip offers k separate places to step across, and they multiply when two diamonds sit in a row, so 2 × 2 gives 4 in a grid too short for a strip of 4.</p>
     <p>Everything else stays blocked so no extra route sneaks in. Counting routes cell by cell then confirms the construction: each free cell adds what arrives from above and from the left.</p>
   </>} />
+  <TemplateStage template={template} />
+  </>
 }

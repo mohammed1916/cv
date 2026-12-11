@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import TemplateStage from '../../components/shared/TemplateStage'
 import DivisibleGameView from './DivisibleGameView'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const phases = [
   { id: 'start', label: 'Setup', description: 'Prepare the best score and divisor.' },
@@ -24,6 +26,7 @@ const definition = {
   question: "For each candidate divisor, choose a contiguous slice whose multiples earn value and whose other values cost it; maximise the result.",
   approaches: [
     { name: "Running best interval per divisor", intuition: "For each divisor, track the best interval sum with a running maximum.", time: "O(K x n)", space: "O(n)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Mixed', input: '[6, 4, 9, 10]' },
@@ -38,14 +41,17 @@ const definition = {
 
 export default function DivisibleGame() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <DivisibleGameView run={run} step={step} />}
-      renderReasoning={({ run, step }) => (
-        <p>
-          {step.message} {run ? `Result ${run.result} after scaling the best score by k.` : ''}
-        </p>
-      )}
-    />
+    <>
+      <AlgorithmWorkspace
+        definition={definition}
+        renderVisual={({ run, step }) => <DivisibleGameView run={run} step={step} />}
+        renderReasoning={({ run, step }) => (
+          <p>
+            {step.message} {run ? `Result ${run.result} after scaling the best score by k.` : ''}
+          </p>
+        )}
+      />
+      <TemplateStage template={template} />
+    </>
   )
 }

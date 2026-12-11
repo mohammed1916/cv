@@ -228,6 +228,40 @@ export function solveBruteForcePositions(s, t) {
   return choose(0, 0, 0)
 }
 
+// Alternative 3: one pass over t with two states. "clean" is the longest prefix of s matched with
+// no replacement; "used" is the longest prefix matched after the replacement was spent.
+export function solveTwoStateScan(s, t) {
+  const n = s.length
+  let clean = 0
+  let used = 0
+  for (const c of t) {
+    const prevClean = clean
+    const prevUsed = used
+    if (prevClean < n && s[prevClean] === c) clean = prevClean + 1
+    if (prevUsed < n && s[prevUsed] === c) used = prevUsed + 1
+    if (prevClean < n) used = Math.max(used, prevClean + 1)
+    if (clean === n || used === n) return true
+  }
+  return clean === n || used === n
+}
+
+// Alternative 4: keep two positions in t. "a" is the first free index after matching s without a
+// replacement; "b" is the same after at most one replacement. Each letter of s moves both with indexOf.
+export function solveNextOccurrencePointers(s, t) {
+  const m = t.length
+  if (s.length > m) return false
+  let a = -1
+  let b = -1
+  for (const ch of s) {
+    const nb = t.indexOf(ch, b + 1)
+    b = Math.min(a + 1, nb === -1 ? m : nb)
+    const na = t.indexOf(ch, a + 1)
+    a = na === -1 ? m : na
+    if (b >= m) return false
+  }
+  return true
+}
+
 export const alternatives = [
   {
     id: 'two-pointer-per-position',
@@ -304,5 +338,68 @@ export const alternatives = [
         return False
 
     return choose(0, 0, 0)`,
+  },
+  {
+    id: 'two-state-scan',
+    name: 'One pass over t with two states',
+    intuition: 'Read t once and keep two counts: how much of s is matched with no replacement, and how much is matched after the single replacement. A letter of t either extends the first count, extends the second, or spends the replacement on the next letter of s. Both counts only grow, so the answer is known as soon as either reaches the end of s.',
+    time: 'O(m)',
+    space: 'O(1)',
+    code: `can make a subsequence(s, t)
+  clean = 0, used = 0
+  for each letter c of t
+    keep the old values of clean and used
+    if s[clean] == c then clean moves forward
+    if s[used] == c then used moves forward
+    used = max(used, old clean + 1)   the replacement is spent on s[old clean]
+    if clean or used reached len(s) then return true
+  return clean or used reached len(s)`,
+    python: `def can_make_subsequence(s, t):
+    n = len(s)
+    clean = 0
+    used = 0
+    for c in t:
+        prev_clean = clean
+        prev_used = used
+        if prev_clean < n and s[prev_clean] == c:
+            clean = prev_clean + 1
+        if prev_used < n and s[prev_used] == c:
+            used = prev_used + 1
+        if prev_clean < n:
+            used = max(used, prev_clean + 1)
+        if clean == n or used == n:
+            return True
+    return clean == n or used == n`,
+  },
+  {
+    id: 'next-occurrence-pointers',
+    name: 'Next occurrence with two pointers',
+    intuition: 'Track the earliest possible place in t for the letters of s matched so far, once without a replacement (a) and once with one (b). For each letter, look for its next occurrence after each pointer with find, and keep the better of "match normally" and "replace here". Easy to read, but each find can rescan t, so it is slower than the one-pass scan.',
+    time: 'O(n * m)',
+    space: 'O(1)',
+    code: `can make a subsequence(s, t)
+  if len(s) > len(t) then return false
+  a = -1, b = -1
+  for each letter c of s
+    nb = next index of c in t after b
+    b = min(a + 1, nb or len(t))          replace here, or match normally
+    na = next index of c in t after a
+    a = na or len(t)
+    if b >= len(t) then return false
+  return true`,
+    python: `def can_make_subsequence(s, t):
+    m = len(t)
+    if len(s) > m:
+        return False
+    a = -1
+    b = -1
+    for ch in s:
+        nb = t.find(ch, b + 1)
+        b = min(a + 1, m if nb == -1 else nb)
+        na = t.find(ch, a + 1)
+        a = m if na == -1 else na
+        if b >= m:
+            return False
+    return True`,
   },
 ]

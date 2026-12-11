@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import TemplateStage from '../../components/shared/TemplateStage'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
   phases: [
@@ -16,6 +18,7 @@ const definition = {
   question: "Find the largest sum among all palindromic subarrays.",
   approaches: [
     { name: "Expand around centres", intuition: "Grow each palindrome outward from its centre and keep the largest sum, using prefix sums.", time: "O(n^2)", space: "O(n)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Pair', input: '{"nums":[10,10]}' },
@@ -28,7 +31,8 @@ const definition = {
 }
 
 export default function PalindromicSubarraySum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  return <>
+  <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.l}
       roleAt={i => (step.r >= 0 && i >= step.l && i <= step.r ? 'window' : '')} />
     <output aria-label="Best sum">{`Best so far: ${step.best ?? '(none)'}`}</output>
@@ -36,4 +40,6 @@ export default function PalindromicSubarraySum() {
     <p>Every palindrome has a center, and it stays a palindrome while its outer ends keep matching.</p>
     <p>Walking outward from each center visits every palindromic subarray, and prefix sums give each one's sum directly.</p>
   </>} />
+  <TemplateStage template={template} />
+  </>
 }

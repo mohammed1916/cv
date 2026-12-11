@@ -1,0 +1,73 @@
+/* ---- Template stage (TemplateStage.jsx): similar problems, template, changes, common patterns ---- */
+/* Narrow-column friendly: every block wraps, and the code scrolls horizontally instead of widening the column. */
+.template-stage {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.template-stage__approach {
+  margin: 0;
+  font-size: 14px;
+}
+
+.template-stage__section {
+  border: 1px solid var(--border, #e2e2ea);
+  border-radius: 8px;
+  min-width: 0;
+  background: var(--surface, #fff);
+}
+
+.template-stage__section > summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+
+.template-stage__list {
+  margin: 0;
+  padding: 0 14px 10px 28px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.template-stage__number {
+  font-family: monospace;
+  font-weight: 600;
+}
+
+.template-stage__pattern {
+  color: var(--muted, #5a5a66);
+}
+
+.template-stage__code {
+  margin: 0 10px 10px;
+  padding: 10px;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 13px;
+  line-height: 1.45;
+  border-radius: 6px;
+  background: var(--code-bg, #f5f5f8);
+  max-width: calc(100% - 20px);
+  box-sizing: border-box;
+}
+
+.template-stage__patterns {
+  margin: 0;
+  padding: 0 10px 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.template-stage__patterns dt {
+  font-weight: 600;
+}
+
+.template-stage__patterns dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}

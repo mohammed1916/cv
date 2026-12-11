@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import TemplateStage from '../../components/shared/TemplateStage'
 import ClockSpanView from './ClockSpanView'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
   number: '3986',
@@ -17,6 +19,7 @@ const definition = {
   question: "Turn two HH:MM:SS clock readings from the same day into the number of seconds between them.",
   approaches: [
     { name: "Convert to seconds, then subtract", intuition: "Parse each reading into seconds past midnight and subtract.", time: "O(1)", space: "O(1)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Morning span', input: '{"start":"08:15:30","end":"09:45:10"}' },
@@ -30,10 +33,13 @@ const definition = {
 }
 
 export default function NumberOfElapsedSeconds() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <ClockSpanView run={run} step={step} />}
-    renderReasoning={({ step }) => <>
-      <p>{step.message}</p>
-      <p>Seconds past midnight turn a clock reading into a single number, so the span is one subtraction.</p>
-    </>} />
+  return <>
+    <AlgorithmWorkspace definition={definition}
+      renderVisual={({ run, step }) => <ClockSpanView run={run} step={step} />}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>Seconds past midnight turn a clock reading into a single number, so the span is one subtraction.</p>
+      </>} />
+    <TemplateStage template={template} />
+  </>
 }

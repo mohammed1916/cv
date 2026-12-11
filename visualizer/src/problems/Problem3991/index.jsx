@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import TemplateStage from '../../components/shared/TemplateStage'
 import PrefixReversalView from './PrefixReversalView'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const phases = [
   { id: 'start', label: 'Start', description: 'Begin from the given arrangement.' },
@@ -24,6 +26,7 @@ const definition = {
   question: "Sort a permutation by reversing prefixes of allowed lengths, using the fewest reversals.",
   approaches: [
     { name: "Breadth-first search over arrangements", intuition: "Explore arrangements level by level until the sorted order is reached.", time: "O(n! x |pre| x n)", space: "O(n!)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Two swap', input: '{"nums":[1,0,2,3],"pre":[2,4]}' },
@@ -38,6 +41,7 @@ const definition = {
 
 export default function SortArrayUsingPrefixReversals() {
   return (
+    <>
     <AlgorithmWorkspace
       definition={definition}
       renderVisual={({ run, step }) => <PrefixReversalView run={run} step={step} />}
@@ -47,5 +51,7 @@ export default function SortArrayUsingPrefixReversals() {
         </p>
       )}
     />
+    <TemplateStage template={template} />
+    </>
   )
 }

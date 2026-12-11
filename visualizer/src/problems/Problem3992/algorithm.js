@@ -43,3 +43,38 @@ export const python = `def rearrange_string_to_avoid_pair(s, x, y):
     others = [c for c in s if c != y]
     return ''.join(ys + others)
 `
+
+const sortByLetter = `def rearrange_string_to_avoid_pair(s, x, y):
+    return ''.join(sorted(s, key=lambda c: c != y))
+`
+
+const swapPartition = `def rearrange_string_to_avoid_pair(s, x, y):
+    letters = list(s)
+    front = 0
+    for k in range(len(letters)):
+        if letters[k] == y:
+            letters[front], letters[k] = letters[k], letters[front]
+            front += 1
+    return ''.join(letters)
+`
+
+export const alternatives = [
+  {
+    id: 'stable-sort-by-letter',
+    name: "Stable sort with a letter key",
+    intuition: "Sort the letters with a key that is False for y and True for everything else. Python's sort is stable, so the y letters move to the front and the other letters keep their relative order, which gives the same result as the partition.",
+    time: "O(n log n)",
+    space: "O(n)",
+    code: sortByLetter,
+    python: sortByLetter,
+  },
+  {
+    id: 'swap-partition',
+    name: "In-place swap partition",
+    intuition: "Keep a boundary index for the next free slot at the front. Scan the letters, and whenever one equals y, swap it into the boundary slot and advance the boundary, as in the partition step of quicksort. Only the boundary and scan indices are extra, though the swaps do not keep the other letters in their original order.",
+    time: "O(n)",
+    space: "O(1) extra besides the output list",
+    code: swapPartition,
+    python: swapPartition,
+  },
+]

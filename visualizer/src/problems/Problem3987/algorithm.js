@@ -68,3 +68,48 @@ export function buildTrace({ demands, k }) {
   frames.push({ pythonLine: P('return cost % MOD'), phase: 'done', activeLine: L('return cost modulo'), demand: null, d: null, available, bought, cost, result, message: `Total purchase cost is ${cost}, reported as ${result}.` })
   return { input: { demands, k }, result, frames }
 }
+
+export const alternatives = [
+  {
+    id: 'total-demand-closed-form',
+    name: 'Total demand and a triangular sum',
+    intuition: 'Only the total demand matters: the free units plus every refill must cover the whole sum. The number of refills is the smallest count that makes (refills + 1) * k reach that total, and because the n-th refill costs n, the cost is the triangular number refills * (refills + 1) / 2. One pass for the sum, then constant arithmetic.',
+    time: 'O(n)',
+    space: 'O(1)',
+    code: `minimum total cost(demands, k)
+  total = sum of demands
+  if total <= k then refills = 0
+  else refills = ceil(total / k) - 1
+  return refills * (refills + 1) / 2 modulo 1000000007`,
+    python: `def min_total_cost(demands, k):
+    MOD = 1_000_000_007
+    total = sum(demands)
+    refills = 0 if total <= k else (total + k - 1) // k - 1
+    return (refills * (refills + 1) // 2) % MOD
+`,
+  },
+  {
+    id: 'running-prefix-deficit',
+    name: 'Running prefix deficit',
+    intuition: 'Walk the demands while keeping the running prefix sum. After each prefix, the refills it needs are ceil(prefix / k) - 1, since the free units plus that many refills must cover it. The answer uses the largest requirement seen, kept as a running maximum, so the scan never needs to simulate the tank.',
+    time: 'O(n)',
+    space: 'O(1)',
+    code: `minimum total cost(demands, k)
+  prefix = 0, refills = 0
+  for each demand d from left to right
+    prefix = prefix + d
+    needed = ceil(prefix / k) - 1
+    refills = the larger of refills and needed
+  return refills * (refills + 1) / 2 modulo 1000000007`,
+    python: `def min_total_cost(demands, k):
+    MOD = 1_000_000_007
+    prefix = 0
+    refills = 0
+    for d in demands:
+        prefix += d
+        needed = (prefix + k - 1) // k - 1
+        refills = max(refills, needed)
+    return (refills * (refills + 1) // 2) % MOD
+`,
+  },
+]

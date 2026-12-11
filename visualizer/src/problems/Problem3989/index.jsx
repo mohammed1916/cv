@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import TemplateStage from '../../components/shared/TemplateStage'
 import ColumnChainView from './ColumnChainView'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
   number: '3989',
@@ -18,6 +20,7 @@ const definition = {
   question: "Keep the longest subsequence of grid columns so that, in every row, neighbouring kept columns stay within a fixed limit.",
   approaches: [
     { name: "Chain DP over column pairs", intuition: "For each pair of columns, check every row and extend the longest valid chain.", time: "O(c^2 x r)", space: "O(c)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Chain of two', input: '{"grid":[[1,5,9,2],[2,4,8,3]],"limit":2}' },
@@ -30,10 +33,13 @@ const definition = {
 }
 
 export default function MaximumConsistentColumns() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <ColumnChainView run={run} step={step} />}
-    renderReasoning={({ step }) => <>
-      <p>{step.message}</p>
-      <p>A column pair is tested across every row; the chain length at each column builds on the best compatible earlier column.</p>
-    </>} />
+  return <>
+    <AlgorithmWorkspace definition={definition}
+      renderVisual={({ run, step }) => <ColumnChainView run={run} step={step} />}
+      renderReasoning={({ step }) => <>
+        <p>{step.message}</p>
+        <p>A column pair is tested across every row; the chain length at each column builds on the best compatible earlier column.</p>
+      </>} />
+    <TemplateStage template={template} />
+  </>
 }

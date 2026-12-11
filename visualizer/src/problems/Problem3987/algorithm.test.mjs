@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, code, python } from './algorithm.js'
+import { spawnSync } from 'node:child_process'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm.js'
+import { template } from './templates.js'
 
 const solve = (demands, k) => buildTrace({ demands, k }).result
 
@@ -48,4 +50,54 @@ test('3987 random inputs match the closed form', () => {
     assert.equal(run.result, closedForm(demands, k), JSON.stringify({ demands, k }))
     checkFrames(run)
   }
+})
+
+// Enumerate every case below and run each Python implementation in one python3 process.
+// Set A: all demand lists of length 0 to 4 with values 1 to 6, and k from 1 to 4 (6220 cases).
+// Set B: all demand lists of length 1 to 2 with values 1 to 40, and k from 1 to 10 (16400 cases).
+function enumerateCases() {
+  const cases = []
+  const lists = (values, maxLen) => {
+    const out = [[]]
+    let level = [[]]
+    for (let len = 1; len <= maxLen; len++) {
+      level = level.flatMap(prefix => values.map(v => [...prefix, v]))
+      out.push(...level)
+    }
+    return out
+  }
+  for (const d of lists([1, 2, 3, 4, 5, 6], 4)) for (let k = 1; k <= 4; k++) cases.push({ demands: d, k })
+  for (const d of lists(Array.from({ length: 40 }, (_, i) => i + 1), 2)) {
+    if (d.length === 0) continue
+    for (let k = 1; k <= 10; k++) cases.push({ demands: d, k })
+  }
+  return cases
+}
+
+function runPython(code, fn, cases) {
+  const script = `
+import json, sys
+ns = {}
+exec(sys.argv[1], ns)
+f = ns[sys.argv[2]]
+cases = json.load(sys.stdin)
+print(json.dumps([f(c["demands"], c["k"]) for c in cases]))
+`
+  const out = spawnSync('python3', ['-c', script, code, fn], { input: JSON.stringify(cases), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  assert.equal(out.status, 0, out.stderr)
+  return JSON.parse(out.stdout)
+}
+
+test('3987 alternatives and template Python match the solver on every enumerated case', () => {
+  const cases = enumerateCases()
+  const expected = cases.map(c => solve(c.demands, c.k))
+  for (const alt of alternatives) {
+    const got = runPython(alt.python, 'min_total_cost', cases)
+    const bad = got.findIndex((v, i) => v !== expected[i])
+    assert.equal(bad, -1, `${alt.id} disagrees on ${JSON.stringify(cases[bad])}`)
+  }
+  const got = runPython(template.code, 'process_with_top_ups', cases)
+  const bad = got.findIndex((v, i) => v !== expected[i])
+  assert.equal(bad, -1, `template disagrees on ${JSON.stringify(cases[bad])}`)
+  console.log(`verified ${cases.length} cases for ${alternatives.length} alternatives and the template`)
 })

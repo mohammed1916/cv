@@ -79,3 +79,56 @@ export const python = `def divisible_game(nums):
 `
 
 const pyLines = python.split('\n').map((text, index) => ({ line: index + 1, text }))
+
+const bruteForcePython = `def divisible_game(nums):
+    MOD = 10**9 + 7
+    best_score = None
+    best_k = None
+    for k in range(2, max(nums) + 2):
+        for i in range(len(nums)):
+            s = 0
+            for j in range(i, len(nums)):
+                s += nums[j] if nums[j] % k == 0 else -nums[j]
+                if best_score is None or s > best_score:
+                    best_score = s
+                    best_k = k
+    return (best_score * best_k) % MOD
+`
+
+const prefixMinPython = `def divisible_game(nums):
+    MOD = 10**9 + 7
+    best_score = None
+    best_k = None
+    for k in range(2, max(nums) + 2):
+        pre = 0
+        low = 0
+        k_best = None
+        for v in nums:
+            pre += v if v % k == 0 else -v
+            cand = pre - low
+            k_best = cand if k_best is None else max(k_best, cand)
+            low = min(low, pre)
+        if best_score is None or k_best > best_score:
+            best_score = k_best
+            best_k = k
+    return (best_score * best_k) % MOD
+`
+
+export const alternatives = [
+  {
+    name: 'Brute force over every interval',
+    intuition: 'Take the search space literally: for each k, try every contiguous slice by fixing its start and growing its end, keeping a running sum. Only the first k that reaches the best score is kept, so ties go to the smallest k as the problem requires.',
+    time: 'O(K x n^2)',
+    space: 'O(1)',
+    code: bruteForcePython,
+    python: bruteForcePython,
+  },
+  {
+    name: 'Prefix sums with a running minimum',
+    intuition: 'For a fixed k, the sum of a slice ending at position j is the prefix sum at j minus the smallest earlier prefix sum. One pass keeps the running prefix sum and the smallest prefix seen so far, which gives the same best interval as Kadane in a different form.',
+    time: 'O(K x n)',
+    space: 'O(1)',
+    code: prefixMinPython,
+    python: prefixMinPython,
+  },
+]

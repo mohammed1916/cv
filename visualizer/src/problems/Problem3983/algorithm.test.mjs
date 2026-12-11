@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput, python, code, pythonLineMap, alternatives, solveTwoPointerPerPosition, solveBruteForcePositions } from './algorithm.js'
+import { buildTrace, parseInput, python, code, pythonLineMap, alternatives, solveTwoPointerPerPosition, solveBruteForcePositions, solveTwoStateScan, solveNextOccurrencePointers } from './algorithm.js'
 
 const solve = (s, t) => buildTrace({ s, t }).result
 
@@ -75,7 +75,7 @@ test('3983 every trace frame points at a real line of the reference Python', () 
 })
 
 test('3983 alternatives carry their own code, python and intuition', () => {
-  assert.equal(alternatives.length, 2)
+  assert.equal(alternatives.length, 4)
   for (const alt of alternatives) {
     assert.ok(alt.code.length > 0 && alt.python.includes('def can_make_subsequence') && alt.intuition.length > 0)
     assert.ok(!alt.python.includes('canMakeSubsequence'))
@@ -95,6 +95,8 @@ test('3983 alternatives agree with the reference on every pair up to length 5 ov
       const expected = solve(s, t)
       assert.equal(solveTwoPointerPerPosition(s, t), expected, `two pointers ${s} ${t}`)
       assert.equal(solveBruteForcePositions(s, t), expected, `brute force ${s} ${t}`)
+      assert.equal(solveTwoStateScan(s, t), expected, `two-state scan ${s} ${t}`)
+      assert.equal(solveNextOccurrencePointers(s, t), expected, `next occurrence ${s} ${t}`)
       pairs++
     }
   }

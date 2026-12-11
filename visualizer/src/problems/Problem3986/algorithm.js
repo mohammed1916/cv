@@ -54,3 +54,48 @@ export function buildTrace({ start, end }) {
   frames.push({ pythonLine: P('return elapsed'), phase: 'done', activeLine: L('return elapsed'), a, b, elapsed, at: 'done', message: `${elapsed} seconds elapsed.` })
   return { input: { start, end }, result: elapsed, frames }
 }
+
+const SUBTRACT_WITH_BORROW = `def elapsed_seconds(start, end):
+    h1, m1, s1 = (int(part) for part in start.split(":"))
+    h2, m2, s2 = (int(part) for part in end.split(":"))
+    seconds = s2 - s1
+    borrow = 0
+    if seconds < 0:
+        seconds += 60
+        borrow = 1
+    minutes = m2 - m1 - borrow
+    borrow = 0
+    if minutes < 0:
+        minutes += 60
+        borrow = 1
+    hours = h2 - h1 - borrow
+    return hours * 3600 + minutes * 60 + seconds
+`
+
+const STANDARD_DATETIME = `from datetime import datetime
+
+def elapsed_seconds(start, end):
+    fmt = "%H:%M:%S"
+    a = datetime.strptime(start, fmt)
+    b = datetime.strptime(end, fmt)
+    return int((b - a).total_seconds())
+`
+
+export const alternatives = [
+  {
+    name: 'Subtract digit by digit with borrows',
+    intuition: 'Treat each clock as three digits (hours, minutes, seconds) and subtract column by column, right to left, like pencil arithmetic. A negative seconds column borrows 60 from the minutes column, and a negative minutes column borrows 60 from the hours. Because the end is not earlier than the start, the hours column never goes negative after borrowing. No full-day total is built until the final combine.',
+    time: 'O(1)',
+    space: 'O(1)',
+    code: SUBTRACT_WITH_BORROW,
+    python: SUBTRACT_WITH_BORROW,
+  },
+  {
+    name: 'Standard library datetime difference',
+    intuition: 'Parse both readings as times with a fixed HH:MM:SS format and let the library subtract them. The difference of two datetime values is a timedelta, whose total seconds is the answer. Fewer lines, at the cost of relying on the parser, which accepts the same valid readings as the existing solution.',
+    time: 'O(1)',
+    space: 'O(1)',
+    code: STANDARD_DATETIME,
+    python: STANDARD_DATETIME,
+  },
+]

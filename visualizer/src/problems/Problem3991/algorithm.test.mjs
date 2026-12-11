@@ -62,3 +62,77 @@ test('3991 frame invariants hold', () => {
     assert.ok(frame.seen >= 1)
   }
 })
+
+import { spawnSync } from 'node:child_process'
+import { alternatives } from './algorithm.js'
+import { template } from './templates.js'
+
+// Every permutation of 0..n-1 paired with every non-empty set of allowed prefix lengths.
+function allCases(maxN) {
+  const cases = []
+  for (let n = 1; n <= maxN; n++) {
+    const perms = []
+    const build = (prefix, rest) => {
+      if (!rest.length) { perms.push(prefix); return }
+      rest.forEach((v, i) => build([...prefix, v], rest.filter((_, j) => j !== i)))
+    }
+    build([], [...Array(n).keys()])
+    for (let mask = 1; mask < 1 << n; mask++) {
+      const pre = []
+      for (let len = 1; len <= n; len++) if (mask & (1 << (len - 1))) pre.push(len)
+      for (const nums of perms) cases.push({ nums, pre })
+    }
+  }
+  return cases
+}
+
+function runPython(source, driver, cases) {
+  const r = spawnSync('python3', ['-I', '-c', `${source}\n${driver}`], { input: JSON.stringify(cases), encoding: 'utf8', maxBuffer: 1 << 26 })
+  if (r.status !== 0) throw new Error(r.stderr)
+  return JSON.parse(r.stdout)
+}
+
+const minDriver = `import json, sys
+cases = json.load(sys.stdin)
+print(json.dumps([min_prefix_reversals(c["nums"], c["pre"]) for c in cases]))`
+
+const templateDriver = `import json, sys
+cases = json.load(sys.stdin)
+out = []
+for c in cases:
+    nums, pre = c["nums"], c["pre"]
+    target = tuple(range(len(nums)))
+    moves = lambda cur: [tuple(cur[:L][::-1]) + cur[L:] for L in pre]
+    out.append(shortest_moves(tuple(nums), lambda s: s == target, moves))
+print(json.dumps(out))`
+
+test('3991 alternatives match the breadth-first solution on every input with n up to 5', () => {
+  const cases = allCases(5)
+  const expected = cases.map(c => solve(c.nums, c.pre))
+  assert.equal(alternatives.length, 2)
+  for (const alt of alternatives) {
+    assert.equal(alt.code, alt.python)
+    const got = runPython(alt.python, minDriver, cases)
+    const bad = cases.findIndex((c, i) => got[i] !== expected[i])
+    assert.equal(bad, -1, `${alt.id} on ${JSON.stringify(cases[bad])}: got ${got[bad]}, want ${expected[bad]}`)
+  }
+})
+
+// Iterative deepening costs about 0.6 s per unreachable n = 6 case, so only the bidirectional search is run exhaustively at n = 6.
+test('3991 bidirectional alternative matches the breadth-first solution for n = 6', () => {
+  const cases = allCases(6).filter(c => c.nums.length === 6)
+  const expected = cases.map(c => solve(c.nums, c.pre))
+  for (const alt of alternatives.filter(a => a.id === 'bidirectional-bfs')) {
+    const got = runPython(alt.python, minDriver, cases)
+    const bad = cases.findIndex((c, i) => got[i] !== expected[i])
+    assert.equal(bad, -1, `${alt.id} on ${JSON.stringify(cases[bad])}`)
+  }
+})
+
+test('3991 template code matches the breadth-first solution on every input with n up to 6', () => {
+  const cases = allCases(6)
+  const expected = cases.map(c => solve(c.nums, c.pre))
+  const got = runPython(template.code, templateDriver, cases)
+  const bad = cases.findIndex((c, i) => got[i] !== expected[i])
+  assert.equal(bad, -1, `template on ${JSON.stringify(cases[bad])}`)
+})

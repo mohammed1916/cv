@@ -100,6 +100,18 @@
         "group": "branch"
       },
       {
+        "id": "template",
+        "label": "Template",
+        "title": "Template and similar problems",
+        "group": "branch",
+        "scenes": [
+          {
+            "id": "template",
+            "title": "Template and similar problems"
+          }
+        ]
+      },
+      {
         "id": "edge-cases",
         "label": "Edge cases",
         "title": "Check the edge cases",

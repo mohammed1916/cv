@@ -75,3 +75,78 @@ export function buildTrace({ grid, limit }) {
   frames.push({ pythonLine: P('return best'), phase: 'done', activeLine: L('return best'), i: -1, j: -1, row: -1, ok: null, length: [...length], best, message: `At most ${best} column${best === 1 ? '' : 's'} can be kept.` })
   return { input: { grid, limit }, result: best, frames }
 }
+
+export const alternatives = [
+  {
+    id: 'subset-bitmask',
+    name: 'Bitmask over every column subset',
+    intuition: 'Treat each non-empty set of columns as a bitmask. Keep only the sets whose neighbouring picks are compatible in every row, and take the largest. It is exact and needs no table, but it visits all 2^c subsets, so it is only practical for a handful of columns.',
+    time: 'O(2^c x c x r)',
+    space: 'O(c)',
+    code: `def max_consistent_columns(grid, limit):
+    rows = len(grid)
+    cols = len(grid[0])
+    best = 0
+    for mask in range(1, 1 << cols):
+        picked = [c for c in range(cols) if mask >> c & 1]
+        if all(all(abs(grid[r][a] - grid[r][b]) <= limit for r in range(rows))
+               for a, b in zip(picked, picked[1:])):
+            best = max(best, len(picked))
+    return best`,
+    python: `def max_consistent_columns(grid, limit):
+    rows = len(grid)
+    cols = len(grid[0])
+    best = 0
+    for mask in range(1, 1 << cols):
+        picked = [c for c in range(cols) if mask >> c & 1]
+        if all(all(abs(grid[r][a] - grid[r][b]) <= limit for r in range(rows))
+               for a, b in zip(picked, picked[1:])):
+            best = max(best, len(picked))
+    return best`,
+  },
+  {
+    id: 'memoized-longest-path',
+    name: 'Memoized longest path from each column',
+    intuition: 'Treat each column as a node, with an edge from an earlier column to a later one when they are compatible in every row. The answer is the longest path in this forward-only graph. A memoized recursion asks, for each column, how long a chain can start there and continue to the right, and stores each answer once. It reads the same graph as the forward table, starting from the other end.',
+    time: 'O(c^2 x r)',
+    space: 'O(c) for the memo, plus recursion depth',
+    code: `def max_consistent_columns(grid, limit):
+    rows = len(grid)
+    cols = len(grid[0])
+    memo = {}
+
+    def compatible(a, b):
+        return all(abs(grid[r][a] - grid[r][b]) <= limit for r in range(rows))
+
+    def chain_from(j):
+        if j in memo:
+            return memo[j]
+        result = 1
+        for k in range(j + 1, cols):
+            if compatible(j, k):
+                result = max(result, 1 + chain_from(k))
+        memo[j] = result
+        return result
+
+    return max((chain_from(j) for j in range(cols)), default=0)`,
+    python: `def max_consistent_columns(grid, limit):
+    rows = len(grid)
+    cols = len(grid[0])
+    memo = {}
+
+    def compatible(a, b):
+        return all(abs(grid[r][a] - grid[r][b]) <= limit for r in range(rows))
+
+    def chain_from(j):
+        if j in memo:
+            return memo[j]
+        result = 1
+        for k in range(j + 1, cols):
+            if compatible(j, k):
+                result = max(result, 1 + chain_from(k))
+        memo[j] = result
+        return result
+
+    return max((chain_from(j) for j in range(cols)), default=0)`,
+  },
+]

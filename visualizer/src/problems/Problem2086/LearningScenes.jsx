@@ -5,6 +5,8 @@ import HamsterRowVisual, { HamsterRunStepper, HamsterTracks } from './HamsterRow
 import EdgeCasesScene from './EdgeCasesScene';
 import RequirementVisual from './RequirementVisuals';
 import AlternativeAccordion from './AlternativeAccordion';
+import TemplateStage from '../../components/shared/TemplateStage';
+import { templateFor } from './templates';
 
 // Every scene draws an array from the interactive view (IndexedSequence). The caption carries the sentence;
 // the scene never shows a sentence alone. See docs/tutorials/GUIDED-VISUAL-MIGRATION.md for the text-off plan.
@@ -36,6 +38,8 @@ const REQUIREMENT = {
 export default function LearningScenes({ scene, stage, run, onExit, seekBeat, beat, approach }) {
   const id = scene.id;
   if (id === 'edge-cases') return <EdgeCasesScene approach={approach} />;
+  // Template: the code template for the chosen approach (default greedy), with similar problems and patterns.
+  if (id === 'template') return <TemplateStage template={templateFor(approach?.id)} approach={approach} />;
   if (REQUIREMENT[id]) return <RequirementVisual id={id} />;
   if (APPROACH_SCENES.includes(id)) return <AlternativeAccordion id={id} input={APPROACH_INPUT[id]} title={beat?.title} />;
   // Implement: the chosen approach's accordion (default greedy) sits above the case scenes, which are unchanged.

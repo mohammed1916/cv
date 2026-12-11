@@ -1,6 +1,8 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import TemplateStage from '../../components/shared/TemplateStage'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
   phases: [
@@ -15,6 +17,7 @@ const definition = {
   question: "Rearrange the letters of a string so that every y appears before every x.",
   approaches: [
     { name: "Partition by letter", intuition: "Move every y ahead of the other letters.", time: "O(n)", space: "O(n)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'Example 1', input: '{"s":"aabc","x":"a","y":"c"}' },
@@ -27,13 +30,16 @@ const definition = {
 }
 
 export default function RearrangeAvoidPair() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index} />
-    <output aria-label="Result">{`Result so far: ${step.phase === 'done' ? buildResult(run) : 'in progress'}`}</output>
-  </>} renderReasoning={() => <>
-    <p>Putting every y in front of all other letters makes every y come before every x.</p>
-    <p>The other letters keep their order, so the result uses exactly the same characters as s.</p>
-  </>} />
+  return <>
+    <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+      <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index} />
+      <output aria-label="Result">{`Result so far: ${step.phase === 'done' ? buildResult(run) : 'in progress'}`}</output>
+    </>} renderReasoning={() => <>
+      <p>Putting every y in front of all other letters makes every y come before every x.</p>
+      <p>The other letters keep their order, so the result uses exactly the same characters as s.</p>
+    </>} />
+    <TemplateStage template={template} />
+  </>
 }
 
 function buildResult(run) {

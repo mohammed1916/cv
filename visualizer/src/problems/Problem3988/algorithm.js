@@ -144,3 +144,54 @@ export function buildTrace({ m, n, k }) {
   push('done', L('return the rows'), P("return [''.join"), `The corner shows ${ways[m - 1][n - 1]}, which matches k = ${k}. Return the ${m} rows.`)
   return { input: { m, n, k }, limit, result, plan, paths, frames }
 }
+
+const shrinkPython = `from math import comb
+
+
+def create_grid(m, n, k):
+    if k > comb(m + n - 2, m - 1):
+        return []
+    grid = [['.'] * n for _ in range(m)]
+
+    def routes():
+        ways = [[0] * n for _ in range(m)]
+        for r in range(m):
+            for c in range(n):
+                if grid[r][c] == '#':
+                    continue
+                if r == 0 and c == 0:
+                    ways[r][c] = 1
+                else:
+                    ways[r][c] = (ways[r - 1][c] if r else 0) + (ways[r][c - 1] if c else 0)
+        return ways[m - 1][n - 1]
+
+    count = routes()
+    changed = True
+    while changed and count > k:
+        changed = False
+        for r in reversed(range(m)):
+            for c in reversed(range(n)):
+                if count <= k or (r, c) in ((0, 0), (m - 1, n - 1)) or grid[r][c] == '#':
+                    continue
+                grid[r][c] = '#'
+                trial = routes()
+                if trial >= k:
+                    count = trial
+                    changed = True
+                else:
+                    grid[r][c] = '.'
+    if count != k:
+        return []
+    return [''.join(row) for row in grid]
+`
+
+export const alternatives = [
+  {
+    name: 'Shrink from the full grid',
+    intuition: 'Start from the fully free grid, which has the most routes, and block cells one at a time from the far corner backwards. A block is kept only if a fresh route count stays at or above k, so the count walks down from the ceiling and stops when it lands on k. It needs no pattern: the route-count table itself is the test for each cell.',
+    time: 'O(m³ n³) worst case: up to mn passes, each trying mn cells with an O(mn) count',
+    space: 'O(m n)',
+    code: shrinkPython,
+    python: shrinkPython,
+  },
+]
