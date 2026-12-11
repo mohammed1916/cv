@@ -1,4 +1,5 @@
 import './TemplateStage.css';
+import { problemLink, problemPath } from './problemLinks';
 
 // One section of the template, shown as its own guided stage: similar problems, template code,
 // what changes between problems, or common patterns. `approach` (optional) names the approach it belongs to.
@@ -6,12 +7,21 @@ export default function TemplateStage({ template, section, approach }) {
   if (!template) return null;
   return <div className="template-stage" data-section={section}>
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
-    {section === 'similar' && <ul className="template-stage__list">
-      {(template.similarProblems ?? []).map(item => <li key={item.number}>
-        <span className="template-stage__number">{item.number}</span> {item.title}
-        <span className="template-stage__pattern"> — {item.pattern}</span>
-      </li>)}
-    </ul>}
+    {section === 'similar' && <ol className="template-stage__similar">
+      {(template.similarProblems ?? []).map(item => {
+        const own = problemLink(item.number);
+        return <li key={item.number} className="template-stage__similar-item">
+          <span className="template-stage__number">{item.number}</span>
+          <div>
+            {own
+              ? <a className="template-stage__link" href={problemPath(own.slug)}>{own.title || item.title}</a>
+              : <span className="template-stage__title">{item.title}</span>}
+            <small className="template-stage__pattern">{item.pattern}</small>
+            {!own && <small className="template-stage__missing">Not in the visualizer yet</small>}
+          </div>
+        </li>;
+      })}
+    </ol>}
     {section === 'code' && <pre className="template-stage__code"><code>{template.code}</code></pre>}
     {section === 'changes' && <ul className="template-stage__list">
       {(template.commonChanges ?? []).map(item => <li key={item.name}><strong>{item.name}</strong>: {item.text}</li>)}
