@@ -34,10 +34,22 @@ export function buildGuidedStages({ definition, alternatives = [] }) {
   ];
 }
 
+// The approach list drives the shutter picker, the approach menu and the stage tags. Each approach id is the
+// id of its alternative scene (alt-main for the main approach), so picking one lands on its stage.
+export function buildApproaches({ definition, alternatives = [] }) {
+  const approaches = definition.approaches ?? [];
+  const main = approaches[0];
+  return [
+    { id: 'alt-main', label: main?.name ?? 'Main approach', complexity: main?.time },
+    ...alternatives.map(alt => ({ id: `alt-${alt.id}`, label: alt.name, complexity: alt.time })),
+  ];
+}
+
 export function buildGuidedTutorial(args) {
   return {
     layout: 'split',
     navigation: { type: 'connected-chain', allowStageJump: true, rememberProgress: true },
+    approaches: buildApproaches(args),
     stages: buildGuidedStages(args),
   };
 }
