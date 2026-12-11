@@ -2404,3 +2404,87 @@
   position: relative;
   top: 3px;
 }
+/* ---------------------------------------------------------------------------
+   Stage bar revision (drum, labels, connectors)
+   - Drum: one fixed 40px height, no neighbour rows, no tick strip; the pips sit inside the drum's left inset.
+   - Labels: each is as wide as its own stage button and centred on the dot, so neighbours never overlap and
+     nothing reaches past the bar's right edge. Stage tags truncate inside the label.
+   - Connectors: the Problem stage joins the drum, and the drum joins Similar, so every stage is linked.
+     Only the final stage (Implement) has no outgoing connector. The compact (scrolled) bar keeps its own rules.
+   --------------------------------------------------------------------------- */
+.guided-drum {
+  height: 40px;
+  justify-content: center;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  box-shadow: none;
+  border-radius: 10px;
+}
+
+.guided-drum__ticks {
+  display: none;
+}
+
+.guided-drum__pips {
+  left: 6px;
+}
+
+.guided-drum__item--current {
+  margin: 0 8px 0 4px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.guided-drum__item--current .guided-approach-pill {
+  margin-top: 0;
+}
+
+.guided-learning__chain:not(.is-scrolled) .guided-learning__step>.guided-learning__label {
+  left: 0;
+  right: 0;
+  width: auto;
+  max-width: none;
+  transform: none;
+  min-width: 0;
+}
+
+.guided-learning .guided-learning__chain:not(.is-scrolled) .guided-stage-tag {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Separators between groups are now carried by the connectors, so the glyph is not drawn. */
+.guided-learning__chain-sep {
+  display: none;
+}
+
+/* Problem (global) joins the drum: its connector runs to the drum's left edge (the drum has no dot of its own). */
+.guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='global'] .guided-learning__step:last-child::after {
+  display: block;
+  width: 50%;
+}
+
+/* Drum to Similar: the drum connector stops at the drum; this fills the left half of the Similar stage up to its dot. */
+.guided-learning__chain:not(.is-scrolled) .guided-drum-link+.guided-learning__step::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 0;
+  width: 50%;
+  height: 2px;
+  background: var(--border, #cbd5e1);
+  z-index: 0;
+}
+
+.guided-learning__chain:not(.is-scrolled) .guided-drum-link.is-done+.guided-learning__step::before {
+  background: var(--primary, #4f46e5);
+}
+
+/* Both groups' rows are the same height, so the global row's centre line matches the branch row's. */
+.guided-learning__chain-row {
+  min-height: 40px;
+}
+
+.guided-learning__chain-group[data-group='global'] {
+  padding-top: 30px;
+}

@@ -174,8 +174,6 @@ function ApproachDrum({ approaches, index, onStep, onOpen, state }) {
     return () => node.removeEventListener('wheel', onWheel);
   }, []);
   const current = approaches[index];
-  const prev = count > 1 ? approaches[(index - 1 + count) % count] : null;
-  const next = count > 2 ? approaches[(index + 1) % count] : null;
   const onKeyDown = event => {
     if (event.key === 'ArrowUp') { event.preventDefault(); onStep(-1); }
     else if (event.key === 'ArrowDown') { event.preventDefault(); onStep(1); }
@@ -199,14 +197,11 @@ function ApproachDrum({ approaches, index, onStep, onOpen, state }) {
     <div ref={drumRef} className="guided-drum" role="listbox" tabIndex={0} aria-label="Select solution approach"
       aria-activedescendant={current ? `guided-approach-${current.id}` : undefined}
       onKeyDown={onKeyDown} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}>
-      <span className="guided-drum__ticks" aria-hidden="true" />
       <span className="guided-drum__pips" aria-hidden="true">{approaches.map((item, k) => <span key={item.id} className={k === index ? 'is-active' : ''} />)}</span>
-      {prev && <span role="option" aria-selected="false" className="guided-drum__item" onClick={() => onStep(-1)}>{prev.label}</span>}
       {current && <span id={`guided-approach-${current.id}`} role="option" aria-selected="true" aria-live="polite" className="guided-drum__item guided-drum__item--current">
         <StageIcon id="alternatives" /><span className="guided-drum__name">{current.label}</span>
         {complexityPills(current.complexity).filter(part => !part.space).slice(0, 1).map(part => <span key={part.text} className="guided-approach-pill guided-approach-pill--time">{part.text}</span>)}
       </span>}
-      {next && <span role="option" aria-selected="false" className="guided-drum__item" onClick={() => onStep(1)}>{next.label}</span>}
     </div>
     <button type="button" className="guided-drum__bracket" aria-label="Next approach" onClick={() => onStep(1)}><Glyph name="down" size={14} /></button>
   </div>;
@@ -299,7 +294,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   };
   // Stages grouped for the stage bar: Global setup (problem, requirements) and Approach workflow (the rest).
   // Global setup has no heading; the approach group reads "Approach workflow · n of m".
-  const GROUP_TITLES = { global: '', branch: approaches.length ? `Approach workflow · ${approachIndex + 1} of ${approaches.length}` : 'Approach workflow' };
+  // The branch header names the Alternatives drum and its approach count (the drum's current approach of the total).
+  const GROUP_TITLES = { global: '', branch: approaches.length ? `Alternatives · ${approachIndex + 1} of ${approaches.length}` : 'Alternatives' };
   const groupsOf = stages.reduce((acc, item, i) => {
     const key = item.group || 'global';
     const last = acc.at(-1);
