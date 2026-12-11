@@ -72,7 +72,7 @@ function complexityParts(text = '') {
 
 // Approach menu: a popover under the approach header, portalled to body so the clipping stage bar cannot cut it off.
 // Outside pointerdown and Escape close it; picking a row closes it too. The listbox handles arrows, Home/End and Enter.
-function ApproachMenu({ approaches, index, onPick, label }) {
+function ApproachMenu({ approaches, index, onPick, label, note }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(index);
   const [pos, setPos] = useState(null);
@@ -124,7 +124,7 @@ function ApproachMenu({ approaches, index, onPick, label }) {
   return <>
     <button type="button" ref={headRef} className="guided-learning__chain-group-title guided-approach-menu__head" aria-haspopup="listbox" aria-expanded={open}
       onClick={() => (open ? setOpen(false) : show())}>
-      <span>{label}</span><span className="guided-approach-menu__caret" aria-hidden="true"><Glyph name="down" size={12} /></span>
+      <span>{label}</span>{note && <span className="guided-learning__chain-group-note">{note}</span>}<span className="guided-approach-menu__caret" aria-hidden="true"><Glyph name="down" size={12} /></span>
     </button>
     {open && pos && createPortal(<div ref={panelRef} className="guided-approach-menu" style={{ top: pos.top, left: pos.left, width: pos.width }}>
       <div className="guided-approach-menu__title">Select an approach ({approaches.length} total)</div>
@@ -272,19 +272,9 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const approaches = guide.approaches || [];
   const chosenApproach = approaches.find(item => item.id === progress.approach) || null;
   const approachIndex = Math.max(0, approaches.findIndex(item => item.id === progress.approach));
-  // The drum shows approaches[approachIndex] even before a choice is saved, so the stage tags use that same approach.
-  const shownApproach = approaches[approachIndex] || null;
-  // Edge cases and Implement name the approach they apply to; Problem and Requirements show that they cover all approaches.
-  const stageLabel = item => {
-    const text = item.label || item.title;
-    if ((item.id === 'edge-cases' || item.id === 'implementation') && shownApproach) {
-      return <>{text}<span className="guided-stage-tag guided-stage-tag--approach">{shownApproach.label}</span></>;
-    }
-    if ((item.id === 'problem' || item.id === 'requirements') && approaches.length) {
-      return <>{text}<span className="guided-stage-tag guided-stage-tag--scope">All approaches</span></>;
-    }
-    return text;
-  };
+  // Stage labels are plain text: the approach name appears once, in the drum and the Alternatives header. The
+  // header note says that Edge cases and Implement follow the chosen approach.
+  const stageLabel = item => item.label || item.title;
   const pickApproach = id => setProgress(previous => ({ ...previous, approach: id }));
   // Steps the approach by a signed count, wrapping around both ends.
   const stepApproach = count => {
@@ -433,7 +423,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         gi > 0 && <span key={`sep-${group.key}`} className="guided-learning__chain-sep" aria-hidden="true"><Glyph name="forward" size={14} /></span>,
         <section key={group.key} className="guided-learning__chain-group" data-group={group.key} aria-label={GROUP_TITLES[group.key] || 'Global setup'}>
           {GROUP_TITLES[group.key] && (group.key === 'branch' && approaches.length
-            ? <ApproachMenu approaches={approaches} index={approachIndex} onPick={pickApproach} label={GROUP_TITLES.branch} />
+            ? <ApproachMenu approaches={approaches} index={approachIndex} onPick={pickApproach} label={GROUP_TITLES.branch} note={approaches.length ? 'Edge cases and Implement apply to the chosen approach' : null} />
             : <span className="guided-learning__chain-group-title">{GROUP_TITLES[group.key]}</span>)}
           <div className="guided-learning__chain-row">{group.items.map(({ item, i }) => renderStep(item, i))}</div>
         </section>,
