@@ -14,11 +14,14 @@ const code = `def stable_partition(items, is_front):
 `
 
 export const template = {
+  category: 'Arrays',
+  pattern: 'Stable partition',
+  templateName: 'stable-partition-by-predicate',
   title: 'Stable partition by a predicate',
   similarProblems: [
-    { number: 283, title: 'Move Zeroes', pattern: 'Stable partition: non-zero values keep their order and zeros move to the end.' },
-    { number: 75, title: 'Sort Colors', pattern: 'Three-way partition of values into groups; the Dutch national flag variant is the in-place form.' },
-    { number: 905, title: 'Sort Array By Parity', pattern: 'Stable partition by one predicate: even numbers first.' },
+    { number: 283, title: 'Move Zeroes', relation: 'variation_of', pattern: 'Stable partition: non-zero values keep their order and zeros move to the end.' },
+    { number: 75, title: 'Sort Colors', relation: 'similar_to', pattern: 'Three-way partition of values into groups; the Dutch national flag variant is the in-place form.' },
+    { number: 905, title: 'Sort Array By Parity', relation: 'similar_to', pattern: 'Stable partition by one predicate: even numbers first.' },
   ],
   code,
   commonChanges: [

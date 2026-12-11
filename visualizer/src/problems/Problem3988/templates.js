@@ -19,11 +19,14 @@ const templateCode = `def count_routes(grid):
 `
 
 export const template = {
+  category: 'Dynamic programming',
+  pattern: 'Grid path counting',
+  templateName: 'grid-up-plus-left-table',
   title: 'Grid path counting (right and down)',
   similarProblems: [
-    { number: 62, title: 'Unique Paths', pattern: 'Count right-and-down routes in an empty m by n grid with the same up-plus-left table.' },
-    { number: 63, title: 'Unique Paths II', pattern: 'Same table, with blocked cells that carry zero routes.' },
-    { number: 64, title: 'Minimum Path Sum', pattern: 'Same sweep order and index checks, but combine with min and add the cell value.' },
+    { number: 62, title: 'Unique Paths', relation: 'variation_of', pattern: 'Count right-and-down routes in an empty m by n grid with the same up-plus-left table.' },
+    { number: 63, title: 'Unique Paths II', relation: 'similar_to', pattern: 'Same table, with blocked cells that carry zero routes.' },
+    { number: 64, title: 'Minimum Path Sum', relation: 'similar_to', pattern: 'Same sweep order and index checks, but combine with min and add the cell value.' },
   ],
   code: templateCode,
   commonChanges: [

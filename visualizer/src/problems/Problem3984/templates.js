@@ -17,12 +17,15 @@ const templateCode = `def best_over_candidates(nums, candidates, weight, finish)
 `
 
 export const template = {
+  category: 'Subarrays',
+  pattern: 'Best contiguous slice per candidate',
+  templateName: 'candidate-sweep-best-slice',
   title: 'Best contiguous slice for each candidate parameter',
   similarProblems: [
-    { number: '53', title: 'Maximum Subarray', pattern: 'Same inner loop with one fixed weight (the value itself); no outer candidate sweep.' },
-    { number: '121', title: 'Best Time to Buy and Sell Stock', pattern: 'The prefix-minimum form of the same best-slice idea, with one pass and no outer sweep.' },
-    { number: '152', title: 'Maximum Product Subarray', pattern: 'Same sweep over slices, but the running value is a product and both a minimum and a maximum must be carried.' },
-    { number: '918', title: 'Maximum Sum Circular Subarray', pattern: 'Same best-slice inner loop, plus a second case for slices that wrap around the end.' },
+    { number: '53', title: 'Maximum Subarray', relation: 'variation_of', pattern: 'Same inner loop with one fixed weight (the value itself); no outer candidate sweep.' },
+    { number: '121', title: 'Best Time to Buy and Sell Stock', relation: 'similar_to', pattern: 'The prefix-minimum form of the same best-slice idea, with one pass and no outer sweep.' },
+    { number: '152', title: 'Maximum Product Subarray', relation: 'similar_to', pattern: 'Same sweep over slices, but the running value is a product and both a minimum and a maximum must be carried.' },
+    { number: '918', title: 'Maximum Sum Circular Subarray', relation: 'similar_to', pattern: 'Same best-slice inner loop, plus a second case for slices that wrap around the end.' },
   ],
   code: templateCode,
   commonChanges: [

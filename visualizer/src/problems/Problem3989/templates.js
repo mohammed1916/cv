@@ -1,12 +1,15 @@
 // Reusable template: the longest subsequence in which each kept item is compatible with the
 // kept item just before it. Items can be column indices, values, or pairs.
 export const template = {
+  category: 'Dynamic programming',
+  pattern: 'Longest compatible chain',
+  templateName: 'longest-chain-table',
   title: 'Longest compatible chain',
   similarProblems: [
-    { number: '300', title: 'Longest Increasing Subsequence', pattern: 'Same table: length at j extends the best compatible earlier index i, with compatible meaning a smaller value.' },
-    { number: '1027', title: 'Longest Arithmetic Subsequence', pattern: 'Same table, where the compatibility test is an equal difference between neighbouring picks.' },
-    { number: '646', title: 'Maximum Length of Pair Chain', pattern: 'Same chain idea, where a pair can follow another only when its start is past the previous end.' },
-    { number: '376', title: 'Wiggle Subsequence', pattern: 'Same chain idea, where neighbouring picks must alternate in sign.' },
+    { number: '300', title: 'Longest Increasing Subsequence', relation: 'variation_of', pattern: 'Same table: length at j extends the best compatible earlier index i, with compatible meaning a smaller value.' },
+    { number: '1027', title: 'Longest Arithmetic Subsequence', relation: 'similar_to', pattern: 'Same table, where the compatibility test is an equal difference between neighbouring picks.' },
+    { number: '646', title: 'Maximum Length of Pair Chain', relation: 'similar_to', pattern: 'Same chain idea, where a pair can follow another only when its start is past the previous end.' },
+    { number: '376', title: 'Wiggle Subsequence', relation: 'similar_to', pattern: 'Same chain idea, where neighbouring picks must alternate in sign.' },
   ],
   code: `def longest_compatible_chain(items, compatible):
     if not items:

@@ -1,11 +1,14 @@
 export const template = {
+  category: 'Graph search',
+  pattern: 'Shortest path over states',
+  templateName: 'bfs-over-states',
   title: 'Shortest path over states (breadth-first search)',
   similarProblems: [
-    { number: '969', title: 'Pancake Sorting', pattern: 'Sort by prefix flips; the same prefix-reversal move, with every length allowed.' },
-    { number: '773', title: 'Sliding Puzzle', pattern: 'Board arrangements are states; each slide is a move; the fewest slides is a BFS distance.' },
-    { number: '752', title: 'Open the Lock', pattern: 'Dial combinations are states; each turn is a move; BFS skips dead ends.' },
-    { number: '127', title: 'Word Ladder', pattern: 'Words are states; a one-letter change is a move; BFS gives the shortest chain.' },
-    { number: '433', title: 'Minimum Genetic Mutation', pattern: 'Gene strings are states; a one-letter mutation from the bank is a move.' },
+    { number: '969', title: 'Pancake Sorting', relation: 'variation_of', pattern: 'Sort by prefix flips; the same prefix-reversal move, with every length allowed.' },
+    { number: '773', title: 'Sliding Puzzle', relation: 'similar_to', pattern: 'Board arrangements are states; each slide is a move; the fewest slides is a BFS distance.' },
+    { number: '752', title: 'Open the Lock', relation: 'similar_to', pattern: 'Dial combinations are states; each turn is a move; BFS skips dead ends.' },
+    { number: '127', title: 'Word Ladder', relation: 'similar_to', pattern: 'Words are states; a one-letter change is a move; BFS gives the shortest chain.' },
+    { number: '433', title: 'Minimum Genetic Mutation', relation: 'similar_to', pattern: 'Gene strings are states; a one-letter mutation from the bank is a move.' },
   ],
   code: `from collections import deque
 

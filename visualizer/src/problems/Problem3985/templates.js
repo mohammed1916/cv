@@ -23,12 +23,15 @@ const code = `def best_palindromic_sum(nums):
 `;
 
 export const template = {
+  category: 'Strings',
+  pattern: 'Expand around centres',
+  templateName: 'expand-around-centre',
   title: 'Expand around centres',
   similarProblems: [
-    { number: 5, title: 'Longest Palindromic Substring', pattern: 'Expand around each centre and keep the longest span.' },
-    { number: 647, title: 'Palindromic Substrings', pattern: 'Expand around each centre and count every palindrome found.' },
-    { number: 516, title: 'Longest Palindromic Subsequence', pattern: 'Interval DP rather than centre expansion; a useful contrast with the Manacher and interval-table alternatives.' },
-    { number: 131, title: 'Palindrome Partitioning', pattern: 'Reuse the palindrome test from the same centre-by-centre expansion while backtracking over cut points.' },
+    { number: 5, title: 'Longest Palindromic Substring', relation: 'variation_of', pattern: 'Expand around each centre and keep the longest span.' },
+    { number: 647, title: 'Palindromic Substrings', relation: 'similar_to', pattern: 'Expand around each centre and count every palindrome found.' },
+    { number: 516, title: 'Longest Palindromic Subsequence', relation: 'similar_to', pattern: 'Interval DP rather than centre expansion; a useful contrast with the Manacher and interval-table alternatives.' },
+    { number: 131, title: 'Palindrome Partitioning', relation: 'similar_to', pattern: 'Reuse the palindrome test from the same centre-by-centre expansion while backtracking over cut points.' },
   ],
   code,
   commonChanges: [

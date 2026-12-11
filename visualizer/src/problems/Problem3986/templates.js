@@ -4,12 +4,15 @@
 // enumerated times (see the report), plus empty-input cases.
 
 const SIMILAR = [
-  { number: 2224, title: 'Minimum Number of Operations to Convert Time', pattern: 'convert HH:MM readings to minutes, then take the difference' },
-  { number: 539, title: 'Minimum Time Difference', pattern: 'convert clock readings to minutes and compare them' },
-  { number: 1360, title: 'Number of Days Between Two Dates', pattern: 'turn each date into a count, then subtract' },
+  { number: 2224, title: 'Minimum Number of Operations to Convert Time', relation: 'variation_of', pattern: 'convert HH:MM readings to minutes, then take the difference' },
+  { number: 539, title: 'Minimum Time Difference', relation: 'similar_to', pattern: 'convert clock readings to minutes and compare them' },
+  { number: 1360, title: 'Number of Days Between Two Dates', relation: 'similar_to', pattern: 'turn each date into a count, then subtract' },
 ];
 
 export const template = {
+  category: 'Simulation',
+  pattern: 'Convert readings to a count, then subtract',
+  templateName: 'convert-then-difference',
   title: 'Clock readings to a count, then subtract',
   similarProblems: SIMILAR,
   code: `def elapsed(start, end):

@@ -1,10 +1,13 @@
 export const template = {
+  category: 'Greedy',
+  pattern: 'Running budget',
+  templateName: 'running-budget-with-topups',
   title: 'Running budget with paid top-ups',
   similarProblems: [
-    { number: '55', title: 'Jump Game', pattern: 'Track the farthest reachable index while scanning left to right; running reach replaces the budget.' },
-    { number: '45', title: 'Jump Game II', pattern: 'Scan with a running reach and count the moments you must take another jump.' },
-    { number: '134', title: 'Gas Station', pattern: 'Keep a running fuel balance; when it dips below zero, restart from the next station.' },
-    { number: '871', title: 'Minimum Number of Refueling Stops', pattern: 'Scan stops in order, buying the largest available refuel only when the fuel runs short.' },
+    { number: '55', title: 'Jump Game', relation: 'variation_of', pattern: 'Track the farthest reachable index while scanning left to right; running reach replaces the budget.' },
+    { number: '45', title: 'Jump Game II', relation: 'similar_to', pattern: 'Scan with a running reach and count the moments you must take another jump.' },
+    { number: '134', title: 'Gas Station', relation: 'similar_to', pattern: 'Keep a running fuel balance; when it dips below zero, restart from the next station.' },
+    { number: '871', title: 'Minimum Number of Refueling Stops', relation: 'similar_to', pattern: 'Scan stops in order, buying the largest available refuel only when the fuel runs short.' },
   ],
   code: `def process_with_top_ups(values, k):
     MOD = 1_000_000_007

@@ -3,11 +3,11 @@
 // Every code block was checked against the brute force (see the report): it returns -1 when impossible.
 
 const SIMILAR = [
-  { number: 452, title: 'Minimum Number of Arrows to Burst Balloons', pattern: 'counting minimum placements on a line' },
-  { number: 55, title: 'Jump Game', pattern: 'greedy from left to right' },
-  { number: 605, title: 'Can Place Flowers', pattern: 'greedy from left to right with a neighbour check' },
-  { number: 28, title: 'Find the Index of the First Occurrence in a String', pattern: 'substring checks' },
-  { number: 392, title: 'Is Subsequence', pattern: 'substring checks' },
+  { number: 452, title: 'Minimum Number of Arrows to Burst Balloons', relation: 'similar_to', pattern: 'counting minimum placements on a line' },
+  { number: 55, title: 'Jump Game', relation: 'similar_to', pattern: 'greedy from left to right' },
+  { number: 605, title: 'Can Place Flowers', relation: 'variation_of', pattern: 'greedy from left to right with a neighbour check' },
+  { number: 28, title: 'Find the Index of the First Occurrence in a String', relation: 'similar_to', pattern: 'substring checks' },
+  { number: 392, title: 'Is Subsequence', relation: 'similar_to', pattern: 'substring checks' },
 ];
 
 const CHANGES = [
@@ -99,17 +99,19 @@ const ONELINER_CODE = `def solve(cells):
     return cells.count('H') - cells.count('H.H')`;
 
 const BASE = {
+  category: 'Greedy',
+  pattern: 'Left-to-right placement with neighbour checks',
   similarProblems: SIMILAR,
   commonChanges: CHANGES,
   patterns: PATTERNS,
 };
 
 export const TEMPLATES = {
-  'alt-brute': { id: 'alt-brute', title: 'Template: try every subset', code: BRUTE_CODE, ...BASE },
-  'alt-padded': { id: 'alt-padded', title: 'Template: padded string', code: PADDED_CODE, ...BASE },
-  'alt-constant': { id: 'alt-constant', title: 'Template: two counters', code: CONSTANT_CODE, ...BASE },
-  'alt-oneliner': { id: 'alt-oneliner', title: 'Template: substring count', code: ONELINER_CODE, ...BASE },
-  'chosen-greedy': { id: 'chosen-greedy', title: 'Template: one-pass greedy', code: GREEDY_CODE, ...BASE },
+  'alt-brute': { id: 'alt-brute', templateName: 'enumerate-subsets', title: 'Template: try every subset', code: BRUTE_CODE, ...BASE },
+  'alt-padded': { id: 'alt-padded', templateName: 'padded-sentinel-scan', title: 'Template: padded string', code: PADDED_CODE, ...BASE },
+  'alt-constant': { id: 'alt-constant', templateName: 'two-counter-scan', title: 'Template: two counters', code: CONSTANT_CODE, ...BASE },
+  'alt-oneliner': { id: 'alt-oneliner', templateName: 'substring-count', title: 'Template: substring count', code: ONELINER_CODE, ...BASE },
+  'chosen-greedy': { id: 'chosen-greedy', templateName: 'one-pass-neighbour-greedy', title: 'Template: one-pass greedy', code: GREEDY_CODE, ...BASE },
 };
 
 // The approach the user chose; the greedy template is the default.

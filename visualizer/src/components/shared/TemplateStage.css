@@ -110,3 +110,20 @@
 .template-stage__missing {
   font-style: italic;
 }
+
+/* Template hierarchy (category → pattern → template) and the relation of each similar problem. */
+.template-stage__path {
+  font-size: 13px;
+  color: var(--muted, #5a5a66);
+  overflow-wrap: anywhere;
+}
+
+.template-stage__relation {
+  display: inline-block;
+  justify-self: start;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft, #ede9fe);
+  color: var(--accent, #6d28d9);
+}

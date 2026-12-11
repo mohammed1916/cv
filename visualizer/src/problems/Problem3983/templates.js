@@ -5,11 +5,11 @@
 // up to length 6 (see the report).
 
 const SIMILAR = [
-  { number: 392, title: 'Is Subsequence', pattern: 'greedy left-to-right subsequence match' },
-  { number: 792, title: 'Number of Matching Subsequences', pattern: 'greedy matching of many strings against one string' },
-  { number: 1055, title: 'Shortest Way to Form String', pattern: 'greedy subsequence matching with restarts' },
-  { number: 2486, title: 'Append Characters to String to Make Subsequence', pattern: 'greedy prefix match, count the unmatched rest' },
-  { number: 727, title: 'Minimum Window Subsequence', pattern: 'greedy match from left, then backtrack from the right' },
+  { number: 392, title: 'Is Subsequence', relation: 'variation_of', pattern: 'greedy left-to-right subsequence match' },
+  { number: 792, title: 'Number of Matching Subsequences', relation: 'similar_to', pattern: 'greedy matching of many strings against one string' },
+  { number: 1055, title: 'Shortest Way to Form String', relation: 'similar_to', pattern: 'greedy subsequence matching with restarts' },
+  { number: 2486, title: 'Append Characters to String to Make Subsequence', relation: 'similar_to', pattern: 'greedy prefix match, count the unmatched rest' },
+  { number: 727, title: 'Minimum Window Subsequence', relation: 'similar_to', pattern: 'greedy match from left, then backtrack from the right' },
 ];
 
 const CODE = `def can_make_subsequence(s, t):
@@ -57,6 +57,9 @@ const PATTERNS = [
 ];
 
 export const template = {
+  category: 'Two pointers',
+  pattern: 'Prefix and suffix matching',
+  templateName: 'prefix-suffix-two-pointers',
   title: 'Subsequence after one replacement',
   similarProblems: SIMILAR,
   code: CODE,

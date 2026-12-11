@@ -18,12 +18,15 @@ const code = `def count_paths(grid):
 `
 
 export const template = {
+  category: 'Dynamic programming',
+  pattern: 'Grid route counting',
+  templateName: 'grid-route-count',
   title: 'Grid route counting',
   similarProblems: [
-    { number: '62', title: 'Unique Paths', pattern: 'Same right and down counting on an open m by n grid; the blocked-cell check is unnecessary.' },
-    { number: '63', title: 'Unique Paths II', pattern: 'Same loop with obstacles: a blocked cell stores 0 and does not pass counts on.' },
-    { number: '64', title: 'Minimum Path Sum', pattern: 'Same row-major loop, but each cell takes the minimum of its top and left neighbours plus its own cost.' },
-    { number: '980', title: 'Unique Paths III', pattern: 'Route counting that must also visit every free cell, so it needs a search with backtracking instead of a single pass.' },
+    { number: '62', title: 'Unique Paths', relation: 'variation_of', pattern: 'Same right and down counting on an open m by n grid; the blocked-cell check is unnecessary.' },
+    { number: '63', title: 'Unique Paths II', relation: 'similar_to', pattern: 'Same loop with obstacles: a blocked cell stores 0 and does not pass counts on.' },
+    { number: '64', title: 'Minimum Path Sum', relation: 'similar_to', pattern: 'Same row-major loop, but each cell takes the minimum of its top and left neighbours plus its own cost.' },
+    { number: '980', title: 'Unique Paths III', relation: 'similar_to', pattern: 'Route counting that must also visit every free cell, so it needs a search with backtracking instead of a single pass.' },
   ],
   code,
   commonChanges: [
