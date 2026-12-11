@@ -10,7 +10,8 @@
   --gsb-muted: var(--text-muted, #64748b);
   --gsb-surface: var(--surface, #fff);
   --gsb-dot: 32px;
-  --gsb-offset: 54px; /* drops the stepper rows so their line meets the middle of the Alternatives card body */
+  --gsb-offset: 54px;
+  /* drops the stepper rows so their line meets the middle of the Alternatives card body */
   min-width: 0;
   box-sizing: border-box;
   padding: 16px 20px 18px;
@@ -190,6 +191,8 @@
 .guided-learning .guided-stage-bar .gsb-alt {
   position: relative;
   flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
   width: 360px;
   border: 1px solid color-mix(in srgb, var(--gsb-on) 28%, var(--gsb-line));
   border-radius: 12px;
@@ -205,7 +208,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  width: 100%;
+  align-self: stretch;
   padding: 8px 14px;
   border: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--gsb-on) 18%, var(--gsb-line));
@@ -294,7 +297,6 @@
 }
 
 .guided-learning .guided-stage-bar .gsb-alt__name {
-  max-width: 100%;
   overflow: hidden;
   font-size: 14.5px;
   font-weight: 600;
@@ -316,7 +318,7 @@
   z-index: 40;
   top: 36px;
   left: 0;
-  right: 0;
+  width: 360px;
   margin: 0;
   padding: 6px;
   list-style: none;
@@ -331,7 +333,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  width: 100%;
+  align-self: stretch;
   padding: 8px 10px;
   border: 0;
   border-radius: 7px;
@@ -499,26 +501,30 @@
 
 /* Fixed width: the bar never grows past its grid cell; anything wider scrolls sideways with a visible thin scrollbar. */
 .guided-learning .guided-stage-bar {
-  width: 100%;
-  max-width: 100%;
+  width: auto;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
 }
+
 .guided-learning .guided-stage-bar .gsb-track {
   min-width: max-content;
 }
+
 .guided-learning .guided-stage-bar[data-layout=narrow] .gsb-track {
   min-width: 0;
 }
+
 .guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group {
   scrollbar-width: thin;
   padding-bottom: 4px;
 }
+
 .guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group::-webkit-scrollbar {
   display: block;
   height: 4px;
 }
+
 .guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group::-webkit-scrollbar-thumb {
   border-radius: 4px;
   background: var(--gsb-line);

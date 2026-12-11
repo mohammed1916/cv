@@ -257,14 +257,24 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // The header slot exists only on desktop widths (it is hidden below 769px); phones keep the inline compact bar.
   const dockTarget = scrolled && guide.layout === 'split' && typeof window !== 'undefined' && window.matchMedia('(min-width: 769px)').matches
     ? document.getElementById('problem-dock-slot') : null;
+  // The full stage bar's bottom edge, in scroll-content coordinates. Measured while the bar is mounted and kept after
+  // it unmounts, so the dock can tell when the bar has really left the view.
+  const barBottom = useRef(0);
   const onSplitScroll = event => {
     const box = event.currentTarget;
     const top = box.scrollTop;
+    const chain = box.querySelector('.guided-stage-bar');
+    if (chain) {
+      const bar = chain.getBoundingClientRect();
+      barBottom.current = bar.bottom - box.getBoundingClientRect().top + top;
+    }
     setScrolled(current => {
-      if (current) return top > 8;
-      if (top <= 24) return false;
-      const chain = box.querySelector('.guided-stage-bar, .guided-learning__chain');
-      const shrink = Math.max(0, (chain?.offsetHeight ?? 0) - COMPACT_CHAIN_HEIGHT);
+      // Dock only once the whole bar is out of view. A bar still on screen stays full, so nothing is compacted
+      // while there is room to show it. Off again once the bar is back in view (hysteresis of 40px).
+      if (current) return top > barBottom.current - 40 && top > 8;
+      if (top <= barBottom.current) return false;
+      // Compacting shortens the page; keep real scroll room after it, or the browser clamps the scroll (the Patterns jump).
+      const shrink = Math.max(0, barBottom.current - COMPACT_CHAIN_HEIGHT);
       return box.scrollHeight - box.clientHeight - shrink > MIN_ROOM_AFTER_COMPACT;
     });
   };
