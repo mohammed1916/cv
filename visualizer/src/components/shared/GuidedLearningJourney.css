@@ -2406,6 +2406,7 @@
   position: relative;
   top: 3px;
 }
+
 /* ---------------------------------------------------------------------------
    Stage bar revision (drum, labels, connectors), then the desktop two-tier layout.
    Phones and the scrolled (compact) bar keep the rules above; the tier rules sit in the
@@ -2763,8 +2764,8 @@
 
 @media (max-width: 600px) {
   .guided-learning.guided-learning--split>.guided-learning__controls {
-    gap: 2px;
-    padding: 4px;
+    gap: 4px;
+    padding: 12px;
   }
 
   .guided-learning.guided-learning--split>.guided-learning__controls .guided-transport {
@@ -2818,9 +2819,24 @@
 }
 
 /* Keeps the scroll height of the compact bar while its capsule is docked in the header. */
-.guided-learning--split>.guided-learning__dock-spacer { height: 64px; }
+.guided-learning--split>.guided-learning__dock-spacer {
+  height: 64px;
+}
 
 /* Header slot for the docked capsule: sits beside the mode switch and shrinks before it does. */
-.problem-dock-slot { flex: 0 1 auto; display: flex; justify-content: center; min-width: 0; }
-.problem-dock-slot:empty { display: none; }
-@media (max-width: 768px) { .problem-dock-slot { display: none; } }
+.problem-dock-slot {
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.problem-dock-slot:empty {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .problem-dock-slot {
+    display: none;
+  }
+}
