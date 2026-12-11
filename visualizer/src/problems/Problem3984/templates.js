@@ -33,9 +33,9 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'The outer for c in candidates loop sweeps the parameter, and the inner for v in nums loop runs one Kadane-style pass per candidate.' },
-    { name: 'Recursive call form', text: 'The same work can be written as a recursion where f(i, c) returns the best slice ending at index i, and calls f(i - 1, c). The template stays iterative so that long inputs do not hit the recursion limit.' },
+    { name: 'Recursive call', text: 'The same work can be written as a recursion where f(i, c) returns the best slice ending at index i, and calls f(i - 1, c). The template stays iterative so that long inputs do not hit the recursion limit.' },
     { name: 'Index checks (i + 1, i - 1)', text: 'When a variant indexes the array, the first element uses index 0 and the previous index is i - 1, so guard with i > 0 before reading it. Reading i + 1 needs i + 1 < len(nums). The template avoids both by iterating over values.' },
-    { name: 'Null and empty check', text: 'if not nums or not candidates returns None before any loop runs, so an empty array or empty candidate range never reaches max().' },
+    { name: 'Null checks', text: 'if not nums or not candidates returns None before any loop runs, so an empty array or empty candidate range never reaches max().' },
     { name: 'Fallback', text: 'If no candidate is given, the function returns None. Callers must treat None as no answer rather than a score of zero.' },
   ],
 }

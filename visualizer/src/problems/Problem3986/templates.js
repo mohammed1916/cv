@@ -26,10 +26,10 @@ export const template = {
     { name: 'Wrap-around', text: 'If the end can be earlier than the start (times that cross midnight), add one full period (86400 seconds, or 1440 minutes) when the difference is negative. This template assumes start <= end on the same day.' },
   ],
   patterns: [
-    { name: 'For loop', text: 'The unit-by-unit form loops over the fields from least significant to most significant (seconds, then minutes, then hours), carrying a borrow between steps. Use it when the numbers are too big to combine, or when the fields are given as a list.' },
+    { name: 'Common for loop', text: 'The unit-by-unit form loops over the fields from least significant to most significant (seconds, then minutes, then hours), carrying a borrow between steps. Use it when the numbers are too big to combine, or when the fields are given as a list.' },
     { name: 'Recursive call', text: 'Recursive form: a helper takes the remaining fields, handles the last field, and calls itself on the rest (for example to_seconds(clock[1:]) with the weight passed down). The base case is a single field, which returns its value times its weight.' },
     { name: 'Index checks (i + 1, i - 1)', text: 'When fields are read from a list by index, check i - 1 >= 0 before reading the previous field and i + 1 < len(fields) before reading the next. The borrow form reads only the current index, so it needs no neighbour checks.' },
-    { name: 'Null or empty check', text: 'Return 0 for an empty or missing reading before splitting, because split on an empty string gives one part and the unpacking fails.' },
+    { name: 'Null checks', text: 'Return 0 for an empty or missing reading before splitting, because split on an empty string gives one part and the unpacking fails.' },
     { name: 'Fallback', text: 'If the reading does not match the expected format, report the format error instead of guessing (the workspace parser does this for HH:MM:SS input).' },
   ],
 }

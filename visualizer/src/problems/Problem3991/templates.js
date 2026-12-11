@@ -35,9 +35,9 @@ def shortest_moves(start, is_target, moves):
   ],
   patterns: [
     { name: 'Common for loop', text: 'for nxt in moves(cur): enumerates every legal successor of the current state once per expansion.' },
-    { name: 'Recursive call form', text: 'A recursive depth-first version calls itself on each successor with the budget reduced by one and returns true as soon as one call succeeds; it needs a visited or best-budget table to avoid repeating states.' },
+    { name: 'Recursive call', text: 'A recursive depth-first version calls itself on each successor with the budget reduced by one and returns true as soon as one call succeeds; it needs a visited or best-budget table to avoid repeating states.' },
     { name: 'Index checks (i + 1, i - 1)', text: 'When moves are built from positions, check 0 <= i + 1 < n before reading the right neighbour and 0 <= i - 1 before reading the left one; out-of-range moves are skipped, not clamped.' },
-    { name: 'Null and empty check', text: 'Return -1 when the start is missing or empty, unless the problem defines an empty answer; check before any state is hashed.' },
+    { name: 'Null checks', text: 'Return -1 when the start is missing or empty, unless the problem defines an empty answer; check before any state is hashed.' },
     { name: 'Fallback', text: 'If the queue empties without reaching the target, the target is unreachable and the answer is -1.' },
   ],
 }

@@ -49,10 +49,10 @@ const CHANGES = [
 ];
 
 const PATTERNS = [
-  { name: 'For loop', text: 'for r in range(n) tries one candidate per index. Inner loops scan t once with a pointer that never moves backwards, so each candidate costs O(m).' },
+  { name: 'Common for loop', text: 'for r in range(n) tries one candidate per index. Inner loops scan t once with a pointer that never moves backwards, so each candidate costs O(m).' },
   { name: 'Recursive call', text: 'The same search can be written as a recursion over the index of s with the pointer passed as an argument, for example solve(k + 1, a). The template stays iterative, and the recursive form is described only.' },
   { name: 'Index checks (i + 1, i - 1)', text: 'The suffix loop reads s[k] with k going down to r + 1, so the next letter is k - 1 and the bound is k > r. Before reading t[b], check b >= 0, and before t[a], check a < m. The pointer moves are the only places an index can go out of range.' },
-  { name: 'Null or empty check', text: 'If s is empty (n = 0) the loop never runs and the template returns False from the final line. An empty t with a non-empty s fails the length check. Check these before any indexing.' },
+  { name: 'Null checks', text: 'If s is empty (n = 0) the loop never runs and the template returns False from the final line. An empty t with a non-empty s fails the length check. Check these before any indexing.' },
   { name: 'Fallback', text: 'If the prefix cannot be matched for position r, the template returns False, because a longer prefix cannot be matched either. If the suffix fails or no free letter fits, it moves on to the next position r.' },
 ];
 

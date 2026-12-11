@@ -34,9 +34,9 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'Nested loops over rows then columns, in the order that makes every neighbour ready before it is read.' },
-    { name: 'Recursive call form', text: 'Describe it as ways(r, c) = ways(r - 1, c) + ways(r, c - 1), with ways(0, 0) = 1 and blocked cells returning 0. Memoise on (r, c) so each cell is computed once. The loop above is the same recurrence written bottom-up.' },
-    { name: 'Index checks', text: 'Read i - 1 only when i > 0 and i + 1 only when i + 1 < length; otherwise treat the missing neighbour as 0.' },
-    { name: 'Null and empty check', text: 'Return 0 when the grid is missing, has no rows, or has no columns, before any index is read.' },
+    { name: 'Recursive call', text: 'Describe it as ways(r, c) = ways(r - 1, c) + ways(r, c - 1), with ways(0, 0) = 1 and blocked cells returning 0. Memoise on (r, c) so each cell is computed once. The loop above is the same recurrence written bottom-up.' },
+    { name: 'Index checks (i + 1, i - 1)', text: 'Read i - 1 only when i > 0 and i + 1 only when i + 1 < length; otherwise treat the missing neighbour as 0.' },
+    { name: 'Null checks', text: 'Return 0 when the grid is missing, has no rows, or has no columns, before any index is read.' },
     { name: 'Fallback', text: 'Return 0 for an impossible grid; the table already holds 0 at every cell that no route reaches.' },
   ],
 }

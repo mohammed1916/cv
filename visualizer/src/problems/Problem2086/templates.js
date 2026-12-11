@@ -17,10 +17,10 @@ const CHANGES = [
 ];
 
 const PATTERNS = [
-  { name: 'For loop', text: 'for i in range(n): visit each index once, left to right. The state needed by later steps is kept in variables, not recomputed.' },
+  { name: 'Common for loop', text: 'for i in range(n): visit each index once, left to right. The state needed by later steps is kept in variables, not recomputed.' },
   { name: 'Recursive call', text: 'Recursive form: solve(i + 1, state) for "move on", with the same base case (i == n returns the count). Pass the placed or fed state as an argument, not a global.' },
-  { name: 'i + 1 and i - 1 checks', text: 'Look one cell right (i + 1) and one cell left (i - 1). Guard both with bounds checks (i + 1 < n, i > 0) before indexing.' },
-  { name: 'Null or empty check', text: 'Empty input returns the neutral value (0 here) before the loop. Padded versions use a sentinel wall instead of a bounds check.' },
+  { name: 'Index checks (i + 1, i - 1)', text: 'Look one cell right (i + 1) and one cell left (i - 1). Guard both with bounds checks (i + 1 < n, i > 0) before indexing.' },
+  { name: 'Null checks', text: 'Empty input returns the neutral value (0 here) before the loop. Padded versions use a sentinel wall instead of a bounds check.' },
   { name: 'Fallback', text: 'If the preferred neighbour is not usable, try the other one. If neither works, return the early value (-1).' },
 ];
 

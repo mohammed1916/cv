@@ -38,7 +38,7 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'Loop over the 2n - 1 centres: even indices are one-wide centres and odd indices are two-wide centres, so every palindrome is reached from exactly one centre.' },
-    { name: 'Recursive call form', text: 'Described, not run: a helper expand(l, r) returns at once when l < 0, r >= n or nums[l] differs from nums[r]; otherwise it records the span and calls expand(l - 1, r + 1). The iterative while loop is the same walk.' },
+    { name: 'Recursive call', text: 'Described, not run: a helper expand(l, r) returns at once when l < 0, r >= n or nums[l] differs from nums[r]; otherwise it records the span and calls expand(l - 1, r + 1). The iterative while loop is the same walk.' },
     { name: 'Index checks (i + 1, i - 1)', text: 'Step l to l - 1 and r to r + 1 only after the bounds check. Check l >= 0 before reading nums[l] and r < n before reading nums[r], in that order.' },
     { name: 'Null / empty check', text: 'Guard the empty list first, because the centre loop and prefix array assume at least one number.' },
     { name: 'Fallback', text: 'When no palindrome is recorded, return the fallback value. Every single number is a palindrome, so with at least one number the fallback is never used here.' },

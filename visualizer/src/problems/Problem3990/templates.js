@@ -34,9 +34,9 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'Scan rows top to bottom and columns left to right. Every cell is processed after its top and left neighbours, so their counts are final.' },
-    { name: 'Recursive call form', text: 'Describe it as walk(r, c) = walk(r + 1, c) + walk(r, c + 1), with 0 for a blocked or out-of-range cell and 1 at the bottom-right cell. Memoise on (r, c) so each cell is solved once; the loop above is the same recurrence in bottom-up order.' },
+    { name: 'Recursive call', text: 'Describe it as walk(r, c) = walk(r + 1, c) + walk(r, c + 1), with 0 for a blocked or out-of-range cell and 1 at the bottom-right cell. Memoise on (r, c) so each cell is solved once; the loop above is the same recurrence in bottom-up order.' },
     { name: 'Index checks (i + 1, i - 1)', text: 'Look back with r - 1 and c - 1 only after checking r > 0 and c > 0. Looking forward uses r + 1 and c + 1, which must stay below rows and cols.' },
-    { name: 'Null and empty check', text: 'Return 0 when the grid is empty or the first row is empty, before any index is read.' },
+    { name: 'Null checks', text: 'Return 0 when the grid is empty or the first row is empty, before any index is read.' },
     { name: 'Fallback', text: 'When the target cell is blocked or unreachable, the table holds 0 there, so the answer is 0 without a special case.' },
   ],
 }

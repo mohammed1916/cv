@@ -24,9 +24,9 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'Outer loop j from 1 to n - 1 chooses the item that ends the chain. Inner loop i from 0 to j - 1 looks at every earlier candidate. Each length[j] starts at 1, so a lone item is always a valid chain.' },
-    { name: 'Recursive call form', text: 'Write chain_from(j) as the longest chain that starts at j and continues to the right. Its result is 1 plus the best chain_from(k) over each later k that is compatible with j, or 1 when none is. Store each answer in a memo dictionary so each j is computed once; the answer is the maximum over all starts.' },
-    { name: 'Index checks (i+1, i-1)', text: 'When the rule looks at neighbours, the previous kept item is at i - 1 and the next is at i + 1 in a list of picks. Guard both ends with bounds checks such as i - 1 >= 0 and i + 1 < n before reading them. The template avoids the neighbour form by checking every earlier index instead.' },
-    { name: 'Null and empty check', text: 'Return 0 before building the table when there are no items. Without this check, max(length) raises an error on an empty list.' },
+    { name: 'Recursive call', text: 'Write chain_from(j) as the longest chain that starts at j and continues to the right. Its result is 1 plus the best chain_from(k) over each later k that is compatible with j, or 1 when none is. Store each answer in a memo dictionary so each j is computed once; the answer is the maximum over all starts.' },
+    { name: 'Index checks (i + 1, i - 1)', text: 'When the rule looks at neighbours, the previous kept item is at i - 1 and the next is at i + 1 in a list of picks. Guard both ends with bounds checks such as i - 1 >= 0 and i + 1 < n before reading them. The template avoids the neighbour form by checking every earlier index instead.' },
+    { name: 'Null checks', text: 'Return 0 before building the table when there are no items. Without this check, max(length) raises an error on an empty list.' },
     { name: 'Fallback', text: 'If no pair is compatible, every length stays 1 and the answer is 1 for any non-empty input. A single item is always a valid chain, so the fallback never needs a special case.' },
   ],
 }

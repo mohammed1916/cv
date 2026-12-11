@@ -32,9 +32,9 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'Scan the sequence once, left to right, with index i from 0 to len(values) - 1. Each step reads one value and updates the running state.' },
-    { name: 'Recursive call form', text: 'Describe the same step as a function solve(i, budget): if i equals the length, return the cost; otherwise pay for the shortfall at i, then call solve(i + 1, budget - values[i]). The loop above is the iterative form of that recursion, so use the loop when depth could be large.' },
-    { name: 'Index checks (i+1, i-1)', text: 'Look ahead with values[i + 1] only after checking i + 1 < len(values). Look back with values[i - 1] only when i >= 1, so the first and last positions never index outside the list.' },
-    { name: 'Null and empty check', text: 'Return the neutral answer (0 here) when values is None or empty, before any index is read. Check this first.' },
+    { name: 'Recursive call', text: 'Describe the same step as a function solve(i, budget): if i equals the length, return the cost; otherwise pay for the shortfall at i, then call solve(i + 1, budget - values[i]). The loop above is the iterative form of that recursion, so use the loop when depth could be large.' },
+    { name: 'Index checks (i + 1, i - 1)', text: 'Look ahead with values[i + 1] only after checking i + 1 < len(values). Look back with values[i - 1] only when i >= 1, so the first and last positions never index outside the list.' },
+    { name: 'Null checks', text: 'Return the neutral answer (0 here) when values is None or empty, before any index is read. Check this first.' },
     { name: 'Fallback', text: 'If the input is outside the valid domain, fail loudly rather than guessing. Here k below 1 raises an error, because a top-up of size 0 would loop forever.' },
   ],
 }

@@ -29,9 +29,9 @@ export const template = {
   ],
   patterns: [
     { name: 'Common for loop', text: 'One pass with for item in items: the body decides which of the two groups receives the item. Each item is visited exactly once, so the time is O(n).' },
-    { name: 'Recursive call form', text: 'Describe the same pass recursively: partition(items, i) looks at items[i], appends it to the front or back group, and calls partition(items, i + 1). The base case is i == len(items), which returns the two groups. Concatenate front and back at the top level. Recursion depth is n, so an iterative loop is safer in Python for long inputs.' },
+    { name: 'Recursive call', text: 'Describe the same pass recursively: partition(items, i) looks at items[i], appends it to the front or back group, and calls partition(items, i + 1). The base case is i == len(items), which returns the two groups. Concatenate front and back at the top level. Recursion depth is n, so an iterative loop is safer in Python for long inputs.' },
     { name: 'Index checks (i + 1, i - 1)', text: 'In the recursive form, recurse with i + 1 only after checking i < len(items). When a neighbour is needed, check i + 1 < len(items) before reading items[i + 1], and i - 1 >= 0 before reading items[i - 1]. Off-by-one errors usually come from skipping these checks.' },
-    { name: 'Null and empty check', text: 'Return an empty list when items is None or has length 0 (if not items covers both). Do this before any loop so no index is read from an empty input.' },
+    { name: 'Null checks', text: 'Return an empty list when items is None or has length 0 (if not items covers both). Do this before any loop so no index is read from an empty input.' },
     { name: 'Fallback', text: 'If no item matches the predicate, front stays empty and the result is back, which is the original order. If every item matches, back stays empty and the result is front. Both cases still need the same return statement.' },
   ],
 }
