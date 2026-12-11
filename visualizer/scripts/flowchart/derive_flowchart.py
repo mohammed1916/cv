@@ -7,7 +7,9 @@ For every function in SOURCE.py that has an entry in the module's EXAMPLES dict:
   * builds a control-flow graph from the AST (statements, if/else, while/for, return);
   * lays it out on a grid (column = distance from start, row = order within that column);
   * runs the function on its example with sys.settrace and records the statements it executed.
-The output is the StateFlowGraph format: nodes {id, label, title, plain, x, y, visits, visitCount, lastState}, edges {from, to, label, why},
+Each function also exports its exact source text as 'code', so pages show the Python without retyping it.
+The output is the StateFlowGraph format: nodes {id, label, title, plain, lineno, x, y, visits, visitCount, lastState}
+(lineno is the 1-based source line of the statement the node came from), edges {from, to, label, why},
 and per function: example, result, flow, route (node ids), states (the locals before each route step), visits (per node).
 Nothing is written by hand: change the source and rerun.
 """
@@ -250,7 +252,8 @@ def main():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     with open(source_path, encoding='utf-8') as handle:
-        tree = ast.parse(handle.read())
+        source_text = handle.read()
+    tree = ast.parse(source_text)
     output = {}
     for func in [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in module.EXAMPLES]:
         cfg = build_flow(func)
@@ -263,7 +266,7 @@ def main():
             shape = {'decision': 'hex', 'start': 'pill', 'end': 'pill'}.get(node['kind'], 'rect')
             tone = 'rose' if node['kind'] == 'end' and '-1' in node['label'] else None
             visit = visits[node['id']]
-            nodes.append({k: v for k, v in node.items() if k not in ('kind', 'lineno')} | {
+            nodes.append({k: v for k, v in node.items() if k != 'kind'} | {
                 'x': x, 'y': y, 'shape': shape, 'tone': tone,
                 'visitCount': visit['count'], 'visits': visit['states'], 'lastState': visit['lastState'],
             })
@@ -273,6 +276,7 @@ def main():
         output[func.name] = {
             'example': module.EXAMPLES[func.name], 'result': result,
             'flow': {'nodes': nodes, 'edges': cfg.edges, 'groups': cfg.groups, 'width': width, 'height': height},
+            'code': ast.get_source_segment(source_text, func),
             'route': route, 'states': states,
             'visits': {node_id: {'count': v['count'], 'states': v['states']} for node_id, v in visits.items()},
         }

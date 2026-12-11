@@ -8,6 +8,7 @@ const FUNCTION_FOR = {
   'alt-padded': 'minimumBuckets_padded',
   'alt-constant': 'minimumBuckets_constant',
   'alt-oneliner': 'minimumBuckets_oneliner',
+  'chosen-greedy': 'minimumBuckets_greedy',
 };
 
 // "key = value" text for one state, e.g. "house = 3, buckets = 1".
@@ -33,5 +34,6 @@ export const ALTERNATIVE_FLOWS = Object.fromEntries(Object.entries(FUNCTION_FOR)
     visits: entry.visits,
     example: entry.example,
     result: entry.result,
+    code: entry.code,
   }];
 }));

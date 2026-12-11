@@ -39,20 +39,6 @@ export const scenes = {
   'chosen-greedy': 'Intuition (why one pass with one position counter): each hamster can only be fed from a neighbour, so once the scan has passed a hamster, its choice cannot change. The right cell is tried first because a bucket there also feeds the next hamster. The data structure is one integer, the position.',
 };
 
-// Alternative solutions shown as code in the alternatives stage. Each was checked against brute force before use.
-export const altCode = {
-  'alt-padded': `def minimumBuckets(hamsters):
-    if 'HHH' in f'H{hamsters}H':
-        return -1
-    return hamsters.count('H') - hamsters.count('H.H')`,
-  'alt-constant': `def minimumBuckets(hamsters):
-    if 'HHH' in hamsters or hamsters[:2] in 'HH' or hamsters[-2:] in 'HH':
-        return -1
-    return hamsters.count('H') - hamsters.count('H.H')`,
-  'alt-oneliner': `def minimumBuckets(hamsters):
-    return -1 if 'HHH' in f'H{hamsters}H' else hamsters.count('H') - hamsters.count('H.H')`,
-};
-
 // Implement stage: one scene per case the loop can meet. Each case picks the smallest input that reaches it, runs the
 // real trace on it, and shows the state just before the case and the state it produces, like "3 dice → 6 coffees".
 // target is the flow state the case ends at; the 'before' state is the trace step just before it.
@@ -97,7 +83,7 @@ export function getLearningSteps({ scene, run }) {
       ? `Your input "${run.input.s}" goes through these cases one cell at a time and returns ${run.result}. Open the interactive view to watch every step.`
       : scene.title }];
   }
-  return [{ title: scene.title, narration: scenes[scene.id] ?? scene.title, code: altCode[scene.id] }];
+  return [{ title: scene.title, narration: scenes[scene.id] ?? scene.title }];
 }
 
 // Solution-flow graph for the Implement stage. Node ids match the flowPath recorded by definition.build.

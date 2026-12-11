@@ -1,0 +1,63 @@
+/* ---- Approach accordion (AlternativeAccordion.jsx): Intuition, Code, State flow ---- */
+.alt-accordion {
+  width: 100%;
+  border: 1px solid var(--border, #d8d8e0);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  box-sizing: border-box;
+}
+
+.alt-accordion__summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 600;
+}
+
+.alt-accordion__body {
+  display: grid;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+
+.alt-accordion__section {
+  border: 1px solid var(--border, #e2e2ea);
+  border-radius: 8px;
+  padding: 0;
+  min-width: 0;
+}
+
+.alt-accordion__section > summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.alt-accordion__section > :not(summary) {
+  margin: 0 10px 10px;
+}
+
+.alt-accordion__text {
+  margin: 0 10px 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.alt-accordion__code {
+  margin: 0 10px 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--surface2, #f4f4f8);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+  max-width: calc(100% - 20px);
+  box-sizing: border-box;
+}
+
+.alt-accordion__section .alt-viz,
+.alt-accordion__section .alt-step {
+  min-width: 0;
+  max-width: 100%;
+}

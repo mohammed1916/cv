@@ -7,72 +7,302 @@ export function parseInput(text) {
   return { s, t }
 }
 
+// Reference solution (the user's Python). Every frame names the Python line it executes.
+export const python = `class Solution:
+    def canMakeSubsequence(self, s: str, t: str) -> bool:
+
+        def find_suffix_matches():
+            suffix = [-1] * (len(s) + 1)
+            suffix[len(s)] = len(t)
+
+            target_index = len(t) - 1
+
+            for source_index in range(len(s) - 1, 0, -1):
+                while target_index >= 0 and t[target_index] != s[source_index]:
+                    target_index -= 1
+
+                if target_index < 0:
+                    break
+
+                suffix[source_index] = target_index
+                target_index -= 1
+
+            return suffix
+
+        def find_next_match(source_index, target_index):
+            while target_index < len(t) and t[target_index] != s[source_index]:
+                target_index += 1
+
+            return target_index
+
+        def has_available_position(left, right):
+            return right - left >= 2
+
+        if len(s) > len(t):
+            return False
+
+        suffix = find_suffix_matches()
+
+        target_index = -1
+
+        for source_index in range(len(s)):
+
+            if has_available_position(target_index, suffix[source_index + 1]):
+                return True
+
+            target_index = find_next_match(source_index, target_index + 1)
+
+            if target_index == len(t):
+                break
+
+        return False`
+
+// Pseudocode steps: each one is tied to the Python line it mirrors.
+// `key` is used by buildTrace; `py` is the 1-based line in `python`.
+const STEPS = [
+  { key: 'header', py: 2, text: 'canMakeSubsequence(s, t)' },
+  { key: 'guard', py: 31, text: 'if len(s) > len(t) then' },
+  { key: 'guardFalse', py: 32, text: '  return false' },
+  { key: 'suffixInit', py: 5, text: 'suffix = array of n+1 values, all -1' },
+  { key: 'suffixEnd', py: 6, text: 'suffix[n] = m' },
+  { key: 'suffixTarget', py: 8, text: 'target = m - 1' },
+  { key: 'suffixLoop', py: 10, text: 'for j from n-1 down to 1' },
+  { key: 'suffixSkip', py: 11, text: '  while target >= 0 and t[target] != s[j]' },
+  { key: 'suffixDec', py: 12, text: '    target = target - 1' },
+  { key: 'suffixStopCheck', py: 14, text: '  if target < 0' },
+  { key: 'suffixBreak', py: 15, text: '    break' },
+  { key: 'suffixSet', py: 17, text: '  suffix[j] = target' },
+  { key: 'suffixAdvance', py: 18, text: '  target = target - 1' },
+  { key: 'suffixReturn', py: 20, text: 'return suffix' },
+  { key: 'suffixCall', py: 34, text: 'suffix = find_suffix_matches()' },
+  { key: 'targetInit', py: 36, text: 'target = -1' },
+  { key: 'loop', py: 38, text: 'for i from 0 to n-1' },
+  { key: 'tryCheck', py: 40, text: '  if has_available_position(target, suffix[i+1])' },
+  { key: 'tryTrue', py: 41, text: '    return true' },
+  { key: 'advance', py: 43, text: '  target = find_next_match(i, target+1)' },
+  { key: 'exhausted', py: 45, text: '  if target == m' },
+  { key: 'breakLine', py: 46, text: '    break' },
+  { key: 'returnFalse', py: 48, text: 'return false' },
+]
+
+const CODE_LINE = Object.fromEntries(STEPS.map((step, index) => [step.key, index + 1]))
+const PHASE_OF = {
+  header: 'check', guard: 'check', guardFalse: 'done',
+  suffixInit: 'suffix', suffixEnd: 'suffix', suffixTarget: 'suffix', suffixLoop: 'suffix', suffixSkip: 'suffix',
+  suffixDec: 'suffix', suffixStopCheck: 'suffix', suffixBreak: 'suffix', suffixSet: 'suffix', suffixAdvance: 'suffix',
+  suffixReturn: 'suffix', suffixCall: 'suffix',
+  targetInit: 'try', loop: 'try', tryCheck: 'try', tryTrue: 'done',
+  advance: 'prefix', exhausted: 'prefix', breakLine: 'prefix', returnFalse: 'done',
+}
+
+export const code = STEPS.map(step => step.text).join('\n')
+export const pythonLineMap = Object.fromEntries(STEPS.map((step, index) => [index + 1, step.py]))
+export const pythonStepLines = Object.fromEntries(STEPS.map(step => [step.key, step.py]))
+
+// Trace of the reference. `i` is source_index (or j in the suffix pass), `target` is the
+// Python variable target_index in the function that is running, `suffix` is a snapshot.
 export function buildTrace(input) {
   const { s, t } = input
   const n = s.length
   const m = t.length
-  const inf = m + 1
   const frames = []
-  const prefix = [0]
-  for (let i = 0; i < n; i++) {
-    let p = prefix[i]
-    while (p < m && t[p] !== s[i]) p++
-    prefix.push(p < m ? p + 1 : inf)
-    frames.push({ pythonLine: 10, phase: 'prefix', activeLine: L('prefixEnd[i+1]'), i, prefix: prefix.slice(), suffix: null, found: null, message: `Greedy match of s[${i}] = ${s[i]} ends the prefix at ${p < m ? p + 1 : 'never'}.` })
+  let suffix = null
+  let target = -1
+  let i = -1
+  const push = (key, message, extra = {}) => frames.push({
+    pythonLine: pythonStepLines[key], activeLine: CODE_LINE[key], phase: PHASE_OF[key],
+    i, target, suffix: suffix ? suffix.slice() : null, left: null, right: null, found: null, message, ...extra,
+  })
+
+  push('guard', n > m ? `len(s) = ${n} is more than len(t) = ${m}, so s cannot fit.` : `len(s) = ${n} is at most len(t) = ${m}, so the check passes.`)
+  if (n > m) {
+    push('guardFalse', 'Return false: s is longer than t.', { found: false })
+    return { input, result: false, frames }
   }
-  const suffix = Array(n + 1).fill(m)
-  for (let j = n - 1; j >= 0; j--) {
-    let p = suffix[j + 1] - 1
-    while (p >= 0 && t[p] !== s[j]) p--
-    suffix[j] = p >= 0 ? p : -1
-    frames.push({ pythonLine: 16, phase: 'suffix', activeLine: L('suffixStart[j]'), i: j, prefix: prefix.slice(), suffix: suffix.slice(), found: null, message: `Suffix from s[${j}] can start no later than ${suffix[j] < 0 ? 'never' : suffix[j]}.` })
+
+  push('suffixCall', 'Call find_suffix_matches() to fill the suffix array from the right.')
+  suffix = Array(n + 1).fill(-1)
+  push('suffixInit', `suffix has ${n + 1} slots, all -1.`)
+  suffix[n] = m
+  push('suffixEnd', `suffix[${n}] = ${m}: the empty suffix can start after the end of t.`)
+  let scan = m - 1
+  target = scan
+  push('suffixTarget', `The scan pointer starts at the last letter of t (${scan}).`)
+  for (let j = n - 1; j >= 1; j--) {
+    i = j
+    push('suffixLoop', `Scan s[${j}] = ${s[j]} from the right.`)
+    for (;;) {
+      const moving = scan >= 0 && t[scan] !== s[j]
+      target = scan
+      push('suffixSkip', moving ? `t[${scan}] = ${t[scan]} is not ${s[j]}, so keep moving left.` : `Stop at t[${scan}] = ${scan >= 0 ? t[scan] : 'nothing'}, which ${scan < 0 ? 'ran out' : 'matches'} s[${j}].`)
+      if (!moving) break
+      scan -= 1
+      target = scan
+      push('suffixDec', `Move the pointer left to ${scan}.`)
+    }
+    push('suffixStopCheck', scan < 0 ? `No match for s[${j}] remains in t.` : `Pointer ${scan} is still a valid position.`)
+    if (scan < 0) {
+      push('suffixBreak', `s[${j}] and everything to its left cannot start a suffix match, so the rest stays -1.`)
+      break
+    }
+    suffix[j] = scan
+    push('suffixSet', `suffix[${j}] = ${scan}: the suffix from s[${j}] can start no later than t[${scan}].`)
+    scan -= 1
+    target = scan
+    push('suffixAdvance', `Step left past ${scan + 1} for the next letter of s.`)
   }
-  if (prefix[n] <= m) {
-    frames.push({ pythonLine: 18, phase: 'done', activeLine: L('if prefixEnd[n]'), i: -1, prefix: prefix.slice(), suffix: suffix.slice(), found: true, message: 's already fits in t, so no replacement is needed.' })
-    return { input, result: true, frames }
-  }
-  for (let i = 0; i < n; i++) {
-    const fits = prefix[i] < suffix[i + 1]
-    frames.push({ pythonLine: fits ? 21 : 20, phase: 'try', activeLine: L('if prefixEnd[i] is less'), i, prefix: prefix.slice(), suffix: suffix.slice(), found: fits, message: fits ? `Replacing s[${i}] works: some letter of t lies between the two parts.` : `Replacing s[${i}] does not fit.` })
-    if (fits) {
-      frames.push({ pythonLine: 21, phase: 'done', activeLine: L('return true'), i, prefix: prefix.slice(), suffix: suffix.slice(), found: true, message: 'One replacement makes s a subsequence of t.' })
+  push('suffixReturn', `Return suffix = [${suffix.join(', ')}].`)
+
+  target = -1
+  push('targetInit', 'target_index starts at -1: nothing of t is used yet.')
+  for (let k = 0; k < n; k++) {
+    i = k
+    push('loop', `Source index ${k}: s[${k}] = ${s[k]} is the letter that may be replaced.`)
+    const left = target
+    const right = suffix[k + 1]
+    const available = right - left >= 2
+    push('tryCheck', available
+      ? `right - left = ${right} - ${left} = ${right - left} >= 2, so position ${left + 1} to ${right - 1} of t fits a replacement.`
+      : `right - left = ${right} - ${left} = ${right - left} is below 2, so there is no room.`,
+    { left, right, found: available })
+    if (available) {
+      push('tryTrue', 'A replacement at this position makes s a subsequence of t.', { left, right, found: true })
       return { input, result: true, frames }
     }
+    let next = target + 1
+    while (next < m && t[next] !== s[k]) next++
+    target = next
+    push('advance', next < m ? `find_next_match returns ${next}, the next match of s[${k}] in t.` : `find_next_match runs past the end of t, so it returns ${m}.`)
+    push('exhausted', `Is target ${target} equal to m = ${m}?`)
+    if (target === m) {
+      push('breakLine', 'The greedy prefix cannot match any further letter, so stop the loop.')
+      break
+    }
   }
-  frames.push({ pythonLine: 22, phase: 'done', activeLine: L('return false'), i: -1, prefix: prefix.slice(), suffix: suffix.slice(), found: false, message: 'No single replacement works.' })
+  push('returnFalse', 'No single replacement works.', { found: false })
   return { input, result: false, frames }
 }
 
-export const code = `can s become a subsequence of t after one replacement(s, t)
-  set n to the length of s and m to the length of t
-  for i from 0 to n-1 compute prefixEnd[i+1] as the first match of s[i] after prefixEnd[i]
-  for j from n-1 down to 0 compute suffixStart[j] as the last match of s[j] before suffixStart[j+1]
-  if prefixEnd[n] is at most m then return true
-  for each position i in s do
-    if prefixEnd[i] is less than suffixStart[i+1] then return true
-  return false`.split('\n').map((text, index) => ({ line: index + 1, text }))
-const L = s => code.findIndex(c => c.text.includes(s)) + 1
+// Alternative 1: for each replacement position, run two pointers: greedy from the left for the
+// prefix and greedy from the right for the suffix. No suffix array is stored.
+export function solveTwoPointerPerPosition(s, t) {
+  const n = s.length
+  const m = t.length
+  if (n > m) return false
+  for (let r = 0; r < n; r++) {
+    let a = 0
+    let prefixOk = true
+    for (let k = 0; k < r; k++) {
+      while (a < m && t[a] !== s[k]) a++
+      if (a === m) { prefixOk = false; break }
+      a++
+    }
+    if (!prefixOk) return false
+    let b = m - 1
+    let suffixOk = true
+    for (let k = n - 1; k > r; k--) {
+      while (b >= 0 && t[b] !== s[k]) b--
+      if (b < 0) { suffixOk = false; break }
+      b--
+    }
+    if (suffixOk && a <= b) return true
+  }
+  return false
+}
 
-export const python = `def can_match_after_one_replacement(s, t):
-    n = len(s)
-    m = len(t)
-    inf = m + 1
-    prefix_end = [0] * (n + 1)
-    for i in range(n):
-        p = prefix_end[i]
-        while p < m and t[p] != s[i]:
-            p += 1
-        prefix_end[i + 1] = p + 1 if p < m else inf
-    suffix_start = [m] * (n + 1)
-    for j in range(n - 1, -1, -1):
-        p = suffix_start[j + 1] - 1
-        while p >= 0 and t[p] != s[j]:
-            p -= 1
-        suffix_start[j] = p if p >= 0 else -1
-    if prefix_end[n] <= m:
-        return True
-    for i in range(n):
-        if prefix_end[i] < suffix_start[i + 1]:
+// Alternative 2: brute force over every increasing choice of n positions in t. A choice works
+// when at most one of its letters differs from s, because that one letter can be replaced.
+export function solveBruteForcePositions(s, t) {
+  const n = s.length
+  const m = t.length
+  if (n > m) return false
+  const choose = (k, from, mismatches) => {
+    if (k === n) return true
+    for (let p = from; p <= m - (n - k); p++) {
+      const next = mismatches + (t[p] !== s[k] ? 1 : 0)
+      if (next > 1) continue
+      if (choose(k + 1, p + 1, next)) return true
+    }
+    return false
+  }
+  return choose(0, 0, 0)
+}
+
+export const alternatives = [
+  {
+    id: 'two-pointer-per-position',
+    name: 'Two pointers for each position',
+    intuition: 'Try each position of s as the replaced one. Match the letters before it greedily from the left and the letters after it greedily from the right, then check that a free letter of t lies between the two. Simple, with no suffix array, but it rescans for every position.',
+    time: 'O(n(n + m))',
+    space: 'O(1)',
+    code: `can make a subsequence(s, t)
+  if len(s) > len(t) then return false
+  for each r in s
+    a = 0, b = m - 1
+    match s[0..r-1] greedily from the left, moving a past each match
+    if that fails then return false
+    match s[r+1..] greedily from the right, moving b left past each match
+    if that fails then continue
+    if a <= b then return true
+  return false`,
+    python: `def can_make_subsequence(s, t):
+    n, m = len(s), len(t)
+    if n > m:
+        return False
+    for r in range(n):
+        a = 0
+        prefix_ok = True
+        for k in range(r):
+            while a < m and t[a] != s[k]:
+                a += 1
+            if a == m:
+                prefix_ok = False
+                break
+            a += 1
+        if not prefix_ok:
+            return False
+        b = m - 1
+        suffix_ok = True
+        for k in range(n - 1, r, -1):
+            while b >= 0 and t[b] != s[k]:
+                b -= 1
+            if b < 0:
+                suffix_ok = False
+                break
+            b -= 1
+        if suffix_ok and a <= b:
             return True
-    return False
-`
+    return False`,
+  },
+  {
+    id: 'brute-force-positions',
+    name: 'Brute force over subsequence positions',
+    intuition: 'Enumerate every increasing set of n positions in t, which is exactly the set of places s could be matched. Allow one letter to differ from s, since the replacement can be any letter. Exact, but exponential, so it is only for small inputs.',
+    time: 'O(C(m, n) * n)',
+    space: 'O(n)',
+    code: `can make a subsequence(s, t)
+  if len(s) > len(t) then return false
+  choose positions p1 < p2 < ... < pn in t
+    count the letters where t[pk] differs from s[k]
+    skip the choice once the count passes 1
+    if all n positions are chosen then return true
+  return false`,
+    python: `def can_make_subsequence(s, t):
+    n, m = len(s), len(t)
+    if n > m:
+        return False
+
+    def choose(k, start, mismatches):
+        if k == n:
+            return True
+        for p in range(start, m - (n - k) + 1):
+            next_mismatches = mismatches + (t[p] != s[k])
+            if next_mismatches > 1:
+                continue
+            if choose(k + 1, p + 1, next_mismatches):
+                return True
+        return False
+
+    return choose(0, 0, 0)`,
+  },
+]

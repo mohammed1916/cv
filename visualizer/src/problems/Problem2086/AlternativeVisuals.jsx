@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import IndexedSequence from '../../components/shared/IndexedSequence';
-import StateFlowGraph from '../../components/shared/StateFlowGraph';
+import DerivedTraceView from '../../components/shared/DerivedTraceView';
 import { ALTERNATIVE_FLOWS } from './AlternativeFlows';
-import AlternativeState from './AlternativeState';
-import './AlternativeState.css';
 
 // One illustration per alternative. Each draws the steps its own code takes, on the interactive view's array.
 // The numbers come from the same rules as the code (checked against brute force for every input up to length 8).
@@ -91,30 +88,13 @@ function OnelinerVisual({ input = 'H.H.H' }) {
 
 const VISUALS = { 'alt-brute': BruteVisual, 'alt-padded': PaddedVisual, 'alt-constant': ConstantVisual, 'alt-oneliner': OnelinerVisual };
 
-// Each alternative draws its own state graph below its array, with the route it takes highlighted.
-// Back/Next step through the traced route: the active node, the highlighted arrows and the state panel move together.
-// The route and states are from the example in alternatives.py, so the panel shows that run.
+// Each alternative's state flow is the shared DerivedTraceView: its code with the current line, the state panel,
+// the state graph and Back/Next over the traced route. The illustration above is passed as renderState, unchanged.
 export default function AlternativeVisual({ id, input }) {
   const Visual = VISUALS[id];
   const flow = ALTERNATIVE_FLOWS[id];
-  const last = flow ? flow.route.length - 1 : 0;
-  const [step, setStep] = useState(last);
-  if (!Visual) return null;
-  const current = Math.min(step, last);
-  return <div style={{ display: 'grid', gap: 12, width: '100%' }}>
-    <Visual input={input} />
-    {flow && <div className="alt-step">
-      <div className="alt-step__bar">
-        <button type="button" onClick={() => setStep(s => Math.max(0, Math.min(s, last) - 1))} disabled={current <= 0}>Back</button>
-        <button type="button" onClick={() => setStep(s => Math.min(last, Math.min(s, last) + 1))} disabled={current >= last}>Next</button>
-        <small>Step {current + 1} of {last + 1} on the example {flow.example}</small>
-      </div>
-      <div className="alt-step__body">
-        <StateFlowGraph nodes={flow.nodes} edges={flow.edges} width={flow.width} height={flow.height}
-          active={flow.route[current]} route={flow.route.slice(0, current + 1)} label={`State graph for ${id}`} />
-        <AlternativeState state={flow.states[current]} step={current} total={last + 1}
-          nodeLabel={flow.nodes.find(node => node.id === flow.route[current])?.title} />
-      </div>
-    </div>}
-  </div>;
+  if (!flow) return Visual ? <Visual input={input} /> : null;
+  return <DerivedTraceView code={flow.code} route={flow.route} states={flow.states} flow={flow}
+    label={`State graph for ${id}`} caption={`example ${flow.example}`}
+    renderState={Visual ? () => <Visual input={input} /> : undefined} />;
 }

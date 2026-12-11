@@ -1,22 +1,23 @@
 import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import { buildTrace, parseInput, code, python, pythonLineMap, alternatives } from './algorithm'
 
 const definition = {
   phases: [
-    { id: 'prefix', label: 'Prefix', description: 'Match s from the left as far as possible in t.' },
-    { id: 'suffix', label: 'Suffix', description: 'Match s from the right as far as possible in t.' },
-    { id: 'check', label: 'Plain check', description: 'See whether s already fits without a change.' },
-    { id: 'try', label: 'Try position', description: 'Check whether one letter can sit between the prefix and suffix.' },
+    { id: 'prefix', label: 'Prefix', description: 'Move target_index to the next match of s[i] in t, from the left.' },
+    { id: 'suffix', label: 'Suffix', description: 'Fill the suffix array by matching s from the right in t.' },
+    { id: 'check', label: 'Length check', description: 'If s is longer than t, no replacement can help.' },
+    { id: 'try', label: 'Try position', description: 'Check whether one letter of t fits between the greedy prefix and the suffix start for this position.' },
     { id: 'done', label: 'Complete', description: 'Report the answer.' },
   ],
-  parse: parseInput, build: buildTrace, code, python,
+  parse: parseInput, build: buildTrace, code, python, pythonLineMap,
   inputLabel: 'Strings (JSON object with s and t)',
   url: 'https://leetcode.com/problems/subsequence-after-one-replacement/',
   complexity: 'O(n + m) time and O(n + m) space. The visualization caps s at 12 letters and t at 16.',
   question: "Decide whether t becomes a subsequence of s after replacing one character of s.",
   approaches: [
-    { name: "Prefix and suffix matching", intuition: "Greedily match prefixes and suffixes of t, then test each position for a fitting replacement letter.", time: "O(n + m)", space: "O(n + m)" },
+    { name: "Suffix array and greedy prefix", intuition: "Greedily match suffixes of s from the right into t, then scan s from the left and test each position for a fitting replacement letter.", time: "O(n + m)", space: "O(n + m)" },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
     { label: 'True', input: '{"s":"cat","t":"chat"}' },
@@ -31,10 +32,14 @@ const definition = {
 export default function SubsequenceAfterOneReplacement() {
   return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i ?? -1} />
-    <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={-1}
-      roleAt={i => (step.prefix && step.prefix[step.i] !== undefined && i < step.prefix[step.i] ? 'prefix' : '')} />
+    <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={step.phase === 'suffix' ? step.target : -1}
+      roleAt={i => {
+        if (step.right !== null && step.right !== undefined && step.right >= 0 && i >= step.right) return 'suffix'
+        if (step.phase === 'try' || step.phase === 'prefix') return step.target >= 0 && i <= step.target ? 'prefix' : ''
+        return ''
+      }} />
   </>} renderReasoning={() => <>
-    <p>A prefix of s matched greedily ends at some position of t, and a suffix matched greedily from the right starts at another.</p>
-    <p>One replaced letter can be any letter, so it works whenever a position of t lies between the two ends.</p>
+    <p>The suffix pass matches s from the right and records where each suffix can start in t.</p>
+    <p>The main loop keeps the greedy prefix end in target_index. A replaced letter at i works when at least one position of t lies strictly between that prefix end and suffix[i + 1].</p>
   </>} />
 }

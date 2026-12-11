@@ -1,0 +1,149 @@
+/* ---- DerivedTraceView: code with the current line, state panel, state graph, step controls ----
+   Used by any problem whose derivedFlows.json holds a traced function. One column on narrow screens,
+   code above and graph beside the state panel on wide ones. */
+
+/* Root and layout */
+.dtv {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Code with line numbers; the current line is highlighted */
+.dtv__code {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--surface2, #f4f4f8);
+}
+
+.dtv__code pre {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.dtv__line {
+  display: block;
+  padding: 0 10px 0 0;
+  white-space: pre;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.dtv__line[data-current="true"] {
+  background: var(--accent-soft, rgba(99, 102, 241, 0.18));
+  box-shadow: inset 3px 0 0 var(--accent, #6366f1);
+  font-weight: 600;
+}
+
+.dtv__no {
+  display: inline-block;
+  width: 3em;
+  margin-right: 0.5em;
+  padding-right: 0.5em;
+  text-align: right;
+  color: var(--muted, #888);
+  user-select: none;
+}
+
+/* Back / Next and "Step n of N" */
+.dtv__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dtv__controls button {
+  padding: 4px 12px;
+}
+
+.dtv__controls small {
+  color: var(--muted, #666);
+}
+
+/* Graph beside the state panel */
+.dtv__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 220px);
+  gap: 12px;
+  align-items: start;
+}
+
+.dtv__graph {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .dtv__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* State panel: key = value rows */
+.dtv__state {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 180px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #d8d8e0);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+  font-size: 13px;
+}
+
+.dtv__state-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dtv__state-head span {
+  color: var(--muted, #666);
+  font-size: 12px;
+}
+
+.dtv__state-code {
+  font-size: 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dtv__state-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.dtv__state-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dtv__state-row dt {
+  font-family: ui-monospace, Menlo, monospace;
+  color: var(--muted, #555);
+}
+
+.dtv__state-row dd {
+  margin: 0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.dtv__state-empty {
+  margin: 0;
+  color: var(--muted, #666);
+}
+
+/* Problem-supplied array illustration (renderState) */
+.dtv__array {
+  min-width: 0;
+}

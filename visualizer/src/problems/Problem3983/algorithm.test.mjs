@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildTrace, parseInput } from './algorithm.js'
+import { buildTrace, parseInput, python, code, pythonLineMap, alternatives, solveTwoPointerPerPosition, solveBruteForcePositions } from './algorithm.js'
 
 const solve = (s, t) => buildTrace({ s, t }).result
 
@@ -48,4 +48,55 @@ test('3983 random strings match a brute-force oracle', () => {
     const tt = word(1 + rnd(8))
     assert.equal(solve(s, tt), oracle(s, tt), `${s} ${tt}`)
   }
+})
+
+test('3983 every trace frame points at a real line of the reference Python', () => {
+  const pythonLines = python.split('\n')
+  const codeLines = code.split('\n')
+  const expected = {
+    2: 'def canMakeSubsequence', 5: 'suffix = [-1]', 6: 'suffix[len(s)] = len(t)', 8: 'target_index = len(t) - 1',
+    10: 'for source_index in range(len(s) - 1, 0, -1)', 11: 'while target_index >= 0', 12: 'target_index -= 1',
+    14: 'if target_index < 0', 15: 'break', 17: 'suffix[source_index] = target_index', 18: 'target_index -= 1',
+    20: 'return suffix', 31: 'if len(s) > len(t)', 32: 'return False', 34: 'suffix = find_suffix_matches()',
+    36: 'target_index = -1', 38: 'for source_index in range(len(s))', 40: 'if has_available_position',
+    41: 'return True', 43: 'target_index = find_next_match', 45: 'if target_index == len(t)', 46: 'break', 48: 'return False',
+  }
+  for (const [line, text] of Object.entries(expected)) assert.ok(pythonLines[line - 1].includes(text), `line ${line}: ${pythonLines[line - 1]}`)
+  assert.equal(pythonLines.length, 48)
+  for (const [s, t] of [['cat', 'chat'], ['plane', 'apple'], ['ab', 'xaxb'], ['abc', 'ca'], ['aa', 'aaa']]) {
+    const run = buildTrace({ s, t })
+    for (const frame of run.frames) {
+      assert.ok(Number.isInteger(frame.pythonLine) && frame.pythonLine >= 1 && frame.pythonLine <= pythonLines.length, `${s} ${t}: line ${frame.pythonLine}`)
+      assert.ok(pythonLines[frame.pythonLine - 1].trim().length > 0, `${s} ${t}: blank line ${frame.pythonLine}`)
+      assert.equal(pythonLineMap[frame.activeLine], frame.pythonLine, `${s} ${t}: pseudocode ${frame.activeLine} maps to the wrong Python line`)
+      assert.ok(codeLines[frame.activeLine - 1] !== undefined)
+    }
+  }
+})
+
+test('3983 alternatives carry their own code, python and intuition', () => {
+  assert.equal(alternatives.length, 2)
+  for (const alt of alternatives) {
+    assert.ok(alt.code.length > 0 && alt.python.includes('def can_make_subsequence') && alt.intuition.length > 0)
+    assert.ok(!alt.python.includes('canMakeSubsequence'))
+  }
+})
+
+test('3983 alternatives agree with the reference on every pair up to length 5 over {a, b}', () => {
+  const strings = []
+  const gen = (prefix) => {
+    if (prefix.length > 0) strings.push(prefix)
+    if (prefix.length < 5) for (const c of 'ab') gen(prefix + c)
+  }
+  gen('')
+  let pairs = 0
+  for (const s of strings) {
+    for (const t of strings) {
+      const expected = solve(s, t)
+      assert.equal(solveTwoPointerPerPosition(s, t), expected, `two pointers ${s} ${t}`)
+      assert.equal(solveBruteForcePositions(s, t), expected, `brute force ${s} ${t}`)
+      pairs++
+    }
+  }
+  assert.equal(pairs, 3844)
 })
