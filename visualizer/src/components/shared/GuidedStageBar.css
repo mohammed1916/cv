@@ -1,0 +1,498 @@
+/* Guided stage bar (GuidedStageBar.jsx). Self-contained: no rule here depends on the older .guided-learning__chain CSS.
+   Every rule is scoped as ".guided-learning .guided-stage-bar ...", one class more than the page-wide
+   ".guided-learning button" and ".guided-learning [aria-current=step]" styles, so the bar wins without relying on
+   stylesheet order (Vite's dev order put this file first).
+   The layout follows data-layout, which GuidedStageBar.jsx sets from the bar's measured width, so a tablet or any card
+   too narrow for every stage gets the narrow layout. */
+.guided-stage-bar {
+  --gsb-on: var(--primary, #4f46e5);
+  --gsb-line: var(--border, #d4d4dc);
+  --gsb-muted: var(--text-muted, #64748b);
+  --gsb-surface: var(--surface, #fff);
+  --gsb-dot: 32px;
+  --gsb-offset: 54px; /* drops the stepper rows so their line meets the middle of the Alternatives card body */
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 16px;
+  background: var(--gsb-surface);
+}
+
+.guided-learning--split>.guided-stage-bar {
+  grid-area: chain;
+}
+
+/* Clears the page-wide button chrome (shadows, minimum sizes, margins) for every button in the bar. */
+.guided-learning .guided-stage-bar button {
+  margin: 0;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+  text-transform: none;
+}
+
+/* Head: one pill on wide bars ("Guided learning · Stage 2 of 7"). */
+.guided-learning .guided-stage-bar .gsb-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gsb-on) 8%, var(--gsb-surface));
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--gsb-on) 80%, #000);
+}
+
+.guided-learning .guided-stage-bar .gsb-count::before {
+  content: '· ';
+}
+
+/* Track: global stages, the Alternatives card, approach stages. */
+.guided-learning .guided-stage-bar .gsb-track {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.guided-learning .guided-stage-bar .gsb-group {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  padding-top: var(--gsb-offset);
+}
+
+.guided-learning .guided-stage-bar .gsb-group--global {
+  flex: 0 0 auto;
+}
+
+.guided-learning .guided-stage-bar .gsb-group--branch {
+  flex: 1 1 auto;
+}
+
+.guided-learning .guided-stage-bar .gsb-step {
+  position: relative;
+  flex: 1 0 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  min-width: 0;
+  min-height: 0;
+  font: inherit;
+  color: var(--gsb-muted);
+  cursor: pointer;
+}
+
+.guided-learning .guided-stage-bar .gsb-group--global .gsb-step {
+  flex: 0 0 112px;
+}
+
+.guided-learning .guided-stage-bar .gsb-step:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.guided-learning .guided-stage-bar .gsb-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--gsb-dot);
+  height: var(--gsb-dot);
+  box-sizing: border-box;
+  border: 1.5px solid var(--gsb-line);
+  border-radius: 50%;
+  background: var(--gsb-surface);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gsb-muted);
+}
+
+.guided-learning .guided-stage-bar .gsb-dot svg {
+  width: 16px;
+  height: 16px;
+}
+
+.guided-learning .guided-stage-bar .gsb-step[data-state=done] .gsb-dot,
+.guided-learning .guided-stage-bar .gsb-step[data-state=current] .gsb-dot {
+  border-color: var(--gsb-on);
+  background: var(--gsb-on);
+  color: #fff;
+}
+
+.guided-learning .guided-stage-bar .gsb-step[data-state=current] .gsb-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gsb-on) 18%, transparent);
+}
+
+.guided-learning .guided-stage-bar .gsb-step[data-state=done] .gsb-label {
+  color: var(--text, #0f172a);
+}
+
+.guided-learning .guided-stage-bar .gsb-step[data-state=current] .gsb-label {
+  color: var(--gsb-on);
+  font-weight: 650;
+}
+
+.guided-learning .guided-stage-bar .gsb-label {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.guided-learning .guided-stage-bar .gsb-step:focus-visible {
+  outline: none;
+}
+
+.guided-learning .guided-stage-bar .gsb-step:focus-visible .gsb-dot {
+  outline: 2px solid var(--gsb-on);
+  outline-offset: 3px;
+}
+
+/* One continuous line through the dots: each step draws its incoming half (::before) and outgoing half (::after). */
+.guided-learning .guided-stage-bar .gsb-step::before,
+.guided-learning .guided-stage-bar .gsb-step::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--gsb-dot) / 2 - 1px);
+  height: 2px;
+  background: var(--gsb-line);
+}
+
+.guided-learning .guided-stage-bar .gsb-step::before {
+  left: 0;
+  right: 50%;
+}
+
+.guided-learning .guided-stage-bar .gsb-step::after {
+  left: 50%;
+  right: 0;
+}
+
+.guided-learning .guided-stage-bar .gsb-step[data-state=done]::before,
+.guided-learning .guided-stage-bar .gsb-step[data-state=done]::after,
+.guided-learning .guided-stage-bar .gsb-step[data-state=current]::before {
+  background: var(--gsb-on);
+}
+
+.guided-learning .guided-stage-bar .gsb-group--global .gsb-step:first-child::before,
+.guided-learning .guided-stage-bar .gsb-group--branch .gsb-step:last-child::after {
+  display: none;
+}
+
+/* Alternatives card. */
+.guided-learning .guided-stage-bar .gsb-alt {
+  position: relative;
+  flex: 0 0 auto;
+  width: 360px;
+  border: 1px solid color-mix(in srgb, var(--gsb-on) 28%, var(--gsb-line));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--gsb-on) 4%, var(--gsb-surface));
+}
+
+.guided-learning .guided-stage-bar .gsb-alt[data-state=current] {
+  border-color: var(--gsb-on);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gsb-on) 14%, transparent);
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--gsb-on) 18%, var(--gsb-line));
+  border-radius: 12px 12px 0 0;
+  background: color-mix(in srgb, var(--gsb-on) 8%, var(--gsb-surface));
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--gsb-on) 85%, #000);
+  cursor: pointer;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__head:hover,
+.guided-learning .guided-stage-bar .gsb-alt__head:focus-visible {
+  background: color-mix(in srgb, var(--gsb-on) 13%, var(--gsb-surface));
+  outline: none;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "up main down";
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--gsb-line);
+  border-radius: 7px;
+  background: var(--gsb-surface);
+  color: var(--text, #0f172a);
+  cursor: pointer;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__btn:hover,
+.guided-learning .guided-stage-bar .gsb-alt__btn:focus-visible {
+  border-color: var(--gsb-on);
+  color: var(--gsb-on);
+  outline: none;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__btn--up {
+  grid-area: up;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__btn--down {
+  grid-area: down;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__main {
+  grid-area: main;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 2px 0 2px 12px;
+  border: 0;
+  border-left: 1px dashed var(--gsb-line);
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--text, #0f172a);
+  cursor: pointer;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: var(--gsb-on);
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__text {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__pill {
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  font-size: 12px;
+  color: #166534;
+  white-space: nowrap;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__menu {
+  position: absolute;
+  z-index: 40;
+  top: 36px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--gsb-line);
+  border-radius: 10px;
+  background: var(--gsb-surface);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 14%);
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  color: var(--text, #0f172a);
+  cursor: pointer;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__menu button:hover,
+.guided-learning .guided-stage-bar .gsb-alt__menu button:focus-visible {
+  background: color-mix(in srgb, var(--gsb-on) 8%, transparent);
+  outline: none;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__menu [aria-selected=true] button {
+  font-weight: 650;
+  color: var(--gsb-on);
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__menu em {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #dcfce7;
+  font-size: 11px;
+  font-style: normal;
+  color: #166534;
+}
+
+.guided-learning .guided-stage-bar .gsb-alt__menu small {
+  flex: 0 0 auto;
+  color: var(--gsb-muted);
+}
+
+/* Narrow layout (data-layout=narrow: the stages do not fit in one row, as on tablets and phones): the stacked layout
+   from the mobile mockup. Rows scroll sideways when they do not fit. */
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  background: none;
+  font-size: 17px;
+  color: var(--text, #0f172a);
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-count {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gsb-on) 9%, var(--gsb-surface));
+  font-size: 13px;
+  color: color-mix(in srgb, var(--gsb-on) 80%, #000);
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-count::before {
+  content: none;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-track {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group {
+  padding-top: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group::-webkit-scrollbar {
+  display: none;
+}
+
+/* Global stages as chips joined by arrows. */
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global {
+  align-items: center;
+  gap: 22px;
+  padding: 2px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-step {
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 7px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--gsb-line);
+  border-radius: 999px;
+  background: var(--gsb-surface);
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-step[data-state=current] {
+  border-color: color-mix(in srgb, var(--gsb-on) 45%, var(--gsb-line));
+  background: color-mix(in srgb, var(--gsb-on) 8%, var(--gsb-surface));
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-dot {
+  --gsb-dot: 22px;
+  font-size: 11px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-dot svg {
+  width: 13px;
+  height: 13px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-step[data-state=current] .gsb-dot {
+  box-shadow: none;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-step::before,
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-step::after {
+  display: none;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--global .gsb-step+.gsb-step::before {
+  display: block;
+  content: '→';
+  top: 50%;
+  left: -17px;
+  right: auto;
+  height: auto;
+  background: none;
+  transform: translateY(-50%);
+  color: var(--gsb-muted);
+}
+
+/* The card takes the full width; the approach buttons stack on its right. */
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-alt {
+  width: auto;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-alt__body {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "main up" "main down";
+  row-gap: 6px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-alt__main {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-alt__name {
+  white-space: normal;
+}
+
+/* Approach stages: a compact stepper. */
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--branch {
+  --gsb-dot: 28px;
+  padding: 2px 0 2px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--branch .gsb-step {
+  flex: 1 0 68px;
+  gap: 6px;
+}
+
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--branch .gsb-label {
+  font-size: 12px;
+}

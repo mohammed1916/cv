@@ -8,6 +8,8 @@ import { doc, getDoc, getFirestore, runTransaction, serverTimestamp } from 'fire
 import { auth, firebaseApp } from '../../access/firebase';
 import { entryFor, fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } from './guidedProgress';
 import './GuidedLearningJourney.css';
+// Imported after its stylesheet so the stage bar's own CSS comes later and wins ties.
+import GuidedStageBar from './GuidedStageBar';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
 const STAGE_ICON_PATHS = {
@@ -257,7 +259,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     setScrolled(current => {
       if (current) return top > 8;
       if (top <= 24) return false;
-      const chain = box.querySelector('.guided-learning__chain');
+      const chain = box.querySelector('.guided-stage-bar, .guided-learning__chain');
       const shrink = Math.max(0, (chain?.offsetHeight ?? 0) - COMPACT_CHAIN_HEIGHT);
       return box.scrollHeight - box.clientHeight - shrink > MIN_ROOM_AFTER_COMPACT;
     });
@@ -444,7 +446,13 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       <span>Learning input updated{run?.input?.s !== undefined ? <>: <code>{JSON.stringify(run.input.s)}</code></> : ''}{run?.result !== undefined ? <> <Glyph name="arrow" size={13} /> answer <strong>{JSON.stringify(run.result)}</strong></> : ''}. Scenes that use your input now show it.</span>
       <button type="button" aria-label="Dismiss" onClick={() => setNotice(false)}>×</button>
     </div>}
-    <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{groupsOf.map((group, gi) => [
+    {guide.layout === 'split' && !scrolled
+      ? <GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump}
+        canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
+        approaches={approaches} approachIndex={approachIndex} onStepApproach={stepApproach} onPickApproach={pickApproach}
+        renderCheck={() => <Glyph name="check" size={16} />}
+        renderIcon={(item, i) => STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1} />
+      : <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{groupsOf.map((group, gi) => [
         gi > 0 && <span key={`sep-${group.key}`} className="guided-learning__chain-sep" aria-hidden="true"><Glyph name="forward" size={14} /></span>,
         <section key={group.key} className="guided-learning__chain-group" data-group={group.key} aria-label={GROUP_TITLES[group.key] || 'Global setup'}>
           {GROUP_TITLES[group.key] && (group.key === 'branch' && approaches.length
@@ -452,7 +460,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
             : <span className="guided-learning__chain-group-title">{GROUP_TITLES[group.key]}</span>)}
           <div className="guided-learning__chain-row">{group.items.map(({ item, i }) => renderStep(item, i))}</div>
         </section>,
-      ])}</div></nav>
+      ])}</div></nav>}
     {stage.id === 'problem' && <ProblemStatementLink />}
     <h2>{stage.title}</h2>
 
