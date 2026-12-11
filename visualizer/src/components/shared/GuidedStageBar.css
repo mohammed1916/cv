@@ -496,3 +496,30 @@
 .guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group--branch .gsb-label {
   font-size: 12px;
 }
+
+/* Fixed width: the bar never grows past its grid cell; anything wider scrolls sideways with a visible thin scrollbar. */
+.guided-learning .guided-stage-bar {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.guided-learning .guided-stage-bar .gsb-track {
+  min-width: max-content;
+}
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-track {
+  min-width: 0;
+}
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group {
+  scrollbar-width: thin;
+  padding-bottom: 4px;
+}
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group::-webkit-scrollbar {
+  display: block;
+  height: 4px;
+}
+.guided-learning .guided-stage-bar[data-layout=narrow] .gsb-group::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: var(--gsb-line);
+}

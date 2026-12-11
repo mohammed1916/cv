@@ -1,42 +1,40 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import IndexedSequence from '../../components/shared/IndexedSequence'
-import { buildTrace, parseInput, code, python } from './algorithm'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import SumShapesView from './SumShapesView'
+import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
+import { template } from './templates'
 
 const definition = {
+  number: '3658',
   phases: [
-    { id: 'start', label: 'Start', description: 'Both running sums start at zero.' },
-    { id: 'sum', label: 'Add pair', description: 'Add the next odd and even numbers to their sums.' },
-    { id: 'done', label: 'Complete', description: 'Take the gcd of the two sums.' },
+    { id: 'start', label: 'Start', description: 'Both sums start at zero.' },
+    { id: 'sum', label: 'Grow shapes', description: 'Each odd number adds an L-shaped layer to the square; each even number grows the rectangle.' },
+    { id: 'euclid', label: 'Euclid', description: 'Replace (first, second) with (second, first mod second).' },
+    { id: 'done', label: 'Complete', description: 'The second number reached 0; the first is the gcd.' },
   ],
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with n (JSON)',
   url: 'https://leetcode.com/problems/gcd-of-odd-and-even-sums/',
-  complexity: 'O(n) time with the sums built directly. The closed form n^2 and n(n+1) gives the same answer in O(1).',
-  question: "Find the GCD of the sum of odd-indexed values and the sum of even-indexed values.",
+  complexity: 'O(n) to build the sums by a loop, then a fixed 3 Euclid steps. The closed forms make it O(1), and the identity gcd = n removes all arithmetic.',
+  question: 'Add up the first n odd numbers and the first n even numbers, then find the greatest common divisor of the two totals.',
   approaches: [
-    { name: "Build the sums", intuition: "Add the odd and even terms directly, then take the GCD.", time: "O(n)", space: "O(1)" },
-    { name: "Closed form", intuition: "Use the closed forms n squared and n times n plus one for the two sums.", time: "O(1)", space: "O(1)" },
+    { name: 'Build the sums, then Euclid', intuition: 'Add each odd and even number in a loop, then run Euclid on the two totals.', time: 'O(n)', space: 'O(1)' },
+    ...alternatives.map(({ name, intuition, time, space }) => ({ name, intuition, time, space })),
   ],
   examples: [
-    { label: 'n = 4', input: '{"n":4}' },
-    { label: 'n = 1', input: '{"n":1}' },
+    { label: 'n = 3', input: '{"n":3}' },
+    { label: 'n = 6', input: '{"n":6}' },
     { label: 'Smallest n', input: '{"n":1}' },
     { label: 'Two', input: '{"n":2}' },
     { label: 'Largest n', input: '{"n":40}' },
-    { label: 'Long run: n = 36', input: '{"n":36}' },
+    { label: 'Long run: n = 20', input: '{"n":20}' },
   ],
 }
 
 export default function GcdOfOddAndEvenSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Numbers 1 to 2n: odd and even" length={2 * run.input.n} indexOffset={1}
-      valueAt={i => i + 1} active={step.i >= 1 ? 2 * step.i - 2 : -1} roleAt={i => (i + 1) % 2 ? 'odd' : 'even'} />
-    <table aria-label="Running sums">
-      <thead><tr><th>i</th><th>Odd sum</th><th>Even sum</th></tr></thead>
-      <tbody><tr><td>{step.i}</td><td>{step.oddSum}</td><td>{step.evenSum}</td></tr></tbody>
-    </table>
-  </>} renderReasoning={() => <>
-    <p>The first n odd numbers add up to n squared, and the first n even numbers add up to n times n plus one.</p>
-    <p>Both sums share the factor n, and the remaining factors n and n plus one are coprime, so the gcd is exactly n.</p>
-  </>} />
+  return <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
+    renderVisual={({ run, step }) => <SumShapesView run={run} step={step} />}
+    renderReasoning={({ step }) => <>
+      <p>{step.message}</p>
+      <p>The square has n² cells and the rectangle n(n + 1): they share the factor n, and n and n + 1 are coprime, so the gcd is exactly n.</p>
+    </>} />
 }
