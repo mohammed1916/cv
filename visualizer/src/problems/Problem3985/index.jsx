@@ -1,6 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import TemplateStage from '../../components/shared/TemplateStage'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
 
@@ -32,7 +31,7 @@ const definition = {
 
 export default function PalindromicSubarraySum() {
   return <>
-  <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.l}
       roleAt={i => (step.r >= 0 && i >= step.l && i <= step.r ? 'window' : '')} />
     <output aria-label="Best sum">{`Best so far: ${step.best ?? '(none)'}`}</output>
@@ -40,6 +39,5 @@ export default function PalindromicSubarraySum() {
     <p>Every palindrome has a center, and it stays a palindrome while its outer ends keep matching.</p>
     <p>Walking outward from each center visits every palindromic subarray, and prefix sums give each one's sum directly.</p>
   </>} />
-  <TemplateStage template={template} />
   </>
 }

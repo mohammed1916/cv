@@ -1,4 +1,4 @@
-/* ---- Template stage (TemplateStage.jsx): similar problems, template, changes, common patterns ---- */
+/* ---- Template stages (TemplateStage.jsx, GuidedAlternativeScene.jsx): one section per guided stage ---- */
 /* Narrow-column friendly: every block wraps, and the code scrolls horizontally instead of widening the column. */
 .template-stage {
   display: grid;
@@ -11,19 +11,6 @@
 .template-stage__approach {
   margin: 0;
   font-size: 14px;
-}
-
-.template-stage__section {
-  border: 1px solid var(--border, #e2e2ea);
-  border-radius: 8px;
-  min-width: 0;
-  background: var(--surface, #fff);
-}
-
-.template-stage__section > summary {
-  cursor: pointer;
-  padding: 8px 10px;
-  font-weight: 600;
 }
 
 .template-stage__list {

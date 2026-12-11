@@ -1,6 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import TemplateStage from '../../components/shared/TemplateStage'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
 
@@ -31,14 +30,13 @@ const definition = {
 
 export default function RearrangeAvoidPair() {
   return <>
-    <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <>
       <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index} />
       <output aria-label="Result">{`Result so far: ${step.phase === 'done' ? buildResult(run) : 'in progress'}`}</output>
     </>} renderReasoning={() => <>
       <p>Putting every y in front of all other letters makes every y come before every x.</p>
       <p>The other letters keep their order, so the result uses exactly the same characters as s.</p>
     </>} />
-    <TemplateStage template={template} />
   </>
 }
 

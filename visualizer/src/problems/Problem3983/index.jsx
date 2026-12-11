@@ -1,6 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import TemplateStage from '../../components/shared/TemplateStage'
 import { buildTrace, parseInput, code, python, pythonLineMap, alternatives } from './algorithm'
 import { template } from './templates'
 
@@ -33,7 +32,7 @@ const definition = {
 
 export default function SubsequenceAfterOneReplacement() {
   return <>
-  <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+  <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i ?? -1} />
     <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={step.phase === 'suffix' ? step.target : -1}
       roleAt={i => {
@@ -45,6 +44,5 @@ export default function SubsequenceAfterOneReplacement() {
     <p>The suffix pass matches s from the right and records where each suffix can start in t.</p>
     <p>The main loop keeps the greedy prefix end in target_index. A replaced letter at i works when at least one position of t lies strictly between that prefix end and suffix[i + 1].</p>
   </>} />
-  <TemplateStage template={template} />
   </>
 }

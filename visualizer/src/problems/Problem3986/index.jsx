@@ -1,5 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import TemplateStage from '../../components/shared/TemplateStage'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ClockSpanView from './ClockSpanView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -34,12 +33,11 @@ const definition = {
 
 export default function NumberOfElapsedSeconds() {
   return <>
-    <AlgorithmWorkspace definition={definition}
+    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
       renderVisual={({ run, step }) => <ClockSpanView run={run} step={step} />}
       renderReasoning={({ step }) => <>
         <p>{step.message}</p>
         <p>Seconds past midnight turn a clock reading into a single number, so the span is one subtraction.</p>
       </>} />
-    <TemplateStage template={template} />
   </>
 }

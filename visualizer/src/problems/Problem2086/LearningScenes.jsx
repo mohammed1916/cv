@@ -38,8 +38,8 @@ const REQUIREMENT = {
 export default function LearningScenes({ scene, stage, run, onExit, seekBeat, beat, approach }) {
   const id = scene.id;
   if (id === 'edge-cases') return <EdgeCasesScene approach={approach} />;
-  // Template: the code template for the chosen approach (default greedy), with similar problems and patterns.
-  if (id === 'template') return <TemplateStage template={templateFor(approach?.id)} approach={approach} />;
+  // Template stages: each section (similar, code, changes, patterns) is its own guided stage, for the chosen approach.
+  if (stage?.id?.startsWith('template-')) return <TemplateStage template={templateFor(approach?.id)} section={id} approach={approach} />;
   if (REQUIREMENT[id]) return <RequirementVisual id={id} />;
   if (APPROACH_SCENES.includes(id)) return <AlternativeAccordion id={id} input={APPROACH_INPUT[id]} title={beat?.title} />;
   // Implement: the chosen approach's accordion (default greedy) sits above the case scenes, which are unchanged.

@@ -100,16 +100,52 @@
         "group": "branch"
       },
       {
-        "id": "template",
-        "label": "Template",
-        "title": "Template and similar problems",
-        "group": "branch",
+        "id": "template-similar",
+        "label": "Similar",
+        "title": "Similar problems",
         "scenes": [
           {
-            "id": "template",
-            "title": "Template and similar problems"
+            "id": "similar",
+            "title": "Similar problems"
           }
-        ]
+        ],
+        "group": "branch"
+      },
+      {
+        "id": "template-code",
+        "label": "Template",
+        "title": "Template code",
+        "scenes": [
+          {
+            "id": "code",
+            "title": "Template code"
+          }
+        ],
+        "group": "branch"
+      },
+      {
+        "id": "template-changes",
+        "label": "Changes",
+        "title": "What changes between problems",
+        "scenes": [
+          {
+            "id": "changes",
+            "title": "What changes between problems"
+          }
+        ],
+        "group": "branch"
+      },
+      {
+        "id": "template-patterns",
+        "label": "Patterns",
+        "title": "Common patterns",
+        "scenes": [
+          {
+            "id": "patterns",
+            "title": "Common patterns"
+          }
+        ],
+        "group": "branch"
       },
       {
         "id": "edge-cases",

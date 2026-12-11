@@ -1,5 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import TemplateStage from '../../components/shared/TemplateStage'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ColumnChainView from './ColumnChainView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -34,12 +33,11 @@ const definition = {
 
 export default function MaximumConsistentColumns() {
   return <>
-    <AlgorithmWorkspace definition={definition}
+    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
       renderVisual={({ run, step }) => <ColumnChainView run={run} step={step} />}
       renderReasoning={({ step }) => <>
         <p>{step.message}</p>
         <p>A column pair is tested across every row; the chain length at each column builds on the best compatible earlier column.</p>
       </>} />
-    <TemplateStage template={template} />
   </>
 }

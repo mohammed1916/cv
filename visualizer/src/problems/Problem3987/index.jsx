@@ -1,6 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TankView from './TankView'
-import TemplateStage from '../../components/shared/TemplateStage'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
 
@@ -34,12 +33,11 @@ const definition = {
 
 export default function MinimumTotalCost() {
   return <>
-    <AlgorithmWorkspace definition={definition}
+    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
       renderVisual={({ run, step }) => <TankView run={run} step={step} />}
       renderReasoning={({ step }) => <>
         <p>{step.message}</p>
         <p>Refills are bought only when a demand cannot be met, and the n-th refill costs n, so buying late never costs more.</p>
       </>} />
-    <TemplateStage template={template} />
   </>
 }

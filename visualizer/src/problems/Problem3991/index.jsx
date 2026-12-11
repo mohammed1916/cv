@@ -1,5 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
-import TemplateStage from '../../components/shared/TemplateStage'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PrefixReversalView from './PrefixReversalView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -42,7 +41,7 @@ const definition = {
 export default function SortArrayUsingPrefixReversals() {
   return (
     <>
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace template={template} alternatives={alternatives}
       definition={definition}
       renderVisual={({ run, step }) => <PrefixReversalView run={run} step={step} />}
       renderReasoning={({ run, step }) => (
@@ -51,7 +50,6 @@ export default function SortArrayUsingPrefixReversals() {
         </p>
       )}
     />
-    <TemplateStage template={template} />
     </>
   )
 }

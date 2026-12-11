@@ -1,0 +1,30 @@
+import { useMemo } from 'react';
+import StepModeWorkspace from './StepModeWorkspace';
+import GuidedAlternativeScene from './GuidedAlternativeScene';
+import TemplateStage from './TemplateStage';
+import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS } from './guidedTemplate';
+
+// A problem page in guided learning: problem, alternatives (one stage each), the four template stages
+// and the implementation trace. The trace stage reuses the problem's own renderVisual at each recorded frame.
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning }) {
+  const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives }), [definition, alternatives]);
+  const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
+  const getLearningSteps = ({ scene, run }) => guideBeats(scene, { definition, alternatives, run });
+  const renderLearningScene = ({ scene, beat, run }) => {
+    if (scene.id === 'overview') return <div className="template-stage"><p>{definition.question}</p></div>;
+    if (scene.id.startsWith('alt-')) {
+      if (scene.id === 'alt-main') return <GuidedAlternativeScene name={definition.approaches?.[0]?.name} intuition={definition.approaches?.[0]?.intuition}
+        time={definition.approaches?.[0]?.time} space={definition.approaches?.[0]?.space} code={definition.python} />;
+      const alt = alternatives.find(item => `alt-${item.id}` === scene.id);
+      return alt ? <GuidedAlternativeScene name={alt.name} intuition={alt.intuition} time={alt.time} space={alt.space} code={alt.python} /> : null;
+    }
+    if (TEMPLATE_SECTIONS.some(item => item.section === scene.id)) return <TemplateStage template={template} section={scene.id} />;
+    if (scene.id === 'trace') return <>
+      {run && beat?.step && renderVisual({ run, step: beat.step })}
+      <p role="status">{beat?.narration}</p>
+    </>;
+    return null;
+  };
+  return <StepModeWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={renderLearningScene} />;
+}
