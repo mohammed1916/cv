@@ -1566,12 +1566,12 @@
 /* Split layout: the guided section is the scroll container (the app bar is outside it). A sticky element sticks at
    the scroll box's padding edge, so the section's top padding left a strip above the stepper where text showed.
    The stepper's top is the negative of that padding, so it seals flush against the box's top edge, under the app bar. */
-/* Split layout rows: head, chain, title + input, case pills, lesson + scene, footer. Inside a fixed-height scroll box,
-   auto rows can be squeezed below their content, which let the lesson cards overlap the pill row and the pipeline.
-   Content-sized rows and start alignment keep each row at its full height, in order. */
+/* Split layout rows: head, chain, statement link, title + input, case pills, lesson + scene, footer (seven, matching
+   the named areas). With six tracks the pill row fell on the auto track and was squeezed, so the lesson card covered
+   it. Content-sized rows and start alignment keep each row at its full height, in order. */
 .guided-learning--split {
   max-width: 1120px;
-  grid-template-rows: max-content max-content max-content max-content auto max-content;
+  grid-template-rows: max-content max-content max-content max-content max-content auto max-content;
   align-content: start;
   column-gap: clamp(12px, 2vw, 24px);
   row-gap: 12px;
@@ -2337,6 +2337,7 @@
 /* Scrolled (compact) stage bar: icons only, with even spacing along the horizontal scroll.
    Labels, tags, the drum's names and pips are hidden; the Alternatives drum shrinks to its current icon. */
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__label,
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step>.guided-learning__label,
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-stage-tag,
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group-title,
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__name,
@@ -2510,12 +2511,20 @@
   .guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='global'] {
     flex: 0 0 auto;
     padding-right: 6px;
+    /* Same top as the Alternatives steps: the header and its gap sit above the branch row, measured at y+34. */
+    padding-top: 34px;
+  }
+
+  /* Problem and Requirements share the Alternatives row height and centre line (dots measured at the same y). */
+  .guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='global'] .guided-learning__chain-row {
+    min-height: 56px;
+    align-items: center;
   }
 
   .guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='branch'] {
     flex: 1 1 0;
     min-width: 0;
-    padding: 8px 12px 6px;
+    padding: 8px 24px 18px 12px;
     border: 1px solid var(--border, #cbd5e1);
     border-radius: 12px;
     background: color-mix(in srgb, var(--surface2, #f1f5f9) 60%, transparent);
@@ -2529,7 +2538,7 @@
 
   .guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='branch'] .guided-learning__step {
     flex: 1 1 0;
-    min-width: 64px;
+    min-width: 72px;
   }
 
   .guided-learning__chain:not(.is-scrolled) .guided-learning__label {
@@ -2540,7 +2549,8 @@
     background: none;
     border-radius: 0;
     text-align: center;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow-wrap: normal;
   }
 
   /* The header note: the Alternatives header names the drum's count and says Edge cases and Implement follow it. */
@@ -2572,7 +2582,7 @@
 
   /* The drum widens to fit an approach name; the name wraps onto a second line rather than being cut off. */
   .guided-learning__chain:not(.is-scrolled) .guided-drum {
-    width: 260px;
+    width: 232px;
     height: auto;
     min-height: 56px;
     padding-top: 2px;
@@ -2597,8 +2607,10 @@
     min-width: 0;
   }
 
+  /* A short link after the drum, so the spare width goes to the stage steps instead of an empty line. */
   .guided-learning__chain:not(.is-scrolled) .guided-drum-link {
     margin-bottom: 0;
+    flex: 0 0 32px;
   }
 }
 
@@ -2607,4 +2619,66 @@
   .guided-learning__chain-group-note {
     display: none;
   }
+}
+
+/* Desktop: the header names the approach count only; the note is in its tooltip, so the frame title stays short. */
+@media (min-width: 769px) {
+  .guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group-note {
+    display: none;
+  }
+
+  /* The header is a quiet title with its menu caret, not a full-width box. */
+  .guided-learning__chain:not(.is-scrolled) .guided-approach-menu__head {
+    justify-self: start;
+    width: auto;
+    border: 0;
+    background: none;
+    padding: 2px 4px;
+    border-radius: 6px;
+  }
+
+  .guided-learning__chain:not(.is-scrolled) .guided-approach-menu__head:hover,
+  .guided-learning__chain:not(.is-scrolled) .guided-approach-menu__head:focus-visible {
+    background: color-mix(in srgb, var(--primary, #4f46e5) 8%, transparent);
+    color: var(--primary, #4f46e5);
+  }
+}
+
+/* Large desktop: the guided layout uses more of the screen, so the stage bar and the scene have room. */
+@media (min-width: 1280px) {
+  .guided-learning--split {
+    max-width: 1440px;
+  }
+}
+
+/* Scrolled bar: a short link after the drum and the stage icons spread evenly, instead of one long empty line. */
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-link {
+  flex: 0 0 24px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group[data-group='branch'] .guided-learning__step {
+  flex: 1 1 0;
+}
+
+/* Expanded stage bar, every screen size: the groups never shrink into each other. When the card is narrower than the
+   stages, the row scrolls sideways (touch swipe on phones) instead of overlapping Requirements with the drum. */
+.guided-learning__chain:not(.is-scrolled) .guided-learning__chain-steps {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+
+.guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='global'] {
+  flex: 0 0 auto;
+  min-width: max-content;
+  padding-bottom: 22px;
+}
+
+.guided-learning__chain:not(.is-scrolled) .guided-learning__chain-group[data-group='branch'] {
+  flex: 1 0 auto;
+  min-width: max-content;
 }

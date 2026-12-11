@@ -122,7 +122,7 @@ function ApproachMenu({ approaches, index, onPick, label, note }) {
   };
   const activeItem = approaches[active];
   return <>
-    <button type="button" ref={headRef} className="guided-learning__chain-group-title guided-approach-menu__head" aria-haspopup="listbox" aria-expanded={open}
+    <button type="button" ref={headRef} className="guided-learning__chain-group-title guided-approach-menu__head" aria-haspopup="listbox" aria-expanded={open} title={note || undefined}
       onClick={() => (open ? setOpen(false) : show())}>
       <span>{label}</span>{note && <span className="guided-learning__chain-group-note">{note}</span>}<span className="guided-approach-menu__caret" aria-hidden="true"><Glyph name="down" size={12} /></span>
     </button>
@@ -233,9 +233,22 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // Split layout: the stage stepper turns compact once the guided section (the scroll box) is scrolled.
   // Two thresholds (on above 24px, off below 8px) stop it flickering as its own height changes.
   const [scrolled, setScrolled] = useState(false);
+  // Compacting shrinks the stepper, which shortens the page. On a short stage (Patterns) that left almost no scroll
+  // room, so the browser clamped the scroll to the top, the stepper expanded again and the page jumped back up.
+  // The stepper compacts only when the page keeps real scroll room after it shrinks; short stages keep the full bar.
+  const COMPACT_CHAIN_HEIGHT = 64;
+  // Measured on Patterns: 170px of room, a 140px shrink left 30px and the scroll fell from 170 to 29 in one frame.
+  const MIN_ROOM_AFTER_COMPACT = 160;
   const onSplitScroll = event => {
-    const top = event.currentTarget.scrollTop;
-    setScrolled(current => (current ? top > 8 : top > 24));
+    const box = event.currentTarget;
+    const top = box.scrollTop;
+    setScrolled(current => {
+      if (current) return top > 8;
+      if (top <= 24) return false;
+      const chain = box.querySelector('.guided-learning__chain');
+      const shrink = Math.max(0, (chain?.offsetHeight ?? 0) - COMPACT_CHAIN_HEIGHT);
+      return box.scrollHeight - box.clientHeight - shrink > MIN_ROOM_AFTER_COMPACT;
+    });
   };
   const inputDetails = useRef(null);
   const [notice, setNotice] = useState(() => {
