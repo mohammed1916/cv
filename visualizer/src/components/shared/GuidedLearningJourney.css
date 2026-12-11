@@ -2710,29 +2710,109 @@
     max-width: 100%;
     box-sizing: border-box;
   }
+}
 
-  /* Two buttons per row on narrow screens: four in one row squeezed each to about 75px and the labels overlapped. */
-  .guided-learning--split>.guided-learning__controls .guided-transport {
-    flex-wrap: wrap;
+/* Playback panel below desktop: one authoritative block (stronger selector than the older, scattered phone rules).
+   Tablet (1024px and below): one line with smaller text; the step count reads "1 / 2".
+   Phone (600px and below): icons only. The button text stays in the DOM (font-size 0), so it is still each button's
+   accessible name. If a very narrow screen still cannot fit, the panel scrolls sideways inside itself, so nothing
+   spills outside the screen. */
+@media (max-width: 1024px) {
+  .guided-learning.guided-learning--split>.guided-learning__controls {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
     justify-content: center;
-    width: 100%;
+    gap: 6px;
+    padding: 6px 8px;
+    width: auto;
+    max-width: calc(100% - 16px);
+    box-sizing: border-box;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .guided-learning--split>.guided-learning__controls .guided-transport>button {
-    flex: 1 1 calc(50% - 5px);
+  .guided-learning.guided-learning--split>.guided-learning__controls .guided-transport {
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    gap: 4px;
+    width: auto;
+  }
+
+  .guided-learning.guided-learning--split>.guided-learning__controls button {
+    flex: 0 0 auto;
     min-width: 0;
-    justify-content: center;
+    min-height: 34px;
+    padding: 4px 8px;
+    gap: 4px;
+    font-size: 12px;
     white-space: nowrap;
   }
 
-  /* The stage footer (Previous stage, completion card, next stage) wraps instead of running off the right edge. */
-  .guided-learning--split>.guided-learning__stage-nav {
-    flex-wrap: wrap;
-    gap: 8px;
+  .guided-learning.guided-learning--split>.guided-learning__controls>.guided-step-count {
+    flex: 0 0 auto;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .guided-learning.guided-learning--split .guided-step-count__word {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .guided-learning.guided-learning--split>.guided-learning__controls {
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .guided-learning.guided-learning--split>.guided-learning__controls .guided-transport {
+    gap: 2px;
+  }
+
+  .guided-learning.guided-learning--split>.guided-learning__controls button {
+    font-size: 0;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px;
+    justify-content: center;
+  }
+
+  .guided-learning.guided-learning--split>.guided-learning__controls button svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+  }
+
+  .guided-learning.guided-learning--split>.guided-learning__controls>.guided-step-count {
+    font-size: 11px;
+    color: var(--text-muted, #64748b);
+  }
+}
+
+/* Phone: the stage footer lives in the fixed bottom bar (.phone-bottom-slot). "Previous stage" becomes an icon
+   button there (its text stays as the accessible name), so the completion card has room for its label. */
+@media (max-width: 600px) {
+  .phone-bottom-slot .guided-learning__stage-nav {
+    gap: 6px;
     min-width: 0;
   }
 
-  .guided-learning--split>.guided-learning__stage-nav>* {
-    max-width: 100%;
+  .phone-bottom-slot .guided-learning__stage-nav>button:first-child {
+    flex: 0 0 auto;
+    font-size: 0;
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  .phone-bottom-slot .guided-learning__stage-nav>button:first-child svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .phone-bottom-slot .guided-learning__stage-nav>.guided-stage-complete {
+    flex: 1 1 auto;
+    min-width: 0;
   }
 }
