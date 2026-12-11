@@ -21,7 +21,16 @@
 .prerequisite-drawer-bar button { padding: 9px 16px; border: 1px solid var(--border); border-radius: 20px; color: var(--text); background: var(--surface2); cursor: pointer; }
 /* Equal padding on all four sides. The padding sits outside the scroll element, because the catalogue's
    virtual list measures its rows from the top of that element. */
-.prerequisite-drawer-body { flex: 1; min-height: 0; display: flex; padding: 24px; box-sizing: border-box; }
+.prerequisite-drawer-body { flex: 1; min-height: 0; display: flex; padding: 24px; box-sizing: border-box; position: relative; }
+.prerequisite-drawer-body::after {
+  /* Natural edge: a soft fade into the surface plus a gentle shadow rising from the bottom edge. */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none;
+  background:
+    linear-gradient(to top, #0000002a, transparent 60%),
+    linear-gradient(to bottom, transparent, var(--surface) 92%);
+  transition: opacity .2s ease;
+}
+.prerequisite-drawer-body[data-at-end="true"]::after { opacity: 0; }
 .prerequisite-drawer-scroll { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
 @media (max-width: 640px) {
   .prerequisite-drawer-body { padding: 12px; }

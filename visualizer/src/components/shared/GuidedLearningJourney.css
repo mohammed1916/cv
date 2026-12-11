@@ -46,7 +46,10 @@
 }
 
 /* The stage bar marks the current stage with its dot and label only. A box around the stage would cut the connector line. */
-.guided-learning__chain [aria-current="step"] { background: none; border-color: transparent; }
+.guided-learning__chain [aria-current="step"] {
+  background: none;
+  border-color: transparent;
+}
 
 .guided-learning__scenes {
   display: flex;
@@ -302,7 +305,7 @@
   flex-shrink: 0;
 }
 
-.guided-autonext__track > span {
+.guided-autonext__track>span {
   position: absolute;
   top: 2px;
   left: 2px;
@@ -322,7 +325,7 @@
   background: var(--primary);
 }
 
-.guided-autonext[aria-checked=true] .guided-autonext__track > span {
+.guided-autonext[aria-checked=true] .guided-autonext__track>span {
   transform: translateX(12px);
 }
 
@@ -332,8 +335,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .guided-autonext__track,
-  .guided-autonext__track > span { transition: none; }
+  .guided-autonext__track>span {
+    transition: none;
+  }
 }
 
 /* Last step of a stage: the transport's Next becomes the primary action, with a short entrance pulse. */
@@ -348,8 +354,13 @@
 }
 
 @keyframes guided-cta-in {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent); }
-  100% { box-shadow: 0 0 0 10px transparent; }
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 55%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
 }
 
 /* Completion banner: replaces the bare Next stage button once the stage's last step is reached. */
@@ -421,15 +432,26 @@
 }
 
 @media (max-width: 768px) {
-  .guided-stage-complete__text small { display: none; }
-  .guided-stage-complete__cta { padding: 8px 10px; }
+  .guided-stage-complete__text small {
+    display: none;
+  }
+
+  .guided-stage-complete__cta {
+    padding: 8px 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .guided-transport .guided-transport__next-stage,
   .guided-learning .guided-stage-complete,
-  .guided-stage-complete { animation: none; }
-  .guided-learning .guided-learning__step::after { transition: none; }
+  .guided-stage-complete {
+    animation: none;
+  }
+
+  .guided-learning .guided-learning__step::after {
+    transition: none;
+  }
 }
 
 .guided-learning .guided-learning__step:last-child::after {
@@ -1682,21 +1704,52 @@
   gap: 10px;
   padding: 2px 0;
 }
-.guided-learning .guided-learning__dot { width: 28px; height: 28px; }
-.guided-learning .guided-learning__dot svg { width: 16px; height: 16px; }
-.guided-learning .guided-learning__step::after { top: 14px; }
-.guided-learning .guided-learning__step { gap: 2px; }
-.guided-learning__label { padding: 1px 6px; }
+
+.guided-learning .guided-learning__dot {
+  width: 28px;
+  height: 28px;
+}
+
+.guided-learning .guided-learning__dot svg {
+  width: 16px;
+  height: 16px;
+}
+
+.guided-learning .guided-learning__step::after {
+  top: 14px;
+}
+
+.guided-learning .guided-learning__step {
+  gap: 2px;
+}
+
+.guided-learning__label {
+  padding: 1px 6px;
+}
+
 @media (max-width: 768px) {
-  .guided-learning__chain { flex-wrap: wrap; row-gap: 4px; }
-  .guided-learning__chain-steps { flex-basis: 100%; }
-  .guided-learning .guided-learning__dot { width: 26px; height: 26px; }
-  .guided-learning .guided-learning__step::after { top: 13px; }
+  .guided-learning__chain {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .guided-learning__chain-steps {
+    flex-basis: 100%;
+  }
+
+  .guided-learning .guided-learning__dot {
+    width: 26px;
+    height: 26px;
+  }
+
+  .guided-learning .guided-learning__step::after {
+    top: 13px;
+  }
 }
 
 /* Split layout: the original-statement link (Problem stage) gets its own row under the stage chain. Without an
    area it was auto-placed into the now-empty header row and hidden under the sticky chain. */
-.guided-learning--split > .problem-notes__statement {
+.guided-learning--split>.problem-notes__statement {
   grid-area: link;
   justify-self: start;
   margin: 8px 0 4px;
@@ -1704,30 +1757,75 @@
 
 /* Phones: the stage chain scrolls with the page instead of sticking to the top. */
 @media (max-width: 768px) {
+
   .guided-learning .guided-learning__chain,
-  .guided-learning--split > .guided-learning__chain { position: static; }
+  .guided-learning--split>.guided-learning__chain {
+    position: static;
+  }
 }
 
 /* Stage bar split: Global setup on the left, Branch workflow (approach dropdown, edge cases, implementation) on the right. */
-.guided-learning__chain-steps { gap: 0; }
-.guided-learning__chain-group { display: grid; gap: 6px; min-width: 0; }
-.guided-learning__chain-group[data-group='global'] { flex: 0 0 auto; }
+.guided-learning__chain-steps {
+  gap: 0;
+}
+
+.guided-learning__chain-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.guided-learning__chain-group[data-group='global'] {
+  flex: 0 0 auto;
+}
+
 .guided-learning__chain-group[data-group='branch'] {
-  flex: 1 1 auto; padding: 8px 12px 6px; border: 1px solid var(--border); border-radius: 12px;
+  flex: 1 1 auto;
+  padding: 8px 12px 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: color-mix(in srgb, var(--surface2, #f1f5f9) 60%, transparent);
 }
+
 .guided-learning__chain-group-title {
-  font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted, #64748b);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted, #64748b);
 }
-.guided-learning__chain-row { display: flex; align-items: flex-start; min-width: 0; }
-.guided-learning__chain-sep { align-self: center; padding: 0 12px; color: var(--text-muted, #94a3b8); display: inline-flex; }
+
+.guided-learning__chain-row {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.guided-learning__chain-sep {
+  align-self: center;
+  padding: 0 12px;
+  color: var(--text-muted, #94a3b8);
+  display: inline-flex;
+}
 
 /* Edge cases: the panel takes the full width and the narration caption is hidden (the panel carries its own text). */
-.guided-learning--split.guided-learning--wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
-.guided-learning--wide>.guided-learning__caption { display: none; }
+.guided-learning--split.guided-learning--wide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.guided-learning--wide>.guided-learning__caption {
+  display: none;
+}
+
 /* The named grid areas are gone in this mode, so children stack in source order instead of keeping their area names. */
-.guided-learning--split.guided-learning--wide>* { grid-area: auto !important; grid-column: 1 / -1; }
-.guided-learning--wide>.guided-learning__caption { display: none; }
+.guided-learning--split.guided-learning--wide>* {
+  grid-area: auto !important;
+  grid-column: 1 / -1;
+}
+
+.guided-learning--wide>.guided-learning__caption {
+  display: none;
+}
 
 /* ---------------------------------------------------------------------------
    Approach workflow: camera-roll shutter wheel (ApproachDrum) beside the
@@ -1735,66 +1833,236 @@
    step the approach through pickApproach. The drum is a sibling of the stage
    button (not a wrapper), so the connector line rules above still apply.
    --------------------------------------------------------------------------- */
-.guided-drum-wrap { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; padding: 0 6px 0 0; }
+.guided-drum-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 0 6px 0 0;
+}
+
 .guided-drum__bracket {
-  width: 24px; height: 24px; flex: 0 0 auto; display: grid; place-items: center; padding: 0;
-  border: 1px solid var(--border, #cbd5e1); border-radius: 6px; background: #fff; color: var(--text-muted, #475569);
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text-muted, #475569);
   cursor: pointer;
 }
-.guided-drum__bracket:hover { color: var(--teach-accent-strong, #4338ca); border-color: #a5b4fc; }
-.guided-drum__bracket:focus-visible, .guided-drum:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
+
+.guided-drum__bracket:hover {
+  color: var(--teach-accent-strong, #4338ca);
+  border-color: #a5b4fc;
+}
+
+.guided-drum__bracket:focus-visible,
+.guided-drum:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
 .guided-drum {
-  position: relative; width: 256px; height: 76px; box-sizing: border-box; overflow: hidden; padding-left: 14px;
-  display: flex; flex-direction: column; justify-content: center; gap: 2px;
-  border-radius: 12px; background: linear-gradient(to bottom, #cbd5e1 0%, #ffffff 50%, #cbd5e1 100%);
+  position: relative;
+  width: 256px;
+  height: 76px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding-left: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, #cbd5e1 0%, #ffffff 50%, #cbd5e1 100%);
   box-shadow: inset 0 2px 6px rgba(15, 23, 42, .22), inset 0 -2px 6px rgba(15, 23, 42, .16);
-  cursor: grab; user-select: none; touch-action: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
 }
-.guided-drum:active { cursor: grabbing; }
+
+.guided-drum:active {
+  cursor: grabbing;
+}
+
 .guided-drum__ticks {
-  position: absolute; top: 0; right: 0; bottom: 0; width: 8px; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, #64748b 0 2px, transparent 2px 6px); opacity: .35;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, #64748b 0 2px, transparent 2px 6px);
+  opacity: .35;
 }
+
 .guided-drum__item {
-  display: block; padding: 2px 22px 2px 12px; font-size: 11px; line-height: 1.25; color: #64748b;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+  display: block;
+  padding: 2px 22px 2px 12px;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
 }
+
 .guided-drum__item--current {
-  display: flex; align-items: center; gap: 6px; margin: 0 8px; padding: 5px 22px 5px 9px; cursor: default;
-  background: #fff; border: 1.5px solid #6366f1; border-radius: 9px; color: #4338ca; font-size: 12px; font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 8px;
+  padding: 5px 22px 5px 9px;
+  cursor: default;
+  background: #fff;
+  border: 1.5px solid #6366f1;
+  border-radius: 9px;
+  color: #4338ca;
+  font-size: 12px;
+  font-weight: 700;
   box-shadow: 0 1px 2px rgba(15, 23, 42, .14);
 }
-.guided-drum__item--current svg { flex: 0 0 auto; }
-.guided-drum__name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.guided-drum__item--current svg {
+  flex: 0 0 auto;
+}
+
+.guided-drum__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
 /* Compact (scrolled) split stage bar: a shorter drum. */
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum { height: 56px; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item { font-size: 10px; padding-top: 1px; padding-bottom: 1px; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item--current { font-size: 11px; padding-top: 3px; padding-bottom: 3px; }
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum {
+  height: 56px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item {
+  font-size: 10px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item--current {
+  font-size: 11px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
 /* Complexity pills under the Alternatives label (time in green, space in blue). */
 .guided-approach-pill {
-  display: block; margin-top: 2px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  display: block;
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
 }
-.guided-approach-pill--time { background: color-mix(in srgb, #16a34a 14%, transparent); color: #15803d; }
-.guided-approach-pill--space { background: color-mix(in srgb, #2563eb 14%, transparent); color: #1d4ed8; }
+
+.guided-approach-pill--time {
+  background: color-mix(in srgb, #16a34a 14%, transparent);
+  color: #15803d;
+}
+
+.guided-approach-pill--space {
+  background: color-mix(in srgb, #2563eb 14%, transparent);
+  color: #1d4ed8;
+}
 
 /* Shutter wheel refinements: centred brackets, pagination pips on the left edge, connector to Edge cases. */
-.guided-drum-wrap { align-items: center; }
-.guided-drum__bracket { display: flex; align-items: center; justify-content: center; }
-.guided-drum__pips { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.guided-drum__pips > span { display: block; width: 3px; height: 6px; border-radius: 2px; background: #cbd5e1; transition: height .2s ease, background-color .2s ease; }
-.guided-drum__pips > span.is-active { height: 12px; background: #4f46e5; }
-.guided-drum__item--current { flex-wrap: wrap; }
-.guided-drum__item--current .guided-approach-pill { font-size: 10px; padding: 1px 6px; }
-.guided-drum-link { flex: 1 1 auto; min-width: 24px; height: 2px; align-self: center; margin-bottom: 14px; background: var(--border, #cbd5e1); }
-.guided-drum-link.is-done { background: var(--primary, #4f46e5); }
+.guided-drum-wrap {
+  align-items: center;
+}
+
+.guided-drum__bracket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guided-drum__pips {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.guided-drum__pips>span {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: #cbd5e1;
+  transition: height .2s ease, background-color .2s ease;
+}
+
+.guided-drum__pips>span.is-active {
+  height: 12px;
+  background: #4f46e5;
+}
+
+.guided-drum__item--current {
+  flex-wrap: wrap;
+}
+
+.guided-drum__item--current .guided-approach-pill {
+  font-size: 10px;
+  padding: 1px 6px;
+}
+
+.guided-drum-link {
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: 2px;
+  align-self: center;
+  margin-bottom: 14px;
+  background: var(--border, #cbd5e1);
+}
+
+.guided-drum-link.is-done {
+  background: var(--primary, #4f46e5);
+}
 
 /* Stage-bar polish: visible bracket chevrons, one-line lens, a connector with no left gap, muted Edge cases until reached. */
-.guided-drum__bracket svg { width: 16px; height: 16px; color: #475569; flex-shrink: 0; }
-.guided-drum-wrap { padding: 0; }
-.guided-drum__item--current { flex-wrap: nowrap; white-space: nowrap; gap: 8px; }
-.guided-drum-link { flex: 1 1 auto; min-width: 48px; margin-left: 0; }
-.guided-learning__step[data-state=todo] .guided-learning__dot { border-color: #cbd5e1; background: #fff; color: #94a3b8; }
+.guided-drum__bracket svg {
+  width: 16px;
+  height: 16px;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.guided-drum-wrap {
+  padding: 0;
+}
+
+.guided-drum__item--current {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 8px;
+}
+
+.guided-drum-link {
+  flex: 1 1 auto;
+  min-width: 48px;
+  margin-left: 0;
+}
+
+.guided-learning__step[data-state=todo] .guided-learning__dot {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #94a3b8;
+}
 
 /* ---------------------------------------------------------------------------
    Approach menu and stage tags
@@ -1804,48 +2072,177 @@
    carry a neutral "All approaches" tag.
    --------------------------------------------------------------------------- */
 .guided-approach-menu__head {
-  display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0; background: none;
-  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
 }
-.guided-approach-menu__head:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: 3px; }
-.guided-approach-menu__head:hover { color: #4338ca; }
-.guided-approach-menu__caret { display: inline-flex; transition: transform .15s ease; }
-.guided-approach-menu__head[aria-expanded=true] .guided-approach-menu__caret { transform: rotate(180deg); }
+
+.guided-approach-menu__head:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.guided-approach-menu__head:hover {
+  color: #4338ca;
+}
+
+.guided-approach-menu__caret {
+  display: inline-flex;
+  transition: transform .15s ease;
+}
+
+.guided-approach-menu__head[aria-expanded=true] .guided-approach-menu__caret {
+  transform: rotate(180deg);
+}
+
 .guided-approach-menu {
-  position: fixed; z-index: 1000; box-sizing: border-box; padding: 8px; border-radius: 12px;
-  background: #fff; border: 1px solid var(--border, #cbd5e1); box-shadow: 0 12px 32px rgba(15, 23, 42, .18);
-  text-transform: none; letter-spacing: normal; font-size: 13px; color: #0f172a;
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--border, #cbd5e1);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .18);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 13px;
+  color: #0f172a;
 }
+
 .guided-approach-menu__title {
-  padding: 4px 8px 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #64748b;
+  padding: 4px 8px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: #64748b;
 }
-.guided-approach-menu__list { outline: none; display: flex; flex-direction: column; gap: 2px; }
-.guided-approach-menu__list:focus-visible { box-shadow: 0 0 0 2px #6366f1; border-radius: 8px; }
+
+.guided-approach-menu__list {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guided-approach-menu__list:focus-visible {
+  box-shadow: 0 0 0 2px #6366f1;
+  border-radius: 8px;
+}
+
 .guided-approach-menu__row {
-  display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
 }
-.guided-approach-menu__row.is-active { background: #f1f5f9; }
-.guided-approach-menu__row.is-selected { background: #eef2ff; border-color: #c7d2fe; }
-.guided-approach-menu__index { flex: 0 0 auto; min-width: 18px; color: #64748b; font-variant-numeric: tabular-nums; }
-.guided-approach-menu__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.guided-approach-menu__name { display: flex; align-items: center; gap: 6px; font-weight: 600; min-width: 0; }
+
+.guided-approach-menu__row.is-active {
+  background: #f1f5f9;
+}
+
+.guided-approach-menu__row.is-selected {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+.guided-approach-menu__index {
+  flex: 0 0 auto;
+  min-width: 18px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.guided-approach-menu__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.guided-approach-menu__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+
 .guided-approach-menu__badge {
-  padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .02em;
-  background: color-mix(in srgb, #16a34a 14%, transparent); color: #15803d;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  background: color-mix(in srgb, #16a34a 14%, transparent);
+  color: #15803d;
 }
-.guided-approach-menu__pills { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.guided-approach-menu__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 .guided-approach-menu__pill {
-  padding: 1px 7px; border-radius: 999px; font-size: 11px; line-height: 1.4; color: #334155; border: 1px solid #cbd5e1; background: transparent;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  background: transparent;
   white-space: nowrap;
 }
-.guided-approach-menu__check { flex: 0 0 16px; display: inline-flex; justify-content: center; color: #4338ca; }
+
+.guided-approach-menu__check {
+  flex: 0 0 16px;
+  display: inline-flex;
+  justify-content: center;
+  color: #4338ca;
+}
+
 /* Stage tags: muted, small, beside the stage label. They never break the connector line (they sit inside the button). */
 .guided-stage-tag {
-  display: inline-block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;
-  margin-left: 6px; padding: 0 6px; border-radius: 4px; font-size: .7rem; font-weight: 500; line-height: 1.6;
+  display: inline-block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: .7rem;
+  font-weight: 500;
+  line-height: 1.6;
 }
-.guided-stage-tag--approach { color: #64748b; background: transparent; border: 1px dashed #cbd5e1; }
-.guided-stage-tag--scope { color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; }
+
+.guided-stage-tag--approach {
+  color: #64748b;
+  background: transparent;
+  border: 1px dashed #cbd5e1;
+}
+
+.guided-stage-tag--scope {
+  color: #475569;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
 
 /* ---------------------------------------------------------------------------
    Stage bar alignment (one baseline, one centre line)
@@ -1861,13 +2258,24 @@
   align-items: flex-start;
   padding-bottom: 48px;
 }
-.guided-learning__chain.is-scrolled .guided-learning__chain-steps { padding-bottom: 3px; }
 
-.guided-learning__chain-row { align-items: center; }
-.guided-learning__chain-row .guided-drum-link { margin-bottom: 0; }
+.guided-learning__chain.is-scrolled .guided-learning__chain-steps {
+  padding-bottom: 3px;
+}
 
-.guided-learning .guided-learning__step { align-items: center; }
-.guided-learning .guided-learning__step > .guided-learning__label {
+.guided-learning__chain-row {
+  align-items: center;
+}
+
+.guided-learning__chain-row .guided-drum-link {
+  margin-bottom: 0;
+}
+
+.guided-learning .guided-learning__step {
+  align-items: center;
+}
+
+.guided-learning .guided-learning__step>.guided-learning__label {
   position: absolute;
   top: calc(100% + 4px);
   left: 50%;
@@ -1882,7 +2290,11 @@
   /* Above the connectors and the drum, so a neighbouring control never covers a label or its tag. */
   z-index: 2;
 }
-.guided-learning .guided-learning__step { z-index: 1; }
+
+.guided-learning .guided-learning__step {
+  z-index: 1;
+}
+
 .guided-learning .guided-stage-tag {
   display: inline-block;
   margin: 2px 0 0;
@@ -1893,10 +2305,16 @@
   vertical-align: baseline;
 }
 
-.guided-learning__chain-group-title { height: 16px; line-height: 16px; }
-.guided-learning__chain-group[data-group='global'] { padding-top: 31px; }
+.guided-learning__chain-group-title {
+  height: 16px;
+  line-height: 16px;
+}
 
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step > .guided-learning__label {
+.guided-learning__chain-group[data-group='global'] {
+  padding-top: 31px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step>.guided-learning__label {
   position: static;
   transform: none;
   top: auto;
@@ -1911,7 +2329,10 @@
   box-shadow: 0 1px 3px rgba(15, 23, 42, .14);
   background: #fff;
 }
-.guided-learning .guided-stage-tag--approach { background: #fff; }
+
+.guided-learning .guided-stage-tag--approach {
+  background: #fff;
+}
 
 /* Scrolled (compact) stage bar: icons only, with even spacing along the horizontal scroll.
    Labels, tags, the drum's names and pips are hidden; the Alternatives drum shrinks to its current icon. */
@@ -1924,20 +2345,62 @@
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item .guided-approach-pill {
   display: none;
 }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-row { gap: 18px; align-items: center; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-steps { gap: 12px; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group[data-group='branch'] { padding: 4px 8px; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-wrap { gap: 4px; padding: 0; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum { width: 40px; height: 40px; padding-left: 0; justify-content: center; border-radius: 10px; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item--current { justify-content: center; padding: 0; background: transparent; box-shadow: none; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-link { min-width: 18px; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step { min-width: 0; flex: 0 0 auto; }
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-row {
+  gap: 18px;
+  align-items: center;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-steps {
+  gap: 12px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group[data-group='branch'] {
+  padding: 4px 8px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-wrap {
+  gap: 4px;
+  padding: 0;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum {
+  width: 40px;
+  height: 40px;
+  padding-left: 0;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum__item--current {
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-link {
+  min-width: 18px;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__step {
+  min-width: 0;
+  flex: 0 0 auto;
+}
 
 /* Scrolled bar: no title band, so the stage row sits at the top with no offset from the alignment padding. */
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group[data-group='global'],
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group[data-group='branch'] { padding-top: 0; }
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-steps { padding-bottom: 3px; }
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-group[data-group='branch'] {
+  padding-top: 0;
+}
+
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-learning__chain-steps {
+  padding-bottom: 3px;
+}
 
 /* Scrolled bar: the Alternatives drum and its connector sit a little lower, level with the stage circles. */
 .guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-wrap,
-.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-link { position: relative; top: 3px; }
+.guided-learning--split>.guided-learning__chain.is-scrolled .guided-drum-link {
+  position: relative;
+  top: 3px;
+}

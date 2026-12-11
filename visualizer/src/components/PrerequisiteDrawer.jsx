@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import VirtualCardGrid from './VirtualCardGrid';
 import './PrerequisiteDrawer.css';
@@ -8,6 +8,8 @@ export default function PrerequisiteDrawer({ open, onOpen, onClose, items, signe
   const dialog = useRef(null);
   const handle = useRef(null);
   const reduce = useReducedMotion();
+  // The bottom fade hints at more content; it goes once the list is scrolled to the end.
+  const [atEnd, setAtEnd] = useState(false);
   useEffect(() => {
     if (open && !dialog.current.open) dialog.current.showModal();
     if (!open && dialog.current.open) { dialog.current.close(); handle.current?.focus(); }
@@ -28,7 +30,8 @@ export default function PrerequisiteDrawer({ open, onOpen, onClose, items, signe
           <span>TRY ANY LEETCODE PROBLEM</span>
           <button type="button" autoFocus onClick={onClose} aria-label="Close problem list">Close ×</button>
         </div>
-        <div className="prerequisite-drawer-body">
+        <div className="prerequisite-drawer-body" data-at-end={atEnd}
+          onScrollCapture={event => { const el = event.target; if (el.scrollHeight > el.clientHeight) setAtEnd(el.scrollTop + el.clientHeight >= el.scrollHeight - 4); }}>
           <div className="prerequisite-drawer-scroll">
             <VirtualCardGrid items={items} pro={pro} signedIn={signedIn} onSelect={problem => { onClose(); onSelect(problem); }} />
           </div>

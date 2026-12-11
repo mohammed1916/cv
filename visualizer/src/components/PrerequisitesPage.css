@@ -99,7 +99,7 @@
   .learning-intro { flex-direction: column; align-items: stretch; gap: 18px; margin-bottom: 18px; }
   .learning-intro h1 { font-size: 28px; margin-bottom: 8px; }
   .learning-intro p { font-size: 14px; margin: 4px 0; }
-  .learning-search { min-width: 0; max-width: none; width: 100%; }
+  .learning-search { min-width: 0; max-width: none; width: 100%; flex: none; } /* flex-basis 300px became a height in the column layout */
   .learning-search input { font-size: 16px; }
   .learning-legend { flex-direction: column; align-items: flex-start; gap: 6px; }
   .learning-preview { min-height: 0; padding: 14px 16px; }
@@ -118,3 +118,46 @@
 
 /* On the home page the map sits in the page flow and the window scrolls, not the map itself. */
 .home-page > .learning-page { height: auto; overflow: visible; }
+
+/* Concept guide dialog: a fixed-height sheet with a sticky header, one lead paragraph, and separated blocks. */
+.learning-dialog { display: flex; flex-direction: column; inset: 0; margin: auto; width: min(720px, calc(100vw - 32px)); max-height: 88dvh; overflow: hidden; border-radius: 22px; }
+.learning-dialog-content { flex: 1; min-height: 0; overflow-y: auto; padding: 0 28px 28px; overscroll-behavior: contain; }
+.learning-dialog-head { position: sticky; top: 0; z-index: 2; margin: 0 -28px; padding: 22px 28px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.learning-dialog-head h2 { font-size: clamp(22px, 3vw, 28px); letter-spacing: -.02em; line-height: 1.2; }
+.learning-dialog .learning-close { flex: none; width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 20px; line-height: 1; display: grid; place-items: center; }
+.learning-dialog .learning-breadcrumb { margin-top: 14px; gap: 6px; font-size: 12px; }
+.learning-dialog .learning-breadcrumb button { padding: 0; border: 0; border-radius: 0; background: none; color: var(--text-muted); }
+.learning-dialog .learning-breadcrumb button:hover { color: var(--primary); }
+.learning-lead { margin: 18px 0 0; font-size: 15px; line-height: 1.65; color: var(--text); }
+.learning-dialog .learning-goal { margin-top: 16px; font-size: 14px; }
+.learning-dialog .learning-block { margin: 0; padding: 22px 0; border-top: 1px solid var(--border); }
+.learning-dialog .learning-block > h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 14px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); font-weight: 800; }
+.learning-dialog .learning-block > h3 small { margin-left: auto; text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; color: var(--primary); }
+.learning-dialog .learning-chips button { padding: 7px 13px; border-radius: 999px; font-size: 13px; background: var(--surface2); }
+.learning-dialog .learning-chips button:hover { border-color: var(--primary); }
+.learning-dialog .learning-note { margin: 10px 0 0; }
+.learning-dialog .learning-guide-children { border: 0; border-top: 1px solid var(--border); padding: 22px 0; }
+.learning-dialog .learning-guide-children > button { width: 100%; text-align: left; color: var(--primary); font-weight: 700; background: var(--surface2); }
+.learning-dialog .learning-guide-children details { margin-top: 12px; }
+.learning-dialog .learning-features details { padding: 12px 14px; border-radius: 12px; background: var(--surface2); border-color: transparent; }
+.learning-dialog .learning-features details[open] { border-color: var(--border); }
+.learning-dialog .learning-features summary { font-size: 14px; }
+.learning-dialog .learning-features p { margin: 8px 0 10px; }
+.learning-dialog .learning-problems { gap: 10px; margin-top: 0; }
+.learning-dialog .learning-problems button { padding: 14px 16px; border-radius: 14px; background: var(--surface2); }
+.learning-dialog .learning-problems button:hover { border-color: var(--primary); }
+.learning-dialog .learning-problems button > span:last-child { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+.learning-dialog .learning-empty { border-radius: 14px; padding: 18px; }
+.learning-dialog .learning-empty strong { display: block; margin-bottom: 6px; }
+.learning-dialog .learning-empty p { margin: 0; color: var(--text-muted); font-size: 14px; }
+.learning-dialog .learning-checkbox { margin: 0 0 14px; color: var(--text-muted); }
+.learning-dialog .learning-search { margin-bottom: 4px; }
+.learning-dialog .learning-search input { padding: 11px 14px; }
+.learning-dialog .learning-block > .learning-note:last-child { margin-top: 14px; }
+.learning-dialog > .learning-dialog-content > p:last-child { margin: 18px 0 0; font-size: 13px; }
+@media (max-width: 680px) {
+  .learning-dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; }
+  .learning-dialog-content { padding: 0 18px 24px; }
+  .learning-dialog-head { margin: 0 -18px; padding: 18px 18px 14px; }
+  .learning-dialog .learning-block { padding: 18px 0; }
+}

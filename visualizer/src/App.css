@@ -1641,10 +1641,10 @@ button.access-toolbar-btn.pro[data-dev-pro=true] {
 
   /* The floating controls stay in the page (their logic is reused) but are not shown on phones. */
   .chat-launcher,
-  .feedback-fab,
-  .try-problem-bar {
+  .feedback-fab {
     display: none !important;
   }
+  /* The Try-a-problem bar is only mounted on the home page (problem pages use the bottom nav), so phones show it. */
 
   /* Problem pages with a Guided mode: the first action goes to Guided instead of the problem list. */
   .phone-bottom-nav .phone-guided { display: none; }
