@@ -1,0 +1,20 @@
+[
+  {
+    "id": "workspace-contract",
+    "prompts": [
+      "How do I build a step-by-step algorithm visualizer with the shared workspace components?",
+      "What does a definition passed to StepModeWorkspace or AlgorithmWorkspace need?",
+      "Explain the contract between an algorithm module and the shared AlgorithmWorkspace."
+    ],
+    "response": "A visualizer is one definition object plus a scene; the shared workspace does the rest.\n1. phases: a list of { id, label, description }, one entry per kind of step. code: the pseudocode, one string with one line per step of the method.\n2. parseInput(text) turns the input box text into a value. It throws an Error with a readable message when the input is invalid.\n3. buildTrace(input) runs the algorithm and returns { frames, ...whatever the scene needs }. Every frame has phase (one of the phase ids), activeLine (the pseudocode line, counted from 1), message, and the state the scene draws. A frame may add why (the reason for the step) and compare (the two values being compared).\n4. defineWorkspaceAlgorithm({ phases, code }) from '../../components/shared/workspaceAlgorithm' normalises the code lines. assertWorkspaceRun(algorithm, run) rejects frames with an unknown phase or a missing line.\n5. The definition spreads the algorithm and adds number, parse, build, inputLabel, examples ([{ label, input }]; the first example is loaded on start), question, intuition, complexity and optional approaches ([{ name, intuition, time, space }]).\n6. Render <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => ...} /> from '../../components/shared/StepModeWorkspace'. The workspace owns the input box, examples, playback, timeline and code highlighting. renderVisual draws only the current state, with shared views such as IndexedSequence, HeapView, GraphTraversalView, StackqView, DPDependencyView, IntervalView, TrieView or HashMapView."
+  },
+  {
+    "id": "workspace-skeleton",
+    "prompts": [
+      "Write a minimal visualizer index.jsx that uses StepModeWorkspace, defineWorkspaceAlgorithm and IndexedSequence.",
+      "Write src/problems/RunningMaximum/index.jsx: a visualizer that finds the largest value in a list, using the shared workspace components."
+    ],
+    "header": "// File: src/problems/RunningMaximum/index.jsx",
+    "responseFile": "notes/workspace-skeleton.jsx"
+  }
+]

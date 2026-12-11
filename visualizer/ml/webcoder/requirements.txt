@@ -1,0 +1,6 @@
+torch>=2.4
+transformers>=5.0
+tokenizers>=0.21
+safetensors
+huggingface_hub
+playwright>=1.45

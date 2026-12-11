@@ -1,0 +1,19 @@
+{
+ "base_model": "caikybaldo999/webcoder-100m-html-css-js",
+ "data_dir": "ml/webcoder/data",
+ "out_dir": "ml/webcoder/runs/rtx4060",
+ "device": "cuda",
+ "autocast": "bf16",
+ "seq_len": 2048,
+ "micro_batch_size": 4,
+ "grad_accum_steps": 4,
+ "epochs": 5,
+ "lr": 8e-05,
+ "min_lr_ratio": 0.1,
+ "warmup_ratio": 0.05,
+ "weight_decay": 0.1,
+ "grad_clip": 1.0,
+ "gradient_checkpointing": true,
+ "log_every": 10,
+ "seed": 1234
+}

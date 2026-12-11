@@ -1,0 +1,6 @@
+# Local-only outputs: built data, checkpoints, generated code and screenshots.
+data/
+runs/
+eval/
+demo/
+__pycache__/
