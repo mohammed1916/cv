@@ -320,6 +320,8 @@ function ProblemPage({
         </div>
         {/* Desktop: the workspace portals its learning-mode switch here, centred in the top bar. */}
         <div id="problem-mode-slot" className="problem-mode-slot" />
+        {/* The guided journey docks here (portalled from GuidedLearningJourney) once its stage bar scrolls away. */}
+        <div id="problem-dock-slot" className="problem-dock-slot" />
         <div className="problem-utilities">{utilityControls}</div>
       </header>
       <ProblemNotesProvider problem={problem}>

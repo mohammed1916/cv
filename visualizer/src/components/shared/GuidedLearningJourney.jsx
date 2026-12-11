@@ -10,6 +10,7 @@ import { entryFor, fromRemoteDoc, lessonPercent, mergeProgress, toRemoteDoc } fr
 import './GuidedLearningJourney.css';
 // Imported after its stylesheet so the stage bar's own CSS comes later and wins ties.
 import GuidedStageBar from './GuidedStageBar';
+import DockedStageCapsule from './DockedStageCapsule';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
 const STAGE_ICON_PATHS = {
@@ -253,6 +254,9 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const COMPACT_CHAIN_HEIGHT = 64;
   // Measured on Patterns: 170px of room, a 140px shrink left 30px and the scroll fell from 170 to 29 in one frame.
   const MIN_ROOM_AFTER_COMPACT = 160;
+  // The header slot exists only on desktop widths (it is hidden below 769px); phones keep the inline compact bar.
+  const dockTarget = scrolled && guide.layout === 'split' && typeof window !== 'undefined' && window.matchMedia('(min-width: 769px)').matches
+    ? document.getElementById('problem-dock-slot') : null;
   const onSplitScroll = event => {
     const box = event.currentTarget;
     const top = box.scrollTop;
@@ -452,6 +456,11 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         approaches={approaches} approachIndex={approachIndex} onStepApproach={stepApproach} onPickApproach={pickApproach}
         renderCheck={() => <Glyph name="check" size={16} />}
         renderIcon={(item, i) => STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1} />
+      : dockTarget
+        // Docked: the capsule lives in the page header, and this spacer keeps the scroll height the compact bar had.
+        ? <><div className="guided-learning__dock-spacer" aria-hidden="true" />{createPortal(<DockedStageCapsule stages={stages} stageIndex={stageIndex} onJump={jump}
+          canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
+          approaches={approaches} approachIndex={approachIndex} onStepApproach={stepApproach} />, dockTarget)}</>
       : <nav className={`guided-learning__chain${guide.layout === 'split' && scrolled ? ' is-scrolled' : ''}`} aria-label="Learning stages"><span className="guided-learning__chain-title"><strong>Guided learning</strong> · Stage {stageIndex + 1} of {stages.length}</span><div className="guided-learning__chain-steps">{groupsOf.map((group, gi) => [
         gi > 0 && <span key={`sep-${group.key}`} className="guided-learning__chain-sep" aria-hidden="true"><Glyph name="forward" size={14} /></span>,
         <section key={group.key} className="guided-learning__chain-group" data-group={group.key} aria-label={GROUP_TITLES[group.key] || 'Global setup'}>

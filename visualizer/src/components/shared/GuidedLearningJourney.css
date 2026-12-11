@@ -2816,3 +2816,11 @@
     min-width: 0;
   }
 }
+
+/* Keeps the scroll height of the compact bar while its capsule is docked in the header. */
+.guided-learning--split>.guided-learning__dock-spacer { height: 64px; }
+
+/* Header slot for the docked capsule: sits beside the mode switch and shrinks before it does. */
+.problem-dock-slot { flex: 0 1 auto; display: flex; justify-content: center; min-width: 0; }
+.problem-dock-slot:empty { display: none; }
+@media (max-width: 768px) { .problem-dock-slot { display: none; } }
