@@ -243,6 +243,8 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const [notesOn, setNotesOn] = useState(false);
   // Auto next: when a stage finishes during playback, start the next stage and keep playing.
   const [autoNext, setAutoNext] = useState(false);
+  // Info toggle: shows what each icon in the playback row does, as tooltips over every button.
+  const [labelsOn, setLabelsOn] = useState(false);
   // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
   const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
   const [dockSlot, setDockSlot] = useState(null);
@@ -510,13 +512,13 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         { id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />
     {/* Step controls: see where you are, then play or step before reading. */}
-    {!execution && <div ref={controlsRef} className="guided-learning__controls">{<><button onClick={() => seek(0)}><Glyph name="reset" />Reset stage</button><div className="guided-transport" role="group" aria-label="Learning playback"><button disabled={!index} onClick={() => seek(index - 1)}><Glyph name="back" />Back</button><button aria-pressed={playing} title={playing ? "Pause this stage" : index === count - 1 ? "Replay this stage from the beginning" : "Play this stage step by step. It stops at the end of the stage."} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? <><Glyph name="pause" />Pause</> : index === count - 1 ? <><Glyph name="replay" />Replay</> : <><Glyph name="play" />Play</>}</button><button type="button" role="switch" aria-checked={autoNext} className="guided-autonext" onClick={() => setAutoNext(on => !on)} title="Auto next: when a stage ends during playback, start the next stage and keep playing.">
-          <span className="guided-autonext__track" aria-hidden="true"><span /></span>Auto next
+    {!execution && <div ref={controlsRef} className="guided-learning__controls">{<><button onClick={() => seek(0)}><Glyph name="reset" />Reset stage</button><div className={`guided-transport${labelsOn ? " guided-transport--labels" : ""}`} role="group" aria-label="Learning playback"><button disabled={!index} aria-label="Back" title="Back" onClick={() => seek(index - 1)}><Glyph name="back" /><span className="guided-transport__label">Back</span></button><button aria-pressed={playing} title={playing ? "Pause this stage" : index === count - 1 ? "Replay this stage from the beginning" : "Play this stage step by step. It stops at the end of the stage."} onClick={() => { if (!playing && index === count - 1) seek(0); window.speechSynthesis?.resume(); setPlaying(!playing); }}>{playing ? <><Glyph name="pause" /><span className="guided-transport__label">Pause</span></> : index === count - 1 ? <><Glyph name="replay" /><span className="guided-transport__label">Replay</span></> : <><Glyph name="play" /><span className="guided-transport__label">Play</span></>}</button><button type="button" role="switch" aria-checked={autoNext} className="guided-autonext" onClick={() => setAutoNext(on => !on)} title="Auto next: when a stage ends during playback, start the next stage and keep playing.">
+          <span className="guided-autonext__label">Auto next</span><span className="guided-autonext__track" aria-hidden="true"><span /></span>
         </button>{index === count - 1 && stageIndex === stages.length - 1
   ? <button type="button" className="guided-transport__next-stage" onClick={onExit}>Open Interactive Lab<Glyph name="arrow" /></button>
   : index === count - 1
     ? <button type="button" className="guided-transport__next-stage" onClick={() => jump(stageIndex + 1)}>Next: {stages[stageIndex + 1].label || stages[stageIndex + 1].title}<Glyph name="arrow" /></button>
-    : <button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next<Glyph name="forward" /></button>}</div><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><button type="button" className="guided-narration guided-notes-toggle" aria-pressed={notesOn} onClick={() => setNotesOn(on => !on)}>Scene notes: {notesOn ? 'On' : 'Off'}</button></>}</div>}
+    : <button disabled={index === count - 1} aria-label="Next" title="Next" onClick={() => seek(index + 1)}><Glyph name="forward" /><span className="guided-transport__label">Next</span></button>}<button type="button" className="guided-transport__info" aria-pressed={labelsOn} aria-label="Show what each button does" title="Show what each button does" onClick={() => setLabelsOn(on => !on)}>ⓘ</button></div><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><button type="button" className="guided-narration guided-notes-toggle" aria-pressed={notesOn} onClick={() => setNotesOn(on => !on)}>Scene notes: {notesOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && !current?.info && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
@@ -530,7 +532,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       const next = stages[stageIndex + 1];
       const finished = !execution && index === count - 1;
       const nextLabel = next ? next.label || next.title : '';
-      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} onClick={() => jump(stageIndex - 1)}><Glyph name="back" />Previous stage</button>
+      const stageNav = <footer className="guided-learning__stage-nav"><button disabled={stageIndex === 0} aria-label="Previous stage" title="Previous stage" onClick={() => jump(stageIndex - 1)}><Glyph name="back" /></button>
         {finished && next ? <div className="guided-stage-complete" role="status">
           <span className="guided-stage-complete__mark"><Glyph name="check" size={14} /></span>
           <span className="guided-stage-complete__text"><strong>{stage.label || stage.title} complete</strong><small>Next up: {nextLabel}</small></span>
@@ -541,7 +543,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
           <span className="guided-stage-complete__text"><strong>All stages complete</strong><small>Carry on with the full visualizer</small></span>
           <button type="button" className="guided-stage-complete__cta" onClick={onExit}>Open Interactive Lab<Glyph name="arrow" /></button>
         </div>
-        : <button disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}>Next stage<Glyph name="arrow" /></button>}
+        : <button disabled={stageIndex === stages.length - 1} aria-label="Next stage" title="Next stage" onClick={() => jump(stageIndex + 1)}><Glyph name="arrow" /></button>}
       </footer>;
       return dockSlot ? createPortal(stageNav, dockSlot) : stageNav;
     })()}

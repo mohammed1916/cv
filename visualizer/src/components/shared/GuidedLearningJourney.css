@@ -2881,3 +2881,20 @@
   .guided-learning--split>.guided-learning__controls button { font-size: 12px; padding: 6px 9px; white-space: nowrap; }
   .guided-learning--split>.guided-learning__controls .guided-transport { flex-wrap: nowrap; }
 }
+
+/* Playback row: icon-only buttons. The info toggle shows each button's name as a tooltip. */
+.guided-transport { position: relative; }
+.guided-transport .guided-transport__label { display: none; }
+.guided-transport--labels .guided-transport__label {
+  display: block; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 12px; font-weight: 650; padding: 4px 8px; border-radius: 6px;
+  background: var(--surface2, #1e1b2e); color: var(--text, #f4f4f8); border: 1px solid var(--border); pointer-events: none; z-index: 2;
+}
+.guided-transport button { position: relative; min-width: 42px; justify-content: center; }
+.guided-transport button[aria-pressed] { min-width: 42px; }
+.guided-transport__info { width: 42px; padding: 0; font-size: 16px; }
+.guided-transport__info[aria-pressed=true] { background: #493b90; color: white; }
+
+/* Auto next: label on top, switch below, at half the previous text size. */
+.guided-learning .guided-autonext { flex-direction: column; justify-content: center; gap: 3px; padding: 4px 8px; min-height: 42px; }
+.guided-autonext__label { font-size: 0.5em; line-height: 1; font-weight: 650; }
