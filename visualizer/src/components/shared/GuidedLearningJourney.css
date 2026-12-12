@@ -2901,3 +2901,8 @@
 /* Back and Next keep their text; the icon-only rule applies to Play, Pause and Replay. */
 .guided-transport .guided-transport__label--text { display: inline; }
 .guided-transport--labels .guided-transport__label--text { position: static; transform: none; background: none; border: 0; padding: 0; font-size: inherit; color: inherit; pointer-events: auto; }
+
+/* Stage back/forward arrows sit in the controls row, icon-only. */
+.guided-learning__controls .guided-stage-arrow { min-width: 42px; min-height: 42px; padding: 0; justify-content: center; }
+/* Learning step: half size, raised like an exponent. */
+.guided-learning .guided-step-count { font-size: 50%; vertical-align: super; line-height: 1; white-space: nowrap; }
