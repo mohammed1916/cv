@@ -2,7 +2,8 @@
 .state-flow-wrap { position: relative; width: 100%; max-width: 650px; justify-self: center; }
 .state-flow { width: 100%; height: auto; font-family: inherit; display: block; }
 .state-flow__zoom { display: flex; align-items: center; gap: 6px; justify-content: flex-end; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--text-muted, #64748B); }
-.state-flow__zoom button { width: 26px; height: 26px; border: 1px solid var(--border, #CBD5E1); border-radius: 6px; background: var(--surface, #fff); color: var(--text, #0F172A); cursor: pointer; font-size: 14px; line-height: 1; }
+.state-flow__zoom button { width: 26px; height: 26px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border, #CBD5E1); border-radius: 6px; background: var(--surface, #fff); color: var(--text, #0F172A); cursor: pointer; font-size: 14px; line-height: 1; font-family: inherit; }
+.state-flow__zoom button:focus-visible { outline: 2px solid var(--teach-accent, #2563EB); outline-offset: 1px; }
 .state-flow__zoom button:hover:not(:disabled) { border-color: var(--primary, #2563EB); }
 .state-flow__zoom button:disabled { opacity: .4; cursor: default; }
 .state-flow__zoom span { min-width: 44px; text-align: center; }
@@ -64,3 +65,12 @@
 .state-flow__group rect { fill: none; stroke: var(--border, #CBD5E1); stroke-width: 1; stroke-dasharray: 5 4; }
 .state-flow__group-label rect { fill: var(--surface, #fff); stroke: var(--border, #CBD5E1); stroke-width: .8; stroke-dasharray: none; }
 .state-flow__group-label text { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; fill: var(--text-dim, #64748B); }
+
+/* Mind map: a thumbnail of the whole drawing, shown only when the drawing overflows; click opens a pan/zoom popup. */
+.state-flow__map-btn { position: absolute; right: 8px; bottom: 8px; z-index: 2; width: 120px; padding: 4px; border: 1px solid var(--border, #CBD5E1); border-radius: 6px; background: var(--surface, #fff); cursor: pointer; }
+.state-flow-wrap { position: relative; }
+.state-flow__map-thumb { width: 100%; height: auto; display: block; }
+.state-flow__map-node { fill: var(--text-dim, #64748B); opacity: .5; }
+.state-flow__map-view { fill: var(--teach-accent-soft, rgba(37,99,235,.12)); stroke: var(--teach-accent, #2563EB); stroke-width: 6; }
+.state-flow__map-pop { position: fixed; inset: 5vh 5vw; z-index: 50; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--surface, #fff); border: 1px solid var(--border, #CBD5E1); box-shadow: 0 12px 32px rgb(0 0 0 / .25); }
+.state-flow__map-view-box { flex: 1 1 auto; min-height: 0; }

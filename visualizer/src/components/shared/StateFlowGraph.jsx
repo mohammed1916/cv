@@ -13,7 +13,8 @@
 //   reached: optional set of ids this input reaches; the others are drawn dashed
 //   renderDetails(item): optional extra content for the popup; item is { kind: 'node' | 'edge', id }
 //   onOpen(item): optional; called when a state or arrow is opened, so the page can react (e.g. show its example)
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import SvgViewport from './SvgViewport';
 import './StateFlowGraph.css';
 
 const NODE_W = 170;
@@ -41,6 +42,22 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
   const [hover, setHover] = useState(null);
   const [open, setOpen] = useState(null);
   const [zoom, setZoom] = useState(100);
+  const [mapOpen, setMapOpen] = useState(false);
+  // Scroll frame measurements: the mind map appears only when the drawing overflows, and its frame marks what is visible.
+  const scrollRef = useRef(null);
+  const [view, setView] = useState(null);
+  const measure = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const overflowX = el.scrollWidth > el.clientWidth + 1;
+    const overflowY = el.scrollHeight > el.clientHeight + 1;
+    setView(overflowX || overflowY ? { left: el.scrollLeft / el.scrollWidth, top: el.scrollTop / el.scrollHeight, w: el.clientWidth / el.scrollWidth, h: el.clientHeight / el.scrollHeight } : null);
+  };
+  useLayoutEffect(() => {
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [zoom, width, height, nodes, edges]);
   const byId = Object.fromEntries(nodes.map(node => [node.id, node]));
   const taken = new Set();
   for (let i = 1; i < route.length; i += 1) taken.add(`${route[i - 1]}>${route[i]}`);
@@ -108,18 +125,7 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
   const tip = hover && !same(hover, open) ? describe(hover) : null;
   const popup = open ? describe(open) : null;
 
-  // Zoom scales the drawing inside a scrolling frame, the same 50-200% range and step as the page zoom controls.
-  const setZoomStep = delta => setZoom(current => Math.min(200, Math.max(50, current + delta)));
-  return <div className="state-flow-wrap">
-    <div className="state-flow__zoom" role="group" aria-label="Zoom the solution flow">
-      <button type="button" onClick={() => setZoomStep(-10)} disabled={zoom <= 50} aria-label="Zoom out" title="Zoom out">−</button>
-      <span aria-live="polite">{zoom}%</span>
-      <button type="button" onClick={() => setZoomStep(10)} disabled={zoom >= 200} aria-label="Zoom in" title="Zoom in">+</button>
-      <button type="button" onClick={() => setZoom(100)} aria-label="Reset zoom" title="Reset zoom">↺</button>
-    </div>
-    <div className="state-flow__scroll">
-    <div className="state-flow__stage" style={{ width: `${zoom}%` }}>
-    <svg className={`state-flow${groupBoxes.length ? ' state-flow--grouped' : ''}`} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${label}. Hover a state or arrow for a short explanation, click for details.`}>
+  const drawing = (<>
       <defs>
         <marker id="state-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" className="state-flow__arrowhead" />
@@ -162,6 +168,27 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
           <text x={node.x + NODE_W / 2} y={node.y + NODE_H / 2 + 4} textAnchor="middle">{node.label}</text>
         </g>;
       })}
+  </>);
+
+  // Zoom scales the drawing inside a scrolling frame, the same 50-200% range and step as the page zoom controls.
+  const setZoomStep = delta => setZoom(current => Math.min(200, Math.max(50, current + delta)));
+  return <div className="state-flow-wrap">
+    <div className="state-flow__zoom" role="group" aria-label="Zoom the solution flow">
+      <button type="button" onClick={() => setZoomStep(-10)} disabled={zoom <= 50} aria-label="Zoom out" title="Zoom out">−</button>
+      <span aria-live="polite">{zoom}%</span>
+      <button type="button" onClick={() => setZoomStep(10)} disabled={zoom >= 200} aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" onClick={() => setZoom(100)} aria-label="Reset zoom" title="Reset zoom">↺</button>
+    </div>
+    {view && <button type="button" className="state-flow__map-btn" onClick={() => setMapOpen(true)} aria-label="Open the mind map" title="Open the mind map with pan controls">
+      <svg viewBox={`0 0 ${width} ${height}`} className="state-flow__map-thumb" aria-hidden="true">
+        {nodes.map(node => <rect key={node.id} x={node.x} y={node.y} width={NODE_W} height={NODE_H} rx="8" className="state-flow__map-node" />)}
+        <rect x={view.left * width} y={view.top * height} width={view.w * width} height={view.h * height} className="state-flow__map-view" />
+      </svg>
+    </button>}
+    <div className="state-flow__scroll" ref={scrollRef} onScroll={measure}>
+    <div className="state-flow__stage" style={{ width: `${zoom}%` }}>
+    <svg className={`state-flow${groupBoxes.length ? ' state-flow--grouped' : ''}`} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${label}. Hover a state or arrow for a short explanation, click for details.`}>
+      {drawing}
     </svg>
     {tip && <div className="state-flow__tip" role="tooltip" style={place(tip.anchor)}>{tip.short}</div>}
     {popup && <div className="state-flow__pop ui-popover" role="dialog" aria-label={popup.title} style={place(popup.anchor)}>
@@ -175,5 +202,12 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
     </div>}
     </div>
     </div>
+    {mapOpen && <div className="state-flow__map-pop ui-popover" role="dialog" aria-label="Mind map">
+      <div className="state-flow__pop-head">
+        <strong>{label}</strong>
+        <button type="button" className="ui-close" aria-label="Close the mind map" onClick={() => setMapOpen(false)}>×</button>
+      </div>
+      <SvgViewport width={width} height={height} className="state-flow__map-view-box">{drawing}</SvgViewport>
+    </div>}
   </div>;
 }
