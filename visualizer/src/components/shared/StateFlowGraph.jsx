@@ -94,7 +94,11 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
   const interact = item => ({
     tabIndex: 0,
     role: 'button',
-    // Hover does not change state: re-rendering on hover made the graph jump. Click (or Enter) opens the details.
+    // While the mind map popup is open the page is modal: hover must not re-render the graph behind it.
+    onMouseEnter: () => { if (!mapOpen) setHover(item) },
+    onMouseLeave: () => { if (!mapOpen) setHover(current => (same(current, item) ? null : current)) },
+    onFocus: () => { if (!mapOpen) setHover(item) },
+    onBlur: () => { if (!mapOpen) setHover(current => (same(current, item) ? null : current)) },
     onClick: () => toggle(item),
     onKeyDown: event => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(item); }
@@ -201,7 +205,7 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
         {popup.long && <p>{popup.long}</p>}
         {renderDetails?.(open)}
       </div>}
-      {!tip && !popup && <p className="state-flow__hint">Click a state or arrow for its explanation.</p>}
+      {!tip && !popup && <p className="state-flow__hint">Hover a state or arrow for a short explanation, or click it for details.</p>}
     </div>
     {mapOpen && <div className="state-flow__map-pop ui-popover" role="dialog" aria-label="Mind map">
       <div className="state-flow__pop-head">
