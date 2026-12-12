@@ -7,6 +7,8 @@ export const TEMPLATE_SECTIONS = [
     summary: 'Problems that use the same idea, with the pattern each one shares with this template. Compare one to see its solution against the template.' },
   { section: 'code', stageId: 'template-code', label: 'Template', title: 'Template code and what changes',
     summary: 'One reusable Python template. Select a change to see the lines it affects. The comparison you chose in Similar stays here.' },
+  { section: 'diff', stageId: 'template-diff', label: 'Algorithm diff', title: 'Algorithm diff',
+    summary: 'The chosen similar problem side by side with the template. Only the changed tokens are marked, so the difference in approach is visible line by line.' },
   { section: 'patterns', stageId: 'template-patterns', label: 'Patterns', title: 'Common patterns',
     summary: 'Loops, recursion, index checks, null checks and fallbacks that appear in the template.' },
 ];

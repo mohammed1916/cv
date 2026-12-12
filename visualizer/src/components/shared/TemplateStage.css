@@ -181,3 +181,11 @@
 /* Token marks: only the changed tokens of a modified line. Old text is orange on the left, new text yellow-green on the right. */
 .template-diff__tok--old { background: rgba(249,115,22,.35); color: inherit; border-radius: 2px; }
 .template-diff__tok--new { background: rgba(234,179,8,.35); color: inherit; border-radius: 2px; }
+
+/* Shared Compare bar: eases in at the top of each template scene so its position stays consistent between scenes. */
+.template-stage__comparebar { animation: template-bar-in .35s ease both; }
+@keyframes template-bar-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.template-stage__changes-head { margin: 12px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); }
+.template-stage__diff-scene { display: flex; flex-direction: column; gap: 8px; }
+.template-stage__patterns-scene { display: flex; flex-direction: column; }
+@media (prefers-reduced-motion: reduce) { .template-stage__comparebar { animation: none; } }

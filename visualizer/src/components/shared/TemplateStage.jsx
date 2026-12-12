@@ -180,11 +180,24 @@ function TemplateCode({ template }) {
   const lit = new Set(activeChange ? linesFor(changes.find(item => item.name === activeChange)) : []);
   return <div className="template-stage__code-view">
     <CompareBar template={template} />
+    <h4 className="template-stage__changes-head">What changes</h4>
     <div className="template-stage__chips" role="group" aria-label="What changes">
       {changes.map(item => <button key={item.name} type="button" className="template-stage__chip" aria-pressed={activeChange === item.name} title={item.text}
         onClick={() => setActiveChange(current => (current === item.name ? null : item.name))}>{item.name}</button>)}
     </div>
     <pre className="template-stage__code" aria-label="Template code"><code>{lines.map((line, i) => <span key={i} className="template-stage__line" data-lit={lit.has(i)}>{line || ' '}{'\n'}</span>)}</code></pre>
+  </div>;
+}
+
+// Algorithm diff scene: the chosen similar problem's solution beside the template, in the same shared Compare context.
+function DiffScene({ template }) {
+  const { compare } = useCompare();
+  const other = compare ? solutionCode(compare.number) : null;
+  return <div className="template-stage__diff-scene">
+    <CompareBar template={template} />
+    {other
+      ? <SideBySideDiff template={template.code ?? ''} other={other} otherLabel={`${compare.number} ${compare.title}`} />
+      : <p className="template-stage__compare-empty">Choose a similar problem in the Similar scene to see the algorithm diff here.</p>}
   </div>;
 }
 
@@ -199,8 +212,12 @@ export default function TemplateStage({ template, section, approach }) {
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
     {section === 'similar' && <SimilarScene template={template} />}
     {section === 'code' && <TemplateCode template={template} />}
-    {section === 'patterns' && <dl className="template-stage__patterns">
-      {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
-    </dl>}
+    {section === 'diff' && <DiffScene template={template} />}
+    {section === 'patterns' && <div className="template-stage__patterns-scene">
+      <CompareBar template={template} />
+      <dl className="template-stage__patterns">
+        {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+      </dl>
+    </div>}
   </div>;
 }
