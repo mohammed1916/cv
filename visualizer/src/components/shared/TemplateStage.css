@@ -342,3 +342,10 @@
 .prereq-pos__node text { font-size: 13px; fill: var(--text, #0F172A); }
 .prereq-pos__node--on rect { fill: var(--teach-accent-soft, rgba(37,99,235,.14)); stroke: var(--teach-accent, #2563EB); stroke-width: 2; }
 .prereq-pos__node--on text { font-weight: 700; }
+.learning-map-btn { border: 1px solid var(--teach-accent, #2563EB); border-radius: 8px; background: transparent; color: var(--teach-accent-strong, var(--teach-accent, #2563EB)); padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.template-stage__map-row { margin-bottom: 12px; }
+.prereq-pos--large svg { max-height: 70vh; }
+.prereq-pos__key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: middle; }
+.prereq-pos__key--similar { background: rgba(234,179,8,.5); border: 1px solid #ca8a04; }
+.prereq-pos__node--similar rect { fill: rgba(234,179,8,.14); stroke: #ca8a04; stroke-width: 1.5; }
+.prereq-pos__legend { font-size: 12px; color: var(--text-dim); }

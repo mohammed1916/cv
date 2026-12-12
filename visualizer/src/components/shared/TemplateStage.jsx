@@ -1,4 +1,4 @@
-import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 import solutionSteps from '../../generated/solution-steps.json';
@@ -11,19 +11,23 @@ const learningIndex = buildLearningIndex(ALL_PROBLEMS);
 const TOPIC_W = 200, TOPIC_H = 56;
 const topicPos = topic => ({ x: 16 + topic.column * 230, y: 16 + topic.row * 92 });
 
-// This problem's place in the prerequisites graph: its topic is highlighted and the arrows show what it builds on.
-function PrerequisitePosition({ problemNumber }) {
-  const entry = problemNumber !== undefined ? learningIndex.byProblem[String(problemNumber)] : null;
-  const roots = new Set((entry?.directConcepts ?? []).map(id => conceptPath(id)[0]));
+// The prerequisites graph with this problem's topic highlighted, and the topics of the similar problems in a second colour.
+function PrerequisiteMap({ problemNumber, similar = [], large = false }) {
+  const topicsOf = number => new Set((learningIndex.byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
+  const mine = problemNumber !== undefined ? topicsOf(problemNumber) : new Set();
+  const others = new Set(similar.flatMap(number => [...topicsOf(number)]));
   const maxCol = Math.max(...LEARNING_TOPICS.map(t => t.column));
   const maxRow = Math.max(...LEARNING_TOPICS.map(t => t.row));
   const width = 16 + (maxCol + 1) * 230, height = 16 + (maxRow + 1) * 92;
   const byId = Object.fromEntries(LEARNING_TOPICS.map(t => [t.id, t]));
   const edges = LEARNING_TOPICS.flatMap(t => [...new Set(t.requires.map(id => conceptPath(id)[0]))]
     .filter(id => byId[id] && id !== t.id).map(id => ({ from: byId[id], to: t })));
-  const names = [...roots].map(id => CONCEPT_BY_ID[id]?.title).filter(Boolean);
-  return <figure className="prereq-pos" aria-label="Position in the prerequisites graph">
-    <figcaption>{names.length ? <>This problem: <strong>{names.join(', ')}</strong></> : 'Not placed in the prerequisites graph yet.'}</figcaption>
+  const names = [...mine].map(id => CONCEPT_BY_ID[id]?.title).filter(Boolean);
+  return <figure className={`prereq-pos${large ? ' prereq-pos--large' : ''}`} aria-label="Learning map">
+    <figcaption>
+      {names.length ? <>This problem: <strong>{names.join(', ')}</strong></> : 'This problem is not placed in the learning map yet.'}
+      {similar.length > 0 && <span className="prereq-pos__legend"><span className="prereq-pos__key prereq-pos__key--similar" /> similar problems</span>}
+    </figcaption>
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-hidden="true">
       {edges.map((e, i) => {
         const a = topicPos(e.from), b = topicPos(e.to);
@@ -31,14 +35,38 @@ function PrerequisitePosition({ problemNumber }) {
       })}
       {LEARNING_TOPICS.map(t => {
         const p = topicPos(t);
-        const on = roots.has(t.id);
-        return <g key={t.id} className={on ? 'prereq-pos__node prereq-pos__node--on' : 'prereq-pos__node'}>
+        const on = mine.has(t.id);
+        const near = !on && others.has(t.id);
+        return <g key={t.id} className={`prereq-pos__node${on ? ' prereq-pos__node--on' : ''}${near ? ' prereq-pos__node--similar' : ''}`}>
           <rect x={p.x} y={p.y} width={TOPIC_W} height={TOPIC_H} rx="10" />
           <text x={p.x + 10} y={p.y + TOPIC_H / 2 + 4}>{t.title}</text>
         </g>;
       })}
     </svg>
   </figure>;
+}
+
+// Button that opens the learning map in a popup, the same way the diff opens.
+function LearningMapButton({ problemNumber, similar }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = event => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+  return <>
+    <button type="button" className="learning-map-btn" onClick={() => setOpen(true)}>Learning map</button>
+    {open && createPortal(<div className="template-diff-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+      <div className="template-diff-pop" role="dialog" aria-modal="true" aria-label="Learning map">
+        <div className="template-diff-pop__head">
+          <strong>Where this problem sits in the learning map</strong>
+          <button type="button" className="ui-close" aria-label="Close the learning map" onClick={() => setOpen(false)}>×</button>
+        </div>
+        <PrerequisiteMap problemNumber={problemNumber} similar={similar} large />
+      </div>
+    </div>, document.body)}
+  </>;
 }
 
 const RELATION_LABEL = { variation_of: 'Variant', similar_to: 'Similar problem', prerequisite_for: 'Prerequisite' };
@@ -397,7 +425,7 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
 function SimilarScene({ template, problemNumber }) {
   const { compare, setCompare } = useCompare();
   return <div className="template-stage__similar-scene" data-section="similar">
-    <PrerequisitePosition problemNumber={problemNumber} />
+    <div className="template-stage__map-row"><LearningMapButton problemNumber={problemNumber} similar={(template.similarProblems ?? []).map(item => item.number)} /></div>
     <div className="template-stage__similar-list">
       {(template.similarProblems ?? []).map(item => {
         const own = problemLink(item.number);
