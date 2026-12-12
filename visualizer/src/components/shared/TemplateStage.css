@@ -279,3 +279,14 @@
 .template-stage__similar-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding-left: 4px; }
 .tpl-scene__index .problem-btn { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .problem-btn { transition: none; } }
+
+.template-stage__similar-main { display: flex; gap: 8px; align-items: stretch; }
+.template-stage__similar-main .problem-btn { flex: 1 1 auto; }
+.template-stage__open { align-self: center; font-size: 12px; font-weight: 600; color: var(--teach-accent-strong, inherit); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; white-space: nowrap; }
+.template-stage__open:hover { border-color: var(--teach-accent, #2563EB); }
+.tpl-scene__index-row { display: flex; gap: 6px; align-items: stretch; }
+.tpl-scene__index-row .problem-btn { flex: 1 1 auto; }
+.tpl-scene__index-row .template-stage__open { align-self: center; }
+[data-relation="variation_of"] { background: rgba(249,115,22,.15); }
+[data-relation="similar_to"] { background: rgba(37,99,235,.12); }
+[data-relation] { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }

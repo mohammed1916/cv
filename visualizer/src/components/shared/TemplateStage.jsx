@@ -3,7 +3,7 @@ import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 import solutionSteps from '../../generated/solution-steps.json';
 
-const RELATION_LABEL = { variation_of: 'Variation of', similar_to: 'Similar to', prerequisite_for: 'Prerequisite for' };
+const RELATION_LABEL = { variation_of: 'Variant', similar_to: 'Similar problem', prerequisite_for: 'Prerequisite' };
 
 // Solution code of every problem the visualizer has, keyed by problem number (from problems/ProblemNNN/algorithm.js).
 const solutionModules = import.meta.glob('../../problems/Problem*/algorithm.js', { eager: true });
@@ -34,6 +34,7 @@ function useCompare() {
 function ProblemButton({ number, title, selected, disabled, onClick, compact = false }) {
   const { positions } = useCompare();
   const ref = useRef(null);
+  // Runs on mount only: a re-render must not replay the glide from a stale position.
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -45,7 +46,8 @@ function ProblemButton({ number, title, selected, disabled, onClick, compact = f
       if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
     }
     positions.current.set(number, now);
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return <button ref={ref} type="button" className={`problem-btn${compact ? ' problem-btn--compact' : ''}`} aria-pressed={selected} disabled={disabled}
     title={title} onClick={onClick} data-problem={number}>
     <span className="problem-btn__no">{number}</span>
@@ -327,8 +329,11 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
         const title = own?.title || item.title;
         const selected = compare?.number === item.number;
         const hasCode = solutionCode(item.number) !== null;
-        return <ProblemButton key={item.number} number={item.number} title={title} selected={selected} disabled={!hasCode} compact
-          onClick={() => setCompare(selected ? null : { number: item.number, title })} />;
+        return <div key={item.number} className="tpl-scene__index-row">
+          <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode} compact
+            onClick={() => setCompare(selected ? null : { number: item.number, title })} />
+          {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">↗</a>}
+        </div>;
       })}
     </nav>
   </div>;
@@ -348,12 +353,15 @@ function SimilarScene({ template }) {
         const hasCode = solutionCode(item.number) !== null;
         const selected = compare?.number === item.number;
         return <div key={item.number} className="template-stage__similar-item" data-selected={selected}>
-          <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
-            onClick={() => setCompare(selected ? null : { number: item.number, title })} />
+          <div className="template-stage__similar-main">
+            <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
+              onClick={() => setCompare(selected ? null : { number: item.number, title })} />
+            {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
+          </div>
           <div className="template-stage__similar-meta">
-            {item.relation && <span className="template-stage__relation">{RELATION_LABEL[item.relation] ?? item.relation}</span>}
+            {item.relation && <span className="template-stage__relation" data-relation={item.relation}>{RELATION_LABEL[item.relation] ?? item.relation}</span>}
             <small className="template-stage__pattern">{item.pattern}</small>
-            {!own && <small className="template-stage__missing">Not in the visualizer yet</small>}
+            {!own && <small className="template-stage__missing">Not built in the visualizer yet, so there is no page to open.</small>}
           </div>
         </div>;
       })}
