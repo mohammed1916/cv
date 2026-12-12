@@ -147,10 +147,6 @@ function BlockBox({ row, defaultOpen, openKey }) {
     <summary><span className="tpl-box__label">{label}</span>{both && differs
       ? <code>{left.title}  →  {right.title}</code>
       : <code>{(left ?? right).title}</code>}</summary>
-    <div className="tpl-box__cols">
-      <div>This problem</div>
-      <div>Compared problem</div>
-    </div>
     <table className="tpl-box__table"><tbody>
       {Array.from({ length: count }, (_, k) => {
         const l = leftLines[k], r = rightLines[k];
@@ -189,7 +185,7 @@ function TemplateScene({ template, ownCode }) {
           <button type="button" onClick={() => setExpand(v => ({ version: v.version + 1, open: false }))}>Collapse all</button>
         </span>
       </div>
-      {other && <div className="tpl-scene__legend"><span className="tpl-legend tpl-legend--old">this problem</span><span className="tpl-legend tpl-legend--new">compared problem</span></div>}
+      {other && <div className="tpl-scene__cols" aria-hidden="true"><span>This problem</span><span>Compared problem</span></div>}
       {rows.map((row, i) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
         defaultOpen={expand.open} />)}
     </div>
