@@ -54,6 +54,46 @@ const definition = {
       { from: 'pick', to: 'result', label: 'done', why: 'Every position has been tried.', labelAt: 0.5 },
     ],
   },
+  // Diagrams for the alternatives: the State flow stage shows the chosen alternative's diagram.
+  alternativeStateFlows: {
+    'abs-pair': {
+      label: 'Largest two absolute values',
+      width: 650, height: 240,
+      summary: 'Scan once and keep the two largest absolute values. Their product, times the bound, is the answer.',
+      nodes: [
+        { id: 'setup', label: 'nums', title: 'Start with the array', plain: 'The input array, read once from left to right.', shape: 'pill', x: 20, y: 40 },
+        { id: 'size', label: 'size = |value|', title: 'Take the size of a value', plain: 'Only the absolute value matters for the largest product.', shape: 'hex', x: 240, y: 40 },
+        { id: 'keep', label: 'largest, second', title: 'Update the top two', plain: 'If the size beats the largest, it becomes the largest and the old largest becomes the second. Otherwise it may beat the second.', x: 460, y: 40 },
+        { id: 'answer', label: 'LIMIT × largest × second', title: 'Scale the pair', plain: 'The replacement can match the pair\'s sign, so the answer is the bound times their product.', shape: 'pill', tone: 'rose', x: 240, y: 150 },
+      ],
+      groups: [{ id: 'scan', label: 'For each value', nodeIds: ['size', 'keep'] }],
+      edges: [
+        { from: 'setup', to: 'size', label: 'next value', why: 'Each value is read once.' },
+        { from: 'size', to: 'keep', label: 'compare', why: 'The size is compared with the two largest so far.' },
+        { from: 'keep', to: 'size', label: 'repeat', why: 'More values remain, so the scan continues.', labelAt: 0.5 },
+        { from: 'keep', to: 'answer', label: 'done', why: 'Every value has been read.', labelAt: 0.5 },
+      ],
+    },
+    'sort-by-abs': {
+      label: 'Sort by absolute value',
+      width: 650, height: 240,
+      summary: 'Replace every value by its size, sort the sizes from largest to smallest, and read the first two.',
+      nodes: [
+        { id: 'setup', label: 'nums', title: 'Start with the array', plain: 'The input array.', shape: 'pill', x: 20, y: 40 },
+        { id: 'sizes', label: 'sizes = |value|', title: 'Replace values by sizes', plain: 'Each value becomes its absolute value, since the sign does not change the size.', shape: 'hex', x: 240, y: 40 },
+        { id: 'sort', label: 'sort descending', title: 'Sort the sizes', plain: 'Sort so the largest sizes come first.', x: 460, y: 40 },
+        { id: 'pair', label: 'first two sizes', title: 'Read the first two', plain: 'The two largest sizes give the best pair.', x: 460, y: 150 },
+        { id: 'answer', label: 'LIMIT × first × second', title: 'Scale the pair', plain: 'The bound times the two sizes is the answer.', shape: 'pill', tone: 'rose', x: 240, y: 150 },
+      ],
+      groups: [],
+      edges: [
+        { from: 'setup', to: 'sizes', label: 'map', why: 'Every value is turned into its size.' },
+        { from: 'sizes', to: 'sort', label: 'sort', why: 'The sizes are sorted.' },
+        { from: 'sort', to: 'pair', label: 'take two', why: 'Only the first two sizes are needed.' },
+        { from: 'pair', to: 'answer', label: 'scale', why: 'The pair is scaled by the bound.' },
+      ],
+    },
+  },
 }
 
 // Shared by the trace and the edge-case visual: the array after the replacement, with the triple used.

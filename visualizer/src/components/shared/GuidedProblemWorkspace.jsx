@@ -14,7 +14,7 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
-  const renderLearningScene = ({ scene, beat, run }) => {
+  const renderLearningScene = ({ scene, beat, run, approach }) => {
     if (scene.id === 'overview') return <div className="template-stage"><p>{definition.question}</p></div>;
     if (scene.id.startsWith('alt-')) {
       if (scene.id === 'alt-main') return <GuidedAlternativeScene name={definition.approaches?.[0]?.name} intuition={definition.approaches?.[0]?.intuition}
@@ -24,8 +24,9 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
     }
     if (scene.id === 'edge-cases' && edgeCases) return <EdgeCasesPanel groups={{ requirements: edgeCases.requirements, strategy: edgeCases.strategy }}
       tags={edgeCases.tags} build={edgeCases.build} renderVisual={edgeCases.renderVisual} strategyLabel={definition.approaches?.[0]?.name?.toLowerCase()} />;
-    if (scene.id === 'state-flow' && definition.stateFlow) {
-      const flow = definition.stateFlow;
+    if (scene.id === 'state-flow' && (definition.stateFlow || definition.alternativeStateFlows)) {
+      // The chosen alternative's own diagram when it has one; otherwise the main approach's.
+      const flow = definition.alternativeStateFlows?.[approach?.id] ?? definition.stateFlow;
       return <div className="template-stage" data-section="state-flow">
         <StateFlowGraph nodes={flow.nodes} edges={flow.edges} groups={flow.groups} width={flow.width} height={flow.height} label={flow.label ?? 'Solution flow'} />
       </div>;
