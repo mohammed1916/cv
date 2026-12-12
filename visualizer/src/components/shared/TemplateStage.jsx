@@ -2,6 +2,7 @@ import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState }
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 import solutionSteps from '../../generated/solution-steps.json';
+import comparisons from '../../generated/comparisons.json';
 
 const RELATION_LABEL = { variation_of: 'Variant', similar_to: 'Similar problem', prerequisite_for: 'Prerequisite' };
 
@@ -292,6 +293,7 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
   const ownSteps = generatedSteps(problemNumber, chosen.id);
   const [expand, setExpand] = useState({ version: 0, open: true });
   const other = compare ? solutionCode(compare.number) : null;
+  const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
   const rows = useMemo(() => {
     const own = attachSteps(codeBlocks(ownSource), ownSteps);
     if (!other) return own.map(block => ({ kind: 'same', left: block, right: null }));
@@ -319,6 +321,12 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
       {other && <p className="tpl-scene__similarity">{share >= 0.5
         ? `Similar: ${matched} of ${total} steps have a counterpart in the compared solution.`
         : `Not similar enough to compare step by step: only ${matched} of ${total} steps have a counterpart.`}</p>}
+      {other && comparison && <div className="tpl-scene__sections" aria-label="Sections of the comparison">
+        <p className="tpl-scene__signature">{comparison.signature.text}</p>
+        {comparison.sections.map(item => <div key={item.id} className="tpl-scene__section" data-status={item.status}>
+          <strong>{item.title}</strong><span className="tpl-scene__section-tag">{item.tag}</span>
+        </div>)}
+      </div>}
       <div className="tpl-scene__head" role="group" aria-label="Columns">
         <div><strong>Current Problem</strong><small>{chosen.label}</small></div>
         <div>{compare
@@ -366,6 +374,8 @@ function SimilarScene({ template }) {
             <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
               onClick={() => setCompare(selected ? null : { number: item.number, title })} />
             {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
+            {hasCode && <button type="button" className="template-stage__compare" aria-pressed={selected}
+              onClick={() => setCompare(selected ? null : { number: item.number, title })}>{selected ? 'Comparing ✓' : 'Compare'}</button>}
           </div>
           <div className="template-stage__similar-meta">
             {item.relation && <span className="template-stage__relation" data-relation={item.relation}>{RELATION_LABEL[item.relation] ?? item.relation}</span>}

@@ -321,3 +321,14 @@
 .tpl-scene__panel .tpl-scene__index { position: static; }
 .tpl-scene__active { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teach-accent, #2563EB); color: #fff; white-space: nowrap; }
 .tpl-scene__index-row { flex-wrap: wrap; }
+
+/* Comparison sections from the build step, and the Compare button on each similar card. */
+.tpl-scene__sections { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.tpl-scene__signature { margin: 0; font-size: 13px; font-weight: 600; }
+.tpl-scene__section { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.tpl-scene__section-tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(148,163,184,.2); }
+.tpl-scene__section[data-status="shared"] .tpl-scene__section-tag { background: rgba(34,197,94,.18); }
+.tpl-scene__section[data-status="changed"] .tpl-scene__section-tag { background: rgba(234,179,8,.22); }
+.tpl-scene__section[data-status="only-one"] .tpl-scene__section-tag { background: rgba(244,63,94,.16); }
+.template-stage__compare { border: 1px solid var(--teach-accent, #2563EB); border-radius: 6px; background: var(--teach-accent, #2563EB); color: #fff; padding: 4px 12px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; align-self: center; }
+.template-stage__compare[aria-pressed="true"] { background: var(--surface, #fff); color: var(--teach-accent-strong, var(--teach-accent, #2563EB)); }
