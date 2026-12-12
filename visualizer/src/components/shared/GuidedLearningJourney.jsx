@@ -481,11 +481,11 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       <button type="button" aria-label="Dismiss" onClick={() => setNotice(false)}>×</button>
     </div>}
     {guide.layout === 'split' && !scrolled
-      ? <GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump}
+      ? <div className="guided-learning__chain-slot"><GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump}
         canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
         approaches={approaches} approachIndex={approachIndex} onStepApproach={stepApproach} onPickApproach={pickApproach}
         renderCheck={() => <Glyph name="check" size={16} />}
-        renderIcon={(item, i) => STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1} />
+        renderIcon={(item, i) => STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1} /></div>
       : dockTarget
         // Docked: the capsule lives in the page header, and this spacer keeps the scroll height the compact bar had.
         ? <><div className="guided-learning__dock-spacer" aria-hidden="true" />{createPortal(<DockedStageCapsule stages={stages} stageIndex={stageIndex} onJump={jump}

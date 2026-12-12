@@ -2907,5 +2907,5 @@
 /* Learning step: half size, raised like an exponent. */
 .guided-learning .guided-step-count { font-size: 50%; vertical-align: super; line-height: 1; white-space: nowrap; }
 
-/* The stage bar (GuidedStageBar) belongs in the chain row under the header; without this it auto-places below the scene. */
-.guided-learning--split > .guided-stage-bar { grid-area: chain; }
+/* The stage bar sits in the grid's chain row through its own slot, so the grid places it on purpose. */
+.guided-learning__chain-slot { grid-area: chain; min-width: 0; }
