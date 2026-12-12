@@ -1168,6 +1168,8 @@
 .guided-learning--split {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  /* The floating playback pill (two rows, about 130px) sits over the bottom of the page: reserve that space so the stage footer scrolls clear of it. */
+  padding-bottom: calc(150px + env(safe-area-inset-bottom));
 }
 
 .guided-learning--split>.guided-learning__scenes {
@@ -1221,6 +1223,10 @@
     left: auto;
     bottom: 8px;
     margin-inline: auto;
+  }
+
+  .guided-learning--split {
+    padding-bottom: 0;
   }
 }
 
