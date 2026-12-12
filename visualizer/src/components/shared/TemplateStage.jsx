@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 
@@ -132,13 +133,13 @@ function CompareBar({ template }) {
     <span>Comparing with <strong>{compare.number}</strong> {compare.title}</span>
     <button type="button" onClick={() => setOpen(true)} disabled={!other}>Open diff</button>
     <button type="button" onClick={() => setCompare(null)}>Clear</button>
-    {open && other && <div className="template-diff-pop ui-popover" role="dialog" aria-label={`Diff with problem ${compare.number}`}>
+    {open && other && createPortal(<div className="template-diff-pop ui-popover" role="dialog" aria-label={`Diff with problem ${compare.number}`}>
       <div className="template-diff-pop__head">
         <strong>Template vs {compare.number} {compare.title}</strong>
         <button type="button" className="ui-close" aria-label="Close diff" onClick={() => setOpen(false)}>×</button>
       </div>
       <SideBySideDiff template={template.code ?? ''} other={other} otherLabel={`${compare.number} ${compare.title}`} />
-    </div>}
+    </div>, document.body)}
   </div>;
 }
 

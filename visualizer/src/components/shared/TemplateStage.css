@@ -183,7 +183,7 @@
 
 /* Shared Compare bar: eases in at the top of each template scene so its position stays consistent between scenes. */
 .template-stage__comparebar { animation: template-bar-in .35s ease both; }
-@keyframes template-bar-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes template-bar-in { from { opacity: 0; } to { opacity: 1; } }
 .template-stage__changes-head { margin: 12px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); }
 .template-stage__diff-scene { display: flex; flex-direction: column; gap: 8px; }
 .template-stage__patterns-scene { display: flex; flex-direction: column; }
