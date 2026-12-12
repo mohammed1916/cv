@@ -30,7 +30,7 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
         <StateFlowGraph nodes={flow.nodes} edges={flow.edges} groups={flow.groups} width={flow.width} height={flow.height} label={flow.label ?? 'Solution flow'} />
       </div>;
     }
-    if (TEMPLATE_SECTIONS.some(item => item.section === scene.id)) return <TemplateStage template={template} section={scene.id} />;
+    if (TEMPLATE_SECTIONS.some(item => item.section === scene.id)) return <TemplateStage template={template} section={scene.id} ownCode={definition.python} />;
     if (scene.id === 'trace') return <>
       {run && beat?.step && renderVisual({ run, step: beat.step })}
       <p role="status">{beat?.narration}</p>

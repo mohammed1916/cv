@@ -1,5 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createContext, useContext, useMemo, useState } from 'react';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 
@@ -16,10 +15,10 @@ export function solutionCode(number) {
   return solutionByNumber.get(String(number)) ?? null;
 }
 
-// Compare selection shared by the Similar and Template scenes, so one Compare choice follows you between them.
+// The comparison choice shared by every template scene, so the selected problem stays selected as you move between them.
 const CompareContext = createContext(null);
 export function TemplateCompareProvider({ children }) {
-  const [compare, setCompare] = useState(null); // { number, title } of the problem compared with the template
+  const [compare, setCompare] = useState(null); // { number, title }
   const value = useMemo(() => ({ compare, setCompare }), [compare]);
   return <CompareContext.Provider value={value}>{children}</CompareContext.Provider>;
 }
@@ -27,42 +26,68 @@ function useCompare() {
   return useContext(CompareContext) ?? { compare: null, setCompare: () => {} };
 }
 
-// Line diff by longest common subsequence, as rows that pair left and right line numbers (like git's side-by-side view).
-export function sideBySide(a, b) {
+const indentOf = text => text.length - text.trimStart().length;
+
+// Splits a solution into boxes: each top-level statement of the function body with the lines under it.
+// The function name is shown as `main`, so the boxes compare steps rather than names.
+export function codeBlocks(code) {
+  const lines = code.split('\n').map((text, i) => ({ no: i + 1, text }));
+  const def = lines.findIndex(line => /^\s*def\s/.test(line.text));
+  const blocks = [];
+  if (def >= 0) {
+    blocks.push({ key: 'signature', title: 'Signature', lines: [{ no: def + 1, text: lines[def].text.replace(/def\s+\w+/, 'def main') }] });
+  }
+  const body = lines.slice(def + 1);
+  const first = body.find(line => line.text.trim() && !line.text.trim().startsWith('#'));
+  const base = first ? indentOf(first.text) : 0;
+  let current = null;
+  for (const line of body) {
+    if (!line.text.trim() || indentOf(line.text) > base) {
+      if (current) current.lines.push(line);
+      continue;
+    }
+    const title = line.text.trim();
+    current = { key: title.replace(/\s+/g, ' '), title, lines: [line] };
+    blocks.push(current);
+  }
+  return blocks;
+}
+
+// Matches boxes between two solutions by their first line. Unmatched boxes stay one-sided, and a removed box
+// followed by an added box is shown as one changed pair.
+export function pairBlocks(a, b) {
   const n = a.length, m = b.length;
   const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i -= 1) for (let j = m - 1; j >= 0; j -= 1) {
-    t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    t[i][j] = a[i].key === b[j].key ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
   }
   const rows = [];
   let i = 0, j = 0;
   while (i < n || j < m) {
-    if (i < n && j < m && a[i] === b[j]) { rows.push({ kind: 'same', left: { no: i + 1, text: a[i] }, right: { no: j + 1, text: b[j] } }); i += 1; j += 1; }
-    else if (i < n && (j >= m || t[i + 1][j] >= t[i][j + 1])) { rows.push({ kind: 'del', left: { no: i + 1, text: a[i] }, right: null }); i += 1; }
-    else { rows.push({ kind: 'add', left: null, right: { no: j + 1, text: b[j] } }); j += 1; }
+    if (i < n && j < m && a[i].key === b[j].key) { rows.push({ kind: 'same', left: a[i], right: b[j] }); i += 1; j += 1; }
+    else if (i < n && (j >= m || t[i + 1][j] >= t[i][j + 1])) { rows.push({ kind: 'only-left', left: a[i] }); i += 1; }
+    else { rows.push({ kind: 'only-right', right: b[j] }); j += 1; }
   }
-  // Pair a removed line with the added line that replaces it, so the two sides line up as a change.
-  const paired = [];
+  // Pair a run of removed boxes with the added boxes after it, so a changed step shows as one box.
+  const out = [];
   for (let k = 0; k < rows.length; k += 1) {
-    const dels = [];
-    while (k < rows.length && rows[k].kind === 'del') dels.push(rows[k++]);
-    const adds = [];
-    while (k < rows.length && rows[k].kind === 'add') adds.push(rows[k++]);
-    k -= 1;
-    const count = Math.max(dels.length, adds.length);
-    for (let x = 0; x < count; x += 1) {
-      const d = dels[x], ad = adds[x];
-      if (d && ad) paired.push({ kind: 'change', left: d.left, right: ad.right });
-      else if (d) paired.push(d);
-      else paired.push(ad);
-    }
-    if (!dels.length && !adds.length) paired.push(rows[k]);
+    const dels = [], adds = [];
+    while (k < rows.length && rows[k].kind === 'only-left') dels.push(rows[k++]);
+    while (k < rows.length && rows[k].kind === 'only-right') adds.push(rows[k++]);
+    if (dels.length || adds.length) {
+      const count = Math.max(dels.length, adds.length);
+      for (let x = 0; x < count; x += 1) {
+        if (dels[x] && adds[x]) out.push({ kind: 'changed', left: dels[x].left, right: adds[x].right });
+        else if (dels[x]) out.push(dels[x]);
+        else out.push(adds[x]);
+      }
+      k -= 1;
+    } else out.push(rows[k]);
   }
-  return paired;
+  return out;
 }
 
-// Token-level diff of one modified line pair: only the tokens that differ are marked, the rest stays neutral.
-// Returns { left, right }, each a list of { text, changed }; whitespace and punctuation are tokens too.
+// Line diff inside one box. Only tokens that differ are marked; unchanged text stays neutral.
 export function tokenDiff(a, b) {
   const tokenize = text => text.match(/\w+|\s+|[^\w\s]/g) ?? [];
   const x = tokenize(a), y = tokenize(b);
@@ -81,75 +106,93 @@ export function tokenDiff(a, b) {
   return { left, right };
 }
 
-// Renders one side of a row: a changed row shows token-level marks, other rows show plain text.
-function Cell({ segments, text, side }) {
-  if (segments) return <code>{segments.map((seg, k) => seg.changed
-    ? <mark key={k} className={`template-diff__tok template-diff__tok--${side}`}>{seg.text}</mark>
-    : <span key={k}>{seg.text}</span>)}</code>;
-  return <code>{text ?? ''}</code>;
+function Segments({ segments, side }) {
+  return segments.map((seg, k) => seg.changed
+    ? <mark key={k} className={`tpl-tok tpl-tok--${side}`}>{seg.text}</mark>
+    : <span key={k}>{seg.text}</span>);
 }
 
-// Git-style side-by-side diff: line numbers on each side, removed lines red on the left, added green on the right.
-function SideBySideDiff({ template, other, otherLabel }) {
-  const rows = useMemo(() => sideBySide(template.split('\n'), other.split('\n')), [template, other]);
-  // Token marks for each modified pair; unmodified and one-sided rows need none.
-  const tokens = useMemo(() => rows.map(row => (row.kind === 'change' ? tokenDiff(row.left.text, row.right.text) : null)), [rows]);
-  const stats = rows.reduce((acc, row) => ({ ...acc, [row.kind]: (acc[row.kind] ?? 0) + 1 }), {});
-  return <div className="template-diff">
-    <div className="template-diff__head">
-      <span>Template</span><span>{otherLabel}</span>
+// One box: the two versions of a step, line by line. A line that exists only on one side has an empty line opposite it.
+function BlockBox({ row, defaultOpen, openKey }) {
+  const left = row.left ?? null;
+  const right = row.right ?? null;
+  const title = row.kind === 'same' ? left.title : (left?.title ?? '') + (right ? (left ? '  →  ' : '') + right.title : '');
+  const leftLines = left ? left.lines : [];
+  const rightLines = right ? right.lines : [];
+  const count = Math.max(leftLines.length, rightLines.length);
+  const label = row.kind === 'changed' ? 'Changed' : row.kind === 'same' ? 'Same' : row.kind === 'only-left' ? 'Only in this problem' : 'Only in the compared problem';
+  return <details key={openKey} className={`tpl-box tpl-box--${row.kind}`} open={defaultOpen}>
+    <summary><span className="tpl-box__label">{label}</span><code>{title}</code></summary>
+    <div className="tpl-box__cols">
+      <div>This problem</div>
+      <div>Compared problem</div>
     </div>
-    <div className="template-diff__summary">{stats.change ?? 0} changed · {stats.add ?? 0} added · {stats.del ?? 0} removed · {stats.same ?? 0} unchanged</div>
-    <table className="template-diff__table" aria-label="Side by side diff">
-      <tbody>
-        {rows.map((row, i) => <tr key={i} className={`template-diff__row template-diff__row--${row.kind}`}>
-          <td className="template-diff__no">{row.left?.no ?? ''}</td>
-          <td className="template-diff__code template-diff__code--left">{row.kind === 'change'
-            ? <Cell segments={tokens[i].left} side="old" />
-            : <Cell text={row.left ? row.left.text || ' ' : ''} />}</td>
-          <td className="template-diff__no">{row.right?.no ?? ''}</td>
-          <td className="template-diff__code template-diff__code--right">{row.kind === 'change'
-            ? <Cell segments={tokens[i].right} side="new" />
-            : <Cell text={row.right ? row.right.text || ' ' : ''} />}</td>
-        </tr>)}
-      </tbody>
-    </table>
-  </div>;
+    <table className="tpl-box__table"><tbody>
+      {Array.from({ length: count }, (_, k) => {
+        const l = leftLines[k], r = rightLines[k];
+        const paired = row.kind === 'changed' && l && r && l.text !== r.text;
+        const tok = paired ? tokenDiff(l.text, r.text) : null;
+        const cls = !l ? 'tpl-row--empty-left' : !r ? 'tpl-row--empty-right' : paired ? 'tpl-row--changed' : '';
+        return <tr key={k} className={cls}>
+          <td className="tpl-no">{l?.no ?? ''}</td>
+          <td className="tpl-code"><code>{tok ? <Segments segments={tok.left} side="old" /> : (l?.text ?? '') || ' '}</code></td>
+          <td className="tpl-no">{r?.no ?? ''}</td>
+          <td className="tpl-code"><code>{tok ? <Segments segments={tok.right} side="new" /> : (r?.text ?? '') || ' '}</code></td>
+        </tr>;
+      })}
+    </tbody></table>
+  </details>;
 }
 
-// Shared Compare control: shows the current comparison and opens the diff in a popup.
-function CompareBar({ template }) {
+// Template scene: this problem beside the selected similar problem, boxed by step. Choose a problem on the right.
+function TemplateScene({ template, ownCode }) {
   const { compare, setCompare } = useCompare();
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = event => { if (event.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-  if (!compare) return <p className="template-stage__compare-empty">Choose a similar problem to compare its solution with this template.</p>;
-  const other = solutionCode(compare.number);
-  return <div className="template-stage__comparebar" role="group" aria-label="Comparison">
-    <span>Comparing with <strong>{compare.number}</strong> {compare.title}</span>
-    <button type="button" onClick={() => setOpen(true)} disabled={!other}>Open diff</button>
-    <button type="button" onClick={() => setCompare(null)}>Clear</button>
-    {open && other && createPortal(<div className="template-diff-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setOpen(false); }}>
-    <div className="template-diff-pop" role="dialog" aria-modal="true" aria-label={`Diff with problem ${compare.number}`}>
-      <div className="template-diff-pop__head">
-        <strong>Template vs {compare.number} {compare.title}</strong>
-        <button type="button" className="ui-close" aria-label="Close diff" onClick={() => setOpen(false)}>×</button>
+  const [expand, setExpand] = useState({ version: 0, open: true });
+  const other = compare ? solutionCode(compare.number) : null;
+  const rows = useMemo(() => {
+    if (!other) return codeBlocks(ownCode ?? '').map(block => ({ kind: 'same', left: block, right: null }));
+    return pairBlocks(codeBlocks(ownCode ?? ''), codeBlocks(other));
+  }, [ownCode, other]);
+  const similar = template.similarProblems ?? [];
+  return <div className="tpl-scene">
+    <div className="tpl-scene__main">
+      <div className="tpl-scene__toolbar">
+        {compare
+          ? <span>Comparing this problem with <strong>{compare.number}</strong> {compare.title}</span>
+          : <span>Choose a similar problem on the right to compare.</span>}
+        <span className="tpl-scene__toolbar-buttons">
+          <button type="button" onClick={() => setExpand(v => ({ version: v.version + 1, open: true }))}>Expand all</button>
+          <button type="button" onClick={() => setExpand(v => ({ version: v.version + 1, open: false }))}>Collapse all</button>
+        </span>
       </div>
-      <SideBySideDiff template={template.code ?? ''} other={other} otherLabel={`${compare.number} ${compare.title}`} />
+      {other && <div className="tpl-scene__legend"><span className="tpl-legend tpl-legend--old">this problem</span><span className="tpl-legend tpl-legend--new">compared problem</span></div>}
+      {rows.map((row, i) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
+        defaultOpen={expand.open || row.kind !== 'same'} />)}
     </div>
-    </div>, document.body)}
+    <nav className="tpl-scene__index" aria-label="Similar problems">
+      {similar.map(item => {
+        const own = problemLink(item.number);
+        const title = own?.title || item.title;
+        const selected = compare?.number === item.number;
+        const hasCode = solutionCode(item.number) !== null;
+        return <button key={item.number} type="button" className="tpl-scene__index-btn" aria-pressed={selected} disabled={!hasCode}
+          title={hasCode ? title : 'Not in the visualizer yet'}
+          onClick={() => setCompare(selected ? null : { number: item.number, title })}>
+          <span className="tpl-scene__index-no">{item.number}</span>
+          <span className="tpl-scene__index-title">{title}</span>
+        </button>;
+      })}
+    </nav>
   </div>;
 }
 
-// Similar problems: the list every other scene points back to. Compare picks the one shared by all scenes.
+// Similar scene: the list of similar problems and what each shares with this one; Compare chooses the comparison.
 function SimilarScene({ template }) {
   const { compare, setCompare } = useCompare();
   return <div className="template-stage__similar-scene" data-section="similar">
-    <CompareBar template={template} />
+    {compare
+      ? <p className="template-stage__comparebar">Comparing with <strong>{compare.number}</strong> {compare.title} <button type="button" onClick={() => setCompare(null)}>Clear</button></p>
+      : <p className="template-stage__compare-empty">Choose a problem to compare its solution with this one.</p>}
     <ol className="template-stage__similar">
       {(template.similarProblems ?? []).map(item => {
         const own = problemLink(item.number);
@@ -171,42 +214,8 @@ function SimilarScene({ template }) {
   </div>;
 }
 
-// Template code with the changes that adapt it: each change's chip highlights the lines that name it.
-function TemplateCode({ template }) {
-  const [activeChange, setActiveChange] = useState(null);
-  const lines = (template.code ?? '').split('\n');
-  const changes = template.commonChanges ?? [];
-  const linesFor = change => {
-    const key = (change?.match ?? change?.name ?? '').toLowerCase();
-    return key ? lines.map((line, i) => (line.toLowerCase().includes(key) ? i : -1)).filter(i => i >= 0) : [];
-  };
-  const lit = new Set(activeChange ? linesFor(changes.find(item => item.name === activeChange)) : []);
-  return <div className="template-stage__code-view">
-    <CompareBar template={template} />
-    <h4 className="template-stage__changes-head">What changes</h4>
-    <div className="template-stage__chips" role="group" aria-label="What changes">
-      {changes.map(item => <button key={item.name} type="button" className="template-stage__chip" aria-pressed={activeChange === item.name} title={item.text}
-        onClick={() => setActiveChange(current => (current === item.name ? null : item.name))}>{item.name}</button>)}
-    </div>
-    <pre className="template-stage__code" aria-label="Template code"><code>{lines.map((line, i) => <span key={i} className="template-stage__line" data-lit={lit.has(i)}>{line || ' '}{'\n'}</span>)}</code></pre>
-  </div>;
-}
-
-// Algorithm diff scene: the chosen similar problem's solution beside the template, in the same shared Compare context.
-function DiffScene({ template }) {
-  const { compare } = useCompare();
-  const other = compare ? solutionCode(compare.number) : null;
-  return <div className="template-stage__diff-scene">
-    <CompareBar template={template} />
-    {other
-      ? <SideBySideDiff template={template.code ?? ''} other={other} otherLabel={`${compare.number} ${compare.title}`} />
-      : <p className="template-stage__compare-empty">Choose a similar problem in the Similar scene to see the algorithm diff here.</p>}
-  </div>;
-}
-
-// One section of the template, shown as its own guided stage: similar problems, template code (with its changes),
-// or common patterns. `approach` (optional) names the approach it belongs to.
-export default function TemplateStage({ template, section, approach }) {
+// One section of the template, shown as its own guided stage. Patterns describes what the changes mean.
+export default function TemplateStage({ template, section, approach, ownCode }) {
   if (!template) return null;
   return <div className="template-stage" data-section={section}>
     <nav className="template-stage__path" aria-label="Template hierarchy">
@@ -214,13 +223,9 @@ export default function TemplateStage({ template, section, approach }) {
     </nav>
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
     {section === 'similar' && <SimilarScene template={template} />}
-    {section === 'code' && <TemplateCode template={template} />}
-    {section === 'diff' && <DiffScene template={template} />}
-    {section === 'patterns' && <div className="template-stage__patterns-scene">
-      <CompareBar template={template} />
-      <dl className="template-stage__patterns">
-        {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
-      </dl>
-    </div>}
+    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} />}
+    {section === 'patterns' && <dl className="template-stage__patterns">
+      {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+    </dl>}
   </div>;
 }
