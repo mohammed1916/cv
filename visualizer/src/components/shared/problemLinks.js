@@ -14,5 +14,6 @@ export function problemLink(number) {
 }
 
 export function problemPath(slug) {
-  return `/problems/${slug}`;
+  // The app routes problems by hash (App.jsx matches `#${slug}`), so links must use the hash too.
+  return `#${slug}`;
 }
