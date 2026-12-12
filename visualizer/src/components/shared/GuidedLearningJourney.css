@@ -2862,3 +2862,11 @@
     display: none;
   }
 }
+
+/* Static stage information: a small ℹ button beside the stage title; its text opens in a popover. */
+.guided-info { position: relative; display: inline-block; margin-left: 8px; vertical-align: middle; }
+.guided-info__btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface2, transparent); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; line-height: 1; }
+.guided-info__btn:hover, .guided-info__btn[aria-expanded="true"] { border-color: var(--teach-accent, #2563EB); color: var(--teach-accent-strong, inherit); }
+.guided-info__pop { position: absolute; top: 30px; left: 0; z-index: 40; width: min(360px, 80vw); padding: 12px 14px; border-radius: 10px; background: var(--surface, #fff); color: var(--text); border: 1px solid var(--border); box-shadow: 0 10px 24px rgb(0 0 0 / .25); font-size: 14px; font-weight: 400; line-height: 1.5; }
+.guided-info__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.guided-info__pop p { margin: 0; }

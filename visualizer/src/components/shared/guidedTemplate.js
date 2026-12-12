@@ -77,7 +77,8 @@ export function guideBeats(scene, { definition, alternatives = [], run, traceNar
   if (scene.id === 'state-flow') return [{ title: 'Follow the state flow', narration: definition.stateFlow?.summary ?? 'Hover or click a state or an arrow to see what the solver does there.' }];
   if (scene.id === 'edge-cases') return [{ title: 'Check the edge cases', narration: 'Each case below comes from a requirement or from the chosen strategy. Pick one to see its input, its expected answer and what the solver does with it.' }];
   const section = TEMPLATE_SECTIONS.find(item => item.section === scene.id);
-  if (section) return [{ title: section.title, narration: section.summary }];
+  // Template sections carry static information, shown behind the stage's ℹ button rather than as a caption.
+  if (section) return [{ title: section.title, narration: section.summary, info: true }];
   if (scene.id === 'trace') {
     if (!run?.frames) return [];
     return run.frames.map((step, i) => ({ title: PHASE_LABEL[step.phase] ?? step.phase ?? '', narration: traceNarration?.[i] ?? (step.message || step.phase || ''), step }));

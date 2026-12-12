@@ -216,6 +216,18 @@ function ApproachDrum({ approaches, index, onStep, onOpen, state }) {
 // dialog stays open with its error message.
 let inputSubmitted = false;
 
+// Static stage information (for example a template section's summary): an ℹ button that opens its text in a popover.
+function InfoButton({ title, text }) {
+  const [open, setOpen] = useState(false);
+  return <span className="guided-info">
+    <button type="button" className="guided-info__btn" aria-expanded={open} aria-label={`About: ${title}`} title="About this stage" onClick={() => setOpen(value => !value)}>ℹ</button>
+    {open && <div className="guided-info__pop ui-popover" role="dialog" aria-label={title}>
+      <div className="guided-info__head"><strong>{title}</strong><button type="button" className="ui-close" aria-label="Close" onClick={() => setOpen(false)}>×</button></div>
+      <p>{text}</p>
+    </div>}
+  </span>;
+}
+
 export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, playback, timeline, onNarrationToggle, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
   const toggleNarration = on => (onNarrationToggle ? onNarrationToggle(on) : onNarrationChange(on));
   const key = `guided-learning:v1:${number}`;
@@ -484,7 +496,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         </section>,
       ])}</div></nav>}
     {stage.id === 'problem' && <ProblemStatementLink />}
-    <h2>{stage.title}</h2>
+    <h2>{stage.title}{current?.info && <InfoButton title={current.title} text={current.narration} />}</h2>
 
     <StackAccordion items={[
 ...(showInput ? [{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
@@ -507,7 +519,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     : <button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next<Glyph name="forward" /></button>}</div><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><button type="button" className="guided-narration guided-notes-toggle" aria-pressed={notesOn} onClick={() => setNotesOn(on => !on)}>Scene notes: {notesOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
-    {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
+    {!execution && !current?.info && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
     {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}><Glyph name="up" />Playback</button></footer>
       : execution ? <div className="guided-float" data-open={playbackOpen} aria-label="Walkthrough playback">
         <div className="guided-float__head"><strong>Playback</strong><button type="button" onClick={() => setPlaybackOpen(false)} aria-expanded={true}>Collapse to dock</button></div>
