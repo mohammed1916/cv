@@ -290,3 +290,23 @@
 [data-relation="variation_of"] { background: rgba(249,115,22,.15); }
 [data-relation="similar_to"] { background: rgba(37,99,235,.12); }
 [data-relation] { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+
+/* ── Restored Similar design: one bordered card per problem, as before. The shared problem button keeps its
+   transition; only its look is set here, so it reads as the card title. ── */
+.template-stage__similar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.template-stage__similar-list { display: grid; gap: 8px; }
+.template-stage__similar-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px 12px; border: 1px solid var(--border, #e2e2ea); border-radius: 8px; background: var(--surface, #fff); }
+.template-stage__similar-item[data-selected="true"] { outline: 1px solid var(--teach-accent, #2563EB); border-radius: 8px; }
+.template-stage__similar-item > div { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.template-stage__similar-item small { display: block; color: var(--muted, #5a5a66); }
+.template-stage__similar-item .template-stage__missing { font-style: italic; }
+.template-stage__similar-main { display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
+.template-stage__similar-main .problem-btn { border: none; background: transparent; padding: 0; width: auto; flex: 0 1 auto; align-items: baseline; }
+.template-stage__similar-main .problem-btn:hover:not(:disabled) { border: none; text-decoration: underline; }
+.template-stage__similar-main .problem-btn[aria-pressed="true"] { background: transparent; color: var(--teach-accent-strong, inherit); }
+.template-stage__similar-main .problem-btn__no { font-family: monospace; font-weight: 600; }
+.template-stage__similar-main .problem-btn__title { font-weight: 600; color: var(--accent, #6d28d9); }
+.template-stage__similar-main .problem-btn[aria-pressed="true"] .problem-btn__title { color: var(--teach-accent-strong, var(--accent, #6d28d9)); }
+.template-stage__similar-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding-left: 0; }
+.template-stage__open { font-weight: 600; color: var(--accent, #6d28d9); text-decoration: none; border: none; padding: 0; }
+.template-stage__open:hover { text-decoration: underline; }
