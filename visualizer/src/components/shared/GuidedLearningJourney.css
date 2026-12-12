@@ -2840,3 +2840,15 @@
     display: none;
   }
 }
+/* Scene notes: the small helper lines under a visual are hidden by default on desktop; the narration caption stays.
+   The toggle is desktop-only, so phones keep every note visible. */
+@media (min-width: 769px) {
+  .guided-learning--notes-off .scene-note {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .guided-notes-toggle {
+    display: none;
+  }
+}

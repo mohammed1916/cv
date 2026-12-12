@@ -6,10 +6,11 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS } from './guidedTemp
 
 // A problem page in guided learning: problem, alternatives (one stage each), the four template stages
 // and the implementation trace. The trace stage reuses the problem's own renderVisual at each recorded frame.
-export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning }) {
+// traceNarration(run) (optional) returns one narration per recorded frame; without it the trace uses each frame's message.
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration }) {
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives }), [definition, alternatives]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
-  const getLearningSteps = ({ scene, run }) => guideBeats(scene, { definition, alternatives, run });
+  const getLearningSteps = ({ scene, run }) => guideBeats(scene, { definition, alternatives, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
   const renderLearningScene = ({ scene, beat, run }) => {
     if (scene.id === 'overview') return <div className="template-stage"><p>{definition.question}</p></div>;
     if (scene.id.startsWith('alt-')) {

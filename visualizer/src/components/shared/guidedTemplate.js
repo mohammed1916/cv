@@ -55,7 +55,7 @@ export function buildGuidedTutorial(args) {
 }
 
 // The narration beats for one scene. Trace beats come from the run: one beat per recorded frame.
-export function guideBeats(scene, { definition, alternatives = [], run }) {
+export function guideBeats(scene, { definition, alternatives = [], run, traceNarration }) {
   const approaches = definition.approaches ?? [];
   if (scene.id === 'overview') return [{ title: 'The question', narration: definition.question ?? '' }];
   if (scene.id === 'alt-main') return [{ title: approaches[0]?.name, narration: approaches[0]?.intuition ?? '' }];
@@ -67,7 +67,7 @@ export function guideBeats(scene, { definition, alternatives = [], run }) {
   if (section) return [{ title: section.title, narration: section.summary }];
   if (scene.id === 'trace') {
     if (!run?.frames) return [];
-    return run.frames.map(step => ({ title: PHASE_LABEL[step.phase] ?? step.phase ?? '', narration: step.message || step.phase || '', step }));
+    return run.frames.map((step, i) => ({ title: PHASE_LABEL[step.phase] ?? step.phase ?? '', narration: traceNarration?.[i] ?? (step.message || step.phase || ''), step }));
   }
   return [{ title: scene.title, narration: scene.title }];
 }

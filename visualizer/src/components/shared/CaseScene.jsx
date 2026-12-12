@@ -28,7 +28,7 @@ export function CaseScene({ definition, cases, item: sceneCase, flow, renderStat
     </button>;
   };
   return <div style={{ display: 'grid', gap: 12, width: '100%' }}>
-    <p style={{ margin: 0, fontSize: 13, fontWeight: 600, textAlign: 'center' }} aria-live="polite">
+    <p className="scene-note" style={{ margin: 0, fontSize: 13, fontWeight: 600, textAlign: 'center' }} aria-live="polite">
       Showing: {item.title}{item.id !== sceneCase.id ? ' (picked in the graph)' : ''}
     </p>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, alignItems: 'stretch' }}>
@@ -41,13 +41,13 @@ export function CaseScene({ definition, cases, item: sceneCase, flow, renderStat
         {renderState(after, { focus: activeFocus, previous: before })}
       </section>
     </div>
-    <p className="ui-muted" style={{ textAlign: 'center' }}>
+    <p className="ui-muted scene-note" style={{ textAlign: 'center' }}>
       Example input {item.inputLabel ?? formatInput(item.input)}, the smallest one that reaches this case. Route: {route.map(id => names[id] ?? id).join(' → ')}.
     </p>
     <StateFlowGraph nodes={flow.nodes} edges={flow.edges} width={flow.width} height={flow.height} active={after.node} route={route}
       renderDetails={renderDetails} onOpen={open => { if (caseFor[open.id]) setShownId(caseFor[open.id]); }}
       label={`Solution flow for ${item.title}`} />
-    <p className="ui-muted" style={{ textAlign: 'center' }}>Hover a state or an arrow for a short explanation; click it to see its case.</p>
+    <p className="ui-muted scene-note" style={{ textAlign: 'center' }}>Hover a state or an arrow for a short explanation; click it to see its case.</p>
   </div>;
 }
 

@@ -226,6 +226,9 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   const [uid, setUid] = useState(() => auth.currentUser?.uid || null);
   const remember = Boolean(guide.navigation?.rememberProgress);
   const [playing, setPlaying] = useState(false);
+  // Scene notes (the small helper lines under a visual) are hidden on desktop by default; the button shows them.
+  // Phones always show them, since the toggle is desktop-only.
+  const [notesOn, setNotesOn] = useState(false);
   // Auto next: when a stage finishes during playback, start the next stage and keep playing.
   const [autoNext, setAutoNext] = useState(false);
   // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
@@ -437,7 +440,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       : (timed(), null);
     return () => { clearTimeout(timer); stop?.(); };
   }, [playing, execution, index, count, stage.id, spoken, narrationOn, autoNext, stageIndex]);
-  return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}${current?.scene.id === 'edge-cases' ? ' guided-learning--wide' : ''}`} aria-label="Guided learning"
+  return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}${current?.scene.id === 'edge-cases' ? ' guided-learning--wide' : ''}${notesOn ? '' : ' guided-learning--notes-off'}`} aria-label="Guided learning"
     onClickCapture={guide.layout === 'split' ? event => {
       // Dialog content bubbles here through the portal. Run input and built-in presets close it; other dialog controls keep it open.
       const target = event.target;
@@ -500,7 +503,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   ? <button type="button" className="guided-transport__next-stage" onClick={onExit}>Open Interactive Lab<Glyph name="arrow" /></button>
   : index === count - 1
     ? <button type="button" className="guided-transport__next-stage" onClick={() => jump(stageIndex + 1)}>Next: {stages[stageIndex + 1].label || stages[stageIndex + 1].title}<Glyph name="arrow" /></button>
-    : <button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next<Glyph name="forward" /></button>}</div><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button></>}</div>}
+    : <button disabled={index === count - 1} onClick={() => seek(index + 1)}>Next<Glyph name="forward" /></button>}</div><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><button type="button" className="guided-narration guided-notes-toggle" aria-pressed={notesOn} onClick={() => setNotesOn(on => !on)}>Scene notes: {notesOn ? 'On' : 'Off'}</button></>}</div>}
     {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
