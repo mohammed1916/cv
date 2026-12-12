@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 import solutionSteps from '../../generated/solution-steps.json';
@@ -436,9 +437,8 @@ function SimilarScene({ template, problemNumber }) {
           <div className="template-stage__similar-main">
             <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
               onClick={() => setCompare(selected ? null : { number: item.number, title })} />
-            {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
-
           </div>
+          {own && <a className="template-stage__open template-stage__open--border" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
           <div className="template-stage__similar-meta">
             {item.relation && <span className="template-stage__relation" data-relation={item.relation}>{RELATION_LABEL[item.relation] ?? item.relation}</span>}
             <small className="template-stage__pattern">{item.pattern}</small>
