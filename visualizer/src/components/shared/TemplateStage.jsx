@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 
@@ -28,12 +29,35 @@ export default function TemplateStage({ template, section, approach }) {
         </li>;
       })}
     </ol>}
-    {section === 'code' && <pre className="template-stage__code"><code>{template.code}</code></pre>}
-    {section === 'changes' && <ul className="template-stage__list">
-      {(template.commonChanges ?? []).map(item => <li key={item.name}><strong>{item.name}</strong>: {item.text}</li>)}
-    </ul>}
+    {section === 'code' && <TemplateCode template={template} />}
     {section === 'patterns' && <dl className="template-stage__patterns">
       {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
     </dl>}
+  </div>;
+}
+
+// The template code with its changes: selecting a change highlights the lines whose text names it.
+// A change with no matching line is still listed, so no change is hidden.
+function TemplateCode({ template }) {
+  const [active, setActive] = useState(null);
+  const lines = (template.code ?? '').split('\n');
+  const changes = template.commonChanges ?? [];
+  const hit = change => {
+    const key = (change?.match ?? change?.name ?? '').toLowerCase();
+    return lines.map((line, i) => (key && line.toLowerCase().includes(key) ? i : -1)).filter(i => i >= 0);
+  };
+  const lit = new Set(active ? hit(changes.find(item => item.name === active)) : []);
+  return <div className="template-stage__code-view">
+    <pre className="template-stage__code" aria-label="Template code">
+      <code>{lines.map((line, i) => <span key={i} className="template-stage__line" data-lit={lit.has(i)}>{line || ' '}{'\n'}</span>)}</code>
+    </pre>
+    <ul className="template-stage__list template-stage__changes" aria-label="What changes">
+      {changes.map(item => <li key={item.name}>
+        <button type="button" aria-pressed={active === item.name} onClick={() => setActive(current => (current === item.name ? null : item.name))}>
+          <strong>{item.name}</strong>
+        </button>
+        <span>{item.text}</span>
+      </li>)}
+    </ul>
   </div>;
 }

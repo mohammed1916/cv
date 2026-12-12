@@ -127,3 +127,10 @@
   background: var(--accent-soft, #ede9fe);
   color: var(--accent, #6d28d9);
 }
+
+/* Template code and changes as one scene: code on the left, the changes beside it. */
+.template-stage__code-view { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.template-stage__line[data-lit="true"] { display: inline-block; width: 100%; background: var(--teach-accent-soft, rgba(37,99,235,.12)); box-shadow: inset 3px 0 0 var(--teach-accent, #2563EB); }
+.template-stage__changes button { background: none; border: none; padding: 0; color: var(--teach-accent-strong, inherit); cursor: pointer; font: inherit; text-align: left; }
+.template-stage__changes button[aria-pressed="true"] strong { text-decoration: underline; }
+@media (max-width: 720px) { .template-stage__code-view { grid-template-columns: minmax(0, 1fr); } }
