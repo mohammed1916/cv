@@ -2874,3 +2874,10 @@
 /* Info-only stage (no caption): the lesson column is not reserved, so the scene uses the full width. */
 .guided-learning--split:has(> .guided-learning__scene:not(:empty)):not(:has(> .guided-learning__caption)) { grid-template-columns: minmax(0, 1fr); }
 .guided-learning--split:has(> .guided-learning__scene:not(:empty)):not(:has(> .guided-learning__caption)) > .guided-learning__scene { grid-area: auto; }
+
+/* Floating playback bar on tablets: it fits the screen, wraps onto a second row when the buttons do not fit, and uses smaller buttons. */
+.guided-learning--split>.guided-learning__controls { max-width: calc(100vw - 16px); width: max-content; flex-wrap: wrap; justify-content: center; gap: 6px 8px; padding: 8px 10px; }
+@media (max-width: 1100px) {
+  .guided-learning--split>.guided-learning__controls button { font-size: 12px; padding: 6px 9px; white-space: nowrap; }
+  .guided-learning--split>.guided-learning__controls .guided-transport { flex-wrap: nowrap; }
+}
