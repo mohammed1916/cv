@@ -190,17 +190,20 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
     <svg className={`state-flow${groupBoxes.length ? ' state-flow--grouped' : ''}`} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${label}. Hover a state or arrow for a short explanation, click for details.`}>
       {drawing}
     </svg>
-    {tip && <div className="state-flow__tip" role="tooltip" style={place(tip.anchor)}>{tip.short}</div>}
-    {popup && <div className="state-flow__pop ui-popover" role="dialog" aria-label={popup.title} style={place(popup.anchor)}>
-      <div className="state-flow__pop-head">
-        <strong>{popup.title}</strong>
-        <button type="button" className="ui-close" aria-label="Close explanation" onClick={() => setOpen(null)}>×</button>
-      </div>
-      {popup.code && <code className="state-flow__pop-code">{popup.code}</code>}
-      {popup.long && <p>{popup.long}</p>}
-      {renderDetails?.(open)}
-    </div>}
     </div>
+    </div>
+    <div className="state-flow__detail" aria-live="polite">
+      {tip && <p className="state-flow__tip" role="tooltip">{tip.short}</p>}
+      {popup && <div className="state-flow__pop" role="dialog" aria-label={popup.title}>
+        <div className="state-flow__pop-head">
+          <strong>{popup.title}</strong>
+          <button type="button" className="ui-close" aria-label="Close explanation" onClick={() => setOpen(null)}>×</button>
+        </div>
+        {popup.code && <code className="state-flow__pop-code">{popup.code}</code>}
+        {popup.long && <p>{popup.long}</p>}
+        {renderDetails?.(open)}
+      </div>}
+      {!tip && !popup && <p className="state-flow__hint">Hover a state or arrow for a short explanation, or click it for details.</p>}
     </div>
     {mapOpen && <div className="state-flow__map-pop ui-popover" role="dialog" aria-label="Mind map">
       <div className="state-flow__pop-head">

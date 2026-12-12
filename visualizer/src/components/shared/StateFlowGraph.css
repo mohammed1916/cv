@@ -74,3 +74,9 @@
 .state-flow__map-view { fill: var(--teach-accent-soft, rgba(37,99,235,.12)); stroke: var(--teach-accent, #2563EB); stroke-width: 6; }
 .state-flow__map-pop { position: fixed; inset: 5vh 5vw; z-index: 50; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 12px; background: var(--surface, #fff); border: 1px solid var(--border, #CBD5E1); box-shadow: 0 12px 32px rgb(0 0 0 / .25); }
 .state-flow__map-view-box { flex: 1 1 auto; min-height: 0; }
+
+/* Details sit under the graph in normal flow, so no scroll frame can clip them. */
+.state-flow__detail { margin-top: 10px; min-height: 44px; font-size: 13px; color: var(--text, #0F172A); }
+.state-flow__detail .state-flow__tip { position: static; margin: 0; padding: 0; background: none; color: var(--text, #0F172A); }
+.state-flow__pop { position: static; transform: none; width: auto; max-width: none; }
+.state-flow__hint { margin: 0; color: var(--text-dim, #64748B); font-size: 12px; }
