@@ -3,6 +3,7 @@ import { LEARNING_TOPICS, LEARNING_CONCEPTS, CONCEPT_BY_ID, conceptPath } from '
 import { MAP_WIDTH, MAP_HEIGHT, CARD_WIDTH, CARD_HEIGHT, topicPosition } from '../../data/learningMapLayout';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
 import { buildLearningIndex } from '../../data/learningGraph';
+import { motion } from 'framer-motion';
 import SvgViewport from './SvgViewport';
 import '../PrerequisitesPage.css';
 
@@ -31,6 +32,41 @@ function ringLayout(parent, count) {
     const angle = -Math.PI / 2 + (2 * Math.PI * i) / count;
     return { x: c.x + radius * Math.cos(angle), y: c.y + radius * Math.sin(angle) };
   });
+}
+
+const GAP = 14;
+const SPRING = { type: 'spring', stiffness: 170, damping: 22, mass: 0.9 };
+
+// Push subtopic spots apart from each other and out of the topic cards, so none overlap.
+// Obstacles are the rectangles of every topic card (except the one being opened).
+function relax(spots, obstacles) {
+  const pts = spots.map(p => ({ ...p }));
+  for (let pass = 0; pass < 80; pass++) {
+    let moved = false;
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[j].x - pts[i].x, dy = pts[j].y - pts[i].y;
+        const ox = SUB_W + GAP - Math.abs(dx), oy = SUB_H + GAP - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          moved = true;
+          if (ox < oy) { const push = (dx >= 0 ? 1 : -1) * ox / 2; pts[i].x -= push; pts[j].x += push; }
+          else { const push = (dy >= 0 ? 1 : -1) * oy / 2; pts[i].y -= push; pts[j].y += push; }
+        }
+      }
+      for (const r of obstacles) {
+        const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+        const ox = (SUB_W + r.w) / 2 + GAP - Math.abs(pts[i].x - cx);
+        const oy = (SUB_H + r.h) / 2 + GAP - Math.abs(pts[i].y - cy);
+        if (ox > 0 && oy > 0) {
+          moved = true;
+          if (ox < oy) pts[i].x += (pts[i].x >= cx ? 1 : -1) * ox;
+          else pts[i].y += (pts[i].y >= cy ? 1 : -1) * oy;
+        }
+      }
+    }
+    if (!moved) break;
+  }
+  return pts;
 }
 
 function TopicCard({ topic, own, similar, hasChildren, onTap }) {
@@ -67,7 +103,9 @@ export default function LearningTopicMap({ own = new Set(), similar = new Set() 
     if (!openId) return null;
     const parent = byId[openId];
     const kids = childrenOf(openId);
-    const spots = ringLayout(parent, kids.length);
+    const ring = ringLayout(parent, kids.length);
+    const obstacles = LEARNING_TOPICS.filter(t => t.id !== openId).map(t => { const p = topicPosition(t); return { x: p.x + PAD, y: p.y + PAD, w: CARD_WIDTH, h: CARD_HEIGHT }; });
+    const spots = relax(ring, obstacles);
     const kidIds = new Set(kids.map(k => k.id));
     const spotOf = Object.fromEntries(kids.map((k, i) => [k.id, spots[i]]));
     // Links inherited from the topic: every top-level link that touches it now reaches each subtopic.
@@ -106,16 +144,20 @@ export default function LearningTopicMap({ own = new Set(), similar = new Set() 
           className={`learning-map-edge${active ? ' is-active' : ''}${dim ? ' is-dim' : ''}`} />;
       })}
       {layout && <>
-        {layout.inherited.map(e => <line key={`inh-${e.key}`} x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y} className="learning-map-edge is-inherited" />)}
-        {layout.unique.map(e => <line key={`uniq-${e.key}`} x1={e.a.x} y1={e.a.y} x2={e.b.x} y2={e.b.y} className="learning-map-edge is-unique" />)}
+        {layout.inherited.map(e => <motion.line key={`inh-${e.key}`} className="learning-map-edge is-inherited"
+          initial={{ x1: e.a.x, y1: e.a.y, x2: e.a.x, y2: e.a.y }} animate={{ x1: e.a.x, y1: e.a.y, x2: e.b.x, y2: e.b.y }} transition={SPRING} />)}
+        {layout.unique.map(e => <motion.line key={`uniq-${e.key}`} className="learning-map-edge is-unique"
+          initial={{ x1: e.a.x, y1: e.a.y, x2: e.a.x, y2: e.a.y }} animate={{ x1: e.a.x, y1: e.a.y, x2: e.b.x, y2: e.b.y }} transition={SPRING} />)}
         {layout.kids.map(k => {
           const s = layout.spotOf[k.id];
           const c = center(layout.parent);
           return <g key={`spoke-${k.id}`}>
-            <line x1={c.x} y1={c.y} x2={s.x} y2={s.y} className="learning-map-edge is-spoke" />
-            <foreignObject x={s.x - SUB_W / 2} y={s.y - SUB_H / 2} width={SUB_W} height={SUB_H} className="learning-map-fo">
-              <div xmlns="http://www.w3.org/1999/xhtml" className="learning-map-sub" title={k.title}>{k.title}</div>
-            </foreignObject>
+            <motion.line className="learning-map-edge is-spoke" initial={{ x1: c.x, y1: c.y, x2: c.x, y2: c.y }} animate={{ x1: c.x, y1: c.y, x2: s.x, y2: s.y }} transition={SPRING} />
+            <motion.g initial={{ x: c.x, y: c.y }} animate={{ x: s.x, y: s.y }} transition={SPRING}>
+              <foreignObject x={-SUB_W / 2} y={-SUB_H / 2} width={SUB_W} height={SUB_H} className="learning-map-fo">
+                <div xmlns="http://www.w3.org/1999/xhtml" className="learning-map-sub" title={k.title}>{k.title}</div>
+              </foreignObject>
+            </motion.g>
           </g>;
         })}
       </>}
