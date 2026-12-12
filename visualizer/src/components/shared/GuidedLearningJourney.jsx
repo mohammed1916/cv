@@ -493,6 +493,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
             {inputPanel}
           </div>, dialogRoot) : null)
         : inputPanel }] : []),
+      ...(stage.timeline && !execution ? [{ id: 'timeline', title: 'Timeline', open: true, content: <div className="guided-timeline-scroll">{timeline}</div> }] : []),
       ...(execution ? [{ id: 'timeline', title: 'Timeline', open: true, content: <div className="guided-timeline-scroll">{timeline}</div> },
         { id: 'execution', title: 'Complete execution', open: true, content: walkthrough }] : []),
     ]} />

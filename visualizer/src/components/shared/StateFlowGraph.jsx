@@ -40,6 +40,7 @@ const edgeKey = edge => `${edge.from}>${edge.to}`;
 export default function StateFlowGraph({ nodes, edges, groups, active, route = [], reached, width = 650, height = 320, label = 'Solution flow', renderDetails, onOpen }) {
   const [hover, setHover] = useState(null);
   const [open, setOpen] = useState(null);
+  const [zoom, setZoom] = useState(100);
   const byId = Object.fromEntries(nodes.map(node => [node.id, node]));
   const taken = new Set();
   for (let i = 1; i < route.length; i += 1) taken.add(`${route[i - 1]}>${route[i]}`);
@@ -107,7 +108,17 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
   const tip = hover && !same(hover, open) ? describe(hover) : null;
   const popup = open ? describe(open) : null;
 
+  // Zoom scales the drawing inside a scrolling frame, the same 50-200% range and step as the page zoom controls.
+  const setZoomStep = delta => setZoom(current => Math.min(200, Math.max(50, current + delta)));
   return <div className="state-flow-wrap">
+    <div className="state-flow__zoom" role="group" aria-label="Zoom the solution flow">
+      <button type="button" onClick={() => setZoomStep(-10)} disabled={zoom <= 50} aria-label="Zoom out" title="Zoom out">−</button>
+      <span aria-live="polite">{zoom}%</span>
+      <button type="button" onClick={() => setZoomStep(10)} disabled={zoom >= 200} aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" onClick={() => setZoom(100)} aria-label="Reset zoom" title="Reset zoom">↺</button>
+    </div>
+    <div className="state-flow__scroll">
+    <div className="state-flow__stage" style={{ width: `${zoom}%` }}>
     <svg className={`state-flow${groupBoxes.length ? ' state-flow--grouped' : ''}`} viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${label}. Hover a state or arrow for a short explanation, click for details.`}>
       <defs>
         <marker id="state-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -162,5 +173,7 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
       {popup.long && <p>{popup.long}</p>}
       {renderDetails?.(open)}
     </div>}
+    </div>
+    </div>
   </div>;
 }

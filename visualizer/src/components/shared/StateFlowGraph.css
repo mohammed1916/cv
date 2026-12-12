@@ -1,27 +1,36 @@
 /* Solution-flow graph. The current state and the route taken are indigo; every state and arrow is a button. */
 .state-flow-wrap { position: relative; width: 100%; max-width: 650px; justify-self: center; }
 .state-flow { width: 100%; height: auto; font-family: inherit; display: block; }
+.state-flow__zoom { display: flex; align-items: center; gap: 6px; justify-content: flex-end; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--text-muted, #64748B); }
+.state-flow__zoom button { width: 26px; height: 26px; border: 1px solid var(--border, #CBD5E1); border-radius: 6px; background: var(--surface, #fff); color: var(--text, #0F172A); cursor: pointer; font-size: 14px; line-height: 1; }
+.state-flow__zoom button:hover:not(:disabled) { border-color: var(--primary, #2563EB); }
+.state-flow__zoom button:disabled { opacity: .4; cursor: default; }
+.state-flow__zoom span { min-width: 44px; text-align: center; }
+.state-flow__scroll { overflow: auto; max-width: 100%; }
+.state-flow__stage { position: relative; min-width: 100%; }
 
 .state-flow__node, .state-flow__edge { cursor: pointer; outline: none; }
-.state-flow__node rect { fill: var(--surface, #fff); stroke: var(--border, #CBD5E1); stroke-width: 1; transition: stroke .15s ease, fill .15s ease; }
+/* Hexagon decisions are polygons: they need the same fill and stroke as the rectangles, or SVG paints them black. */
+.state-flow__node rect, .state-flow__node polygon { fill: var(--surface, #fff); stroke: var(--text-dim, #64748B); stroke-width: 1; transition: stroke .15s ease, fill .15s ease; }
 .state-flow__node text { font-size: 11px; fill: var(--text, #0F172A); pointer-events: none; }
-.state-flow__node[data-state="passed"] rect { stroke: var(--teach-accent-mid); }
-.state-flow__node[data-state="active"] rect { fill: var(--teach-accent-soft); stroke: var(--teach-accent); stroke-width: 2; }
+.state-flow__node[data-state="passed"] rect, .state-flow__node[data-state="passed"] polygon { stroke: var(--teach-accent-mid); }
+.state-flow__node[data-state="active"] rect, .state-flow__node[data-state="active"] polygon { fill: var(--teach-accent-soft); stroke: var(--teach-accent); stroke-width: 2; }
 .state-flow__node[data-state="active"] text { fill: var(--teach-accent-strong); font-weight: 600; }
-.state-flow__node[data-state="unreached"] rect { stroke-dasharray: 4 3; fill: transparent; }
+.state-flow__node[data-state="unreached"] rect, .state-flow__node[data-state="unreached"] polygon { stroke-dasharray: 4 3; fill: transparent; }
 .state-flow__node[data-state="unreached"] text { fill: var(--text-dim, #94A3B8); }
-.state-flow__node:hover rect, .state-flow__node:focus-visible rect, .state-flow__node[data-open="true"] rect { stroke: var(--teach-accent); stroke-width: 2.5; }
+.state-flow__node:hover rect, .state-flow__node:focus-visible rect, .state-flow__node[data-open="true"] rect, .state-flow__node:hover polygon, .state-flow__node:focus-visible polygon, .state-flow__node[data-open="true"] polygon { stroke: var(--teach-accent); stroke-width: 2.5; }
 
-.state-flow__edge line { stroke: var(--border, #CBD5E1); stroke-width: 1.2; }
+/* Lines use the dim-text token: the border token is nearly transparent in dark mode. */
+.state-flow__edge line { stroke: var(--text-dim, #64748B); stroke-width: 1.2; }
 .state-flow__edge .state-flow__hit { stroke: transparent; stroke-width: 14; }
 .state-flow__edge text { font-size: 10px; fill: var(--text-dim, #64748B); pointer-events: none; }
-.state-flow__edge-label-bg { fill: var(--surface, #fff); stroke: var(--border, #E2E8F0); stroke-width: .8; }
+.state-flow__edge-label-bg { fill: var(--surface, #fff); stroke: var(--text-dim, #64748B); stroke-width: .8; }
 .state-flow__edge[data-on="true"] line:not(.state-flow__hit) { stroke: var(--teach-accent); stroke-width: 2; }
 .state-flow__edge[data-on="true"] text { fill: var(--teach-accent); font-weight: 600; }
 .state-flow__edge[data-on="true"] .state-flow__edge-label-bg { stroke: var(--teach-accent-border); fill: var(--teach-accent-soft); }
 .state-flow__edge:hover line:not(.state-flow__hit), .state-flow__edge:focus-visible line:not(.state-flow__hit), .state-flow__edge[data-open="true"] line:not(.state-flow__hit) { stroke: var(--teach-accent); stroke-width: 2.5; }
 .state-flow__edge:hover .state-flow__edge-label-bg, .state-flow__edge:focus-visible .state-flow__edge-label-bg, .state-flow__edge[data-open="true"] .state-flow__edge-label-bg { stroke: var(--teach-accent); }
-.state-flow__arrowhead { fill: var(--border, #CBD5E1); }
+.state-flow__arrowhead { fill: var(--text-dim, #64748B); }
 .state-flow__arrowhead--on { fill: var(--teach-accent); }
 
 /* Hover tooltip: one short plain-language sentence. */
@@ -46,6 +55,7 @@
 /* Shapes and tones from data: hexagon decisions, pill start/end, rose failure states. */
 .state-flow__node--rose rect, .state-flow__node--rose polygon { fill: #fff1f2; stroke: #fda4af; }
 .state-flow__node--rose text { fill: #be123c; }
+.state-flow__node polygon { fill-opacity: 1; }
 
 /* Groups (optional `groups` prop): a dashed box around each group's nodes with a label pill on its top-left edge.
    The pill sits half above the box, so the graph must not clip it. Groups never take pointer events. */

@@ -3,6 +3,7 @@ import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, alternatives, bestTripleInfo } from './algorithm'
 import { narrateRun } from './tutorial'
 import { template } from './templates'
+import { edgeCases as edgeCaseData } from './edgeCases'
 
 const definition = {
   phases: [
@@ -30,6 +31,54 @@ const definition = {
     { label: 'All zeros', input: '{"nums":[0,0,0]}' },
     { label: 'Long run: 8 values', input: '{"nums":[-85,2,81,34,-93,-59,-56,-17]}' },
   ],
+  stateFlow: {
+    label: 'Replacement search',
+    width: 650, height: 240,
+    summary: 'Each position is tried with a bound, the array is sorted, and the best triple so far is kept. The loop repeats for every position.',
+    nodes: [
+      { id: 'setup', label: 'nums', title: 'Start with the array', plain: 'The input array. Exactly one value will be replaced, so the search tries every position.', shape: 'pill', x: 20, y: 40 },
+      { id: 'pick', label: 'next position i', title: 'Pick a position', plain: 'Choose the next position to replace. Each position is tried once.', shape: 'hex', x: 240, y: 40 },
+      { id: 'bound', label: 'value = ±100000', title: 'Try a bound', plain: 'Put the largest or smallest allowed value at position i, since a bound gives the biggest product.', x: 460, y: 40 },
+      { id: 'sort', label: 'sort the copy', title: 'Sort the modified array', plain: 'Sort the array after the replacement, so the extremes are at the two ends.', x: 460, y: 150 },
+      { id: 'best', label: 'keep best triple', title: 'Compare two triples', plain: 'Compare the three largest with the two smallest times the largest, and keep the larger product.', x: 240, y: 150 },
+      { id: 'result', label: 'answer', title: 'Largest product', plain: 'After every position has been tried, the largest product found is the answer.', shape: 'pill', tone: 'rose', x: 20, y: 150 },
+    ],
+    groups: [{ id: 'try', label: 'For each position', nodeIds: ['pick', 'bound', 'sort', 'best'] }],
+    edges: [
+      { from: 'setup', to: 'pick', label: 'start', why: 'The search begins with the first position.' },
+      { from: 'pick', to: 'bound', label: 'replace', why: 'Position i is replaced by a bound.' },
+      { from: 'bound', to: 'sort', label: 'sort', why: 'The modified array is sorted before comparing.' },
+      { from: 'sort', to: 'best', label: 'compare', why: 'The sorted array gives the candidate triples.' },
+      { from: 'best', to: 'pick', label: 'next', why: 'More positions remain, so the next one is tried.', labelAt: 0.5 },
+      { from: 'pick', to: 'result', label: 'done', why: 'Every position has been tried.', labelAt: 0.5 },
+    ],
+  },
+}
+
+// Shared by the trace and the edge-case visual: the array after the replacement, with the triple used.
+function replacedArray(run, step) {
+  const nums = run.input.nums
+  const hasTry = step.at >= 0 && step.value !== null
+  const shown = nums.map((v, i) => (i === step.at && step.value !== null ? step.value : v))
+  const info = hasTry ? bestTripleInfo(shown) : null
+  const picked = info ? triplePositions(nums, step.at, step.value, info.triple) : []
+  return { shown, info, picked }
+}
+
+// Edge cases: each case is drawn at the replacement that gives its answer (the run's final frame).
+const edgeCases = {
+  requirements: edgeCaseData.requirements,
+  strategy: edgeCaseData.strategy,
+  tags: edgeCaseData.tags,
+  build: text => buildTrace({ nums: JSON.parse(text) }),
+  renderVisual: (item, run) => {
+    const { shown, info, picked } = replacedArray(run, run.frames.at(-1))
+    return <>
+      <IndexedSequence label="nums" length={shown.length} valueAt={i => shown[i]}
+        active={run.frames.at(-1).at} roleAt={i => (i === run.frames.at(-1).at ? 'replaced' : picked.includes(i) ? 'picked' : '')} />
+      {info && <p aria-label="Triple used">Triple used: {info.triple.join(' × ')} = {info.product}</p>}
+    </>
+  },
 }
 
 // Positions of the chosen triple in the modified array. Duplicates take distinct positions.
@@ -45,12 +94,8 @@ function triplePositions(nums, at, value, triple) {
 
 export default function MaximumProductAfterOneReplacement() {
   return <GuidedProblemWorkspace definition={definition} template={template} alternatives={alternatives}
-    traceNarration={narrateRun} renderVisual={({ run, step }) => {
-      const nums = run.input.nums
-      const hasTry = step.at >= 0 && step.value !== null
-      const shown = nums.map((v, i) => (i === step.at && step.value !== null ? step.value : v))
-      const info = hasTry ? bestTripleInfo(shown) : null
-      const picked = info ? triplePositions(nums, step.at, step.value, info.triple) : []
+    traceNarration={narrateRun} edgeCases={edgeCases} renderVisual={({ run, step }) => {
+      const { shown, info, picked } = replacedArray(run, step)
       return <>
         <IndexedSequence label="nums" length={shown.length} valueAt={i => shown[i]}
           active={step.at} roleAt={i => (i === step.at ? 'replaced' : picked.includes(i) ? 'picked' : '')} />

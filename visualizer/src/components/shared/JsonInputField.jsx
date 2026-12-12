@@ -29,8 +29,15 @@ export default function JsonInputField({ id, title, helper, value, onChange, fal
     setCopied(true);
     setTimeout(() => setCopied(false), 1200);
   }
+  // Typed text for JSON-valued fields stays local until it parses; committing half-typed JSON as a string re-wraps it in quotes mid-keystroke.
+  const [drafts, setDrafts] = useState({});
   function setField(key, type, text) {
-    const next = { ...parsed, [key]: type === 'number' && text.trim() !== '' && !Number.isNaN(Number(text)) ? Number(text) : type === 'json' ? safeJson(text) : text };
+    if (type === 'json') {
+      setDrafts(current => ({ ...current, [key]: text }));
+      try { onChange(JSON.stringify({ ...parsed, [key]: JSON.parse(text) })); } catch { /* Keep the draft until it is valid JSON. */ }
+      return;
+    }
+    const next = { ...parsed, [key]: type === 'number' && text.trim() !== '' && !Number.isNaN(Number(text)) ? Number(text) : text };
     onChange(JSON.stringify(next));
   }
   const formReady = mode === 'form' && fields && parsed && typeof parsed === 'object' && !Array.isArray(parsed);
@@ -54,15 +61,13 @@ export default function JsonInputField({ id, title, helper, value, onChange, fal
       ? <div className="json-input__fields">{fields.map(field => <label key={field.key} className="json-input__field">
           <span>{field.key} <small>({field.type === 'number' ? 'number' : field.type === 'text' ? 'string' : 'JSON'})</small></span>
           {field.type === 'json'
-            ? <textarea rows={2} value={JSON.stringify(parsed[field.key])} onChange={event => setField(field.key, field.type, event.target.value)} />
+            ? <textarea rows={2} value={drafts[field.key] ?? JSON.stringify(parsed[field.key])}
+                onChange={event => setField(field.key, field.type, event.target.value)}
+                onBlur={() => setDrafts(current => { const { [field.key]: _, ...rest } = current; return rest })} />
             : <input type={field.type === 'number' ? 'number' : 'text'} value={parsed[field.key] ?? ''} onChange={event => setField(field.key, field.type, event.target.value)} />}
         </label>)}</div>
       : <textarea id={id} aria-label={title} aria-invalid={!!error} aria-describedby={`${id}-help`}
           value={value} onChange={event => onChange(event.target.value)} rows={3} spellCheck={false} />}
     <p id={`${id}-help`} className="json-input__help">{error && mode === 'raw' ? <span role="alert">{error}</span> : helper}</p>
   </div>;
-}
-
-function safeJson(text) {
-  try { return JSON.parse(text); } catch { return text; }
 }

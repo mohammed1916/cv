@@ -1181,6 +1181,7 @@
 .guided-learning--split>.guided-learning__scene {
   grid-area: scene;
 }
+.guided-learning__scene { color: var(--text); }
 
 .guided-learning--split>.guided-learning__stage-nav {
   grid-area: footer;
@@ -1232,6 +1233,8 @@
 .guided-learning--split>.guided-learning__caption p {
   margin: 0;
 }
+.guided-learning__caption strong { color: var(--text); }
+.guided-learning__caption p { color: var(--text); }
 
 .guided-learning--split>.guided-learning__scene {
   background: var(--surface);
@@ -1340,8 +1343,9 @@
 
 .guided-learning--split>.guided-learning__caption,
 .guided-learning--split>.guided-learning__scene {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
   height: 100%;

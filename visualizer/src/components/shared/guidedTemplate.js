@@ -17,7 +17,7 @@ const PHASE_LABEL = { start: 'Start', prefix: 'Prefix', suffix: 'Suffix', check:
 
 // The stages of a problem's guided pipeline: problem, alternatives, the four template stages, implementation.
 // The template stages sit after the alternatives and before the implementation (and the edge cases, when present).
-export function buildGuidedStages({ definition, alternatives = [] }) {
+export function buildGuidedStages({ definition, alternatives = [], edgeCases, stateFlow }) {
   const approaches = definition.approaches ?? [];
   return [
     { id: 'problem', label: 'Problem', title: 'Understand the problem', group: 'global',
@@ -27,9 +27,18 @@ export function buildGuidedStages({ definition, alternatives = [] }) {
         { id: 'alt-main', title: approaches[0]?.name ?? 'Main approach' },
         ...alternatives.map(alt => ({ id: `alt-${alt.id}`, title: alt.name })),
       ] },
-    ...TEMPLATE_SECTIONS.map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
+    // Edge cases sit between the approaches and the template, when the problem supplies them.
+    ...(edgeCases ? [{ id: 'edge-cases', label: 'Edge cases', title: 'Check the edge cases', group: 'branch',
+      scenes: [{ id: 'edge-cases', title: 'Check the edge cases' }] }] : []),
+    ...TEMPLATE_SECTIONS.filter(item => item.section !== 'patterns').map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
       scenes: [{ id: item.section, title: item.title }] })),
-    { id: 'implementation', label: 'Implement', title: 'Trace the algorithm', group: 'branch',
+    // The state flow sits after the changes and before the patterns, when the problem supplies a flow.
+    ...(stateFlow ? [{ id: 'template-state-flow', label: 'State flow', title: 'Follow the state flow', group: 'branch',
+      scenes: [{ id: 'state-flow', title: 'Follow the state flow' }] }] : []),
+    ...TEMPLATE_SECTIONS.filter(item => item.section === 'patterns').map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
+      scenes: [{ id: item.section, title: item.title }] })),
+    // timeline: the trace stage shows the run's timeline beside the learning input, as in the interactive view.
+    { id: 'implementation', label: 'Implement', title: 'Trace the algorithm', group: 'branch', timeline: true,
       scenes: [{ id: 'trace', title: 'Step through the trace' }] },
   ];
 }
@@ -49,6 +58,8 @@ export function buildGuidedTutorial(args) {
   return {
     layout: 'split',
     navigation: { type: 'connected-chain', allowStageJump: true, rememberProgress: true },
+    // The learning input appears on the problem and trace stages; the template stages do not depend on it.
+    inputStages: ['problem', 'implementation'],
     approaches: buildApproaches(args),
     stages: buildGuidedStages(args),
   };
@@ -63,6 +74,8 @@ export function guideBeats(scene, { definition, alternatives = [], run, traceNar
     const alt = alternatives.find(item => `alt-${item.id}` === scene.id);
     return alt ? [{ title: alt.name, narration: alt.intuition }] : [];
   }
+  if (scene.id === 'state-flow') return [{ title: 'Follow the state flow', narration: definition.stateFlow?.summary ?? 'Hover or click a state or an arrow to see what the solver does there.' }];
+  if (scene.id === 'edge-cases') return [{ title: 'Check the edge cases', narration: 'Each case below comes from a requirement or from the chosen strategy. Pick one to see its input, its expected answer and what the solver does with it.' }];
   const section = TEMPLATE_SECTIONS.find(item => item.section === scene.id);
   if (section) return [{ title: section.title, narration: section.summary }];
   if (scene.id === 'trace') {

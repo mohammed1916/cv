@@ -2,13 +2,16 @@ import { useMemo } from 'react';
 import StepModeWorkspace from './StepModeWorkspace';
 import GuidedAlternativeScene from './GuidedAlternativeScene';
 import TemplateStage from './TemplateStage';
+import EdgeCasesPanel from './EdgeCasesPanel';
+import StateFlowGraph from './StateFlowGraph';
 import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS } from './guidedTemplate';
 
 // A problem page in guided learning: problem, alternatives (one stage each), the four template stages
 // and the implementation trace. The trace stage reuses the problem's own renderVisual at each recorded frame.
 // traceNarration(run) (optional) returns one narration per recorded frame; without it the trace uses each frame's message.
-export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration }) {
-  const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives }), [definition, alternatives]);
+// edgeCases (optional): { requirements, strategy, tags, build(input) -> run, renderVisual(item, run) } adds an edge-cases stage.
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration, edgeCases }) {
+  const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run }) => guideBeats(scene, { definition, alternatives, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
   const renderLearningScene = ({ scene, beat, run }) => {
@@ -18,6 +21,14 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
         time={definition.approaches?.[0]?.time} space={definition.approaches?.[0]?.space} code={definition.python} />;
       const alt = alternatives.find(item => `alt-${item.id}` === scene.id);
       return alt ? <GuidedAlternativeScene name={alt.name} intuition={alt.intuition} time={alt.time} space={alt.space} code={alt.python} /> : null;
+    }
+    if (scene.id === 'edge-cases' && edgeCases) return <EdgeCasesPanel groups={{ requirements: edgeCases.requirements, strategy: edgeCases.strategy }}
+      tags={edgeCases.tags} build={edgeCases.build} renderVisual={edgeCases.renderVisual} strategyLabel={definition.approaches?.[0]?.name?.toLowerCase()} />;
+    if (scene.id === 'state-flow' && definition.stateFlow) {
+      const flow = definition.stateFlow;
+      return <div className="template-stage" data-section="state-flow">
+        <StateFlowGraph nodes={flow.nodes} edges={flow.edges} groups={flow.groups} width={flow.width} height={flow.height} label={flow.label ?? 'Solution flow'} />
+      </div>;
     }
     if (TEMPLATE_SECTIONS.some(item => item.section === scene.id)) return <TemplateStage template={template} section={scene.id} />;
     if (scene.id === 'trace') return <>
