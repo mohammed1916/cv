@@ -46,7 +46,7 @@ export function codeBlocks(code) {
   const fnName = def >= 0 ? (lines[def].text.match(/def\s+(\w+)/)?.[1] ?? null) : null;
   const blocks = [];
   if (def >= 0) {
-    blocks.push({ key: 'signature', role: 'signature', title: 'Signature', lines: [{ no: def + 1, text: lines[def].text.replace(/def\s+\w+/, 'def main') }] });
+    blocks.push({ key: 'signature', role: 'signature', title: 'Signature', textKey: 'signature', lines: [{ no: def + 1, text: lines[def].text.replace(/def\s+\w+/, 'def main') }] });
   }
   return [...blocks, ...statementBlocks(lines.slice(def + 1), fnName, false)];
 }
@@ -71,6 +71,7 @@ function statementBlocks(body, fnName, inLoop) {
     block.role = roleOf(block.title, block.lines, fnName, seenLoop);
     if (block.role === 'loop') seenLoop = true;
     block.key = block.role === 'statement' ? `statement:${block.title}` : block.role;
+    block.textKey = block.lines.map(line => line.text.trim()).join('\n');
     if (block.role === 'loop') block.children = statementBlocks(block.lines.slice(1), fnName, true);
   }
   return out;
@@ -79,20 +80,22 @@ function statementBlocks(body, fnName, inLoop) {
 // Matches boxes between two solutions by their first line. Unmatched boxes stay one-sided, and a removed box
 // followed by an added box is shown as one changed pair.
 export function pairBlocks(a, b) {
+  // Two steps match when their text is identical, or when they have the same role (a loop with a loop, an update with an update).
+  const same = (x, y) => x.textKey === y.textKey || (x.role === y.role && x.role !== 'statement');
   const n = a.length, m = b.length;
   const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i -= 1) for (let j = m - 1; j >= 0; j -= 1) {
-    t[i][j] = a[i].key === b[j].key ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    t[i][j] = same(a[i], b[j]) ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
   }
   const rows = [];
   let i = 0, j = 0;
   while (i < n || j < m) {
-    if (i < n && j < m && a[i].key === b[j].key) { rows.push({ kind: 'same', left: a[i], right: b[j] }); i += 1; j += 1; }
+    if (i < n && j < m && same(a[i], b[j])) { rows.push({ kind: 'same', left: a[i], right: b[j] }); i += 1; j += 1; }
     else if (i < n && (j >= m || t[i + 1][j] >= t[i][j + 1])) { rows.push({ kind: 'only-left', left: a[i] }); i += 1; }
     else { rows.push({ kind: 'only-right', right: b[j] }); j += 1; }
   }
-  // Pair a run of removed boxes with the added boxes after it, so a changed step shows as one box.
-  const out = [];
+  // A removed step followed by an added step is shown as one changed pair.
+  const paired = [];
   for (let k = 0; k < rows.length; k += 1) {
     const dels = [], adds = [];
     while (k < rows.length && rows[k].kind === 'only-left') dels.push(rows[k++]);
@@ -100,12 +103,23 @@ export function pairBlocks(a, b) {
     if (dels.length || adds.length) {
       const count = Math.max(dels.length, adds.length);
       for (let x = 0; x < count; x += 1) {
-        if (dels[x] && adds[x]) out.push({ kind: 'changed', left: dels[x].left, right: adds[x].right });
-        else if (dels[x]) out.push(dels[x]);
-        else out.push(adds[x]);
+        if (dels[x] && adds[x]) paired.push({ kind: 'changed', left: dels[x].left, right: adds[x].right });
+        else if (dels[x]) paired.push(dels[x]);
+        else paired.push(adds[x]);
       }
       k -= 1;
-    } else out.push(rows[k]);
+    } else paired.push(rows[k]);
+  }
+  // Steps that exist on one side only are grouped: a run of two or more becomes one collapsible group.
+  const out = [];
+  for (let k = 0; k < paired.length; k += 1) {
+    const kind = paired[k].kind;
+    if (kind !== 'only-left' && kind !== 'only-right') { out.push(paired[k]); continue; }
+    const run = [];
+    while (k < paired.length && paired[k].kind === kind) run.push(paired[k++]);
+    k -= 1;
+    if (run.length > 1) out.push({ kind: 'group', side: kind === 'only-left' ? 'left' : 'right', items: run });
+    else out.push(run[0]);
   }
   return out;
 }
@@ -137,6 +151,15 @@ function Segments({ segments, side }) {
 
 // One box: the two versions of a step, line by line. A line that exists only on one side has an empty line opposite it.
 function BlockBox({ row, defaultOpen, openKey }) {
+  if (row.kind === 'group') {
+    const side = row.side === 'left' ? 'This problem' : 'The compared problem';
+    return <details key={openKey} className="tpl-box tpl-box--group">
+      <summary><span className="tpl-box__label">Only in {side.toLowerCase()}</span><code>{row.items.length} steps</code></summary>
+      <div className="tpl-nested">
+        {row.items.map((item, k) => <BlockBox key={`${openKey}-${k}`} openKey={`${openKey}-${k}`} row={item} defaultOpen={false} />)}
+      </div>
+    </details>;
+  }
   const left = row.left ?? null;
   const right = row.right ?? null;
   const both = left && right;
