@@ -257,3 +257,6 @@
 @media (max-width: 900px) { .tpl-scene { grid-template-columns: minmax(0, 1fr); } .tpl-scene__index { position: static; flex-direction: row; flex-wrap: wrap; } .tpl-scene__index-btn { width: auto; } }
 
 .tpl-scene__cols { display: grid; grid-template-columns: 1fr 1fr; padding: 0 12px; font-size: 11px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; }
+
+.tpl-nested { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 8px 14px; border-top: 1px dashed var(--border); }
+.tpl-nested > .tpl-box { background: transparent; }

@@ -48,10 +48,14 @@ export function codeBlocks(code) {
   if (def >= 0) {
     blocks.push({ key: 'signature', role: 'signature', title: 'Signature', lines: [{ no: def + 1, text: lines[def].text.replace(/def\s+\w+/, 'def main') }] });
   }
-  let seenLoop = false;
-  const body = lines.slice(def + 1);
+  return [...blocks, ...statementBlocks(lines.slice(def + 1), fnName, false)];
+}
+
+// The statements of one body. A loop keeps its own body as children, so nested loops and updates get their own boxes.
+function statementBlocks(body, fnName, inLoop) {
   const first = body.find(line => line.text.trim() && !line.text.trim().startsWith('#'));
   const base = first ? indentOf(first.text) : 0;
+  const out = [];
   let current = null;
   for (const line of body) {
     if (!line.text.trim() || indentOf(line.text) > base) {
@@ -60,16 +64,16 @@ export function codeBlocks(code) {
     }
     const title = line.text.trim();
     current = { title, lines: [line] };
-    blocks.push(current);
-    // Role is decided once the block is complete, after its body lines are known.
+    out.push(current);
   }
-  for (const block of blocks) {
-    if (block.role) continue;
+  let seenLoop = inLoop;
+  for (const block of out) {
     block.role = roleOf(block.title, block.lines, fnName, seenLoop);
     if (block.role === 'loop') seenLoop = true;
     block.key = block.role === 'statement' ? `statement:${block.title}` : block.role;
+    if (block.role === 'loop') block.children = statementBlocks(block.lines.slice(1), fnName, true);
   }
-  return blocks;
+  return out;
 }
 
 // Matches boxes between two solutions by their first line. Unmatched boxes stay one-sided, and a removed box
@@ -135,14 +139,20 @@ function Segments({ segments, side }) {
 function BlockBox({ row, defaultOpen, openKey }) {
   const left = row.left ?? null;
   const right = row.right ?? null;
-  const leftLines = left ? left.lines : [];
-  const rightLines = right ? right.lines : [];
-  const count = Math.max(leftLines.length, rightLines.length);
   const both = left && right;
-  const differs = both && (left.title !== right.title || left.lines.map(l => l.text).join('\n') !== right.lines.map(l => l.text).join('\n'));
+  const isLoop = Boolean((left ?? right).role === 'loop');
+  // A loop's own lines are its header; its body is shown as nested boxes.
+  const leftLines = left ? (isLoop ? left.lines.slice(0, 1) : left.lines) : [];
+  const rightLines = right ? (isLoop ? right.lines.slice(0, 1) : right.lines) : [];
+  const count = Math.max(leftLines.length, rightLines.length);
+  const text = block => block.lines.map(line => line.text).join('\n');
+  const differs = both && (left.title !== right.title || (!isLoop && text(left) !== text(right)));
   const kind = !both ? row.kind : differs ? 'changed' : 'same';
   const role = (left ?? right).role;
   const label = !both ? (left ? 'Only in this problem' : 'Only in the compared problem') : differs ? `${ROLE_LABEL[role]} · changed` : `${ROLE_LABEL[role]} · same`;
+  const nested = isLoop ? (both
+    ? pairBlocks(left.children ?? [], right.children ?? [])
+    : (left ? (left.children ?? []).map(block => ({ kind: 'only-left', left: block })) : (right.children ?? []).map(block => ({ kind: 'only-right', right: block })))) : [];
   return <details key={openKey} className={`tpl-box tpl-box--${kind}`} open={defaultOpen}>
     <summary><span className="tpl-box__label">{label}</span>{both && differs
       ? <code>{left.title}  →  {right.title}</code>
@@ -150,7 +160,7 @@ function BlockBox({ row, defaultOpen, openKey }) {
     <table className="tpl-box__table"><tbody>
       {Array.from({ length: count }, (_, k) => {
         const l = leftLines[k], r = rightLines[k];
-        const paired = row.kind === 'changed' && l && r && l.text !== r.text;
+        const paired = kind === 'changed' && l && r && l.text !== r.text;
         const tok = paired ? tokenDiff(l.text, r.text) : null;
         const cls = !l ? 'tpl-row--empty-left' : !r ? 'tpl-row--empty-right' : paired ? 'tpl-row--changed' : '';
         return <tr key={k} className={cls}>
@@ -161,6 +171,9 @@ function BlockBox({ row, defaultOpen, openKey }) {
         </tr>;
       })}
     </tbody></table>
+    {nested.length > 0 && <div className="tpl-nested">
+      {nested.map((item, k) => <BlockBox key={`${openKey}-${k}`} openKey={`${openKey}-${k}`} row={item} defaultOpen={defaultOpen} />)}
+    </div>}
   </details>;
 }
 
