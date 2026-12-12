@@ -6,6 +6,7 @@ import { template } from './templates'
 import { edgeCases as edgeCaseData } from './edgeCases'
 
 const definition = {
+  number: 3732,
   phases: [
     { id: 'start', label: 'Setup', description: 'Exactly one value will be replaced.' },
     { id: 'try', label: 'Try', description: 'Place a bound at this position and take the best triple.' },

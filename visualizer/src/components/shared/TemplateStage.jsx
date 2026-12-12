@@ -1,6 +1,7 @@
 import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
+import solutionSteps from '../../generated/solution-steps.json';
 
 const RELATION_LABEL = { variation_of: 'Variation of', similar_to: 'Similar to', prerequisite_for: 'Prerequisite for' };
 
@@ -53,6 +54,35 @@ function ProblemButton({ number, title, selected, disabled, onClick, compact = f
 }
 
 const indentOf = text => text.length - text.trimStart().length;
+
+// Steps from the build script (scripts/extract-solution-steps.py) for one problem's approach, or null.
+export function generatedSteps(number, approach = 'main') {
+  if (number === undefined || number === null) return null;
+  return solutionSteps[String(number)]?.[approach] ?? null;
+}
+
+// What a generated step is matched by: the same kind of statement doing the same operation.
+export function canonicalKey(step) {
+  if (step.role === 'pass') return `pass:${step.over}`;
+  if (step.role === 'update') return `update:${step.op}`;
+  return step.role;
+}
+
+// Gives each box the generated step at the same position (top-level, then nested). Falls back to the text roles
+// when the counts do not line up, so a mismatch never pairs the wrong statements.
+export function attachSteps(blocks, steps) {
+  if (!steps) return blocks;
+  const boxes = blocks.filter(block => block.role !== 'signature');
+  if (boxes.length !== steps.length) return blocks;
+  boxes.forEach((block, i) => {
+    const step = steps[i];
+    block.step = step;
+    block.canonical = canonicalKey(step);
+    if (step.role === 'pass') block.pass = { over: step.over, style: step.style };
+    if (block.children && step.children) attachSteps(block.children, step.children);
+  });
+  return blocks;
+}
 
 // What a loop header does: the sequence it passes over, and how it reaches each item (by index, by index and value, or by value).
 export function passOf(header) {
@@ -122,7 +152,10 @@ function statementBlocks(body, fnName, inLoop) {
 // followed by an added box is shown as one changed pair.
 export function pairBlocks(a, b) {
   // Two steps match when their text is identical, or when they have the same role (a loop with a loop, an update with an update).
-  const same = (x, y) => x.textKey === y.textKey || (x.role === y.role && x.role !== 'statement');
+  const same = (x, y) => {
+    if (x.canonical && y.canonical) return x.canonical === y.canonical;
+    return x.textKey === y.textKey || (x.role === y.role && x.role !== 'statement');
+  };
   const n = a.length, m = b.length;
   const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
   for (let i = n - 1; i >= 0; i -= 1) for (let j = m - 1; j >= 0; j -= 1) {
@@ -247,19 +280,22 @@ function BlockBox({ row, defaultOpen, openKey }) {
 }
 
 // Template scene: this problem beside the selected similar problem, boxed by step. Choose a problem on the right.
-function TemplateScene({ template, ownCode, approaches }) {
+function TemplateScene({ template, ownCode, approaches, problemNumber }) {
   const { compare, setCompare } = useCompare();
   // This problem's approaches (main and alternatives) are each compared with the similar problem.
   const options = approaches?.length ? approaches : [{ id: 'main', label: 'Main approach', code: ownCode }];
   const [approachId, setApproachId] = useState(options[0].id);
   const chosen = options.find(option => option.id === approachId) ?? options[0];
   const ownSource = chosen.code ?? '';
+  const ownSteps = generatedSteps(problemNumber, chosen.id);
   const [expand, setExpand] = useState({ version: 0, open: true });
   const other = compare ? solutionCode(compare.number) : null;
   const rows = useMemo(() => {
-    if (!other) return codeBlocks(ownSource).map(block => ({ kind: 'same', left: block, right: null }));
-    return pairBlocks(codeBlocks(ownSource), codeBlocks(other));
-  }, [ownSource, other]);
+    const own = attachSteps(codeBlocks(ownSource), ownSteps);
+    if (!other) return own.map(block => ({ kind: 'same', left: block, right: null }));
+    const theirs = attachSteps(codeBlocks(other), generatedSteps(compare.number, 'main'));
+    return pairBlocks(own, theirs);
+  }, [ownSource, ownSteps, other, compare]);
   const similar = template.similarProblems ?? [];
   const matched = other ? rows.filter(row => row.kind === 'same' || row.kind === 'changed').length : 0;
   const total = other ? rows.filter(row => row.kind !== 'group').length : 0;
@@ -326,7 +362,7 @@ function SimilarScene({ template }) {
 }
 
 // One section of the template, shown as its own guided stage. Patterns describes what the changes mean.
-export default function TemplateStage({ template, section, approach, ownCode, approaches }) {
+export default function TemplateStage({ template, section, approach, ownCode, approaches, problemNumber }) {
   if (!template) return null;
   return <div className="template-stage" data-section={section}>
     <nav className="template-stage__path" aria-label="Template hierarchy">
@@ -334,7 +370,7 @@ export default function TemplateStage({ template, section, approach, ownCode, ap
     </nav>
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
     {section === 'similar' && <SimilarScene template={template} />}
-    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} approaches={approaches} />}
+    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} approaches={approaches} problemNumber={problemNumber} />}
     {section === 'patterns' && <dl className="template-stage__patterns">
       {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
     </dl>}

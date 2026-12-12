@@ -94,7 +94,7 @@ def steps_of(body, fn_name, in_loop):
             if fn_name and fn_name in names:
                 role = 'recursion'
             else:
-                role = 'update' if in_loop or steps_before_loop(steps) else 'init'
+                role = 'init' if not in_loop and steps_before_loop(steps) else 'update'
             if isinstance(node, ast.AugAssign):
                 op = type(node.op).__name__.lower()
             elif names:
