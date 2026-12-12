@@ -182,3 +182,10 @@
 .learning-map-fo .learning-node { position: relative; }
 .learning-map-fo .learning-node strong { display: block; }
 .learning-map-fo .learning-node small { display: block; margin-top: 6px; }
+
+/* In-place cluster: subtopics fan out around an opened topic. */
+.learning-map-edge.is-dim { opacity: .08; }
+.learning-map-edge.is-inherited { stroke: var(--primary); stroke-dasharray: 5 4; opacity: .55; }
+.learning-map-edge.is-unique { stroke: var(--primary); stroke-width: 2; opacity: .95; }
+.learning-map-edge.is-spoke { stroke: var(--text-muted); stroke-dasharray: 2 3; opacity: .7; }
+.learning-map-sub { height: 100%; box-sizing: border-box; display: flex; align-items: center; padding: 0 10px; font-size: 12px; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--primary); border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
