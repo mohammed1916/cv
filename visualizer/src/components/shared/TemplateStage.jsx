@@ -319,10 +319,17 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
       {other && <p className="tpl-scene__similarity">{share >= 0.5
         ? `Similar: ${matched} of ${total} steps have a counterpart in the compared solution.`
         : `Not similar enough to compare step by step: only ${matched} of ${total} steps have a counterpart.`}</p>}
-      {other && <div className="tpl-scene__cols" aria-hidden="true"><span>This problem</span><span>Compared problem</span></div>}
+      <div className="tpl-scene__head" role="group" aria-label="Columns">
+        <div><strong>Current Problem</strong><small>{chosen.label}</small></div>
+        <div>{compare
+          ? <><strong className="tpl-scene__head-compare">Compare with: {compare.number} {compare.title}</strong>{other && <small>{RELATION_LABEL[similar.find(item => item.number === compare.number)?.relation] ?? 'Similar problem'}</small>}</>
+          : <small>No problem chosen yet</small>}</div>
+      </div>
       {rows.map((row, i) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
         defaultOpen={expand.open} />)}
     </div>
+    <aside className="tpl-scene__panel" aria-label="Similar problems">
+    <h4 className="tpl-scene__panel-head">Similar Problems</h4>
     <nav className="tpl-scene__index" aria-label="Similar problems">
       {similar.map(item => {
         const own = problemLink(item.number);
@@ -333,9 +340,11 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
           <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode} compact
             onClick={() => setCompare(selected ? null : { number: item.number, title })} />
           {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">↗</a>}
+          {selected && <span className="tpl-scene__active">Active Comparison ✓</span>}
         </div>;
       })}
     </nav>
+    </aside>
   </div>;
 }
 
