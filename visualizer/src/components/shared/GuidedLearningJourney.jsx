@@ -231,6 +231,9 @@ function InfoButton({ title, text }) {
   </span>;
 }
 
+// Similar and Template show their own content directly: no stage heading and no scene nav above it.
+const BARE_HEADING_STAGES = new Set(['template-similar', 'template-code']);
+
 export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, playback, timeline, onNarrationToggle, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
   const toggleNarration = on => (onNarrationToggle ? onNarrationToggle(on) : onNarrationChange(on));
   const key = `guided-learning:v1:${number}`;
@@ -501,7 +504,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
         </section>,
       ])}</div></nav>}
     {stage.id === 'problem' && <ProblemStatementLink />}
-    <h2>{stage.title}{current?.info && <InfoButton title={current.title} text={current.narration} />}</h2>
+    {!BARE_HEADING_STAGES.has(stage.id) && <h2>{stage.title}{current?.info && <InfoButton title={current.title} text={current.narration} />}</h2>}
 
     <StackAccordion items={[
 ...(showInput ? [{ id: 'input', title: `Learning input · ${run?.input?.s ?? 'Current example'}`, ref: inputDetails, onToggle: event => setInputOpen(event.currentTarget.open), content: guide.layout === 'split'
@@ -522,7 +525,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   : index === count - 1
     ? <button type="button" className="guided-transport__next-stage" onClick={() => jump(stageIndex + 1)}>Next: {stages[stageIndex + 1].label || stages[stageIndex + 1].title}<Glyph name="arrow" /></button>
     : <button disabled={index === count - 1} aria-label="Next" title="Next" onClick={() => seek(index + 1)}><Glyph name="forward" /><span className="guided-transport__label guided-transport__label--text">Next</span></button>}</div>{index !== count - 1 && <button type="button" className="guided-stage-arrow guided-transport__next-stage" aria-label="Next stage" title="Next stage" disabled={stageIndex === stages.length - 1} onClick={() => jump(stageIndex + 1)}><Glyph name="stageForward" /></button>}<button type="button" className="guided-narration" aria-pressed={narrationOn} onClick={() => toggleNarration(!narrationOn)}><SpeakerIcon on={narrationOn} />Narration: {narrationOn ? 'On' : 'Off'}</button><span className="guided-step-count"><span className="guided-step-count__word">Learning step </span>{index + 1} / {count}</span><button type="button" className="guided-transport__info" aria-pressed={labelsOn} aria-label="Show what each button does" title="Show what each button does" onClick={() => setLabelsOn(on => !on)}>ⓘ</button></>}</div>}
-    {!execution && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
+    {!execution && !BARE_HEADING_STAGES.has(stage.id) && <nav className="guided-learning__scenes" aria-label="Stage concepts">{stage.scenes.map((scene, i) => <button key={scene.id || scene} aria-current={scene.id === current?.scene.id ? 'step' : undefined} onClick={() => seek(steps.findIndex(step => step.scene.id === scene.id))}>{scene.title || scene}</button>)}</nav>}
     <div key={execution ? stage.id : current?.scene.id} className="guided-learning__scene" data-execution={execution}>{execution ? null : <>{renderScene({ stage, scene: current.scene, index, beat: current, run, onExit, approach: chosenApproach, seekBeat: match => { const i = steps.findIndex(match); if (i >= 0) seek(i); } })}{guide.layout === 'split' && current?.step?.decision && <div role="status" className="guided-decision" data-status={current.step.decision.status}>{current.step.decision.text}</div>}</>}</div>
     {!execution && !current?.info && <div className="guided-learning__caption" role="status"><strong>{current?.title}</strong><p>{spoken}</p></div>}
     {execution && !playbackOpen ? <footer className="local-dock-restore"><button type="button" className="local-dock-shelf" aria-expanded={false} onClick={() => setPlaybackOpen(true)}><Glyph name="up" />Playback</button></footer>
