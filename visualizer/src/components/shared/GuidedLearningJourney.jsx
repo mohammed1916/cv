@@ -231,8 +231,8 @@ function InfoButton({ title, text }) {
   </span>;
 }
 
-// Similar and Template show their own content directly: no stage heading and no scene nav above it.
-const BARE_HEADING_STAGES = new Set(['template-similar', 'template-code']);
+// Similar, Template and State flow show their own content directly: no stage heading and no scene nav above it.
+const BARE_HEADING_STAGES = new Set(['template-similar', 'template-code', 'template-state-flow']);
 
 export default function GuidedLearningJourney({ number, guide, renderScene, walkthrough, playback, timeline, onNarrationToggle, onLeaveStage, onExit, getSteps, run, inputPanel, narrationOn, onNarrationChange }) {
   const toggleNarration = on => (onNarrationToggle ? onNarrationToggle(on) : onNarrationChange(on));
