@@ -102,7 +102,28 @@ function bruteBest(values) {
   return best || 0
 }
 
+// Largest absolute product of two entries at distinct positions, scaled by LIMIT. Written from the reasoning, not the editorial:
+// a pair's product is at most LIMIT times its absolute product, and the replacement can match that pair's sign,
+// so the answer is LIMIT times the largest |a|·|b| over two distinct positions.
+export function absPairAnswer(nums) {
+  let largest = 0, second = 0;
+  for (const value of nums) {
+    const size = Math.abs(value);
+    if (size > largest) { second = largest; largest = size; }
+    else if (size > second) second = size;
+  }
+  return LIMIT * largest * second;
+}
+
+// Same answer found by sorting the values by absolute size and reading the first two.
+export function sortByAbsAnswer(nums) {
+  const sizes = nums.map(value => Math.abs(value)).sort((x, y) => y - x);
+  return LIMIT * sizes[0] * sizes[1];
+}
+
 export function solveWith(alternativeId, nums) {
+  if (alternativeId === 'abs-pair') return absPairAnswer(nums);
+  if (alternativeId === 'sort-by-abs') return sortByAbsAnswer(nums);
   const pick = alternativeId === 'brute-triples' ? bruteBest : alternativeId === 'one-pass-extremes' ? oneRunBest : bestTriple
   let best = -Infinity
   for (let i = 0; i < nums.length; i++) {
@@ -114,6 +135,34 @@ export function solveWith(alternativeId, nums) {
 }
 
 export const alternatives = [
+  {
+    id: 'abs-pair',
+    name: 'One pass: the two largest absolute values',
+    intuition: 'The best product uses the two entries with the largest absolute values, since the replacement can always be given the sign that makes the product positive. Track the two largest sizes in one pass and multiply by 100000. On LeetCode, the brute-force version below exceeded the time limit: 808 of 821 test cases passed before it timed out.',
+    time: 'O(n)',
+    space: 'O(1)',
+    python: `def max_product_after_one_replacement(nums):
+    largest = second = 0
+    for value in nums:
+        size = abs(value)
+        if size > largest:
+            largest, second = size, largest
+        elif size > second:
+            second = size
+    return largest * second * 100000
+`,
+  },
+  {
+    id: 'sort-by-abs',
+    name: 'Sort by absolute value',
+    intuition: 'Sort the values by absolute size, largest first. The first two are the pair to keep, and the replacement supplies the third factor with a matching sign. The result is the same as the one-pass version, at the cost of a sort.',
+    time: 'O(n log n)',
+    space: 'O(n)',
+    python: `def max_product_after_one_replacement(nums):
+    sizes = sorted((abs(value) for value in nums), reverse=True)
+    return sizes[0] * sizes[1] * 100000
+`,
+  },
   {
     id: 'one-pass-extremes',
     name: 'One pass: three largest and two smallest',

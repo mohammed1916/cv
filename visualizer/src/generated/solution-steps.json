@@ -262275,6 +262275,123 @@
    },
    "loopDepth": 2
   },
+  "abs-pair": {
+   "params": [
+    "nums"
+   ],
+   "steps": [
+    {
+     "role": "init",
+     "target": "largest",
+     "op": "value",
+     "text": "largest = second = 0",
+     "calls": []
+    },
+    {
+     "role": "pass",
+     "over": "nums",
+     "style": "value",
+     "target": "value",
+     "text": "nums",
+     "children": [
+      {
+       "role": "update",
+       "target": "size",
+       "op": "abs",
+       "text": "size = abs(value)",
+       "calls": [
+        "abs"
+       ]
+      },
+      {
+       "role": "branch",
+       "cond": "size > largest",
+       "text": "size > largest",
+       "children": [
+        {
+         "role": "update",
+         "target": "(largest, second)",
+         "op": "value",
+         "text": "(largest, second) = (size, largest)",
+         "calls": []
+        }
+       ],
+       "else": [
+        {
+         "role": "branch",
+         "cond": "size > second",
+         "text": "size > second",
+         "children": [
+          {
+           "role": "update",
+           "target": "second",
+           "op": "value",
+           "text": "second = size",
+           "calls": []
+          }
+         ],
+         "else": []
+        }
+       ]
+      }
+     ],
+     "else": []
+    },
+    {
+     "role": "return",
+     "expr": "largest * second * 100000",
+     "op": "value",
+     "text": "return largest * second * 100000"
+    }
+   ],
+   "counts": {
+    "pass": 1,
+    "while": 0,
+    "branch": 2,
+    "init": 1,
+    "update": 3,
+    "return": 1,
+    "recursion": 0,
+    "call": 0,
+    "other": 0
+   },
+   "loopDepth": 1
+  },
+  "sort-by-abs": {
+   "params": [
+    "nums"
+   ],
+   "steps": [
+    {
+     "role": "init",
+     "target": "sizes",
+     "op": "sorted",
+     "text": "sizes = sorted((abs(value) for value in nums), reverse=True)",
+     "calls": [
+      "sorted",
+      "abs"
+     ]
+    },
+    {
+     "role": "return",
+     "expr": "sizes[0] * sizes[1] * 100000",
+     "op": "value",
+     "text": "return sizes[0] * sizes[1] * 100000"
+    }
+   ],
+   "counts": {
+    "pass": 0,
+    "while": 0,
+    "branch": 0,
+    "init": 1,
+    "update": 0,
+    "return": 1,
+    "recursion": 0,
+    "call": 0,
+    "other": 0
+   },
+   "loopDepth": 0
+  },
   "one-pass-extremes": {
    "params": [
     "nums"
