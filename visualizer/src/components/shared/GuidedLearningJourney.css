@@ -2906,3 +2906,6 @@
 .guided-learning__controls .guided-stage-arrow { min-width: 42px; min-height: 42px; padding: 0; justify-content: center; }
 /* Learning step: half size, raised like an exponent. */
 .guided-learning .guided-step-count { font-size: 50%; vertical-align: super; line-height: 1; white-space: nowrap; }
+
+/* The stage bar (GuidedStageBar) belongs in the chain row under the header; without this it auto-places below the scene. */
+.guided-learning--split > .guided-stage-bar { grid-area: chain; }
