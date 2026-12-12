@@ -48,6 +48,9 @@ export default function GuidedStageBar({ stages, stageIndex, onJump, canJump = (
   const altIndex = approaches.length ? stages.findIndex(item => item.id === 'alternatives') : -1;
   const stateOf = i => (i < stageIndex ? 'done' : i === stageIndex ? 'current' : 'todo');
   const trackRef = useRef(null);
+  // Minimize folds the stage cards away and keeps a compact header (active stage, slim progress, Expand).
+  const [minimized, setMinimized] = useState(false);
+  const activeStage = stages[stageIndex];
 
   // Direction of the last approach change, read by the shutter: stepping sets it, and so does picking from the list.
   const [direction, setDirection] = useState(1);
@@ -112,10 +115,19 @@ export default function GuidedStageBar({ stages, stageIndex, onJump, canJump = (
     aria-label="Learning stages">
     <div className="gsb-head">
       <span className="gsb-title">Guided learning</span>
+      {minimized && activeStage && <span className="gsb-active">{activeStage.label || activeStage.title}</span>}
+      {minimized && <span className="gsb-progress" aria-hidden="true"><span style={{ width: `${((stageIndex + 1) / stages.length) * 100}%` }} /></span>}
       <span className="gsb-count">Stage {stageIndex + 1} of {stages.length}</span>
+      <button type="button" className="gsb-toggle" aria-expanded={!minimized} onClick={() => setMinimized(value => !value)}>
+        {minimized ? 'Expand' : 'Minimize'}
+      </button>
     </div>
-    <div ref={trackRef} className="gsb-track">
-      {stages.map((item, i) => card({ item, i }))}
+    <div className={`gsb-collapse${minimized ? ' is-minimized' : ''}`}>
+      <div className="gsb-collapse__inner">
+        <div ref={trackRef} className="gsb-track">
+          {stages.map((item, i) => card({ item, i }))}
+        </div>
+      </div>
     </div>
   </motion.nav>;
 }

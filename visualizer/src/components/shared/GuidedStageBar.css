@@ -335,3 +335,14 @@
     scroll-behavior: auto;
   }
 }
+
+/* Minimize: the stage cards fold away; the header keeps the active stage and a slim progress bar. */
+.gsb-collapse { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .35s cubic-bezier(.22, 1, .36, 1), opacity .22s ease; }
+.gsb-collapse.is-minimized { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+.gsb-collapse__inner { min-height: 0; overflow: hidden; }
+.gsb-head { align-items: center; }
+.gsb-active { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--surface2, rgba(124,58,237,.1)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.gsb-progress { flex: 1 1 80px; max-width: 220px; height: 6px; border-radius: 999px; background: var(--border, rgba(127,127,127,.2)); overflow: hidden; }
+.gsb-progress > span { display: block; height: 100%; border-radius: 999px; background: var(--primary, #7c3aed); transition: width .4s ease; }
+.gsb-toggle { margin-left: auto; font: inherit; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.gsb-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
