@@ -28,6 +28,18 @@ function useCompare() {
 
 const indentOf = text => text.length - text.trimStart().length;
 
+// What a loop header does: the sequence it passes over, and how it reaches each item (by index, by index and value, or by value).
+export function passOf(header) {
+  const indexed = header.match(/\bin\s+range\(\s*len\((\w+)\)\s*\)/);
+  if (indexed) return { over: indexed[1], style: 'index' };
+  const enumerated = header.match(/\bin\s+enumerate\((\w+)\)/);
+  if (enumerated) return { over: enumerated[1], style: 'index and value' };
+  const byValue = header.match(/\bin\s+(\w+)\s*:/);
+  if (byValue) return { over: byValue[1], style: 'value' };
+  return null;
+}
+const STYLE_TEXT = { index: 'by index', 'index and value': 'by index and value', value: 'by value' };
+
 // Splits a solution into boxes: each top-level statement of the function body with the lines under it.
 // The function name is shown as `main`, so the boxes compare steps rather than names.
 // The role of a step, so steps are compared by what they do rather than by their wording.
@@ -72,7 +84,10 @@ function statementBlocks(body, fnName, inLoop) {
     if (block.role === 'loop') seenLoop = true;
     block.key = block.role === 'statement' ? `statement:${block.title}` : block.role;
     block.textKey = block.lines.map(line => line.text.trim()).join('\n');
-    if (block.role === 'loop') block.children = statementBlocks(block.lines.slice(1), fnName, true);
+    if (block.role === 'loop') {
+      block.children = statementBlocks(block.lines.slice(1), fnName, true);
+      block.pass = passOf(block.title);
+    }
   }
   return out;
 }
@@ -172,7 +187,12 @@ function BlockBox({ row, defaultOpen, openKey }) {
   const differs = both && (left.title !== right.title || (!isLoop && text(left) !== text(right)));
   const kind = !both ? row.kind : differs ? 'changed' : 'same';
   const role = (left ?? right).role;
-  const label = !both ? (left ? 'Only in this problem' : 'Only in the compared problem') : differs ? `${ROLE_LABEL[role]} · changed` : `${ROLE_LABEL[role]} · same`;
+  let label = !both ? (left ? 'Only in this problem' : 'Only in the compared problem') : differs ? `${ROLE_LABEL[role]} · changed` : `${ROLE_LABEL[role]} · same`;
+  if (both && isLoop && left.pass && right.pass) {
+    const sameOver = left.pass.over === right.pass.over;
+    const how = left.pass.style === right.pass.style ? STYLE_TEXT[left.pass.style] : `${STYLE_TEXT[left.pass.style]} → ${STYLE_TEXT[right.pass.style]}`;
+    label = sameOver ? `Forward pass over ${left.pass.over} · ${how}` : `Forward pass · ${left.pass.over} → ${right.pass.over}`;
+  }
   const nested = isLoop ? (both
     ? pairBlocks(left.children ?? [], right.children ?? [])
     : (left ? (left.children ?? []).map(block => ({ kind: 'only-left', left: block })) : (right.children ?? []).map(block => ({ kind: 'only-right', right: block })))) : [];
@@ -210,6 +230,9 @@ function TemplateScene({ template, ownCode }) {
     return pairBlocks(codeBlocks(ownCode ?? ''), codeBlocks(other));
   }, [ownCode, other]);
   const similar = template.similarProblems ?? [];
+  const matched = other ? rows.filter(row => row.kind === 'same' || row.kind === 'changed').length : 0;
+  const total = other ? rows.filter(row => row.kind !== 'group').length : 0;
+  const share = total ? matched / total : 0;
   return <div className="tpl-scene">
     <div className="tpl-scene__main">
       <div className="tpl-scene__toolbar">
@@ -221,6 +244,9 @@ function TemplateScene({ template, ownCode }) {
           <button type="button" onClick={() => setExpand(v => ({ version: v.version + 1, open: false }))}>Collapse all</button>
         </span>
       </div>
+      {other && <p className="tpl-scene__similarity">{share >= 0.5
+        ? `Similar: ${matched} of ${total} steps have a counterpart in the compared solution.`
+        : `Not similar enough to compare step by step: only ${matched} of ${total} steps have a counterpart.`}</p>}
       {other && <div className="tpl-scene__cols" aria-hidden="true"><span>This problem</span><span>Compared problem</span></div>}
       {rows.map((row, i) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
         defaultOpen={expand.open} />)}
