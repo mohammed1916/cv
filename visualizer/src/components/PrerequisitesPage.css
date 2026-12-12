@@ -161,3 +161,11 @@
   .learning-dialog-head { margin: 0 -18px; padding: 18px 18px 14px; }
   .learning-dialog .learning-block { padding: 18px 0; }
 }
+
+/* Embedded map (Template scene popup): no page padding, no own scroll container. */
+.learning-page--embed { padding: 0; background: transparent; height: auto; overflow: visible; }
+.learning-page--embed .learning-map { margin: 0; }
+/* Similar problems: the same yellow as the legend key. */
+.learning-page .learning-node.is-similar { border-color: #ca8a04; background: rgba(234, 179, 8, .14); box-shadow: 0 0 0 2px rgba(234, 179, 8, .45); }
+.learning-page .learning-node.is-current.is-similar { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px rgba(234, 179, 8, .6); }
+.learning-page .learning-node-guide strong { font-size: 13px; }

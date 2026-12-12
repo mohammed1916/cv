@@ -6,44 +6,23 @@ import solutionSteps from '../../generated/solution-steps.json';
 import comparisons from '../../generated/comparisons.json';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
 import { buildLearningIndex } from '../../data/learningGraph';
-import { LEARNING_TOPICS, conceptPath, CONCEPT_BY_ID } from '../../data/learningTaxonomy';
+import { conceptPath, CONCEPT_BY_ID } from '../../data/learningTaxonomy';
+import LearningTopicMap from './LearningTopicMap';
 
 const learningIndex = buildLearningIndex(ALL_PROBLEMS);
-const TOPIC_W = 200, TOPIC_H = 56;
-const topicPos = topic => ({ x: 16 + topic.column * 230, y: 16 + topic.row * 92 });
 
-// The prerequisites graph with this problem's topic highlighted, and the topics of the similar problems in a second colour.
-function PrerequisiteMap({ problemNumber, similar = [], large = false }) {
+// The learning map (same component as the Learning Map page) with this problem's topics and the similar problems' topics marked.
+function PrerequisiteMap({ problemNumber, similar = [] }) {
   const topicsOf = number => new Set((learningIndex.byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
   const mine = problemNumber !== undefined ? topicsOf(problemNumber) : new Set();
   const others = new Set(similar.flatMap(number => [...topicsOf(number)]));
-  const maxCol = Math.max(...LEARNING_TOPICS.map(t => t.column));
-  const maxRow = Math.max(...LEARNING_TOPICS.map(t => t.row));
-  const width = 16 + (maxCol + 1) * 230, height = 16 + (maxRow + 1) * 92;
-  const byId = Object.fromEntries(LEARNING_TOPICS.map(t => [t.id, t]));
-  const edges = LEARNING_TOPICS.flatMap(t => [...new Set(t.requires.map(id => conceptPath(id)[0]))]
-    .filter(id => byId[id] && id !== t.id).map(id => ({ from: byId[id], to: t })));
   const names = [...mine].map(id => CONCEPT_BY_ID[id]?.title).filter(Boolean);
-  return <figure className={`prereq-pos${large ? ' prereq-pos--large' : ''}`} aria-label="Learning map">
+  return <figure className="prereq-pos prereq-pos--large" aria-label="Learning map">
     <figcaption>
       {names.length ? <>This problem: <strong>{names.join(', ')}</strong></> : 'This problem is not placed in the learning map yet.'}
       {similar.length > 0 && <span className="prereq-pos__legend"><span className="prereq-pos__key prereq-pos__key--similar" /> similar problems</span>}
     </figcaption>
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-hidden="true">
-      {edges.map((e, i) => {
-        const a = topicPos(e.from), b = topicPos(e.to);
-        return <line key={i} x1={a.x + TOPIC_W / 2} y1={a.y + TOPIC_H} x2={b.x + TOPIC_W / 2} y2={b.y} className="prereq-pos__edge" />;
-      })}
-      {LEARNING_TOPICS.map(t => {
-        const p = topicPos(t);
-        const on = mine.has(t.id);
-        const near = !on && others.has(t.id);
-        return <g key={t.id} className={`prereq-pos__node${on ? ' prereq-pos__node--on' : ''}${near ? ' prereq-pos__node--similar' : ''}`}>
-          <rect x={p.x} y={p.y} width={TOPIC_W} height={TOPIC_H} rx="10" />
-          <text x={p.x + 10} y={p.y + TOPIC_H / 2 + 4}>{t.title}</text>
-        </g>;
-      })}
-    </svg>
+    <LearningTopicMap own={mine} similar={others} />
   </figure>;
 }
 

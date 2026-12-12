@@ -3,11 +3,12 @@ import { ALL_PROBLEMS } from '../data/problemRoutes';
 import { buildLearningIndex, prerequisitePath } from '../data/learningGraph';
 import { LEARNING_CONCEPTS, LEARNING_TOPICS, CONCEPT_BY_ID, LEARNING_SOURCES, conceptPath, searchLearningCatalog } from '../data/learningTaxonomy';
 import { isFreeProblem } from '../access/policy';
+import { topicPosition, MAP_HEIGHT } from '../data/learningMapLayout';
 import './PrerequisitesPage.css';
 
 const index = buildLearningIndex(ALL_PROBLEMS);
-const position = concept => ({ x: 28 + concept.column * 260, y: 64 + concept.row * 156 });
-const mapHeight = 64 + (Math.max(...LEARNING_TOPICS.map(item => item.row)) + 1) * 156;
+const position = topicPosition;
+const mapHeight = MAP_HEIGHT;
 const rootId = id => conceptPath(id)[0];
 const label = id => CONCEPT_BY_ID[id].title;
 
