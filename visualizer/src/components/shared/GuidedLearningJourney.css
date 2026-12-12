@@ -2898,3 +2898,6 @@
 /* Auto next: label on top, switch below, at half the previous text size. */
 .guided-learning .guided-autonext { flex-direction: column; justify-content: center; gap: 3px; padding: 4px 8px; min-height: 42px; }
 .guided-autonext__label { font-size: 0.5em; line-height: 1; font-weight: 650; }
+/* Back and Next keep their text; the icon-only rule applies to Play, Pause and Replay. */
+.guided-transport .guided-transport__label--text { display: inline; }
+.guided-transport--labels .guided-transport__label--text { position: static; transform: none; background: none; border: 0; padding: 0; font-size: inherit; color: inherit; pointer-events: auto; }
