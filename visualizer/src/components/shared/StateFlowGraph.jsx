@@ -178,6 +178,7 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
       <span aria-live="polite">{zoom}%</span>
       <button type="button" onClick={() => setZoomStep(10)} disabled={zoom >= 200} aria-label="Zoom in" title="Zoom in">+</button>
       <button type="button" onClick={() => setZoom(100)} aria-label="Reset zoom" title="Reset zoom">↺</button>
+      <button type="button" className="state-flow__map-open" onClick={() => setMapOpen(true)} aria-label="Open the mind map" title="Open the mind map with pan controls">Mind map</button>
     </div>
     {view && <button type="button" className="state-flow__map-btn" onClick={() => setMapOpen(true)} aria-label="Open the mind map" title="Open the mind map with pan controls">
       <svg viewBox={`0 0 ${width} ${height}`} className="state-flow__map-thumb" aria-hidden="true">

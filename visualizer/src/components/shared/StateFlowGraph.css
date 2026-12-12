@@ -80,3 +80,5 @@
 .state-flow__detail .state-flow__tip { position: static; margin: 0; padding: 0; background: none; color: var(--text, #0F172A); }
 .state-flow__pop { position: static; transform: none; width: auto; max-width: none; }
 .state-flow__hint { margin: 0; color: var(--text-dim, #64748B); font-size: 12px; }
+
+.state-flow__map-open { width: auto !important; padding: 0 8px !important; font-size: 12px !important; }
