@@ -2917,3 +2917,6 @@
 /* Override the playback-row button sizes (the info toggle also has aria-pressed, which set a 42px minimum). */
 .guided-learning .guided-transport button.guided-transport__info { width: 8px; height: 8px; min-width: 8px; min-height: 8px; max-width: 8px; max-height: 8px; padding: 0; margin: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-dim, #64748b); font-size: 7px; line-height: 8px; }
 .guided-learning .guided-transport button.guided-transport__info[aria-pressed=true] { background: transparent; color: var(--primary, #7c3aed); }
+
+/* Playback controls container: rounded-square corners. */
+.guided-learning__controls { border-radius: 12px; }
