@@ -82,3 +82,7 @@
 .state-flow__hint { margin: 0; color: var(--text-dim, #64748B); font-size: 12px; }
 
 .state-flow__map-open { width: auto !important; padding: 0 8px !important; font-size: 12px !important; }
+
+/* Mind map popup: give the pan and zoom groups room inside the popup frame. */
+.state-flow__map-view-box .svg-viewport-toolbar { padding: 6px 4px; gap: 8px; }
+.state-flow__map-view-box .svg-viewport-group { padding: 3px 4px; }

@@ -94,10 +94,11 @@ export default function StateFlowGraph({ nodes, edges, groups, active, route = [
   const interact = item => ({
     tabIndex: 0,
     role: 'button',
-    onMouseEnter: () => setHover(item),
-    onMouseLeave: () => setHover(current => (same(current, item) ? null : current)),
-    onFocus: () => setHover(item),
-    onBlur: () => setHover(current => (same(current, item) ? null : current)),
+    // While the mind map popup is open the page is modal: hover must not re-render the graph behind it.
+    onMouseEnter: () => { if (!mapOpen) setHover(item) },
+    onMouseLeave: () => { if (!mapOpen) setHover(current => (same(current, item) ? null : current)) },
+    onFocus: () => { if (!mapOpen) setHover(item) },
+    onBlur: () => { if (!mapOpen) setHover(current => (same(current, item) ? null : current)) },
     onClick: () => toggle(item),
     onKeyDown: event => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(item); }
