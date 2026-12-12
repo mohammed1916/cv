@@ -169,3 +169,16 @@
 .learning-page .learning-node.is-similar { border-color: #ca8a04; background: rgba(234, 179, 8, .14); box-shadow: 0 0 0 2px rgba(234, 179, 8, .45); }
 .learning-page .learning-node.is-current.is-similar { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px rgba(234, 179, 8, .6); }
 .learning-page .learning-node-guide strong { font-size: 13px; }
+
+/* Map inside the Template scene popup: pan/zoom viewport, double-click clusters. */
+.learning-map-view { width: 100%; }
+.learning-map-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; margin-bottom: 8px; }
+.learning-map-crumbs button { padding: 4px 8px; font-size: 12px; }
+.learning-map-crumbs button:disabled { opacity: .6; cursor: default; }
+.learning-map-col-label { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; fill: var(--text-muted); }
+.learning-map-edge { fill: none; stroke: var(--text-muted); stroke-width: 1.5; opacity: .32; }
+.learning-map-edge.is-active { stroke: var(--primary); stroke-width: 3; opacity: 1; }
+.learning-map-fo { overflow: visible; }
+.learning-map-fo .learning-node { position: relative; }
+.learning-map-fo .learning-node strong { display: block; }
+.learning-map-fo .learning-node small { display: block; margin-top: 6px; }
