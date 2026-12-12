@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 
@@ -19,11 +19,37 @@ export function solutionCode(number) {
 const CompareContext = createContext(null);
 export function TemplateCompareProvider({ children }) {
   const [compare, setCompare] = useState(null); // { number, title }
-  const value = useMemo(() => ({ compare, setCompare }), [compare]);
+  // Last known screen position of each problem button, so the same button can glide from its old place to its new one.
+  const positions = useRef(new Map());
+  const value = useMemo(() => ({ compare, setCompare, positions }), [compare]);
   return <CompareContext.Provider value={value}>{children}</CompareContext.Provider>;
 }
 function useCompare() {
-  return useContext(CompareContext) ?? { compare: null, setCompare: () => {} };
+  return useContext(CompareContext) ?? { compare: null, setCompare: () => {}, positions: { current: new Map() } };
+}
+
+// One problem button, shared by the Similar scene and the Template scene (a shared-element transition).
+// On mount it starts where its previous copy was (FLIP: First, Last, Invert, Play) and glides to its place.
+function ProblemButton({ number, title, selected, disabled, onClick, compact = false }) {
+  const { positions } = useCompare();
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const now = el.getBoundingClientRect();
+    const before = positions.current.get(number);
+    const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (before && !reduce) {
+      const dx = before.left - now.left, dy = before.top - now.top;
+      if (dx || dy) el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+    positions.current.set(number, now);
+  });
+  return <button ref={ref} type="button" className={`problem-btn${compact ? ' problem-btn--compact' : ''}`} aria-pressed={selected} disabled={disabled}
+    title={title} onClick={onClick} data-problem={number}>
+    <span className="problem-btn__no">{number}</span>
+    <span className="problem-btn__title">{title}</span>
+  </button>;
 }
 
 const indentOf = text => text.length - text.trimStart().length;
@@ -265,12 +291,8 @@ function TemplateScene({ template, ownCode, approaches }) {
         const title = own?.title || item.title;
         const selected = compare?.number === item.number;
         const hasCode = solutionCode(item.number) !== null;
-        return <button key={item.number} type="button" className="tpl-scene__index-btn" aria-pressed={selected} disabled={!hasCode}
-          title={hasCode ? title : 'Not in the visualizer yet'}
-          onClick={() => setCompare(selected ? null : { number: item.number, title })}>
-          <span className="tpl-scene__index-no">{item.number}</span>
-          <span className="tpl-scene__index-title">{title}</span>
-        </button>;
+        return <ProblemButton key={item.number} number={item.number} title={title} selected={selected} disabled={!hasCode} compact
+          onClick={() => setCompare(selected ? null : { number: item.number, title })} />;
       })}
     </nav>
   </div>;
@@ -283,24 +305,23 @@ function SimilarScene({ template }) {
     {compare
       ? <p className="template-stage__comparebar">Comparing with <strong>{compare.number}</strong> {compare.title} <button type="button" onClick={() => setCompare(null)}>Clear</button></p>
       : <p className="template-stage__compare-empty">Choose a problem to compare its solution with this one.</p>}
-    <ol className="template-stage__similar">
+    <div className="template-stage__similar-list">
       {(template.similarProblems ?? []).map(item => {
         const own = problemLink(item.number);
         const title = own?.title || item.title;
         const hasCode = solutionCode(item.number) !== null;
         const selected = compare?.number === item.number;
-        return <li key={item.number} className="template-stage__similar-item" data-selected={selected}>
-          <span className="template-stage__number">{item.number}</span>
-          <div>
-            {own ? <a className="template-stage__link" href={problemPath(own.slug)}>{title}</a> : <span className="template-stage__title">{title}</span>}
+        return <div key={item.number} className="template-stage__similar-item" data-selected={selected}>
+          <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
+            onClick={() => setCompare(selected ? null : { number: item.number, title })} />
+          <div className="template-stage__similar-meta">
             {item.relation && <span className="template-stage__relation">{RELATION_LABEL[item.relation] ?? item.relation}</span>}
             <small className="template-stage__pattern">{item.pattern}</small>
             {!own && <small className="template-stage__missing">Not in the visualizer yet</small>}
           </div>
-          {hasCode && <button type="button" aria-pressed={selected} onClick={() => setCompare(selected ? null : { number: item.number, title })}>{selected ? 'Comparing' : 'Compare'}</button>}
-        </li>;
+        </div>;
       })}
-    </ol>
+    </div>
   </div>;
 }
 

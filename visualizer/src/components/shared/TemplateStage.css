@@ -264,3 +264,18 @@
 .tpl-scene__approaches { display: flex; flex-wrap: wrap; gap: 6px; }
 .tpl-scene__approaches button { border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text); padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .tpl-scene__approaches button[aria-pressed="true"] { border-color: var(--teach-accent, #2563EB); background: var(--teach-accent-soft, transparent); color: var(--teach-accent-strong, inherit); }
+
+/* Shared problem button: the same look in the Similar list and the Template index. */
+.problem-btn { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 1px solid var(--border); border-radius: 8px; background: var(--surface, transparent); color: var(--text); padding: 8px 10px; font: inherit; cursor: pointer; transform-origin: center; }
+.problem-btn:hover:not(:disabled) { border-color: var(--teach-accent, #2563EB); }
+.problem-btn[aria-pressed="true"] { border-color: var(--teach-accent, #2563EB); background: var(--teach-accent-soft, transparent); color: var(--teach-accent-strong, inherit); }
+.problem-btn:disabled { opacity: .45; cursor: default; }
+.problem-btn__no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; flex-shrink: 0; }
+.problem-btn__title { font-size: 13px; }
+.problem-btn--compact { padding: 6px 8px; }
+.problem-btn--compact .problem-btn__title { font-size: 12px; }
+.template-stage__similar-list { display: flex; flex-direction: column; gap: 10px; }
+.template-stage__similar-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.template-stage__similar-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; padding-left: 4px; }
+.tpl-scene__index .problem-btn { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .problem-btn { transition: none; } }
