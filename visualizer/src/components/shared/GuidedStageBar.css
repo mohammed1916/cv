@@ -63,6 +63,8 @@
   gap: 10px;
   min-width: 0;
   overflow-x: auto;
+  /* The row scrolls sideways under its own scrollTo (GuidedStageBar.jsx), so browser scroll anchoring is not wanted here. */
+  overflow-anchor: none;
   overscroll-behavior-x: contain;
   padding: 4px 2px 8px;
   scrollbar-width: thin;
