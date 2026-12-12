@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import StepModeWorkspace from './StepModeWorkspace';
 import GuidedAlternativeScene from './GuidedAlternativeScene';
-import TemplateStage from './TemplateStage';
+import TemplateStage, { TemplateCompareProvider } from './TemplateStage';
 import EdgeCasesPanel from './EdgeCasesPanel';
 import StateFlowGraph from './StateFlowGraph';
 import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS } from './guidedTemplate';
@@ -37,6 +37,7 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
     </>;
     return null;
   };
-  return <StepModeWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning}
-    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={renderLearningScene} />;
+  // The compare choice lives above the scenes, so the Similar and Template scenes share one selection.
+  return <TemplateCompareProvider><StepModeWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning}
+    storyguide={storyguide} getLearningSteps={getLearningSteps} renderLearningScene={renderLearningScene} /></TemplateCompareProvider>;
 }
