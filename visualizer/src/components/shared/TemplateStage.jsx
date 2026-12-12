@@ -402,30 +402,62 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
 }
 
 // Similar scene: the list of similar problems and what each shares with this one; Compare chooses the comparison.
+// Similar problems as a table: breadcrumb, relation filter, Learning map, and one row per problem.
+// Selecting a problem's name sets the Compare choice used by the Template scene; Open goes to its page.
+const FILTERS = [
+  { id: 'all', label: 'All', match: () => true },
+  { id: 'variation_of', label: 'Variant', match: item => item.relation === 'variation_of' },
+  { id: 'similar_to', label: 'Similar', match: item => item.relation === 'similar_to' },
+];
+
 function SimilarScene({ template, problemNumber }) {
   const { compare, setCompare } = useCompare();
+  const [filter, setFilter] = useState('all');
+  const items = template.similarProblems ?? [];
+  const shown = items.filter(FILTERS.find(f => f.id === filter).match);
+  const trail = useMemo(() => {
+    const concept = learningIndex.byProblem[String(problemNumber)]?.directConcepts?.[0];
+    if (!concept) return [template.category, template.pattern, template.templateName].filter(Boolean);
+    return conceptPath(concept).map(id => CONCEPT_BY_ID[id]?.title ?? id);
+  }, [problemNumber, template]);
   return <div className="template-stage__similar-scene" data-section="similar">
-    <div className="template-stage__map-row"><LearningMapButton problemNumber={problemNumber} similar={(template.similarProblems ?? []).map(item => item.number)} /></div>
-    <div className="template-stage__similar-list">
-      {(template.similarProblems ?? []).map(item => {
-        const own = problemLink(item.number);
-        const title = own?.title || item.title;
-        const hasCode = solutionCode(item.number) !== null;
-        const selected = compare?.number === item.number;
-        return <div key={item.number} className="template-stage__similar-item" data-selected={selected}>
-          <div className="template-stage__similar-main">
-            <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
-              onClick={() => setCompare(selected ? null : { number: item.number, title })} />
-          </div>
-          {own && <a className="template-stage__open template-stage__open--border" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
-          <div className="template-stage__similar-meta">
-            {item.relation && <span className="template-stage__relation" data-relation={item.relation}>{RELATION_LABEL[item.relation] ?? item.relation}</span>}
-            <small className="template-stage__pattern">{item.pattern}</small>
-            {!own && <small className="template-stage__missing">Not built in the visualizer yet, so there is no page to open.</small>}
-          </div>
-        </div>;
-      })}
+    <div className="template-stage__table-head">
+      <nav className="template-stage__crumbs" aria-label="Topic breadcrumb">
+        {trail.map((part, i) => <span key={i}>{i > 0 && <span aria-hidden="true"> › </span>}{part}</span>)}
+      </nav>
+      <div className="template-stage__table-controls">
+        <div className="template-stage__filters" role="group" aria-label="Filter by relation">
+          {FILTERS.map(f => {
+            const count = items.filter(f.match).length;
+            return <button key={f.id} type="button" className="template-stage__filter" aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}>{f.label} ({count})</button>;
+          })}
+        </div>
+        <LearningMapButton problemNumber={problemNumber} similar={items.map(item => item.number)} />
+      </div>
     </div>
+    <table className="template-stage__table">
+      <thead><tr><th>#</th><th>Problem</th><th>Key idea</th><th>Relation</th><th>Action</th></tr></thead>
+      <tbody>
+        {shown.map(item => {
+          const own = problemLink(item.number);
+          const title = own?.title || item.title;
+          const hasCode = solutionCode(item.number) !== null;
+          const selected = compare?.number === item.number;
+          return <tr key={item.number} data-selected={selected} data-relation={item.relation}>
+            <td className="template-stage__num">{item.number}</td>
+            <td>
+              <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
+                onClick={() => setCompare(selected ? null : { number: item.number, title })} />
+              {!own && <small className="template-stage__missing">Not built in the visualizer yet.</small>}
+            </td>
+            <td className="template-stage__idea">{item.pattern}</td>
+            <td>{item.relation && <span className="template-stage__relation" data-relation={item.relation}>{RELATION_LABEL[item.relation] ?? item.relation}</span>}</td>
+            <td>{own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`}>Open ↗</a>}</td>
+          </tr>;
+        })}
+      </tbody>
+    </table>
   </div>;
 }
 

@@ -353,3 +353,19 @@
 /* Open link sits on the similar card border, notched in at the right. */
 .template-stage__similar-item { position: relative; }
 .template-stage__open--border { position: absolute; top: -10px; right: 12px; background: var(--surface, #fff); padding: 0 8px; border: 1px solid var(--border, #e2e2ea); border-radius: 999px; font-size: 12px; line-height: 18px; }
+
+/* Similar problems table (breadcrumb, relation filter, Learning map, rows). */
+.template-stage__table-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }
+.template-stage__crumbs { font-size: 12px; color: var(--text-dim); display: flex; flex-wrap: wrap; gap: 2px; }
+.template-stage__table-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.template-stage__filters { display: inline-flex; padding: 2px; border: 1px solid var(--border); border-radius: 10px; }
+.template-stage__filter { font: inherit; font-size: 12px; padding: 4px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-dim); cursor: pointer; }
+.template-stage__filter[aria-pressed=true] { background: var(--surface2, rgba(127,127,127,.15)); color: var(--text); font-weight: 600; }
+.template-stage__table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.template-stage__table th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-dim); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.template-stage__table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.template-stage__table tr[data-selected=true] td { background: var(--teach-accent-soft, rgba(37,99,235,.08)); }
+.template-stage__num { font-family: var(--mono, monospace); font-size: 12px; color: var(--text-dim); width: 56px; }
+.template-stage__idea { color: var(--text-dim); line-height: 1.45; }
+.template-stage__table td:last-child { text-align: right; width: 84px; }
+.template-stage__table .template-stage__open { font-size: 12px; font-weight: 600; padding: 3px 9px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: inherit; white-space: nowrap; }
