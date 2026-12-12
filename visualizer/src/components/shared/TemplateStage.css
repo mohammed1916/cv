@@ -261,3 +261,6 @@
 .tpl-nested { display: flex; flex-direction: column; gap: 8px; padding: 8px 8px 8px 14px; border-top: 1px dashed var(--border); }
 .tpl-nested > .tpl-box { background: transparent; }
 .tpl-scene__similarity { margin: 0; font-size: 13px; font-weight: 600; }
+.tpl-scene__approaches { display: flex; flex-wrap: wrap; gap: 6px; }
+.tpl-scene__approaches button { border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text); padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.tpl-scene__approaches button[aria-pressed="true"] { border-color: var(--teach-accent, #2563EB); background: var(--teach-accent-soft, transparent); color: var(--teach-accent-strong, inherit); }

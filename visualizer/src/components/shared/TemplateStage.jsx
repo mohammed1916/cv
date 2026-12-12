@@ -221,20 +221,28 @@ function BlockBox({ row, defaultOpen, openKey }) {
 }
 
 // Template scene: this problem beside the selected similar problem, boxed by step. Choose a problem on the right.
-function TemplateScene({ template, ownCode }) {
+function TemplateScene({ template, ownCode, approaches }) {
   const { compare, setCompare } = useCompare();
+  // This problem's approaches (main and alternatives) are each compared with the similar problem.
+  const options = approaches?.length ? approaches : [{ id: 'main', label: 'Main approach', code: ownCode }];
+  const [approachId, setApproachId] = useState(options[0].id);
+  const chosen = options.find(option => option.id === approachId) ?? options[0];
+  const ownSource = chosen.code ?? '';
   const [expand, setExpand] = useState({ version: 0, open: true });
   const other = compare ? solutionCode(compare.number) : null;
   const rows = useMemo(() => {
-    if (!other) return codeBlocks(ownCode ?? '').map(block => ({ kind: 'same', left: block, right: null }));
-    return pairBlocks(codeBlocks(ownCode ?? ''), codeBlocks(other));
-  }, [ownCode, other]);
+    if (!other) return codeBlocks(ownSource).map(block => ({ kind: 'same', left: block, right: null }));
+    return pairBlocks(codeBlocks(ownSource), codeBlocks(other));
+  }, [ownSource, other]);
   const similar = template.similarProblems ?? [];
   const matched = other ? rows.filter(row => row.kind === 'same' || row.kind === 'changed').length : 0;
   const total = other ? rows.filter(row => row.kind !== 'group').length : 0;
   const share = total ? matched / total : 0;
   return <div className="tpl-scene">
     <div className="tpl-scene__main">
+      <div className="tpl-scene__approaches" role="group" aria-label="This problem's approach">
+        {options.map(option => <button key={option.id} type="button" aria-pressed={option.id === chosen.id} onClick={() => setApproachId(option.id)}>{option.label}</button>)}
+      </div>
       <div className="tpl-scene__toolbar">
         {compare
           ? <span>Comparing this problem with <strong>{compare.number}</strong> {compare.title}</span>
@@ -297,7 +305,7 @@ function SimilarScene({ template }) {
 }
 
 // One section of the template, shown as its own guided stage. Patterns describes what the changes mean.
-export default function TemplateStage({ template, section, approach, ownCode }) {
+export default function TemplateStage({ template, section, approach, ownCode, approaches }) {
   if (!template) return null;
   return <div className="template-stage" data-section={section}>
     <nav className="template-stage__path" aria-label="Template hierarchy">
@@ -305,7 +313,7 @@ export default function TemplateStage({ template, section, approach, ownCode }) 
     </nav>
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
     {section === 'similar' && <SimilarScene template={template} />}
-    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} />}
+    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} approaches={approaches} />}
     {section === 'patterns' && <dl className="template-stage__patterns">
       {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
     </dl>}
