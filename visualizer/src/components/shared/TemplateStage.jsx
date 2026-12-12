@@ -60,9 +60,39 @@ export function sideBySide(a, b) {
   return paired;
 }
 
+// Token-level diff of one modified line pair: only the tokens that differ are marked, the rest stays neutral.
+// Returns { left, right }, each a list of { text, changed }; whitespace and punctuation are tokens too.
+export function tokenDiff(a, b) {
+  const tokenize = text => text.match(/\w+|\s+|[^\w\s]/g) ?? [];
+  const x = tokenize(a), y = tokenize(b);
+  const n = x.length, m = y.length;
+  const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i -= 1) for (let j = m - 1; j >= 0; j -= 1) {
+    t[i][j] = x[i] === y[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  }
+  const left = [], right = [];
+  let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && x[i] === y[j]) { left.push({ text: x[i], changed: false }); right.push({ text: y[j], changed: false }); i += 1; j += 1; }
+    else if (i < n && (j >= m || t[i + 1][j] >= t[i][j + 1])) { left.push({ text: x[i], changed: true }); i += 1; }
+    else { right.push({ text: y[j], changed: true }); j += 1; }
+  }
+  return { left, right };
+}
+
+// Renders one side of a row: a changed row shows token-level marks, other rows show plain text.
+function Cell({ segments, text, side }) {
+  if (segments) return <code>{segments.map((seg, k) => seg.changed
+    ? <mark key={k} className={`template-diff__tok template-diff__tok--${side}`}>{seg.text}</mark>
+    : <span key={k}>{seg.text}</span>)}</code>;
+  return <code>{text ?? ''}</code>;
+}
+
 // Git-style side-by-side diff: line numbers on each side, removed lines red on the left, added green on the right.
 function SideBySideDiff({ template, other, otherLabel }) {
   const rows = useMemo(() => sideBySide(template.split('\n'), other.split('\n')), [template, other]);
+  // Token marks for each modified pair; unmodified and one-sided rows need none.
+  const tokens = useMemo(() => rows.map(row => (row.kind === 'change' ? tokenDiff(row.left.text, row.right.text) : null)), [rows]);
   const stats = rows.reduce((acc, row) => ({ ...acc, [row.kind]: (acc[row.kind] ?? 0) + 1 }), {});
   return <div className="template-diff">
     <div className="template-diff__head">
@@ -73,9 +103,13 @@ function SideBySideDiff({ template, other, otherLabel }) {
       <tbody>
         {rows.map((row, i) => <tr key={i} className={`template-diff__row template-diff__row--${row.kind}`}>
           <td className="template-diff__no">{row.left?.no ?? ''}</td>
-          <td className="template-diff__code template-diff__code--left"><code>{row.left ? row.left.text || ' ' : ''}</code></td>
+          <td className="template-diff__code template-diff__code--left">{row.kind === 'change'
+            ? <Cell segments={tokens[i].left} side="old" />
+            : <Cell text={row.left ? row.left.text || ' ' : ''} />}</td>
           <td className="template-diff__no">{row.right?.no ?? ''}</td>
-          <td className="template-diff__code template-diff__code--right"><code>{row.right ? row.right.text || ' ' : ''}</code></td>
+          <td className="template-diff__code template-diff__code--right">{row.kind === 'change'
+            ? <Cell segments={tokens[i].right} side="new" />
+            : <Cell text={row.right ? row.right.text || ' ' : ''} />}</td>
         </tr>)}
       </tbody>
     </table>

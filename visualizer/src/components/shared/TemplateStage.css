@@ -177,3 +177,7 @@
 .template-diff__row--change .template-diff__code--left { background: rgba(244,63,94,.18); }
 .template-diff__row--change .template-diff__code--right { background: rgba(34,197,94,.18); }
 .template-diff__row--del .template-diff__code--right, .template-diff__row--add .template-diff__code--left { background: var(--surface2, transparent); }
+
+/* Token marks: only the changed tokens of a modified line. Old text is orange on the left, new text yellow-green on the right. */
+.template-diff__tok--old { background: rgba(249,115,22,.35); color: inherit; border-radius: 2px; }
+.template-diff__tok--new { background: rgba(234,179,8,.35); color: inherit; border-radius: 2px; }
