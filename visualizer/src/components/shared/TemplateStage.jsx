@@ -30,13 +30,25 @@ const indentOf = text => text.length - text.trimStart().length;
 
 // Splits a solution into boxes: each top-level statement of the function body with the lines under it.
 // The function name is shown as `main`, so the boxes compare steps rather than names.
+// The role of a step, so steps are compared by what they do rather than by their wording.
+export const ROLE_LABEL = { signature: 'Signature', initialization: 'Initialization', loop: 'Loop', update: 'Update', return: 'Return', recursion: 'Recursion', statement: 'Other step' };
+function roleOf(title, lines, fnName, seenLoop) {
+  if (/^(for|while)\b/.test(title)) return 'loop';
+  if (/^return\b/.test(title)) return 'return';
+  if (fnName && new RegExp(`\\b${fnName}\\(`).test(lines.map(line => line.text).join('\n'))) return 'recursion';
+  if (/^[A-Za-z_][\w\[\]., ]*\s*(=|\+=|-=|\*=|\/=)[^=]/.test(title)) return seenLoop ? 'update' : 'initialization';
+  return 'statement';
+}
+
 export function codeBlocks(code) {
   const lines = code.split('\n').map((text, i) => ({ no: i + 1, text }));
   const def = lines.findIndex(line => /^\s*def\s/.test(line.text));
+  const fnName = def >= 0 ? (lines[def].text.match(/def\s+(\w+)/)?.[1] ?? null) : null;
   const blocks = [];
   if (def >= 0) {
-    blocks.push({ key: 'signature', title: 'Signature', lines: [{ no: def + 1, text: lines[def].text.replace(/def\s+\w+/, 'def main') }] });
+    blocks.push({ key: 'signature', role: 'signature', title: 'Signature', lines: [{ no: def + 1, text: lines[def].text.replace(/def\s+\w+/, 'def main') }] });
   }
+  let seenLoop = false;
   const body = lines.slice(def + 1);
   const first = body.find(line => line.text.trim() && !line.text.trim().startsWith('#'));
   const base = first ? indentOf(first.text) : 0;
@@ -47,8 +59,15 @@ export function codeBlocks(code) {
       continue;
     }
     const title = line.text.trim();
-    current = { key: title.replace(/\s+/g, ' '), title, lines: [line] };
+    current = { title, lines: [line] };
     blocks.push(current);
+    // Role is decided once the block is complete, after its body lines are known.
+  }
+  for (const block of blocks) {
+    if (block.role) continue;
+    block.role = roleOf(block.title, block.lines, fnName, seenLoop);
+    if (block.role === 'loop') seenLoop = true;
+    block.key = block.role === 'statement' ? `statement:${block.title}` : block.role;
   }
   return blocks;
 }
@@ -116,13 +135,18 @@ function Segments({ segments, side }) {
 function BlockBox({ row, defaultOpen, openKey }) {
   const left = row.left ?? null;
   const right = row.right ?? null;
-  const title = row.kind === 'same' ? left.title : (left?.title ?? '') + (right ? (left ? '  →  ' : '') + right.title : '');
   const leftLines = left ? left.lines : [];
   const rightLines = right ? right.lines : [];
   const count = Math.max(leftLines.length, rightLines.length);
-  const label = row.kind === 'changed' ? 'Changed' : row.kind === 'same' ? 'Same' : row.kind === 'only-left' ? 'Only in this problem' : 'Only in the compared problem';
-  return <details key={openKey} className={`tpl-box tpl-box--${row.kind}`} open={defaultOpen}>
-    <summary><span className="tpl-box__label">{label}</span><code>{title}</code></summary>
+  const both = left && right;
+  const differs = both && (left.title !== right.title || left.lines.map(l => l.text).join('\n') !== right.lines.map(l => l.text).join('\n'));
+  const kind = !both ? row.kind : differs ? 'changed' : 'same';
+  const role = (left ?? right).role;
+  const label = !both ? (left ? 'Only in this problem' : 'Only in the compared problem') : differs ? `${ROLE_LABEL[role]} · changed` : `${ROLE_LABEL[role]} · same`;
+  return <details key={openKey} className={`tpl-box tpl-box--${kind}`} open={defaultOpen}>
+    <summary><span className="tpl-box__label">{label}</span>{both && differs
+      ? <code>{left.title}  →  {right.title}</code>
+      : <code>{(left ?? right).title}</code>}</summary>
     <div className="tpl-box__cols">
       <div>This problem</div>
       <div>Compared problem</div>
@@ -167,7 +191,7 @@ function TemplateScene({ template, ownCode }) {
       </div>
       {other && <div className="tpl-scene__legend"><span className="tpl-legend tpl-legend--old">this problem</span><span className="tpl-legend tpl-legend--new">compared problem</span></div>}
       {rows.map((row, i) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
-        defaultOpen={expand.open || row.kind !== 'same'} />)}
+        defaultOpen={expand.open} />)}
     </div>
     <nav className="tpl-scene__index" aria-label="Similar problems">
       {similar.map(item => {

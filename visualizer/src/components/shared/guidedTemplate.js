@@ -20,6 +20,9 @@ export function buildGuidedStages({ definition, alternatives = [], edgeCases, st
   return [
     { id: 'problem', label: 'Problem', title: 'Understand the problem', group: 'global',
       scenes: [{ id: 'overview', title: 'The question' }] },
+    // Patterns come right after the problem: the shared idea is named before any approach is explored.
+    ...TEMPLATE_SECTIONS.filter(item => item.section === 'patterns').map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
+      scenes: [{ id: item.section, title: item.title }] })),
     { id: 'alternatives', label: 'Alternatives', title: 'Explore approaches', group: 'branch',
       scenes: [
         { id: 'alt-main', title: approaches[0]?.name ?? 'Main approach' },
@@ -33,8 +36,7 @@ export function buildGuidedStages({ definition, alternatives = [], edgeCases, st
     // The state flow sits after the changes and before the patterns, when the problem supplies a flow.
     ...(stateFlow ? [{ id: 'template-state-flow', label: 'State flow', title: 'Follow the state flow', group: 'branch',
       scenes: [{ id: 'state-flow', title: 'Follow the state flow' }] }] : []),
-    ...TEMPLATE_SECTIONS.filter(item => item.section === 'patterns').map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
-      scenes: [{ id: item.section, title: item.title }] })),
+
     // timeline: the trace stage shows the run's timeline beside the learning input, as in the interactive view.
     { id: 'implementation', label: 'Implement', title: 'Trace the algorithm', group: 'branch', timeline: true,
       scenes: [{ id: 'trace', title: 'Step through the trace' }] },
