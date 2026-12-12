@@ -134,3 +134,21 @@
 .template-stage__changes button { background: none; border: none; padding: 0; color: var(--teach-accent-strong, inherit); cursor: pointer; font: inherit; text-align: left; }
 .template-stage__changes button[aria-pressed="true"] strong { text-decoration: underline; }
 @media (max-width: 720px) { .template-stage__code-view { grid-template-columns: minmax(0, 1fr); } }
+
+/* Template scene: change chips above, code with similar problems beside it. */
+.template-stage__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.template-stage__chip { border: 1px solid var(--border); border-radius: 999px; background: var(--surface2, transparent); color: var(--text); padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.template-stage__chip[aria-pressed="true"] { background: var(--teach-accent-soft, rgba(37,99,235,.12)); border-color: var(--teach-accent, #2563EB); color: var(--teach-accent-strong, inherit); }
+.template-stage__main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.template-stage__similar-list h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-dim); }
+.template-stage__similar-row { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.template-stage__similar-row[data-selected="true"] { color: var(--teach-accent-strong, inherit); }
+.template-stage__similar-row button { grid-column: 2; justify-self: start; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); padding: 2px 8px; font: inherit; cursor: pointer; }
+.template-stage__similar-row button[aria-pressed="true"] { border-color: var(--teach-accent, #2563EB); }
+.template-stage__similar-title, .template-stage__relation, .template-stage__missing { grid-column: 2; }
+.template-stage__diff-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 6px; }
+.template-stage__diff-head button { border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text); padding: 2px 8px; font: inherit; cursor: pointer; }
+.template-stage__diff-row--del { background: rgba(244,63,94,.14); }
+.template-stage__diff-row--add { background: rgba(34,197,94,.14); }
+.template-stage__diff-row { display: inline-block; width: 100%; }
+@media (max-width: 720px) { .template-stage__main { grid-template-columns: minmax(0, 1fr); } }

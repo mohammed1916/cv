@@ -3,11 +3,10 @@
 // the stage ids are template-similar, template-code, template-changes and template-patterns.
 
 export const TEMPLATE_SECTIONS = [
-  { section: 'similar', stageId: 'template-similar', label: 'Similar', title: 'Similar problems',
-    summary: 'Problems that use the same idea, with the pattern each one shares with this template.' },
-  // Code and changes are one scene: the template, with each change shown on the lines it affects.
-  { section: 'code', stageId: 'template-code', label: 'Template', title: 'Template code and what changes',
-    summary: 'One reusable Python template. Each alternative in the earlier stages is a variant of this shape. Select a change to see the lines it affects.' },
+  // One scene: the template, the changes that adapt it (each highlighted on its lines), and the similar problems.
+  // Selecting a similar problem shows a line diff between the template and that problem's solution.
+  { section: 'code', stageId: 'template-code', label: 'Template', title: 'Template, changes and similar problems',
+    summary: 'One reusable Python template. Select a change to see the lines it affects. Select a similar problem to see how its solution differs from the template.' },
   { section: 'patterns', stageId: 'template-patterns', label: 'Patterns', title: 'Common patterns',
     summary: 'Loops, recursion, index checks, null checks and fallbacks that appear in the template.' },
 ];

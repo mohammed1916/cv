@@ -36,28 +36,81 @@ export default function TemplateStage({ template, section, approach }) {
   </div>;
 }
 
-// The template code with its changes: selecting a change highlights the lines whose text names it.
-// A change with no matching line is still listed, so no change is hidden.
+// Solution code of every problem the visualizer has, keyed by problem number, from each problems/ProblemNNN/algorithm.js.
+const solutionModules = import.meta.glob('../../problems/Problem*/algorithm.js', { eager: true });
+const solutionByNumber = new Map();
+for (const [path, mod] of Object.entries(solutionModules)) {
+  const match = path.match(/Problem(\d+)\//);
+  if (match && typeof mod.python === 'string') solutionByNumber.set(match[1], mod.python);
+}
+export function solutionCode(number) {
+  return solutionByNumber.get(String(number)) ?? null;
+}
+
+// Line diff by longest common subsequence: { type: 'same' | 'del' | 'add', text } in reading order.
+export function lineDiff(a, b) {
+  const n = a.length, m = b.length;
+  const t = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i -= 1) for (let j = m - 1; j >= 0; j -= 1) {
+    t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+  }
+  const out = [];
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i] === b[j]) { out.push({ type: 'same', text: a[i] }); i += 1; j += 1; }
+    else if (t[i + 1][j] >= t[i][j + 1]) { out.push({ type: 'del', text: a[i] }); i += 1; }
+    else { out.push({ type: 'add', text: b[j] }); j += 1; }
+  }
+  while (i < n) { out.push({ type: 'del', text: a[i] }); i += 1; }
+  while (j < m) { out.push({ type: 'add', text: b[j] }); j += 1; }
+  return out;
+}
+
+// The template scene: change chips highlight their lines in the code; similar problems open a diff against the template.
 function TemplateCode({ template }) {
-  const [active, setActive] = useState(null);
+  const [activeChange, setActiveChange] = useState(null);
+  const [compare, setCompare] = useState(null);
   const lines = (template.code ?? '').split('\n');
   const changes = template.commonChanges ?? [];
-  const hit = change => {
+  const similar = template.similarProblems ?? [];
+  const linesFor = change => {
     const key = (change?.match ?? change?.name ?? '').toLowerCase();
-    return lines.map((line, i) => (key && line.toLowerCase().includes(key) ? i : -1)).filter(i => i >= 0);
+    return key ? lines.map((line, i) => (line.toLowerCase().includes(key) ? i : -1)).filter(i => i >= 0) : [];
   };
-  const lit = new Set(active ? hit(changes.find(item => item.name === active)) : []);
+  const lit = new Set(activeChange ? linesFor(changes.find(item => item.name === activeChange)) : []);
+  const other = compare ? solutionCode(compare) : null;
+  const diff = other ? lineDiff(lines, other.split('\n')) : null;
+
   return <div className="template-stage__code-view">
-    <pre className="template-stage__code" aria-label="Template code">
-      <code>{lines.map((line, i) => <span key={i} className="template-stage__line" data-lit={lit.has(i)}>{line || ' '}{'\n'}</span>)}</code>
-    </pre>
-    <ul className="template-stage__list template-stage__changes" aria-label="What changes">
-      {changes.map(item => <li key={item.name}>
-        <button type="button" aria-pressed={active === item.name} onClick={() => setActive(current => (current === item.name ? null : item.name))}>
-          <strong>{item.name}</strong>
-        </button>
-        <span>{item.text}</span>
-      </li>)}
-    </ul>
+    <div className="template-stage__chips" role="group" aria-label="What changes">
+      {changes.map(item => <button key={item.name} type="button" className="template-stage__chip" aria-pressed={activeChange === item.name} title={item.text}
+        onClick={() => { setCompare(null); setActiveChange(current => (current === item.name ? null : item.name)); }}>{item.name}</button>)}
+    </div>
+    <div className="template-stage__main">
+      <div className="template-stage__pane">
+        {diff
+          ? <>
+            <div className="template-stage__diff-head"><span>Template → P{compare}</span><button type="button" onClick={() => setCompare(null)}>Back to template</button></div>
+            <pre className="template-stage__code template-stage__diff" aria-label={`Diff: template and problem ${compare}`}><code>{diff.map((row, i) => <span key={i} className={`template-stage__diff-row template-stage__diff-row--${row.type}`}>
+              {row.type === 'del' ? '− ' : row.type === 'add' ? '+ ' : '  '}{row.text || ' '}{'\n'}</span>)}</code></pre>
+          </>
+          : <pre className="template-stage__code" aria-label="Template code"><code>{lines.map((line, i) => <span key={i} className="template-stage__line" data-lit={lit.has(i)}>{line || ' '}{'\n'}</span>)}</code></pre>}
+      </div>
+      <aside className="template-stage__similar-list" aria-label="Similar problems">
+        <h4>Similar problems</h4>
+        {similar.map(item => {
+          const own = problemLink(item.number);
+          const hasCode = solutionCode(item.number) !== null;
+          return <div key={item.number} className="template-stage__similar-row" data-selected={compare === item.number}>
+            <span className="template-stage__number">{item.number}</span>
+            <span className="template-stage__similar-title">{own ? (own.title || item.title) : item.title}</span>
+            {item.relation && <small className="template-stage__relation">{RELATION_LABEL[item.relation] ?? item.relation}</small>}
+            {hasCode
+              ? <button type="button" aria-pressed={compare === item.number} onClick={() => { setActiveChange(null); setCompare(current => (current === item.number ? null : item.number)); }}>Compare</button>
+              : <small className="template-stage__missing">Not in the visualizer yet</small>}
+          </div>;
+        })}
+      </aside>
+    </div>
   </div>;
 }
