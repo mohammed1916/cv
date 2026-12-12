@@ -76,7 +76,7 @@ export function guideBeats(scene, { definition, alternatives = [], approach = nu
   }
   if (scene.id === 'state-flow') {
     // The chosen alternative names the caption; its diagram is still the main approach's state flow.
-    const chosen = approach && alternatives.find(item => item.id === approach.id);
+    const chosen = approach && alternatives.find(item => `alt-${item.id}` === approach.id);
     if (chosen) return [{ title: chosen.name, narration: chosen.intuition }];
     return [{ title: 'Follow the state flow', narration: definition.stateFlow?.summary ?? 'Hover or click a state or an arrow to see what the solver does there.' }];
   }

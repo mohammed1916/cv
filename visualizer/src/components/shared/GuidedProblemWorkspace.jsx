@@ -26,7 +26,8 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
       tags={edgeCases.tags} build={edgeCases.build} renderVisual={edgeCases.renderVisual} strategyLabel={definition.approaches?.[0]?.name?.toLowerCase()} />;
     if (scene.id === 'state-flow' && (definition.stateFlow || definition.alternativeStateFlows)) {
       // The chosen alternative's own diagram when it has one; otherwise the main approach's.
-      const flow = definition.alternativeStateFlows?.[approach?.id] ?? definition.stateFlow;
+      // Guide approach ids are 'alt-<alternative id>' (buildApproaches); 'alt-main' has no diagram of its own.
+      const flow = definition.alternativeStateFlows?.[String(approach?.id ?? '').replace(/^alt-/, '')] ?? definition.stateFlow;
       return <div className="template-stage" data-section="state-flow">
         <StateFlowGraph nodes={flow.nodes} edges={flow.edges} groups={flow.groups} width={flow.width} height={flow.height} label={flow.label ?? 'Solution flow'} />
       </div>;
