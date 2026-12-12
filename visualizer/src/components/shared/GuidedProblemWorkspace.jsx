@@ -13,7 +13,7 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS } from './guidedTemp
 export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration, edgeCases }) {
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
-  const getLearningSteps = ({ scene, run }) => guideBeats(scene, { definition, alternatives, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
+  const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
   const renderLearningScene = ({ scene, beat, run }) => {
     if (scene.id === 'overview') return <div className="template-stage"><p>{definition.question}</p></div>;
     if (scene.id.startsWith('alt-')) {

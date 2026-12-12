@@ -66,7 +66,7 @@ export function buildGuidedTutorial(args) {
 }
 
 // The narration beats for one scene. Trace beats come from the run: one beat per recorded frame.
-export function guideBeats(scene, { definition, alternatives = [], run, traceNarration }) {
+export function guideBeats(scene, { definition, alternatives = [], approach = null, run, traceNarration }) {
   const approaches = definition.approaches ?? [];
   if (scene.id === 'overview') return [{ title: 'The question', narration: definition.question ?? '' }];
   if (scene.id === 'alt-main') return [{ title: approaches[0]?.name, narration: approaches[0]?.intuition ?? '' }];
@@ -74,7 +74,12 @@ export function guideBeats(scene, { definition, alternatives = [], run, traceNar
     const alt = alternatives.find(item => `alt-${item.id}` === scene.id);
     return alt ? [{ title: alt.name, narration: alt.intuition }] : [];
   }
-  if (scene.id === 'state-flow') return [{ title: 'Follow the state flow', narration: definition.stateFlow?.summary ?? 'Hover or click a state or an arrow to see what the solver does there.' }];
+  if (scene.id === 'state-flow') {
+    // The chosen alternative names the caption; its diagram is still the main approach's state flow.
+    const chosen = approach && alternatives.find(item => item.id === approach.id);
+    if (chosen) return [{ title: chosen.name, narration: chosen.intuition }];
+    return [{ title: 'Follow the state flow', narration: definition.stateFlow?.summary ?? 'Hover or click a state or an arrow to see what the solver does there.' }];
+  }
   if (scene.id === 'edge-cases') return [{ title: 'Check the edge cases', narration: 'Each case below comes from a requirement or from the chosen strategy. Pick one to see its input, its expected answer and what the solver does with it.' }];
   const section = TEMPLATE_SECTIONS.find(item => item.section === scene.id);
   // Template sections carry static information, shown behind the stage's ℹ button rather than as a caption.

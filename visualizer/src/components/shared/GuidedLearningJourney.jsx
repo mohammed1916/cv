@@ -379,7 +379,7 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // otherwise every stage, except in the split layout, where only the first stage (the problem) uses it.
   const showInput = guide.inputStages ? guide.inputStages.includes(stage.id) : guide.layout !== 'split' || stageIndex === 0;
   const steps = execution ? [] : stage.scenes.flatMap(scene => {
-    const authored = getSteps?.({ scene, run });
+    const authored = getSteps?.({ scene, run, approach: chosenApproach });
     const beats = authored?.length ? authored : [{ title: scene.title, narration: scene.description || 'This operation is not needed for the current input.' }];
     return beats.map(beat => ({ ...beat, scene, chapter: scene.title }));
   });

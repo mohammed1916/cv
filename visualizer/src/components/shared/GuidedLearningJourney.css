@@ -2909,3 +2909,7 @@
 
 /* The stage bar sits in the grid's chain row through its own slot, so the grid places it on purpose. */
 .guided-learning__chain-slot { grid-area: chain; min-width: 0; }
+
+/* Info toggle: a small plain icon in the top-right corner of the playback row, with no box or fill. */
+.guided-transport .guided-transport__info { position: absolute; top: -8px; right: -8px; width: 8px; height: 8px; min-width: 0; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text-dim, #64748b); font-size: 7px; line-height: 8px; }
+.guided-transport .guided-transport__info[aria-pressed=true] { background: transparent; color: var(--primary, #7c3aed); }
