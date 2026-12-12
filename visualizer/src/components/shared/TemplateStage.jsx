@@ -3,6 +3,43 @@ import './TemplateStage.css';
 import { problemLink, problemPath } from './problemLinks';
 import solutionSteps from '../../generated/solution-steps.json';
 import comparisons from '../../generated/comparisons.json';
+import { ALL_PROBLEMS } from '../../data/problemRoutes';
+import { buildLearningIndex } from '../../data/learningGraph';
+import { LEARNING_TOPICS, conceptPath, CONCEPT_BY_ID } from '../../data/learningTaxonomy';
+
+const learningIndex = buildLearningIndex(ALL_PROBLEMS);
+const TOPIC_W = 200, TOPIC_H = 56;
+const topicPos = topic => ({ x: 16 + topic.column * 230, y: 16 + topic.row * 92 });
+
+// This problem's place in the prerequisites graph: its topic is highlighted and the arrows show what it builds on.
+function PrerequisitePosition({ problemNumber }) {
+  const entry = problemNumber !== undefined ? learningIndex.byProblem[String(problemNumber)] : null;
+  const roots = new Set((entry?.directConcepts ?? []).map(id => conceptPath(id)[0]));
+  const maxCol = Math.max(...LEARNING_TOPICS.map(t => t.column));
+  const maxRow = Math.max(...LEARNING_TOPICS.map(t => t.row));
+  const width = 16 + (maxCol + 1) * 230, height = 16 + (maxRow + 1) * 92;
+  const byId = Object.fromEntries(LEARNING_TOPICS.map(t => [t.id, t]));
+  const edges = LEARNING_TOPICS.flatMap(t => [...new Set(t.requires.map(id => conceptPath(id)[0]))]
+    .filter(id => byId[id] && id !== t.id).map(id => ({ from: byId[id], to: t })));
+  const names = [...roots].map(id => CONCEPT_BY_ID[id]?.title).filter(Boolean);
+  return <figure className="prereq-pos" aria-label="Position in the prerequisites graph">
+    <figcaption>{names.length ? <>This problem: <strong>{names.join(', ')}</strong></> : 'Not placed in the prerequisites graph yet.'}</figcaption>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-hidden="true">
+      {edges.map((e, i) => {
+        const a = topicPos(e.from), b = topicPos(e.to);
+        return <line key={i} x1={a.x + TOPIC_W / 2} y1={a.y + TOPIC_H} x2={b.x + TOPIC_W / 2} y2={b.y} className="prereq-pos__edge" />;
+      })}
+      {LEARNING_TOPICS.map(t => {
+        const p = topicPos(t);
+        const on = roots.has(t.id);
+        return <g key={t.id} className={on ? 'prereq-pos__node prereq-pos__node--on' : 'prereq-pos__node'}>
+          <rect x={p.x} y={p.y} width={TOPIC_W} height={TOPIC_H} rx="10" />
+          <text x={p.x + 10} y={p.y + TOPIC_H / 2 + 4}>{t.title}</text>
+        </g>;
+      })}
+    </svg>
+  </figure>;
+}
 
 const RELATION_LABEL = { variation_of: 'Variant', similar_to: 'Similar problem', prerequisite_for: 'Prerequisite' };
 
@@ -357,12 +394,10 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
 }
 
 // Similar scene: the list of similar problems and what each shares with this one; Compare chooses the comparison.
-function SimilarScene({ template }) {
+function SimilarScene({ template, problemNumber }) {
   const { compare, setCompare } = useCompare();
   return <div className="template-stage__similar-scene" data-section="similar">
-    {compare
-      ? <p className="template-stage__comparebar">Comparing with <strong>{compare.number}</strong> {compare.title} <button type="button" onClick={() => setCompare(null)}>Clear</button></p>
-      : <p className="template-stage__compare-empty">Choose a problem to compare its solution with this one.</p>}
+    <PrerequisitePosition problemNumber={problemNumber} />
     <div className="template-stage__similar-list">
       {(template.similarProblems ?? []).map(item => {
         const own = problemLink(item.number);
@@ -374,8 +409,7 @@ function SimilarScene({ template }) {
             <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode}
               onClick={() => setCompare(selected ? null : { number: item.number, title })} />
             {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
-            {hasCode && <button type="button" className="template-stage__compare" aria-pressed={selected}
-              onClick={() => setCompare(selected ? null : { number: item.number, title })}>{selected ? 'Comparing ✓' : 'Compare'}</button>}
+
           </div>
           <div className="template-stage__similar-meta">
             {item.relation && <span className="template-stage__relation" data-relation={item.relation}>{RELATION_LABEL[item.relation] ?? item.relation}</span>}
@@ -396,7 +430,7 @@ export default function TemplateStage({ template, section, approach, ownCode, ap
       {[template.category, template.pattern, template.templateName].filter(Boolean).map((part, i) => <span key={i}>{i > 0 && <span aria-hidden="true"> → </span>}{part}</span>)}
     </nav>
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
-    {section === 'similar' && <SimilarScene template={template} />}
+    {section === 'similar' && <SimilarScene template={template} problemNumber={problemNumber} />}
     {section === 'code' && <TemplateScene template={template} ownCode={ownCode} approaches={approaches} problemNumber={problemNumber} />}
     {section === 'patterns' && <dl className="template-stage__patterns">
       {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}

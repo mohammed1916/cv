@@ -332,3 +332,13 @@
 .tpl-scene__section[data-status="only-one"] .tpl-scene__section-tag { background: rgba(244,63,94,.16); }
 .template-stage__compare { border: 1px solid var(--teach-accent, #2563EB); border-radius: 6px; background: var(--teach-accent, #2563EB); color: #fff; padding: 4px 12px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; align-self: center; }
 .template-stage__compare[aria-pressed="true"] { background: var(--surface, #fff); color: var(--teach-accent-strong, var(--teach-accent, #2563EB)); }
+
+/* Position in the prerequisites graph, shown in the Similar scene in place of the comparison banner. */
+.prereq-pos { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; }
+.prereq-pos figcaption { font-size: 13px; margin-bottom: 6px; }
+.prereq-pos svg { width: 100%; height: auto; display: block; }
+.prereq-pos__edge { stroke: var(--text-dim, #64748B); stroke-width: 1.2; }
+.prereq-pos__node rect { fill: var(--surface, #fff); stroke: var(--border, #CBD5E1); }
+.prereq-pos__node text { font-size: 13px; fill: var(--text, #0F172A); }
+.prereq-pos__node--on rect { fill: var(--teach-accent-soft, rgba(37,99,235,.14)); stroke: var(--teach-accent, #2563EB); stroke-width: 2; }
+.prereq-pos__node--on text { font-weight: 700; }
