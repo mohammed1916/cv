@@ -291,10 +291,13 @@ function BlockBox({ row, defaultOpen, openKey }) {
   const rightLines = right ? (isLoop ? right.lines.slice(0, 1) : right.lines) : [];
   const count = Math.max(leftLines.length, rightLines.length);
   const text = block => block.lines.map(line => line.text).join('\n');
-  const differs = both && (left.title !== right.title || (!isLoop && text(left) !== text(right)));
-  const kind = !both ? row.kind : differs ? 'changed' : 'same';
   const role = (left ?? right).role;
+  // A return is the same step on both sides; only the value it returns can be named differently.
+  const returnOnly = both && role === 'return';
+  const differs = both && !returnOnly && (left.title !== right.title || (!isLoop && text(left) !== text(right)));
+  const kind = !both ? row.kind : differs ? 'changed' : 'same';
   let label = !both ? (left ? 'Only in this problem' : 'Only in the compared problem') : differs ? `${ROLE_LABEL[role]} · changed` : `${ROLE_LABEL[role]} · same`;
+  if (returnOnly && left.title !== right.title) label = `Return · same step, different value (${left.title.replace(/^return\s*/, '')} → ${right.title.replace(/^return\s*/, '')})`;
   if (both && isLoop && left.pass && right.pass) {
     const sameOver = left.pass.over === right.pass.over;
     const how = left.pass.style === right.pass.style ? STYLE_TEXT[left.pass.style] : `${STYLE_TEXT[left.pass.style]} → ${STYLE_TEXT[right.pass.style]}`;
