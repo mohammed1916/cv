@@ -371,3 +371,9 @@
 .template-stage__idea { color: var(--text-dim); line-height: 1.45; }
 .template-stage__table td:last-child { text-align: right; width: 84px; }
 .template-stage__table .template-stage__open { font-size: 12px; font-weight: 600; padding: 3px 9px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: inherit; white-space: nowrap; }
+
+/* Comparison sections: each group of boxes has a heading with its status. */
+.tpl-scene__group { display: grid; gap: 8px; margin: 10px 0; }
+.tpl-scene__group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.tpl-scene__group[data-status=changed] .tpl-scene__section-tag { background: rgba(234,179,8,.22); }
+.tpl-scene__group[data-status=shared] .tpl-scene__section-tag { background: rgba(34,197,94,.18); }

@@ -328,6 +328,19 @@ function BlockBox({ row, defaultOpen, openKey }) {
 }
 
 // Template scene: this problem beside the selected similar problem, boxed by step. Choose a problem on the right.
+const SECTION_TITLE = { signature: 'Signature', setup: 'Setup & bounds', forward: 'Forward pass', update: 'Candidate update', return: 'Return', other: 'Other steps' };
+// Which comparison section a row belongs to, from the role of its box (a loop is the forward pass).
+function sectionOf(row) {
+  const block = row.left ?? row.right;
+  if (!block) return 'other';
+  if (block.role === 'signature') return 'signature';
+  if (block.pass || block.role === 'loop') return 'forward';
+  if (block.role === 'update') return 'update';
+  if (block.role === 'return') return 'return';
+  if (block.role === 'initialization') return 'setup';
+  return 'other';
+}
+
 function TemplateScene({ template, ownCode, approaches, problemNumber }) {
   const { compare, setCompare } = useCompare();
   // This problem's approaches (main and alternatives) are each compared with the similar problem.
@@ -349,6 +362,14 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
   const matched = other ? rows.filter(row => row.kind === 'same' || row.kind === 'changed').length : 0;
   const total = other ? rows.filter(row => row.kind !== 'group').length : 0;
   const share = total ? matched / total : 0;
+  // Boxes are grouped under the comparison's sections (setup, forward pass, update, return) in reading order.
+  const groups = [];
+  rows.forEach((row, i) => {
+    const id = sectionOf(row);
+    const last = groups[groups.length - 1];
+    if (last && last.id === id) last.rows.push({ row, i });
+    else groups.push({ id, rows: [{ row, i }] });
+  });
   return <div className="tpl-scene">
     <div className="tpl-scene__main">
       <div className="tpl-scene__approaches" role="group" aria-label="This problem's approach">
@@ -366,20 +387,24 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
       {other && <p className="tpl-scene__similarity">{share >= 0.5
         ? `Similar: ${matched} of ${total} steps have a counterpart in the compared solution.`
         : `Not similar enough to compare step by step: only ${matched} of ${total} steps have a counterpart.`}</p>}
-      {other && comparison && <div className="tpl-scene__sections" aria-label="Sections of the comparison">
-        <p className="tpl-scene__signature">{comparison.signature.text}</p>
-        {comparison.sections.map(item => <div key={item.id} className="tpl-scene__section" data-status={item.status}>
-          <strong>{item.title}</strong><span className="tpl-scene__section-tag">{item.tag}</span>
-        </div>)}
-      </div>}
+      {other && comparison && <p className="tpl-scene__signature">{comparison.signature.text}</p>}
       <div className="tpl-scene__head" role="group" aria-label="Columns">
         <div><strong>Current Problem</strong><small>{chosen.label}</small></div>
         <div>{compare
           ? <><strong className="tpl-scene__head-compare">Compare with: {compare.number} {compare.title}</strong>{other && <small>{RELATION_LABEL[similar.find(item => item.number === compare.number)?.relation] ?? 'Similar problem'}</small>}</>
           : <small>No problem chosen yet</small>}</div>
       </div>
-      {rows.map((row, i) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
-        defaultOpen={expand.open} />)}
+      {groups.map(group => {
+        const status = comparison?.sections.find(item => item.id === group.id);
+        const first = group.rows[0].row;
+        const block = first.left ?? first.right;
+        const heading = group.id === 'return' && block ? block.title : SECTION_TITLE[group.id];
+        return <section key={`${group.id}-${group.rows[0].i}`} className="tpl-scene__group" data-section={group.id} data-status={status?.status}>
+          <header className="tpl-scene__group-head"><strong>{heading}</strong>{status && <span className="tpl-scene__section-tag">{status.tag}</span>}</header>
+          {group.rows.map(({ row, i }) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
+            defaultOpen={expand.open} />)}
+        </section>;
+      })}
     </div>
     <aside className="tpl-scene__panel" aria-label="Similar problems">
     <h4 className="tpl-scene__panel-head">Similar Problems</h4>
