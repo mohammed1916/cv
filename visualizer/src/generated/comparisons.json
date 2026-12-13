@@ -1,4 +1,2166 @@
 {
+ "1-167": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in this problem",
+    "this": [
+     "pass:nums"
+    ],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "2 → 3 steps",
+    "this": [
+     "update:arith",
+     "update:value"
+    ],
+    "compared": [
+     "update:arith",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "1-15": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "1 → 2 steps",
+    "this": [
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index and value → index; loop depth 1 → 3",
+    "this": [
+     "pass:nums"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 2)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "2 → 6 steps",
+    "this": [
+     "update:arith",
+     "update:value"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "10-44": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "pass:range(1, n + 1)",
+     "pass:range(1, m + 1)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "update:value",
+     "update:value",
+     "update:value"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "10-97": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "pass:range(1, m + 1)",
+     "pass:range(1, n + 1)",
+     "pass:range(1, m + 1)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "update:value",
+     "update:value",
+     "update:value"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "10-72": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "pass:range(m + 1)",
+     "pass:range(n + 1)",
+     "pass:range(1, m + 1)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:min"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "11-42": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "4 → 6 steps",
+    "this": [
+     "update:min",
+     "update:max",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:add",
+     "update:max",
+     "update:add",
+     "update:sub",
+     "update:max",
+     "update:add"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "11-167": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 1 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "4 → 3 steps",
+    "this": [
+     "update:min",
+     "update:max",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:arith",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "11-15": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 2 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "pass:range(len(nums) - 2)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "4 → 6 steps",
+    "this": [
+     "update:min",
+     "update:max",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "12-13": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: value → index and value; loop depth 2 → 1",
+    "this": [
+     "pass:pairs"
+    ],
+    "compared": [
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "2 → 4 steps",
+    "this": [
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:value",
+     "update:len",
+     "update:sub",
+     "update:add"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "12-273": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "2 → 3 steps",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "1 → 1 steps; loop depth 2 → 1",
+    "this": [
+     "pass:pairs"
+    ],
+    "compared": [
+     "pass:[(1000000000, 'Billion'), (1000000, 'Million'), (1000, 'Thousand'), (1, '')]"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "2 → 1 steps",
+    "this": [
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:arith"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "13-12": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index and value → value; loop depth 1 → 2",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:pairs"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "4 → 2 steps",
+    "this": [
+     "update:value",
+     "update:len",
+     "update:sub",
+     "update:add"
+    ],
+    "compared": [
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "14-3043": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index → value",
+    "this": [
+     "pass:strs[0]"
+    ],
+    "compared": [
+     "pass:arr1",
+     "pass:arr2"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "1 → 4 steps",
+    "this": [
+     "update:value"
+    ],
+    "compared": [
+     "update:str",
+     "update:value",
+     "update:str",
+     "update:max"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "15-16": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Shared; loop depth 3 → 2",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 2)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 5 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:value",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "15-18": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "1 → 1 steps; loop depth 3 → 4",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 3)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "15-167": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "2 → 1 steps",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in this problem",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 3 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:arith",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "15-1": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "2 → 1 steps",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index → index and value; loop depth 3 → 1",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": [
+     "pass:nums"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 2 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:arith",
+     "update:value"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "16-15": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Shared; loop depth 2 → 3",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 2)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "5 → 6 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:value",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "16-18": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "1 → 1 steps; loop depth 2 → 4",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 3)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "5 → 6 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:value",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "16-259": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "pass:range(len(nums) - 2)"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 2)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "5 → 4 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:value",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "17-39": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "17-22": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 1 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "17-77": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 2 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "18-15": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "1 → 1 steps; loop depth 4 → 3",
+    "this": [
+     "pass:range(len(nums) - 3)"
+    ],
+    "compared": [
+     "pass:range(len(nums) - 2)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "18-167": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "2 → 1 steps",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in this problem",
+    "this": [
+     "pass:range(len(nums) - 3)"
+    ],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 3 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:arith",
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "18-454": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "2 → 1 steps",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index → value; loop depth 4 → 2",
+    "this": [
+     "pass:range(len(nums) - 3)"
+    ],
+    "compared": [
+     "pass:nums1",
+     "pass:nums3"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 3 steps",
+    "this": [
+     "update:len",
+     "update:arith",
+     "update:add",
+     "update:add",
+     "update:add",
+     "update:sub"
+    ],
+    "compared": [
+     "update:get",
+     "update:value",
+     "update:add"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "19-876": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "2 → 1 steps",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index → value",
+    "this": [
+     "pass:range(n + 1)"
+    ],
+    "compared": [
+     "pass:reversed(head)"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "4 → 6 steps",
+    "this": [
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:value"
+    ],
+    "compared": [
+     "update:ListNode",
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:value"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "2-445": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 4 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 4 steps",
+    "this": [
+     "update:len",
+     "update:len",
+     "update:arith",
+     "update:arith",
+     "update:add",
+     "update:add"
+    ],
+    "compared": [
+     "update:value",
+     "update:add",
+     "update:add",
+     "update:arith"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "2-67": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 2 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 6 steps",
+    "this": [
+     "update:len",
+     "update:len",
+     "update:arith",
+     "update:arith",
+     "update:add",
+     "update:add"
+    ],
+    "compared": [
+     "update:int",
+     "update:int",
+     "update:arith",
+     "update:arith",
+     "update:sub",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "2-415": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": []
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 6 steps",
+    "this": [
+     "update:len",
+     "update:len",
+     "update:arith",
+     "update:arith",
+     "update:add",
+     "update:add"
+    ],
+    "compared": [
+     "update:int",
+     "update:int",
+     "update:arith",
+     "update:arith",
+     "update:sub",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "20-1021": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "update:add",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "20-1614": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "1 → 1 steps",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:expr"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "update:add",
+     "update:max",
+     "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "20-1963": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "update:add",
+     "update:sub",
+     "update:add"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "3-159": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 1 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Shared; loop depth 1 → 2",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "3 → 5 steps",
+    "this": [
+     "update:arith",
+     "update:value",
+     "update:max"
+    ],
+    "compared": [
+     "update:get",
+     "update:value",
+     "update:sub",
+     "update:add",
+     "update:max"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "3-424": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 4 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init",
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index and value → index; loop depth 1 → 2",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "3 → 5 steps",
+    "this": [
+     "update:arith",
+     "update:value",
+     "update:max"
+    ],
+    "compared": [
+     "update:get",
+     "update:max",
+     "update:sub",
+     "update:add",
+     "update:max"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "3-76": {
+  "signature": {
+   "shared": false,
+   "text": "Signature & Return — differs"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "changed",
+    "tag": "3 → 1 steps",
+    "this": [
+     "init",
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "changed",
+    "tag": "Index shift: index and value → value; loop depth 1 → 2",
+    "this": [
+     "pass:s"
+    ],
+    "compared": [
+     "pass:t",
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "3 → 13 steps",
+    "this": [
+     "update:arith",
+     "update:value",
+     "update:max"
+    ],
+    "compared": [
+     "update:get",
+     "update:len",
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:get",
+     "update:add",
+     "update:value",
+     "update:value",
+     "update:sub",
+     "update:sub",
+     "update:add"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
  "3658-1979": {
   "signature": {
    "shared": false,
@@ -2168,6 +4330,70 @@
      "update:add",
      "update:value",
      "update:sub"
+    ]
+   },
+   {
+    "id": "return",
+    "title": "Return",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "return"
+    ],
+    "compared": [
+     "return"
+    ]
+   }
+  ]
+ },
+ "8-65": {
+  "signature": {
+   "shared": true,
+   "text": "Signature & Return — shared across both"
+  },
+  "sections": [
+   {
+    "id": "setup",
+    "title": "Setup & Bounds",
+    "status": "shared",
+    "tag": "Shared",
+    "this": [
+     "init",
+     "init"
+    ],
+    "compared": [
+     "init",
+     "init"
+    ]
+   },
+   {
+    "id": "forward",
+    "title": "Forward Pass",
+    "status": "only-one",
+    "tag": "Only in the compared problem",
+    "this": [],
+    "compared": [
+     "pass:s"
+    ]
+   },
+   {
+    "id": "update",
+    "title": "Candidate Update",
+    "status": "changed",
+    "tag": "6 → 4 steps",
+    "this": [
+     "update:add",
+     "update:value",
+     "update:value",
+     "update:int",
+     "update:add",
+     "update:mult"
+    ],
+    "compared": [
+     "update:value",
+     "update:value",
+     "update:value",
+     "update:value"
     ]
    },
    {
