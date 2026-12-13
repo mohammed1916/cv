@@ -133,9 +133,15 @@ function triplePositions(nums, at, value, triple) {
   })
 }
 
+// The overview draws the array of the first example, so the stage shows the problem's data rather than its question.
+const overviewNums = JSON.parse(definition.examples[0].input).nums
+function renderOverview() {
+  return <IndexedSequence label="nums" length={overviewNums.length} valueAt={i => overviewNums[i]} />
+}
+
 export default function MaximumProductAfterOneReplacement() {
   return <GuidedProblemWorkspace definition={definition} template={template} alternatives={alternatives}
-    traceNarration={narrateRun} edgeCases={edgeCases} renderVisual={({ run, step }) => {
+    traceNarration={narrateRun} edgeCases={edgeCases} renderOverview={renderOverview} renderVisual={({ run, step }) => {
       const { shown, info, picked } = replacedArray(run, step)
       return <>
         <IndexedSequence label="nums" length={shown.length} valueAt={i => shown[i]}

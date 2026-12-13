@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ProblemStatementLink } from '../ProblemNotes';
 import { createPortal } from 'react-dom';
 import { PHONE_QUERY } from './phoneDock';
@@ -105,6 +105,9 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
   // On phones the stage bar lives in the app's bottom bar (its slot), full width, with the prerequisite map in the middle.
   const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
   const [dockSlot, setDockSlot] = useState(null);
+  // undefined until the layout effect below looks for #guided-stage-slot; null when the page has none.
+  const [stageSlot, setStageSlot] = useState(undefined);
+  useLayoutEffect(() => { setStageSlot(document.getElementById('guided-stage-slot')); }, []);
   // Split layout: the Learning input dialog is portalled to document.body so no page header can clip it.
   const [inputOpen, setInputOpen] = useState(false);
   // Split layout: the stage stepper turns compact once the guided section (the scroll box) is scrolled.
@@ -297,6 +300,15 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
       : (timed(), null);
     return () => { clearTimeout(timer); stop?.(); };
   }, [playing, execution, index, count, stage.id, spoken, narrationOn, autoNext, stageIndex]);
+  // The stage bar renders in the page's #guided-stage-slot (between the header and the visualizer) when that slot
+  // exists. Inline is the fallback, and the first render, before the layout effect has found the slot.
+  const approachPanel = approaches.length > 0 && <ApproachPanel approaches={approaches} index={approachIndex} onPick={pickApproach}
+    onExplore={() => jump(stages.findIndex(item => item.id === 'alternatives'))} />;
+  const stageBar = <GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump}
+    canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
+    approaches={approaches} approachIndex={approachIndex} onPickApproach={pickApproach}
+    renderCheck={() => <Glyph name="check" size={16} />}
+    renderIcon={(item, i) => STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1} />;
   return <section className={`guided-learning${guide.layout === 'split' ? ' guided-learning--split' : ''}${current?.scene.id === 'edge-cases' ? ' guided-learning--wide' : ''}${notesOn ? '' : ' guided-learning--notes-off'}`} aria-label="Guided learning"
     onClickCapture={guide.layout === 'split' ? event => {
       // Dialog content bubbles here through the portal. Run input and built-in presets close it; other dialog controls keep it open.
@@ -323,11 +335,10 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
     {/* The stage nav and the approach selector form one full-width row of the grid, so they never take a scene column. */}
     <div className="guided-learning__pipeline">
     {guide.layout === 'split' && !scrolled
-      ? <div className="guided-learning__chain-slot"><GuidedStageBar stages={stages} stageIndex={stageIndex} onJump={jump}
-        canJump={i => !(guide.navigation?.allowStageJump === false && i > stageIndex + 1)}
-        approaches={approaches} approachIndex={approachIndex} onPickApproach={pickApproach}
-        renderCheck={() => <Glyph name="check" size={16} />}
-        renderIcon={(item, i) => STAGE_ICON_PATHS[item.id] ? <StageIcon id={item.id} /> : i + 1} /></div>
+      ? (stageSlot
+        // The bar and the approach panel share the slot as one attached stack, so the panel sits flush under the bar.
+        ? createPortal(<div className="guided-stage-stack">{stageBar}{approachPanel}</div>, stageSlot)
+        : <div className="guided-learning__chain-slot">{stageBar}{approachPanel}</div>)
       : dockTarget
         // Docked: the capsule lives in the page header, and this spacer keeps the scroll height the compact bar had.
         ? <><div className="guided-learning__dock-spacer" aria-hidden="true" />{createPortal(<DockedStageCapsule stages={stages} stageIndex={stageIndex} onJump={jump}
@@ -342,8 +353,6 @@ export default function GuidedLearningJourney({ number, guide, renderScene, walk
           <div className="guided-learning__chain-row">{group.items.map(({ item, i }) => renderStep(item, i))}</div>
         </section>,
       ])}</div></nav>}
-    {approaches.length > 0 && <ApproachPanel approaches={approaches} index={approachIndex} onPick={pickApproach}
-      onExplore={() => jump(stages.findIndex(item => item.id === 'alternatives'))} />}
     </div>
     {stage.id === 'problem' && <ProblemStatementLink />}
     {!BARE_HEADING_STAGES.has(stage.id) && <h2>{stage.title}{current?.info && <InfoButton title={current.title} text={current.narration} />}</h2>}

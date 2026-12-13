@@ -1135,6 +1135,18 @@ img.brand-icon {
   opacity: 0.9;
 }
 
+/* Guided stage bar slot: between the header and the visualizer, aligned with the visualizer's width. Empty when no
+   guided split layout is open, so it takes no space then. */
+.guided-stage-slot {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-shell-max-width);
+  margin: 0 auto;
+  padding: 0.5rem var(--page-shell-padding) 0;
+}
+.guided-stage-slot:empty { display: none; }
+
 .problem-content {
   /* flex-basis 0 + min-height 0 so this region takes exactly the height left by
      the header and info panel, and scrolls internally when a visualizer is

@@ -324,6 +324,8 @@ function ProblemPage({
         <div id="problem-dock-slot" className="problem-dock-slot" />
         <div className="problem-utilities">{utilityControls}</div>
       </header>
+      {/* The guided stage bar sits here, between the header and the visualizer (portalled from GuidedLearningJourney). */}
+      <div id="guided-stage-slot" className="guided-stage-slot" />
       <ProblemNotesProvider problem={problem}>
       <div className="problem-content" data-visualizer-root>
         <div className="problem-title-mobile" aria-hidden="true">

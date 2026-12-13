@@ -10,12 +10,13 @@ import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } fro
 // and the implementation trace. The trace stage reuses the problem's own renderVisual at each recorded frame.
 // traceNarration(run) (optional) returns one narration per recorded frame; without it the trace uses each frame's message.
 // edgeCases (optional): { requirements, strategy, tags, build(input) -> run, renderVisual(item, run) } adds an edge-cases stage.
-export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration, edgeCases }) {
+export default function GuidedProblemWorkspace({ definition, alternatives = [], template, renderVisual, renderReasoning, traceNarration, edgeCases, renderOverview }) {
   const guidedTutorial = useMemo(() => buildGuidedTutorial({ definition, alternatives, edgeCases: edgeCases ? true : undefined, stateFlow: definition.stateFlow ? true : undefined }), [definition, alternatives, edgeCases]);
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
   const renderLearningScene = ({ scene, beat, run, approach }) => {
-    if (scene.id === 'overview') return <div className="template-stage"><p>{definition.question}</p></div>;
+    // The overview is a visual, not a sentence: the problem supplies renderOverview (the array it works on).
+    if (scene.id === 'overview') return <div className="template-stage" data-scene="overview">{renderOverview ? renderOverview() : <p>{definition.question}</p>}</div>;
     if (scene.id.startsWith('alt-')) {
       if (scene.id === 'alt-main') return <GuidedAlternativeScene name={definition.approaches?.[0]?.name} intuition={definition.approaches?.[0]?.intuition}
         time={definition.approaches?.[0]?.time} space={definition.approaches?.[0]?.space} code={definition.python} />;

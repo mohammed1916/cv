@@ -37,3 +37,10 @@ Status: plan recorded 2026-12-10. Problem 2086 is the first integration; other g
 - The **Intuition** stage is derived from the requirements. Its one scene plays a single pass and shows that each hamster is decided once. It does not repeat the rules.
 - Edge-case and rule scenes were removed from Requirements. They show solutions, so they belong in a later stage, if at all.
 - Not built: a per-step "introduce / do not re-introduce" rule. Highlights currently pulse whenever a cell gains a focus role.
+
+## Overview scenes (2026-12-13)
+
+- The overview stage of a guided problem must draw data, not its question. `GuidedProblemWorkspace` takes a `renderOverview` prop; when it is missing, the stage falls back to the question text, so every problem that still uses the fallback is unmigrated.
+- Problem 3732 is migrated: `renderOverview` draws the first example's array with `IndexedSequence`.
+- Remaining work: give each other guided problem a `renderOverview` built from its own data, then check text-off mode once it exists.
+- The CSS for these stages is shared by class name (`template-stage`, `tpl-scene__*` in `TemplateStage.css`), not by inheritance. Problems reuse the classes; they do not extend a base class.
