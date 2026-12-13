@@ -11,6 +11,14 @@ export const TEMPLATE_SECTIONS = [
     summary: 'The shared pattern, and what the update steps change in meaning between this problem and the one you compared.' },
 ];
 
+// The template's section names for each trace phase, so the trace reads with the same tags as the Template stage.
+export const PHASE_SECTION = {
+  start: 'Setup & bounds', init: 'Setup & bounds', setup: 'Setup & bounds',
+  try: 'Forward pass', scan: 'Forward pass', check: 'Forward pass', prefix: 'Forward pass', suffix: 'Forward pass',
+  found: 'Candidate update', add: 'Candidate update', update: 'Candidate update',
+  done: 'Return',
+};
+
 const PHASE_LABEL = { start: 'Start', prefix: 'Prefix', suffix: 'Suffix', check: 'Check', try: 'Try', done: 'Done' };
 
 // The stages of a problem's guided pipeline: problem, alternatives, the four template stages, implementation.

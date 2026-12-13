@@ -1,9 +1,8 @@
-import withProblemStory from '../../components/shared/withProblemStory';
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
-import storyGuide from './storyGuide.json';
 import authoredExamples from '../../config/examples/contains-duplicate.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
+import { template } from './templates';
 import ContainsDuplicateScene from './ContainsDuplicateScene';
 
 const algorithm = defineWorkspaceAlgorithm({ phases, code, python, pythonLineMap })
@@ -24,8 +23,7 @@ const definition = {
   ],
 }
 
-function ContainsDuplicateVisualizer() {
-  return <StepModeWorkspace definition={definition} renderVisual={({ run, step }) => <ContainsDuplicateScene run={run} step={step} />} />
+export default function ContainsDuplicateVisualizer() {
+  return <GuidedProblemWorkspace definition={definition} template={template}
+    renderVisual={({ run, step }) => <ContainsDuplicateScene run={run} step={step} />} />
 }
-
-export default withProblemStory(ContainsDuplicateVisualizer, storyGuide);

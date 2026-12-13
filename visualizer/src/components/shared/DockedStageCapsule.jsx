@@ -51,15 +51,6 @@ export default function DockedStageCapsule({ stages, stageIndex, onJump, canJump
             </li>;
           })}
         </ol>
-        {approaches.length > 0 && <div className="stage-dock__approach">
-          <button type="button" aria-label="Previous approach" onClick={() => onStepApproach(-1)}>‹</button>
-          <select aria-label="Choose an approach" value={approachIndex}
-            onChange={event => onPickApproach(approaches[Number(event.target.value)].id)}>
-            {approaches.map((item, k) => <option key={item.id} value={k}>{`${k + 1}. ${item.label}`}</option>)}
-          </select>
-          <button type="button" aria-label="Next approach" onClick={() => onStepApproach(1)}>›</button>
-          {approach?.complexity && <span className="stage-dock__complexity">{approach.complexity}</span>}
-        </div>}
       </motion.div>}
     </AnimatePresence>
   </motion.nav>;

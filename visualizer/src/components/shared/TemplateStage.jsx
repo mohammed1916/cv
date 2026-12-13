@@ -330,6 +330,68 @@ function BlockBox({ row, defaultOpen, openKey }) {
   </details>;
 }
 
+// One row of the comparison as two side-by-side panes: this problem on the left, the compared problem on the right.
+// Each pane has its own heading, and the row has one change label. A loop's body is nested below both panes.
+function PairRow({ row, defaultOpen, openKey }) {
+  if (row.kind === 'group') {
+    const side = row.side === 'left' ? 'this problem' : 'the compared problem';
+    return <details key={openKey} className="tpl-pair tpl-pair--group" open={defaultOpen}>
+      <summary><span className="tpl-pair__label">Only in {side}</span><code>{row.items.length} steps</code></summary>
+      {row.items.map((item, k) => <PairRow key={k} openKey={`${openKey}-${k}`} row={item} defaultOpen={defaultOpen} />)}
+    </details>;
+  }
+  const left = row.left ?? null;
+  const right = row.right ?? null;
+  const block = left ?? right;
+  const both = Boolean(left && right);
+  const isLoop = block.role === 'loop';
+  const text = b => b.lines.map(line => line.text).join('\n');
+  const returnOnly = both && block.role === 'return';
+  const differs = both && !returnOnly && (left.title !== right.title || (!isLoop && text(left) !== text(right)));
+  const tone = !both ? (left ? 'only-left' : 'only-right') : differs ? 'changed' : 'same';
+  let label = !both
+    ? `${ROLE_LABEL[block.role]} · only in ${left ? 'this problem' : 'the compared problem'}`
+    : differs ? `${ROLE_LABEL[block.role]} · changed` : `${ROLE_LABEL[block.role]} · same`;
+  if (returnOnly) label = left.title === right.title ? 'Return · same step' : 'Return · same step, different value';
+  if (both && isLoop && left.pass && right.pass) {
+    label = left.pass.over === right.pass.over ? `Forward pass over ${left.pass.over}` : `Forward pass · ${left.pass.over} → ${right.pass.over}`;
+  }
+  const leftLines = left ? (isLoop ? left.lines.slice(0, 1) : left.lines) : [];
+  const rightLines = right ? (isLoop ? right.lines.slice(0, 1) : right.lines) : [];
+  const nested = isLoop ? (both
+    ? pairBlocks(left.children ?? [], right.children ?? [])
+    : (left ? (left.children ?? []).map(child => ({ kind: 'only-left', left: child })) : (right.children ?? []).map(child => ({ kind: 'only-right', right: child })))) : [];
+  // One pane: its own heading (the step's title) and its lines. Changed lines show the differing words only.
+  const pane = (side, block, lines, otherLines) => {
+    if (!block) return <div className="tpl-pane tpl-pane--empty">No matching step</div>;
+    return <div className={`tpl-pane tpl-pane--${side}`}>
+      <div className="tpl-pane__head"><strong>{block.title}</strong></div>
+      <table className="tpl-box__table"><tbody>
+        {lines.map((line, k) => {
+          const other = otherLines[k];
+          const tok = differs && other && line.text !== other.text
+            ? (side === 'left' ? tokenDiff(line.text, other.text).left : tokenDiff(other.text, line.text).right)
+            : null;
+          return <tr key={k}>
+            <td className="tpl-no">{line.no}</td>
+            <td className="tpl-code"><code>{tok ? <Segments segments={tok} side={side === 'left' ? 'old' : 'new'} /> : (line.text || ' ')}</code></td>
+          </tr>;
+        })}
+      </tbody></table>
+    </div>;
+  };
+  return <details key={openKey} className={`tpl-pair tpl-pair--${tone}`} open={defaultOpen}>
+    <summary><span className="tpl-pair__label">{label}</span></summary>
+    <div className="tpl-pair__panes">
+      {pane('left', left, leftLines, rightLines)}
+      {pane('right', right, rightLines, leftLines)}
+    </div>
+    {nested.length > 0 && <div className="tpl-pair__nested">
+      {nested.map((item, k) => <PairRow key={k} openKey={`${openKey}-${k}`} row={item} defaultOpen={defaultOpen} />)}
+    </div>}
+  </details>;
+}
+
 // Template scene: this problem beside the selected similar problem, boxed by step. Choose a problem on the right.
 const SECTION_TITLE = { signature: 'Signature', setup: 'Setup & bounds', forward: 'Forward pass', update: 'Candidate update', return: 'Return', other: 'Other steps' };
 // Which comparison section a row belongs to, from the role of its box (a loop is the forward pass).
@@ -344,11 +406,15 @@ function sectionOf(row) {
   return 'other';
 }
 
-function TemplateScene({ template, ownCode, approaches, problemNumber }) {
+function TemplateScene({ template, ownCode, approaches, problemNumber, activeApproachId }) {
   const { compare, setCompare } = useCompare();
   // This problem's approaches (main and alternatives) are each compared with the similar problem.
   const options = approaches?.length ? approaches : [{ id: 'main', label: 'Main approach', code: ownCode }];
-  const [approachId, setApproachId] = useState(options[0].id);
+  // The lesson's approach ('alt-main' and 'alt-<id>' map to 'main' and '<id>'). The dropdown in this comparison can override
+  // it locally; the override applies to this comparison only.
+  const lessonId = activeApproachId ? activeApproachId.replace(/^alt-/, '') : options[0].id;
+  const [localId, setLocalId] = useState(null);
+  const approachId = localId ?? lessonId;
   const chosen = options.find(option => option.id === approachId) ?? options[0];
   const ownSource = chosen.code ?? '';
   const ownSteps = generatedSteps(problemNumber, chosen.id);
@@ -375,9 +441,6 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
   });
   return <div className="tpl-scene">
     <div className="tpl-scene__main">
-      <div className="tpl-scene__approaches" role="group" aria-label="This problem's approach">
-        {options.map(option => <button key={option.id} type="button" aria-pressed={option.id === chosen.id} onClick={() => setApproachId(option.id)}>{option.label}</button>)}
-      </div>
       <div className="tpl-scene__toolbar">
         {compare
           ? <span>Comparing this problem with <strong>{compare.number}</strong> {compare.title}</span>
@@ -390,12 +453,27 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
       {other && <p className="tpl-scene__similarity">{share >= 0.5
         ? `Similar: ${matched} of ${total} steps have a counterpart in the compared solution.`
         : `Not similar enough to compare step by step: only ${matched} of ${total} steps have a counterpart.`}</p>}
-      {other && comparison && <p className="tpl-scene__signature">{comparison.signature.text}</p>}
+      <div className="tpl-compare">
       <div className="tpl-scene__head" role="group" aria-label="Columns">
-        <div><strong>Current Problem</strong><small>{chosen.label}</small></div>
-        <div>{compare
-          ? <><strong className="tpl-scene__head-compare">Compare with: {compare.number} {compare.title}</strong>{other && <small>{RELATION_LABEL[similar.find(item => item.number === compare.number)?.relation] ?? 'Similar problem'}</small>}</>
-          : <small>No problem chosen yet</small>}</div>
+        <div className="tpl-scene__col">
+          <span className="tpl-scene__eyebrow">Current problem</span>
+          <select className="tpl-scene__select" value={chosen.id} aria-label="Approach" onChange={event => setLocalId(event.target.value)}>
+            {options.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+          </select>
+          {localId === null || localId === lessonId ? null : <span className="tpl-scene__tag">Active local approach</span>}
+        </div>
+        <span className="tpl-scene__vs" aria-hidden="true">VS</span>
+        <div className="tpl-scene__col">
+          <span className="tpl-scene__eyebrow">Compare with similar problem</span>
+          {compare
+            ? <div className="tpl-scene__pick">
+                <strong>{compare.number} {compare.title}</strong>
+                {other && <span className="tpl-scene__relation">{RELATION_LABEL[similar.find(item => item.number === compare.number)?.relation] ?? 'Similar problem'}</span>}
+                {pairSummary(problemNumber, compare.number) && <span className="tpl-scene__summary">{pairSummary(problemNumber, compare.number)}</span>}
+                {problemLink(compare.number) && <a className="template-stage__open" href={problemPath(problemLink(compare.number).slug)}>Open ↗</a>}
+              </div>
+            : <small>Select a similar problem on the right to compare.</small>}
+        </div>
       </div>
       {groups.map(group => {
         const status = comparison?.sections.find(item => item.id === group.id);
@@ -404,10 +482,11 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
         const heading = group.id === 'return' && block ? block.title : SECTION_TITLE[group.id];
         return <section key={`${group.id}-${group.rows[0].i}`} className="tpl-scene__group" data-section={group.id} data-status={status?.status}>
           <header className="tpl-scene__group-head"><strong>{heading}</strong>{status && <span className="tpl-scene__section-tag">{status.tag}</span>}</header>
-          {group.rows.map(({ row, i }) => <BlockBox key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
+          {group.rows.map(({ row, i }) => <PairRow key={`${expand.version}-${i}`} openKey={`${expand.version}-${i}`} row={row}
             defaultOpen={expand.open} />)}
         </section>;
       })}
+      </div>
     </div>
     <aside className="tpl-scene__panel" aria-label="Similar problems">
     <h4 className="tpl-scene__panel-head">Similar Problems</h4>
@@ -417,11 +496,17 @@ function TemplateScene({ template, ownCode, approaches, problemNumber }) {
         const title = own?.title || item.title;
         const selected = compare?.number === item.number;
         const hasCode = solutionCode(item.number) !== null;
-        return <div key={item.number} className="tpl-scene__index-row">
-          <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode} compact
-            onClick={() => setCompare(selected ? null : { number: item.number, title })} />
-          {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">↗</a>}
+        const pick = () => setCompare(selected ? null : { number: item.number, title });
+        const summary = pairSummary(problemNumber, item.number);
+        return <div key={item.number} className={`tpl-card${selected ? ' tpl-card--active' : ''}`}>
+          <ProblemButton number={item.number} title={title} selected={selected} disabled={!hasCode} compact onClick={pick} />
           {selected && <span className="tpl-scene__active">Active Comparison ✓</span>}
+          {summary && <small className="tpl-card__summary">{summary}</small>}
+          <div className="tpl-card__foot">
+            <small>{RELATION_LABEL[item.relation] ?? 'Similar problem'}</small>
+            {!selected && hasCode && <button type="button" className="tpl-card__compare" onClick={pick}>Compare</button>}
+            {own && <a className="template-stage__open" href={problemPath(own.slug)} aria-label={`Open problem ${item.number}`} title="Open this problem">Open ↗</a>}
+          </div>
         </div>;
       })}
     </nav>
@@ -489,8 +574,40 @@ function SimilarScene({ template, problemNumber }) {
   </div>;
 }
 
+// The pair's summary for a similar card: how many sections change between this problem and that one (from the comparison data).
+function pairSummary(problemNumber, number) {
+  const pair = comparisons[`${problemNumber}-${number}`];
+  if (!pair) return null;
+  const changed = pair.sections.filter(item => item.status !== 'shared').length;
+  return changed ? `${changed} of ${pair.sections.length} sections change` : 'Same steps';
+}
+
+// Patterns: what changes in meaning for the chosen similar problem (from the same comparison as the Template stage),
+// then the template's general patterns. Without a choice, only the general patterns are shown.
+function PatternsScene({ template, problemNumber }) {
+  const { compare } = useCompare();
+  const comparison = compare && problemNumber !== undefined ? comparisons[`${problemNumber}-${compare.number}`] : null;
+  const changed = comparison ? comparison.sections.filter(item => item.status !== 'shared') : [];
+  return <div className="template-stage__patterns-scene" data-compare={compare?.number ?? ''}>
+    {comparison
+      ? <>
+          <h5 className="template-stage__patterns-head">What changes from {compare.number} {compare.title}</h5>
+          {changed.length
+            ? <dl className="template-stage__patterns">
+                {changed.map(item => <div key={item.id} data-section={item.id}><dt>{item.title}</dt><dd>{item.tag}</dd></div>)}
+              </dl>
+            : <p>The two solutions have the same steps, so nothing changes in meaning.</p>}
+        </>
+      : <p className="template-stage__patterns-hint">Choose a similar problem to see what changes in meaning for that pair.</p>}
+    <h5 className="template-stage__patterns-head">Shared pattern</h5>
+    <dl className="template-stage__patterns">
+      {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+    </dl>
+  </div>;
+}
+
 // One section of the template, shown as its own guided stage. Patterns describes what the changes mean.
-export default function TemplateStage({ template, section, approach, ownCode, approaches, problemNumber }) {
+export default function TemplateStage({ template, section, approach, activeApproachId, ownCode, approaches, problemNumber }) {
   if (!template) return null;
   return <div className="template-stage" data-section={section}>
     <nav className="template-stage__path" aria-label="Template hierarchy">
@@ -498,9 +615,7 @@ export default function TemplateStage({ template, section, approach, ownCode, ap
     </nav>
     {approach && <p className="template-stage__approach">Approach: <strong>{approach.label ?? approach.id}</strong></p>}
     {section === 'similar' && <SimilarScene template={template} problemNumber={problemNumber} />}
-    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} approaches={approaches} problemNumber={problemNumber} />}
-    {section === 'patterns' && <dl className="template-stage__patterns">
-      {(template.patterns ?? []).map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
-    </dl>}
+    {section === 'code' && <TemplateScene template={template} ownCode={ownCode} approaches={approaches} problemNumber={problemNumber} activeApproachId={activeApproachId} />}
+    {section === 'patterns' && <PatternsScene template={template} problemNumber={problemNumber} />}
   </div>;
 }

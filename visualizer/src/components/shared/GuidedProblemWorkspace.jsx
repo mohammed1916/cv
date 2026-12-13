@@ -4,7 +4,7 @@ import GuidedAlternativeScene from './GuidedAlternativeScene';
 import TemplateStage, { TemplateCompareProvider } from './TemplateStage';
 import EdgeCasesPanel from './EdgeCasesPanel';
 import StateFlowGraph from './StateFlowGraph';
-import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS } from './guidedTemplate';
+import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } from './guidedTemplate';
 
 // A problem page in guided learning: problem, alternatives (one stage each), the four template stages
 // and the implementation trace. The trace stage reuses the problem's own renderVisual at each recorded frame.
@@ -32,8 +32,10 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
         <StateFlowGraph nodes={flow.nodes} edges={flow.edges} groups={flow.groups} width={flow.width} height={flow.height} label={flow.label ?? 'Solution flow'} />
       </div>;
     }
-    if (TEMPLATE_SECTIONS.some(item => item.section === scene.id)) return <TemplateStage template={template} section={scene.id} ownCode={definition.python} problemNumber={definition.number} approaches={[{ id: 'main', label: definition.approaches?.[0]?.name ?? 'Main approach', code: definition.python }, ...alternatives.filter(alt => alt.python).map(alt => ({ id: alt.id, label: alt.name, code: alt.python }))]} />;
+    if (TEMPLATE_SECTIONS.some(item => item.section === scene.id)) return <TemplateStage template={template} section={scene.id} activeApproachId={approach?.id} ownCode={definition.python} problemNumber={definition.number} approaches={[{ id: 'main', label: definition.approaches?.[0]?.name ?? 'Main approach', code: definition.python }, ...alternatives.filter(alt => alt.python).map(alt => ({ id: alt.id, label: alt.name, code: alt.python }))]} />;
     if (scene.id === 'trace') return <>
+      {approach && <p className="template-stage__approach" data-approach={approach.id}>Approach: <strong>{approach.label}</strong></p>}
+      {beat?.step && PHASE_SECTION[beat.step.phase] && <p className="tpl-scene__section-tag" data-phase={beat.step.phase}>{PHASE_SECTION[beat.step.phase]}</p>}
       {run && beat?.step && renderVisual({ run, step: beat.step })}
       <p role="status">{beat?.narration}</p>
     </>;

@@ -2920,3 +2920,8 @@
 
 /* Playback controls container: rounded-square corners. */
 .guided-learning__controls { border-radius: 12px; }
+
+
+/* The stage nav and the approach selector: one full-width row of the split grid, stacked tightly. */
+.guided-learning__pipeline { grid-area: chain; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.guided-learning--split>.guided-learning__pipeline { grid-area: chain; }
