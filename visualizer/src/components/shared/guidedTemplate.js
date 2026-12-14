@@ -21,16 +21,13 @@ export const PHASE_SECTION = {
 
 const PHASE_LABEL = { start: 'Start', prefix: 'Prefix', suffix: 'Suffix', check: 'Check', try: 'Try', done: 'Done' };
 
-// The stages of a problem's guided pipeline: problem, alternatives, the four template stages, implementation.
-// The template stages sit after the alternatives and before the implementation (and the edge cases, when present).
+// The stages of a problem's guided pipeline: problem, alternatives, the template stages, implementation, patterns.
+// Patterns follow the implementation (transfer after construction). Edge cases sit after the alternatives.
 export function buildGuidedStages({ definition, alternatives = [], edgeCases, stateFlow }) {
   const approaches = definition.approaches ?? [];
   return [
     { id: 'problem', label: 'Problem', title: 'Understand the problem', group: 'global',
       scenes: [{ id: 'overview', title: 'The question' }] },
-    // Patterns come right after the problem: the shared idea is named before any approach is explored.
-    ...TEMPLATE_SECTIONS.filter(item => item.section === 'patterns').map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
-      scenes: [{ id: item.section, title: item.title }] })),
     { id: 'alternatives', label: 'Alternatives', title: 'Explore approaches', group: 'branch',
       scenes: [
         { id: 'alt-main', title: approaches[0]?.name ?? 'Main approach' },
@@ -48,6 +45,9 @@ export function buildGuidedStages({ definition, alternatives = [], edgeCases, st
     // timeline: the trace stage shows the run's timeline beside the learning input, as in the interactive view.
     { id: 'implementation', label: 'Implement', title: 'Trace the algorithm', group: 'branch', timeline: true,
       scenes: [{ id: 'trace', title: 'Step through the trace' }] },
+    // Patterns come last: the solution is built and traced first, then the shared pattern names what it transfers to.
+    ...TEMPLATE_SECTIONS.filter(item => item.section === 'patterns').map(item => ({ id: item.stageId, label: item.label, title: item.title, group: 'branch',
+      scenes: [{ id: item.section, title: item.title }] })),
   ];
 }
 
@@ -73,8 +73,38 @@ export function buildGuidedTutorial(args) {
   };
 }
 
+// Continuity: the line that closes each scene and says why the next stage answers what is still open. One line per
+// scene id, so every stage uses the same bridge wording and no scene repeats its neighbour's text.
+export const BRIDGES = {
+  overview: 'The question is clear. Next, see the approaches that could answer it.',
+  'alt-main': 'This approach is correct but may be slow. Next, see whether another idea does less work.',
+  'edge-cases': 'The solution handles the edge cases. Next, see how it compares with a similar problem.',
+  'state-flow': 'The flow shows the steps. Next, trace the chosen approach on a concrete input.',
+  similar: 'These problems share the idea. Next, compare the steps with one of them.',
+  code: 'The steps that match and differ are clear. Next, see what the differences change in meaning.',
+  patterns: 'This is the last stage: the same pattern applies to any problem with this shape.',
+};
+// Alternatives other than the main approach share one bridge: they are compared, not each explained again.
+const ALTERNATIVE_BRIDGE = 'This alternative trades one cost for another. Next, compare it with the approaches so far.';
+export function bridgeFor(sceneId) {
+  if (BRIDGES[sceneId]) return BRIDGES[sceneId];
+  if (sceneId?.startsWith('alt-')) return ALTERNATIVE_BRIDGE;
+  return null;
+}
+// Appends a scene's bridge to its last caption, so the bridge is the final thing the learner reads on that scene.
+function withBridge(sceneId, beats) {
+  const bridge = bridgeFor(sceneId);
+  if (!bridge || beats.length === 0) return beats;
+  const last = beats[beats.length - 1];
+  return [...beats.slice(0, -1), { ...last, narration: last.narration ? `${last.narration} ${bridge}` : bridge }];
+}
+
 // The narration beats for one scene. Trace beats come from the run: one beat per recorded frame.
-export function guideBeats(scene, { definition, alternatives = [], approach = null, run, traceNarration }) {
+export function guideBeats(scene, options) {
+  return withBridge(scene.id, sceneBeats(scene, options));
+}
+
+function sceneBeats(scene, { definition, alternatives = [], approach = null, run, traceNarration }) {
   const approaches = definition.approaches ?? [];
   if (scene.id === 'overview') return [{ title: 'The question', narration: definition.question ?? '' }];
   if (scene.id === 'alt-main') return [{ title: approaches[0]?.name, narration: approaches[0]?.intuition ?? '' }];

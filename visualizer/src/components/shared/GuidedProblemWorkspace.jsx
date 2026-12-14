@@ -4,6 +4,7 @@ import GuidedAlternativeScene from './GuidedAlternativeScene';
 import TemplateStage, { TemplateCompareProvider } from './TemplateStage';
 import EdgeCasesPanel from './EdgeCasesPanel';
 import StateFlowGraph from './StateFlowGraph';
+import { presetOverview } from './inputPresets.jsx';
 import { buildGuidedTutorial, guideBeats, TEMPLATE_SECTIONS, PHASE_SECTION } from './guidedTemplate';
 
 // A problem page in guided learning: problem, alternatives (one stage each), the four template stages
@@ -15,8 +16,8 @@ export default function GuidedProblemWorkspace({ definition, alternatives = [], 
   const storyguide = useMemo(() => ({ guidedTutorial }), [guidedTutorial]);
   const getLearningSteps = ({ scene, run, approach }) => guideBeats(scene, { definition, alternatives, approach, run, traceNarration: run && traceNarration ? traceNarration(run) : undefined });
   const renderLearningScene = ({ scene, beat, run, approach }) => {
-    // The overview is a visual, not a sentence: the problem supplies renderOverview (the array it works on).
-    if (scene.id === 'overview') return <div className="template-stage" data-scene="overview">{renderOverview ? renderOverview() : <p>{definition.question}</p>}</div>;
+    // The overview is a visual, not a sentence: the input preset draws the example's data unless the problem overrides it.
+    if (scene.id === 'overview') return <div className="template-stage" data-scene="overview">{renderOverview ? renderOverview() : (presetOverview(definition) ?? <p>{definition.question}</p>)}</div>;
     if (scene.id.startsWith('alt-')) {
       if (scene.id === 'alt-main') return <GuidedAlternativeScene name={definition.approaches?.[0]?.name} intuition={definition.approaches?.[0]?.intuition}
         time={definition.approaches?.[0]?.time} space={definition.approaches?.[0]?.space} code={definition.python} />;
