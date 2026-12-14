@@ -222,7 +222,7 @@ export default function Blind75Catalogue({ title = 'Problem catalogue', items, p
                     <h3 className="b75-card-title">{p.title}</h3>
                     <div className="b75-card-foot">
                       <span className="b75-chip">{p.tags?.[0] || 'General'}</span>
-                      <span className="b75-arrow" aria-hidden="true">{p.implemented ? '→' : 'Soon'}</span>
+                      {p.implemented && <span className="b75-arrow" aria-hidden="true">Interactive view →</span>}
                     </div>
                   </button>
                 );

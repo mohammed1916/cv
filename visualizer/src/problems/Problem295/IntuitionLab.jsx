@@ -113,6 +113,9 @@ export default function IntuitionLab({ stream }) {
   const lowerOk = parts.lowerHeap.length > 0 && parts.lowerHeap[0] === parts.lowerBoundary
   const upperOk = parts.upperHeap.length === 0 || parts.upperHeap[0] === parts.upperBoundary
   const median = readMedian(parts)
+  // Shuffling touches only positions below the root, so with at most two values in each heap nothing would visibly change. The button is disabled then.
+  const tooSmallToScramble = parts.lowerHeap.length <= 2 && parts.upperHeap.length <= 2
+  const scrambleDisabled = seed === null && tooSmallToScramble
 
   function insert(event) {
     event.preventDefault()
@@ -131,9 +134,10 @@ export default function IntuitionLab({ stream }) {
     <div className="p295-controls">
       <TabSwitch label="Lower half heap type" options={[{ value: 'max', label: 'Max-heap' }, { value: 'min', label: 'Min-heap' }]} value={lowerType} onChange={setLowerType} />
       <TabSwitch label="Upper half heap type" options={[{ value: 'min', label: 'Min-heap' }, { value: 'max', label: 'Max-heap' }]} value={upperType} onChange={setUpperType} />
-      <button type="button" onClick={() => setSeed(current => (current === null ? 7 : null))}>
+      <button type="button" disabled={scrambleDisabled} onClick={() => setSeed(current => (current === null ? 7 : null))}>
         {seed === null ? 'Scramble outer values' : 'Restore heap order'}
       </button>
+      {scrambleDisabled && <span className="p295-note">Scramble needs a heap with at least three values.</span>}
     </div>
 
     <IndexedSequence label="Sorted array" length={parts.sorted.length} valueAt={index => parts.sorted[index]}

@@ -544,7 +544,13 @@ export default function App() {
     });
     return [
       { id: 'leetcode', label: 'Try any LeetCode problem', items: navProblems },
-      { id: 'blind75', label: 'Blind 75', items: BLIND75_NUMBERS.map(byNumber).filter(Boolean) },
+      // Every Blind 75 number appears, as in NeetCode 150: unimplemented ones are placeholders, not dropped.
+      { id: 'blind75', label: 'Blind 75', items: BLIND75_NUMBERS.map(number => byNumber(number) || {
+        id: `blind75-${number}`, number, title: `LeetCode ${number}`,
+        slug: `leetcode-${number}`,
+        description: 'Part of Blind 75. Visualizer not yet implemented in this app.',
+        difficulty: 'Medium', tags: ['Blind75'], accent: '#64748b', component: null, implemented: false,
+      }) },
       { id: 'neetcode150', label: 'NeetCode 150', items: neetcode150 },
     ];
   }, [navProblems, catalogVersion]);

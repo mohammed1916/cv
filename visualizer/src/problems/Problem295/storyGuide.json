@@ -11,8 +11,20 @@
     "balance_size_ls",
     "median"
   ],
-  "phasePurposes": {},
-  "edgeCases": [],
+  "phasePurposes": {
+    "init": "Start with two empty heaps: small as a max-heap for the lower half and large as a min-heap for the upper half.",
+    "push_small": "Route the new number into small first. Its position among the existing values is fixed later by the order check.",
+    "balance_order": "If small's top is above large's smallest value, move that top to large so every lower value is at most every upper value.",
+    "balance_size_sl": "If small has two more values than large, move small's top to large so the sizes differ by at most one.",
+    "balance_size_ls": "If large has more values than small, move large's top back to small so small keeps the extra value.",
+    "median": "Both heaps are settled. Read the median from the tops: the top of small when the count is odd, or the average of both tops when it is even."
+  },
+  "edgeCases": [
+    "One number: small holds it, large is empty, and the median is that number with no second top to read",
+    "Repeated values: equal numbers can sit in either heap, and the order check uses strict comparison so equal values do not force a move",
+    "Descending stream: each new number keeps moving toward the lower side, and the balancing phases keep the tops correct as the median shifts",
+    "Negative values: the lower heap stores negated values, so its top still gives the largest lower value"
+  ],
   "checks": [
     {
       "condition": "len(small) == len(large)",

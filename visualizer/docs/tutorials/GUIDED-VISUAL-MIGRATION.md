@@ -44,3 +44,12 @@ Status: plan recorded 2026-12-10. Problem 2086 is the first integration; other g
 - Problem 3732 is migrated: `renderOverview` draws the first example's array with `IndexedSequence`.
 - Remaining work: give each other guided problem a `renderOverview` built from its own data, then check text-off mode once it exists.
 - The CSS for these stages is shared by class name (`template-stage`, `tpl-scene__*` in `TemplateStage.css`), not by inheritance. Problems reuse the classes; they do not extend a base class.
+
+## Status: migration is HALF DONE (not complete, not verified)
+
+- The bulk migration of `index.jsx` files to `createProblemPage` was reverted. Those changes are in `git stash` (`stash@{0}`, "guided-migration index.jsx changes"). They were not reviewed or built, and they dropped working `AlgorithmWorkspace`, `StepModeWorkspace`, `storyGuide.json` and `LearningScenes` wiring, so do not reapply them as-is.
+- Only the guided workspace and the 16 problems already using it are migrated. Problem 3732 remains the reference.
+- Known gaps in the guided view that block further migration: no visual tied to the learning input on the problem and overview scenes; the timeline is not linked to the scene's playback index; narration appears twice (caption and trace scene).
+- Untracked `templates.js` files produced by the bulk run (about 1,159) are not committed. Review them before use; some may contain copied statement text.
+- `src/problems/Problem133/templates.js` was changed by the bulk run and is not committed.
+- The `docs/tutorials/guided-migration/` status files record the bulk run's claims. Treat them as unverified.

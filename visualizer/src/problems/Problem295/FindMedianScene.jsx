@@ -87,8 +87,11 @@ function Rebalancing({ run, step }) {
   const count = step.small.length + step.large.length
   const smallTop = step.small[0]
   const largeTop = step.large[0]
+  // Heaps can be mid-rebalance (order or size not yet fixed) in push and balance frames, so the median formula is shown only on settled frames.
+  const settled = step.phase === 'init' || step.phase === 'median'
   let formula
   if (count === 0) formula = 'No numbers yet, so there is no median.'
+  else if (!settled) formula = 'Rebalancing heaps before reading the median.'
   else if (count % 2) {
     const top = step.small.length >= step.large.length ? smallTop : largeTop
     formula = top === undefined ? 'Waiting for the top of the larger heap.' : `${count} numbers (odd): median = top of the larger heap = ${top}`
@@ -151,7 +154,7 @@ const TABS = [
 ]
 
 export default function FindMedianScene({ run, step }) {
-  const [tab, setTab] = useState('intuition')
+  const [tab, setTab] = useState('steps')
   return <div className="p295-scene">
     <TabSwitch label="Find median views" options={TABS} value={tab} onChange={setTab} />
     {tab === 'intuition'
