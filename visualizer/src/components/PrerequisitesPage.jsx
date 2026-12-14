@@ -71,8 +71,9 @@ function ConceptWindow({ id, onClose, onConcept, onBrowse, onSelect, pro }) {
   </dialog>;
 }
 
-export default function PrerequisitesPage({ onSelect, pro }) {
+export default function PrerequisitesPage({ onSelect, pro, toolbar, hero, onDockChange }) {
   const [hovered, setHovered] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
   const [selected, setSelected] = useState(null);
   const [expanded, setExpanded] = useState(null);
   const [query, setQuery] = useState('');
@@ -93,6 +94,24 @@ export default function PrerequisitesPage({ onSelect, pro }) {
     setSelected(null); setExpanded(id); setHovered(id);
   }
   function overview() { returnTo.current = expanded && rootId(expanded); setExpanded(null); setHovered(null); }
+  // Docks the header (flush, compact) once the page has scrolled past the hero. Its slot keeps the height the header
+  // had in the page flow, so the content below does not jump when the header leaves the flow.
+  const topbarSlot = useRef(null);
+  const [slotHeight, setSlotHeight] = useState(0);
+  useEffect(() => {
+    // The app scrolls inside #zoom-content-wrapper, not the window, so listen for scroll in the capture phase and
+    // measure the slot's position: it docks once the slot's top edge has reached the top of the viewport.
+    const update = () => {
+      const slot = topbarSlot.current;
+      const next = slot ? slot.getBoundingClientRect().top <= 0 : false;
+      if (!next && slot) setSlotHeight(slot.offsetHeight);
+      setScrolled(next);
+      onDockChange?.(next);
+    };
+    update();
+    document.addEventListener('scroll', update, { capture: true, passive: true });
+    return () => { document.removeEventListener('scroll', update, { capture: true }); onDockChange?.(false); };
+  }, []);
   useEffect(() => {
     if (expanded) heading.current?.focus();
     else if (returnTo.current) {
@@ -101,11 +120,21 @@ export default function PrerequisitesPage({ onSelect, pro }) {
     }
   }, [expanded]);
   return <main className="learning-page" onKeyDown={event => { if (event.key === 'Escape' && !selected) { if (expanded) overview(); setHovered(null); } }}>
+    {/* One sticky header: row 1 reuses the page utilities, row 2 previews the hovered or focused topic. */}
+    {hero}
+    <div ref={topbarSlot} className="learning-topbar-slot" style={scrolled ? { height: slotHeight } : undefined}>
+    <div className={`learning-topbar ${scrolled ? 'is-docked' : ''}`}>
+      <div className="learning-topbar-row marketing-nav">
+        <nav className="learning-crumb" aria-label="Breadcrumb"><span>Visualizer Pro / TOPIC</span></nav>
+        {scrolled && toolbar && <div className="learning-topbar-tools">{toolbar}</div>}
+      </div>
+      <aside className="learning-preview" aria-live="polite"><span className="learning-preview-icon" aria-hidden="true" /><div><strong>{current?.title || 'Start broad. Expand only what you need.'}</strong><p>{current?.summary || 'Prefix sums lives under Arrays; string and range-query techniques link to that same entry. Follow breadcrumbs to explore deeper without losing your place.'}</p>{current && <small>{index.byConcept[current.id].capabilities.slice(0, 2).map(feature => feature.title).join(' · ') || (index.byConcept[current.id].problems.length ? 'Open the guide for suggested problems' : 'Concept only · no indexed visualizer yet')}</small>}</div>{current && <button onClick={() => setSelected(current.id)}>Open guide ↗</button>}</aside>
+    </div>
+    </div>
     <header className="learning-header"><span className="learning-eyebrow">LEARNING MAP / {LEARNING_TOPICS.length} AREAS / {LEARNING_CONCEPTS.length} CONCEPTS</span></header>
     <div className="learning-intro"><div><h1>One concept. One home.<br /><em>Many ways to connect.</em></h1><p>Expand an area, follow its prerequisites, and find a small practice path. Cross-topic links take you to the same concept wherever you start.</p></div><label className="learning-search">Find any concept<input ref={searchInput} type="search" placeholder="Prefix sums, knapsack, alpha-beta…" value={query} onChange={event => { setQuery(event.target.value); setSearchLimit(12); }} /></label></div>
     {searching && <section className="learning-search-results" aria-label="Concept search results"><span role="status">{results.length} concepts found</span><div className="learning-chips">{results.slice(0, searchLimit).map(item => <button key={item.id} onClick={() => browse(item.id)}><small>{conceptPath(item.id).slice(0, -1).map(label).join(' / ') || 'Topic'}</small><strong>{item.title}</strong></button>)}</div>{results.length > searchLimit && <button onClick={() => setSearchLimit(value => value + 12)}>Show more results</button>}<button onClick={() => setQuery('')}>Clear search</button></section>}
     <div className="learning-legend"><span><i />{expanded ? 'Dotted branches = belongs under' : <><span className="learning-hint-hover">Hover or focus = prerequisite connections</span><span className="learning-hint-touch">Tap a card to show its connections</span></>}</span><span>Title → guide · + subtopics → expand</span></div>
-    <aside className="learning-preview" aria-live="polite"><span className="learning-preview-icon" aria-hidden="true">◎</span><div><strong>{current?.title || 'Start broad. Expand only what you need.'}</strong><p>{current?.summary || 'Prefix sums lives under Arrays; string and range-query techniques link to that same entry. Follow breadcrumbs to explore deeper without losing your place.'}</p>{current && <small>{index.byConcept[current.id].capabilities.slice(0, 2).map(feature => feature.title).join(' · ') || (index.byConcept[current.id].problems.length ? 'Open the guide for suggested problems' : 'Concept only · no indexed visualizer yet')}</small>}</div>{current && <button onClick={() => setSelected(current.id)}>Open guide ↗</button>}</aside>
     {branch ? <section className="learning-cluster" aria-labelledby="learning-cluster-title">
       <nav className="learning-breadcrumb" aria-label="Map location"><button onClick={overview}>← All areas</button>{conceptPath(expanded).map(id => <button key={id} aria-current={id === expanded ? 'location' : undefined} onClick={() => browse(id)}>{label(id)}</button>)}</nav>
       <div className="learning-cluster-parent"><span className="learning-eyebrow">{conceptPath(expanded).length === 1 ? 'TOPIC' : 'SUBTOPIC'}</span><h2 id="learning-cluster-title" ref={heading} tabIndex={-1}>{branch.title}</h2><p>{branch.summary}</p><button onClick={() => setSelected(expanded)}>Open guide & practice ↗</button></div>
@@ -125,7 +154,6 @@ export default function PrerequisitesPage({ onSelect, pro }) {
         {LEARNING_TOPICS.filter(item => visibleRootIds.has(item.id)).map(item => { const pos = position(item); return <ConceptCard key={item.id} concept={item} style={{ left: pos.x, top: pos.y }} overview active={hovered === item.id} ancestor={ancestorRoots.has(item.id)} onPreview={setHovered} onGuide={setSelected} onExpand={browse} buttonRef={element => { if (element) expandButtons.current.set(item.id, element); else expandButtons.current.delete(item.id); }} />; })}
       </div>
     </div>}
-    <p className="learning-footnote">This is a curated, expandable taxonomy, not a complete syllabus. The topic hierarchy, suggested prerequisites, and cross-topic links serve different purposes.</p>
     {selected && <ConceptWindow key={selected} id={selected} onClose={() => setSelected(null)} onConcept={setSelected} onBrowse={browse} onSelect={problem => { setSelected(null); onSelect(problem); }} pro={pro} />}
   </main>;
 }

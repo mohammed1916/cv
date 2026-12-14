@@ -1,5 +1,6 @@
-import StepModeWorkspace from '../../components/shared/StepModeWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import { template } from './templates'
 import ReverseTutorialVisual from './ReverseTutorial'
 import './ReverseTutorial.css'
 
@@ -28,8 +29,9 @@ const definition = {
 }
 
 export default function Problem206Visualizer() {
-  return <StepModeWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
+    template={template}
     renderVisual={({ run, step }) => <ReverseTutorialVisual run={run} step={step} />}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />

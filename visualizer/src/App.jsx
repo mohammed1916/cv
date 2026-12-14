@@ -41,6 +41,7 @@ const ChatDrawer = React.lazy(() => import("./components/Chatbot/ChatDrawer"));
 import "./App.css";
 import { TRACKS } from "./data/tracks.js";
 import { mergeCatalog } from './data/catalogCoverage';
+import { BLIND75_NUMBERS, NEETCODE150_ENTRIES } from './data/trackLists.js';
 import { loadLeetCodeCatalog } from './data/leetcodeCatalogLoader';
 import { useAccess } from "./access/useAccess";
 import { isFreeProblem, accessLabel, PLANS, BETA_FREE_ACCESS, visualizerAccessBlocked, unlockedToday } from "./access/policy";
@@ -427,6 +428,8 @@ function HomePage({
   onSelect,
   onOpenPlayground,
   enableTransitions,
+  utilityControls,
+  onNavDock,
 }) {
   const Shell = enableTransitions ? motion.div : "div";
   const shellProps = enableTransitions
@@ -454,7 +457,7 @@ function HomePage({
         }
       />
       <Suspense fallback={<p className="prerequisite-loading">Loading prerequisite map…</p>}>
-        <PrerequisiteMap onSelect={onSelect} pro={pro} />
+        <PrerequisiteMap onSelect={onSelect} pro={pro} toolbar={utilityControls} onDockChange={onNavDock} />
       </Suspense>
     </Shell>
   );
@@ -528,8 +531,27 @@ export default function App() {
         : ALL_PROBLEMS,
     [navCatalog, catalogVersion],
   );
+
+  // The tracks the home drawer offers, each with its own popup list. Built from the live catalogue, so problems that
+  // arrive in the background catalogue still resolve. NeetCode 150 entries with no visualizer keep a placeholder.
+  const drawerTracks = useMemo(() => {
+    const byNumber = number => ALL_PROBLEMS.find(p => String(p.number) === String(number));
+    const neetcode150 = NEETCODE150_ENTRIES.map(([number, title]) => byNumber(number) || {
+      id: `neetcode150-${number}`, number, title,
+      slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+      description: 'Part of NeetCode 150. Visualizer not yet implemented in this app.',
+      difficulty: 'Medium', tags: ['NeetCode150'], accent: '#64748b', component: null, implemented: false,
+    });
+    return [
+      { id: 'leetcode', label: 'Try any LeetCode problem', items: navProblems },
+      { id: 'blind75', label: 'Blind 75', items: BLIND75_NUMBERS.map(byNumber).filter(Boolean) },
+      { id: 'neetcode150', label: 'NeetCode 150', items: neetcode150 },
+    ];
+  }, [navProblems, catalogVersion]);
   const [dialog, setDialog] = useState(null);
   const [aboutOpen, setAboutOpen] = useState(false);
+  // True once the home page's sticky topic header has docked: it then replaces the old top navigation bar.
+  const [navDocked, setNavDocked] = useState(false);
   // Pricing opens once per visit, after the account is known. Pro users and VS Code approval pages never see it.
   const pricingShown = useRef(false);
   useEffect(() => {
@@ -842,6 +864,8 @@ export default function App() {
       layoutWidth={layoutWidth}
       onLayoutChange={setLayoutWidth}
       enableTransitions={navigationTransitionsEnabled}
+      utilityControls={renderUtilityControls({ viewMenu: <ViewMenu layoutWidth={layoutWidth} onLayoutChange={setLayoutWidth} /> })}
+      onNavDock={setNavDocked}
     />
   );
 
@@ -850,11 +874,11 @@ export default function App() {
       <DesktopSignIn access={access}/>
       <ZoomProvider>
         {/* The 'Try any LeetCode problem' bar belongs to the home page, not problem pages. */}
-        {(!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} items={navProblems} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
+        {(!active || showPrerequisites) && !showProgress && <PrerequisiteDrawer open={showPrerequisites} onOpen={openPrerequisites} onClose={closePrerequisites} tracks={drawerTracks} signedIn={Boolean(access.user)} onSelect={selectProblem} pro={access.pro} />}
         <div className={`app layout-${layoutWidth}`}>
           <PrivacyPreferences />
           <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
-          {!active && !showPlayground && !showPrerequisites && !showProgress && (
+          {!active && !showPlayground && !showPrerequisites && !showProgress && !navDocked && (
             <nav
               className="app-toolbar marketing-nav"
               aria-label="Main navigation"

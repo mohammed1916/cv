@@ -16,7 +16,8 @@ export default function RangeNavigator({
     virtualizer,
     itemCount,
     columns,
-    visibleIndex
+    visibleIndex,
+    gridSelector = ".cards-grid--virtual"
 }) {
     const railRef = useRef(null);
     const hideTimerRef = useRef(null);
@@ -25,17 +26,6 @@ export default function RangeNavigator({
     const lastJumpRef = useRef(-1);
 
     const [active, setActive] = useState(false);
-    // Desktop keeps the navigator visible at all times; on phones it still appears only when needed.
-    const DESKTOP_QUERY = "(min-width: 701px)";
-    const [desktop, setDesktop] = useState(
-        () => typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches
-    );
-    useEffect(() => {
-        const media = window.matchMedia(DESKTOP_QUERY);
-        const update = () => setDesktop(media.matches);
-        media.addEventListener("change", update);
-        return () => media.removeEventListener("change", update);
-    }, []);
     const [dragging, setDragging] = useState(false);
     const [previewIndex, setPreviewIndex] = useState(null);
     const [position, setPosition] = useState({
@@ -68,9 +58,7 @@ export default function RangeNavigator({
     const updatePosition = useCallback(() => {
         if (!scrollElement) return;
 
-        const grid = scrollElement.querySelector(
-            ".cards-grid--virtual"
-        );
+        const grid = scrollElement.querySelector(gridSelector);
 
         if (!grid) {
             setPosition({ top: 0, ready: false });
@@ -128,7 +116,7 @@ export default function RangeNavigator({
         if (!ready && !draggingRef.current) {
             setActive(false);
         }
-    }, [scrollElement]);
+    }, [scrollElement, gridSelector]);
 
     useEffect(() => {
         if (!scrollElement) return undefined;
@@ -147,9 +135,7 @@ export default function RangeNavigator({
         const onScroll = () => {
             scheduleUpdate();
 
-            const grid = scrollElement.querySelector(
-                ".cards-grid--virtual"
-            );
+            const grid = scrollElement.querySelector(gridSelector);
 
             if (!grid) return;
 
@@ -176,9 +162,7 @@ export default function RangeNavigator({
 
         observer.observe(scrollElement);
 
-        const grid = scrollElement.querySelector(
-            ".cards-grid--virtual"
-        );
+        const grid = scrollElement.querySelector(gridSelector);
 
         if (grid) observer.observe(grid);
 
@@ -193,7 +177,7 @@ export default function RangeNavigator({
 
             clearTimeout(hideTimerRef.current);
         };
-    }, [scrollElement, show, updatePosition]);
+    }, [scrollElement, gridSelector, show, updatePosition]);
 
     const indexFromPointer = useCallback(
         clientY => {
@@ -291,12 +275,12 @@ export default function RangeNavigator({
         <aside
             className={[
                 "range-navigator",
-                desktop || (position.ready && active) ? "is-visible" : "",
+                position.ready && active ? "is-visible" : "",
                 dragging ? "is-dragging" : ""
             ].join(" ")}
             style={{ "--range-top": `${position.top}px` }}
             aria-label="Problem catalogue navigator"
-            aria-hidden={!desktop && (!position.ready || !active)}
+            aria-hidden={!position.ready || !active}
             onPointerEnter={() => {
                 if (position.ready) {
                     clearTimeout(hideTimerRef.current);

@@ -1,10 +1,12 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { getExamples } from "../../config/examplesRegistry";
 import StockStory from "./StockStory";
+import { template } from "./templates";
 import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
 import "./BestTimeBuySellStockVisualizer.css";
 
 const definition = {
+  number: 121,
   phases: [
     { id: "init", label: "Setup", description: "Start with the first price as the lowest buy and zero profit." },
     { id: "scan", label: "Scan", description: "Visit each later day in order." },
@@ -30,8 +32,9 @@ const definition = {
 
 export default function BestTimeBuySellStockVisualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
+      template={template}
       renderVisual={({ run, step }) => (
         <StockStory story={run} step={step} />
       )}

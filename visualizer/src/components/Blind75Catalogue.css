@@ -1,0 +1,99 @@
+/* Blind 75 popup content. Light indigo/slate tokens are scoped to .b75 so the rest of the app keeps its theme. */
+.b75 {
+  --b75-indigo: #4F46E5; --b75-indigo-tint: #EEF2FF; --b75-hover: #6366F1;
+  --b75-title: #0F172A; --b75-muted: #64748B; --b75-faint: #94A3B8;
+  --b75-border: #E2E8F0; --b75-tint: #F8FAFC; --b75-surface: #FFFFFF;
+  --b75-chip-text: #475569; --b75-chip-bg: #F1F5F9;
+  --b75-easy-text: #059669; --b75-easy-bg: #ECFDF5;
+  --b75-medium-text: #D97706; --b75-medium-bg: #FFFBEB;
+  --b75-hard-text: #E11D48; --b75-hard-bg: #FFF1F2;
+  display: flex; flex-direction: column; flex: 1; min-height: 0;
+  background: var(--b75-surface); color: var(--b75-title);
+  font-size: 14px; line-height: 1.4;
+}
+.b75 button, .b75 input { font: inherit; }
+.b75 button:focus-visible, .b75 input:focus-visible { outline: 2px solid var(--b75-indigo); outline-offset: 2px; }
+
+/* Header */
+.b75-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 24px 16px; border-bottom: 1px solid var(--b75-border); }
+.b75-header-main { min-width: 0; flex: 1; }
+.b75-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.b75-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--b75-title); }
+.b75-solved-pill { padding: 2px 10px; border-radius: 999px; background: var(--b75-indigo-tint); color: var(--b75-indigo); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.b75-progress { flex: 1 1 140px; max-width: 260px; height: 6px; border-radius: 999px; background: var(--b75-border); overflow: hidden; }
+.b75-progress > span { display: block; height: 100%; background: var(--b75-indigo); border-radius: inherit; transition: width .3s ease; }
+.b75-subtitle { margin: 6px 0 0; color: var(--b75-muted); font-size: 13px; }
+.b75-close { flex-shrink: 0; padding: 7px 12px; border: 1px solid var(--b75-border); border-radius: 8px; background: var(--b75-surface); color: var(--b75-muted); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.b75-close:hover { border-color: var(--b75-hover); color: var(--b75-title); }
+
+/* Toolbar */
+.b75-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 24px; background: var(--b75-tint); border-bottom: 1px solid var(--b75-border); }
+.b75-search { position: relative; flex: 1 1 260px; display: flex; align-items: center; min-width: 0; }
+.b75-search svg { position: absolute; left: 12px; color: var(--b75-faint); pointer-events: none; }
+.b75-search input { width: 100%; padding: 8px 12px 8px 36px; border: 1px solid var(--b75-border); border-radius: 8px; background: var(--b75-surface); color: var(--b75-title); box-sizing: border-box; }
+.b75-search input::placeholder { color: var(--b75-faint); }
+.b75-search input:focus { border-color: var(--b75-hover); outline: none; box-shadow: 0 0 0 3px #6366F126; }
+.b75-difficulty { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: #E2E8F066; }
+.b75-diff { padding: 5px 12px; border: 0; border-radius: 7px; background: transparent; font-size: 12px; font-weight: 600; cursor: pointer; }
+.b75-diff--all { color: var(--b75-muted); }
+.b75-diff--easy { color: var(--b75-easy-text); }
+.b75-diff--medium { color: var(--b75-medium-text); }
+.b75-diff--hard { color: var(--b75-hard-text); }
+.b75-diff:hover:not(.is-active) { background: var(--b75-surface); }
+.b75-diff.is-active { background: var(--b75-indigo); color: #FFFFFF; }
+.b75-unsolved { display: inline-flex; align-items: center; gap: 6px; padding-left: 12px; border-left: 1px solid var(--b75-border); color: var(--b75-muted); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.b75-unsolved input { accent-color: var(--b75-indigo); width: 15px; height: 15px; margin: 0; }
+
+/* Body: pattern sidebar and problem grid */
+.b75-body { display: flex; flex: 1; min-height: 0; }
+.b75-sidebar { width: 200px; flex-shrink: 0; padding: 16px 12px; background: var(--b75-tint); border-right: 1px solid var(--b75-border); overflow-y: auto; }
+.b75-sidebar-label { margin: 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--b75-faint); }
+.b75-pattern { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--b75-muted); font-size: 13px; text-align: left; cursor: pointer; }
+.b75-pattern:hover { background: var(--b75-surface); color: var(--b75-title); }
+.b75-pattern.is-active { background: var(--b75-indigo-tint); color: var(--b75-indigo); font-weight: 600; }
+.b75-pattern-name { display: inline-flex; align-items: center; gap: 8px; }
+.b75-pattern-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--b75-faint); }
+.b75-pattern.is-active .b75-pattern-icon { color: var(--b75-indigo); }
+.b75-pattern-count { font-size: 12px; color: var(--b75-faint); }
+/* Grouped picker: a top-level topic header sticks while its subtopics scroll; subtopic rows are indented */
+.b75-pattern-group { display: flex; flex-direction: column; gap: 2px; }
+.b75-pattern-group-head { position: sticky; top: 0; z-index: 1; background: var(--b75-tint); font-weight: 600; color: var(--b75-title); }
+.b75-pattern-group-head.is-active { background: var(--b75-indigo-tint); }
+.b75-pattern.is-child { padding-left: 30px; font-size: 12.5px; }
+
+.b75-grid-wrap { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; padding: 16px 20px 20px; background: var(--b75-surface); }
+.b75-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.b75-empty { margin: 32px 0; text-align: center; color: var(--b75-muted); }
+
+/* Problem card */
+.b75-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px; border: 1px solid var(--b75-border); border-radius: 12px; background: var(--b75-surface); color: var(--b75-title); text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.b75-card:hover:not(:disabled) { border-color: var(--b75-hover); box-shadow: 0 4px 14px #0F172A14; }
+.b75-card:disabled { cursor: not-allowed; opacity: .6; }
+.b75-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.b75-card-meta { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.b75-card-num { font-size: 12px; color: var(--b75-faint); white-space: nowrap; }
+.b75-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.b75-badge--easy, .b75-badge--solved { color: var(--b75-easy-text); background: var(--b75-easy-bg); }
+.b75-badge--medium { color: var(--b75-medium-text); background: var(--b75-medium-bg); }
+.b75-badge--hard { color: var(--b75-hard-text); background: var(--b75-hard-bg); }
+.b75-pro { padding: 2px 8px; border-radius: 999px; background: var(--b75-indigo-tint); color: var(--b75-indigo); font-size: 11px; font-weight: 600; }
+.b75-card-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--b75-title); overflow-wrap: anywhere; }
+.b75-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.b75-chip { padding: 2px 8px; border-radius: 6px; background: var(--b75-chip-bg); color: var(--b75-chip-text); font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.b75-arrow { color: var(--b75-faint); font-size: 14px; white-space: nowrap; }
+.b75-card:hover:not(:disabled) .b75-arrow { color: var(--b75-indigo); }
+
+/* Phones: one column, and the pattern list becomes a single row above the cards */
+@media (max-width: 640px) {
+  .b75-header { padding: 16px; }
+  .b75-toolbar { padding: 12px 16px; }
+  .b75-body { flex-direction: column; }
+  .b75-sidebar { width: auto; border-right: 0; border-bottom: 1px solid var(--b75-border); padding: 10px 12px; overflow-x: auto; }
+  .b75-sidebar-label { display: none; }
+  .b75-grid-wrap { padding: 12px 16px 16px; }
+  .b75-grid { grid-template-columns: minmax(0, 1fr); }
+  .b75-unsolved { border-left: 0; padding-left: 0; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .b75-sidebar { width: 170px; }
+}

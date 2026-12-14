@@ -7,22 +7,26 @@ import comparisons from '../../generated/comparisons.json';
 import { ALL_PROBLEMS } from '../../data/problemRoutes';
 import { buildLearningIndex } from '../../data/learningGraph';
 import { conceptPath, CONCEPT_BY_ID } from '../../data/learningTaxonomy';
-import LearningTopicMap from './LearningTopicMap';
+import PatternPicker from './PatternPicker';
 
 const learningIndex = buildLearningIndex(ALL_PROBLEMS);
 
-// The learning map (same component as the Learning Map page) with this problem's topics and the similar problems' topics marked.
+// The learning map popup: the same topic list (icons and counts) as the catalogue sidebar. Topics of this problem are
+// active; each count is how many of this problem and its similar problems sit under that topic.
 function PrerequisiteMap({ problemNumber, similar = [] }) {
   const topicsOf = number => new Set((learningIndex.byProblem[String(number)]?.directConcepts ?? []).map(id => conceptPath(id)[0]));
   const mine = problemNumber !== undefined ? topicsOf(problemNumber) : new Set();
-  const others = new Set(similar.flatMap(number => [...topicsOf(number)]));
+  const problems = [problemNumber, ...similar].filter(number => number !== undefined);
+  const allTopics = new Set(problems.flatMap(number => [...topicsOf(number)]));
+  const topics = [...allTopics].map(id => ({ id, title: CONCEPT_BY_ID[id]?.title ?? id, count: problems.filter(number => topicsOf(number).has(id)).length }));
   const names = [...mine].map(id => CONCEPT_BY_ID[id]?.title).filter(Boolean);
   return <figure className="prereq-pos prereq-pos--large" aria-label="Learning map">
     <figcaption>
       {names.length ? <>This problem: <strong>{names.join(', ')}</strong></> : 'This problem is not placed in the learning map yet.'}
-      {similar.length > 0 && <span className="prereq-pos__legend"><span className="prereq-pos__key prereq-pos__key--similar" /> similar problems</span>}
     </figcaption>
-    <LearningTopicMap own={mine} similar={others} />
+    <div className="b75">
+      <PatternPicker ariaLabel="Learning map topics" label="Learning map" topics={topics} selected={mine} />
+    </div>
   </figure>;
 }
 

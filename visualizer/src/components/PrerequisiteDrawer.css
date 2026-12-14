@@ -10,6 +10,9 @@
 .try-problem-bar:hover { border-color: var(--primary); }
 .try-problem-bar:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
 .try-problem-bar-chevron { color: var(--primary); }
+/* Track buttons share one fixed bar at the bottom; each button keeps the bar's look. */
+.track-open-bar { position: fixed; left: 50%; bottom: 14px; z-index: 100; transform: translateX(-50%); display: flex; gap: 8px; max-width: calc(100vw - 32px); }
+.track-open-bar .try-problem-bar { position: static; transform: none; }
 
 /* Popup drawer: a sheet that rises from the bottom of the window. */
 .prerequisite-drawer { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); overflow: hidden; }
@@ -32,6 +35,14 @@
 }
 .prerequisite-drawer-body[data-at-end="true"]::after { opacity: 0; }
 .prerequisite-drawer-scroll { flex: 1; min-width: 0; min-height: 0; overflow: auto; }
+/* Blind 75: a centred card over a dimmed, lightly blurred backdrop (about 82vh, up to 4xl wide). */
+.prerequisite-drawer--modal[open] { display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.prerequisite-drawer--modal::backdrop { background: rgba(15, 23, 42, 0.30); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.prerequisite-drawer-surface--modal { position: relative; left: auto; right: auto; bottom: auto; margin: 0; width: min(896px, 100%); height: 82dvh; max-height: 82vh; border: 1px solid #E2E8F0; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
+@media (max-width: 640px) {
+  .prerequisite-drawer--modal[open] { padding: 0; align-items: flex-end; }
+  .prerequisite-drawer-surface--modal { width: 100%; height: 92dvh; max-height: none; border-radius: 16px 16px 0 0; }
+}
 @media (max-width: 640px) {
   .prerequisite-drawer-body { padding: 12px; }
   .prerequisite-drawer-surface { width: 100vw; height: 92dvh; border-radius: 18px 18px 0 0; }

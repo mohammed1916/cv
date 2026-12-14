@@ -1,7 +1,8 @@
-import StepModeWorkspace from "../../components/shared/StepModeWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import authoredExamples0 from "../../config/examples/local--417.js";
 import ParticleFlowView from "./ParticleFlowView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
+import { template } from "./templates";
 
 const definition = {
   number: "417",
@@ -27,8 +28,9 @@ const definition = {
 
 export default function Problem417Visualizer() {
   return (
-    <StepModeWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
+      template={template}
       renderVisual={({ run, step }) => <ParticleFlowView run={run} step={step} />}
       renderReasoning={({ run, step }) => (
         <p>
