@@ -1,51 +1,28 @@
 // Template for the guided pipeline's Similar, Template, Changes and Patterns stages.
-// The template is the copy-with-map traversal: a map from each original node to its copy, filled during a breadth-first walk.
+// The template is a graph walk with a map from each original node to its copy, so every node is cloned exactly once.
+import { python } from './algorithm';
 
 const SIMILAR = [
-  { number: 138, title: 'Copy List with Random Pointer', relation: 'variation_of', pattern: 'copy every node once through a map from original to copy, then wire the links' },
-  { number: 1490, title: 'Clone N-ary Tree', relation: 'similar_to', pattern: 'a deep copy that creates each child copy once and attaches it to its parent copy' },
-  { number: 200, title: 'Number of Islands', relation: 'similar_to', pattern: 'a graph walk that marks visited cells so each one is handled exactly once' },
+  { number: 138, title: 'Copy List with Random Pointer', relation: 'similar_to', pattern: 'a map from original node to copy, so shared references are copied once' },
+  { number: 127, title: 'Word Ladder', relation: 'similar_to', pattern: 'a breadth-first walk that marks each node the first time it is seen' },
+  { number: 490, title: 'The Maze', relation: 'similar_to', pattern: 'a walk over a graph that stops revisiting nodes it has already handled' },
 ];
-
-const CODE = `from collections import deque
-
-
-class Node:
-    def __init__(self, val=0, neighbors=None):
-        self.val = val
-        self.neighbors = neighbors if neighbors is not None else []
-
-
-def clone_graph(node):
-    if node is None:
-        return None
-    copies = {node: Node(node.val)}
-    queue = deque([node])
-    while queue:
-        curr = queue.popleft()
-        for nbr in curr.neighbors:
-            if nbr not in copies:
-                copies[nbr] = Node(nbr.val)
-                queue.append(nbr)
-            copies[curr].neighbors.append(copies[nbr])
-    return copies[node]
-`;
 
 export const template = {
   category: 'Graph',
-  pattern: 'Graph copy with a map from original to copy',
-  templateName: 'graph-copy-with-map',
-  title: 'Clone graph',
+  pattern: 'Visited map during a graph walk',
+  templateName: 'graph-clone-map',
+  title: 'Clone a graph',
   similarProblems: SIMILAR,
-  code: CODE,
+  code: python,
   commonChanges: [
-    { name: 'Node payload', text: 'Extra fields on each node are copied along with the value; the map and the traversal stay the same.' },
-    { name: 'Directed edges', text: 'Only the outgoing links are copied; the reverse links are not added, and the same map still prevents copying a node twice.' },
-    { name: 'Traversal order', text: 'Depth-first and breadth-first both work, because the map, not the order, guarantees each node is copied once.' },
+    { name: 'Depth-first version', text: 'Replace the queue with recursion; the map check stays the same.' },
+    { name: 'Values as keys', text: 'When nodes carry unique values, key the map by value instead of by object.' },
+    { name: 'Directed graphs', text: 'Only the outgoing neighbours are copied, and the same map still prevents repeats.' },
   ],
   patterns: [
-    { name: 'Create on first sight', text: 'A node gets its copy the first time it is reached, so every later reference reuses that same copy.' },
-    { name: 'Map keeps cycles finite', text: 'Because a node that is already mapped is never visited again, a cycle in the graph does not cause endless copying.' },
-    { name: 'Link after copying', text: 'Copies are created first and their neighbour lists are filled from the map, so each link points at a finished copy.' },
+    { name: 'Create on first sight', text: 'A node is copied the first time it is seen, so later references reuse the same clone.' },
+    { name: 'Link after creating', text: 'Each neighbour is linked to the clone of its original, which exists by then.' },
+    { name: 'Queue holds originals', text: 'The queue keeps original nodes, so every node is expanded once.' },
   ],
 };
