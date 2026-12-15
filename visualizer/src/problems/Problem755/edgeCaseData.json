@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-zero-volume",
+      "title": "Zero water leaves the heights unchanged",
       "origin": "requirements",
       "approach": null,
       "tag": "Zero volume",
@@ -31,6 +32,7 @@
     },
     {
       "id": "str-main-tie-stays",
+      "title": "Equal heights leave the unit in place",
       "origin": "strategy",
       "approach": "main",
       "tag": "Tie",
@@ -45,6 +47,7 @@
     },
     {
       "id": "str-main-left-preference",
+      "title": "Lower left slope pulls the unit left",
       "origin": "strategy",
       "approach": "main",
       "tag": "Left preference",
@@ -59,6 +62,7 @@
     },
     {
       "id": "req-right-side",
+      "title": "Drop at left edge moves right",
       "origin": "requirements",
       "approach": null,
       "tag": "Right side",

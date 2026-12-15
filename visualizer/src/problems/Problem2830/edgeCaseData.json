@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: offers may be an empty list",
       "inputExample": "{\"n\":1,\"offers\":[]}",
       "description": "With no offers the best total is zero for any number of houses.",
-      "testCriteria": "Result is 0 with no offer ever applied.",
+      "testCriteria": "The result must be the empty total with no offer ever applied.",
       "patterns": [
         "prefix-dp"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: group offers by end house so each house takes the best of its endings",
       "inputExample": "{\"n\":4,\"offers\":[[0,2,2],[2,2,5],[1,2,3]]}",
       "description": "Three offers finish at house 2. Each one must be compared against the same prefix entry.",
-      "testCriteria": "The best entry at house 2 must be the single largest candidate.",
+      "testCriteria": "The best entry at the shared house must be the single largest candidate.",
       "patterns": [
         "prefix-dp",
         "interval-by-end"

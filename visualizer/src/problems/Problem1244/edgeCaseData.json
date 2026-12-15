@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: adding points creates the player if the id is new",
       "inputExample": "{\"ops\":[[\"add\",5,10],[\"top\",1]]}",
       "description": "The first operation creates the player.",
-      "testCriteria": "The top 1 total is 10.",
+      "testCriteria": "The first added player must appear on the board with its score, so the top query must return that score.",
       "patterns": [
         "score-map",
         "top-k-sum"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a reset player still exists but contributes zero",
       "inputExample": "{\"ops\":[[\"add\",1,40],[\"reset\",1],[\"top\",1]]}",
       "description": "The player stays on the board with a zero score.",
-      "testCriteria": "The top 1 total is 0.",
+      "testCriteria": "A reset player must stay on the board with a zero score, so the top query must reflect that.",
       "patterns": [
         "score-map"
       ]
@@ -54,7 +54,7 @@
       "derivationTrace": "The sorted scores are summed up to the number of players that exist",
       "inputExample": "{\"ops\":[[\"add\",2,30],[\"add\",3,20],[\"top\",5]]}",
       "description": "Two players, but the query asks for five.",
-      "testCriteria": "The top 5 total is 50.",
+      "testCriteria": "When the query asks for more players than exist, the solver must sum all players present and stop there.",
       "patterns": [
         "top-k-sum",
         "sort-then-sum"
@@ -69,7 +69,7 @@
       "derivationTrace": "Sorting with ties keeps every equal score available to the top-k sum",
       "inputExample": "{\"ops\":[[\"add\",1,7],[\"add\",2,7],[\"add\",3,7],[\"top\",2]]}",
       "description": "Three players share the same score.",
-      "testCriteria": "The top 2 total is 14.",
+      "testCriteria": "Players with equal scores must both be counted in the top query, with each tied player included once.",
       "patterns": [
         "top-k-sum",
         "sort-then-sum"

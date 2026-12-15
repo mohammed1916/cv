@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the peak can be the answer, so the peak search must return it",
       "inputExample": "{\"mountain\":[1,3,6,9,7,4],\"target\":9}",
       "description": "The target sits exactly at the top of the mountain.",
-      "testCriteria": "Solver returns index 3.",
+      "testCriteria": "The solver must return the peak own index when the target is the peak.",
       "patterns": [
         "binary-search-peak",
         "peak-check"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: a missing value must return -1 after both slopes are checked",
       "inputExample": "{\"mountain\":[2,5,8,6,3],\"target\":7}",
       "description": "Neither slope contains 7, so the search must report absence.",
-      "testCriteria": "Solver returns -1.",
+      "testCriteria": "The solver must return the missing sentinel when the target is absent from the mountain array.",
       "patterns": [
         "binary-search-peak",
         "not-found"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: search both slopes and keep the smaller index, which is the left-hand match",
       "inputExample": "{\"mountain\":[1,4,6,4,1],\"target\":4}",
       "description": "The value 4 appears on the rising and falling side.",
-      "testCriteria": "Solver returns index 1, the smaller of the two matches.",
+      "testCriteria": "The solver must return the smaller index when the target matches on both slopes.",
       "patterns": [
         "binary-search-peak",
         "smallest-index"

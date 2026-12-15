@@ -18,32 +18,35 @@
   "cases": [
     {
       "id": "req-identical-intervals",
+      "title": "Identical intervals need two shared points",
       "origin": "requirements",
       "approach": null,
       "tag": "Identical",
       "derivationTrace": "Requirement: duplicate intervals still need two chosen points",
       "inputExample": "[[1,3],[1,3],[1,3]]",
       "description": "Three identical intervals share a whole range, so two points inside it suffice.",
-      "testCriteria": "The result is 2.",
+      "testCriteria": "The result must count the minimal points covering identical intervals, not the number of intervals.",
       "patterns": [
         "greedy-interval-points"
       ]
     },
     {
       "id": "req-unit-length",
+      "title": "Unit-length intervals force exact points",
       "origin": "requirements",
       "approach": null,
       "tag": "Unit length",
       "derivationTrace": "Requirement: an interval of length one forces both chosen points to the same spot",
       "inputExample": "[[2,2],[4,4]]",
       "description": "Each interval has a single integer, so the points must be those two values.",
-      "testCriteria": "The result is 2.",
+      "testCriteria": "The result must count the minimal points for unit-length intervals, using the greedy end-point choice.",
       "patterns": [
         "greedy-interval-points"
       ]
     },
     {
       "id": "str-main-nested",
+      "title": "Nested interval forces points near its end",
       "origin": "strategy",
       "approach": "main",
       "tag": "Nested",

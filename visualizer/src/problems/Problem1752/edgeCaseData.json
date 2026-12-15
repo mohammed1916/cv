@@ -24,7 +24,9 @@
       "inputExample": "[1,2,3,4]",
       "description": "No decrease occurs, including around the wrap.",
       "testCriteria": "The result must be true.",
-      "patterns": "circular-order"
+      "patterns": [
+        "circular-order"
+      ]
     },
     {
       "id": "req-equal",
@@ -36,7 +38,9 @@
       "inputExample": "[5,5,5]",
       "description": "Duplicates do not create a decrease.",
       "testCriteria": "The result must be true.",
-      "patterns": "circular-order"
+      "patterns": [
+        "circular-order"
+      ]
     },
     {
       "id": "strat-wrap",
@@ -48,7 +52,9 @@
       "inputExample": "[3,4,1,2]",
       "description": "One decrease occurs inside the array and one at the wrap, so the answer depends on counting the wrap.",
       "testCriteria": "The visual must show the wrap comparison and the total decrease count.",
-      "patterns": "circular-order"
+      "patterns": [
+        "circular-order"
+      ]
     }
   ]
 }

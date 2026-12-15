@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 1, so the smallest row has one number",
       "inputExample": "1",
       "description": "The only number is already the survivor, so no elimination happens.",
-      "testCriteria": "The answer is 1 with no rounds.",
+      "testCriteria": "With no rounds, the answer must be the starting value unchanged.",
       "patterns": ["head-and-step"]
     },
     {

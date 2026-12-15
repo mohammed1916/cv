@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: an empty group is a missing child, not a node",
       "inputExample": "1()(3)",
       "description": "The text () means no child, so the root has only a right child here.",
-      "testCriteria": "The root 1 has no left child and a right child 3.",
+      "testCriteria": "A node with no left child must still keep its right child in the result.",
       "patterns": [
         "parse-groups"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: node values may be negative",
       "inputExample": "-4(2)(3)",
       "description": "The root value is a signed integer, so the parser must read the minus sign before the groups.",
-      "testCriteria": "The root is -4 with children 2 and 3.",
+      "testCriteria": "A negative root value must be handled the same way as a positive one in the output.",
       "patterns": [
         "parse-groups"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the first group is always the left child",
       "inputExample": "1(2)",
       "description": "A single group creates a left child and no right child.",
-      "testCriteria": "Root 1 has left child 2 and no right child.",
+      "testCriteria": "A node with only a left child must be reported with that left child alone.",
       "patterns": [
         "parse-groups",
         "recursive-descent"
@@ -67,7 +67,7 @@
       "derivationTrace": "Strategy: recursion depth matches the nesting depth",
       "inputExample": "1(2(3(4)))",
       "description": "Nested groups must return to the correct parent after each closing parenthesis.",
-      "testCriteria": "The tree is a left chain 1, 2, 3, 4 with every node having only a left child.",
+      "testCriteria": "A deep one-sided chain must be traversed fully without losing any node.",
       "patterns": [
         "recursive-descent",
         "parse-groups"

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the row can have one stone, and then no split exists",
       "inputExample": "{\"stones\":[9]}",
       "description": "There is no split point, so the game ends at once with no score for Alice.",
-      "testCriteria": "The result is 0 and the table's only diagonal entry is set.",
+      "testCriteria": "The result must be the zero-cost answer, and the table's only diagonal entry is set.",
       "patterns": ["interval-dp", "base-case"]
     },
     {

@@ -18,32 +18,35 @@
   "cases": [
     {
       "id": "req-no-mines",
+      "title": "No mines leaves full centre choice",
       "origin": "requirements",
       "approach": null,
       "tag": "Empty grid",
       "derivationTrace": "Requirement: with no mines the best plus is limited only by the grid edge",
       "inputExample": "[3,[]]",
       "description": "Every cell is available, so the centre order is the largest that fits.",
-      "testCriteria": "The result is 2 for the centre cell of the 3 by 3 grid.",
+      "testCriteria": "The result must be the order for the centre cell of the grid, with no mines blocking the spread.",
       "patterns": [
         "grid-expansion"
       ]
     },
     {
       "id": "req-all-mined",
+      "title": "Only cell blocked leaves no centre",
       "origin": "requirements",
       "approach": null,
       "tag": "All mines",
       "derivationTrace": "Requirement: when every cell is a mine no plus can exist",
       "inputExample": "[1,[[0,0]]]",
       "description": "The only cell is blocked, so no centre is available.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the zero order when every cell is mined.",
       "patterns": [
         "grid-expansion"
       ]
     },
     {
       "id": "str-main-centre-mine",
+      "title": "Blocked centre forces another cell",
       "origin": "strategy",
       "approach": "main",
       "tag": "Centre mine",
@@ -57,6 +60,7 @@
     },
     {
       "id": "str-main-arm-stop",
+      "title": "One arm mine shortens the plus",
       "origin": "strategy",
       "approach": "main",
       "tag": "Mines",

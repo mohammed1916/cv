@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with one mailbox every house uses it, and the total distance is smallest at the median position",
       "inputExample": "{\"houses\":[2,9,4],\"k\":1}",
       "description": "Three houses share one mailbox. The sorted positions are two, four and nine, so the middle house is the best place for the mailbox.",
-      "testCriteria": "The result is 7, the distance from four to two, plus the distance from four to nine, plus zero at four.",
+      "testCriteria": "The total must be the sum of distances from every house to the single mailbox, with no cost for a house located at the mailbox.",
       "patterns": ["median-cost", "single-run"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when k equals the number of houses, each house can have its own mailbox",
       "inputExample": "{\"houses\":[5,9],\"k\":2}",
       "description": "Two houses and two mailboxes. Each mailbox can stand on its own house, so no distance has to be travelled.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The total must be zero when every house has its own mailbox.",
       "patterns": ["median-cost", "full-cover"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: two groups separated by a large gap should each receive a mailbox when k is two",
       "inputExample": "{\"houses\":[1,100,50],\"k\":2}",
       "description": "Two houses at the edges and one in the middle, with two mailboxes. The grouping decides the total, and it must be found by considering where the split between the two runs falls.",
-      "testCriteria": "The result matches the minimum over all ways to split the sorted houses into two contiguous runs, which is 49.",
+      "testCriteria": "The result matches the minimum over all ways to split the sorted houses into two contiguous runs.",
       "patterns": ["run-split", "median-cost"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: a run served by one mailbox costs the distance to its median, so the DP only needs the cost of each contiguous run",
       "inputExample": "{\"houses\":[1,2,3,10,11,12],\"k\":2}",
       "description": "The houses form two tight groups. A mailbox at the centre of each group serves it, so the DP should split between the groups rather than place a mailbox in the gap.",
-      "testCriteria": "The result is 4, from a mailbox at two for the first group and at eleven for the second.",
+      "testCriteria": "The answer must be the sum of the costs from each group's chosen mailbox, not the naive total.",
       "patterns": ["run-split", "median-cost"]
     }
   ]

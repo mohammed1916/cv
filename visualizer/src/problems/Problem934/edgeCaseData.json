@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: islands connect only through 4-directional neighbours, so diagonal single cells are two islands one flip apart",
       "inputExample": "[[1,0],[0,1]]",
       "description": "Two single land cells touch only at a corner. Flipping either water cell joins them.",
-      "testCriteria": "The answer is 1. A solver that treats diagonal cells as connected would report 0.",
+      "testCriteria": "The answer must be the one-step result, and a solver that connects diagonal cells would report zero.",
       "patterns": ["bfs-layers", "four-directional-connectivity"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the islands can sit far apart on one row, so the answer counts every water cell in the gap",
       "inputExample": "[[1,0,0,0,1],[0,0,0,0,0]]",
       "description": "Two land cells sit on the top row with three water cells between them. Each flip extends the bridge by one cell.",
-      "testCriteria": "The answer is 3, one flip for each water cell between the two land cells.",
+      "testCriteria": "The result must count one flip for each water cell between the two land cells, not the cell count.",
       "patterns": ["bfs-layers", "layer-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the BFS expands through all water next to the first island, including water inside its ring",
       "inputExample": "[[1,1,1,0],[1,0,1,0],[1,1,1,0],[0,0,0,1]]",
       "description": "A ring of land surrounds a lake, and a second island sits diagonally outside the ring. The lake is water the BFS can visit, but it must not be mistaken for the second island.",
-      "testCriteria": "The answer is 1, through the cell right of the ring's bottom-right corner. The lake cell must not end the search.",
+      "testCriteria": "The answer must be the single route through the ring's corner, and the lake cell must not end the search.",
       "patterns": ["bfs-layers", "enclosed-water"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the first island is chosen by scan order, so a grid where the lower-left island comes first in row-major order checks that the choice does not change the answer",
       "inputExample": "[[0,0,0,0],[0,0,0,0],[1,0,0,0],[0,0,0,1]]",
       "description": "The scan reaches the land cell in row 2 before the one in row 3. The gap to the bottom-right cell is reached by three layers of flips along row 3 or down column 3.",
-      "testCriteria": "The answer is 3. The BFS layer count must match the shortest water path regardless of which island is labelled first.",
+      "testCriteria": "The answer must equal the BFS layer count for the shortest water path, regardless of which island is labelled first.",
       "patterns": ["bfs-layers", "label-then-expand"]
     }
   ]

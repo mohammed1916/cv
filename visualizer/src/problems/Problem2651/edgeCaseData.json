@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the clock wraps at 24, so a total of 24 must show as 0",
       "inputExample": "{\"arrivalTime\":23,\"delayedTime\":1}",
       "description": "The sum hits the wrap point exactly, which is the boundary of the 24-hour clock.",
-      "testCriteria": "The result is 0, not 24.",
+      "testCriteria": "The result must wrap around midnight to the start of the clock, not the end of the day.",
       "patterns": [
         "modular-clock",
         "wrap-boundary"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the delay can be as large as 24, so the sum can exceed a full day",
       "inputExample": "{\"arrivalTime\":23,\"delayedTime\":24}",
       "description": "The delay is a full day, so the arrival keeps its hour after one wrap.",
-      "testCriteria": "The result is 23.",
+      "testCriteria": "The result must be the largest possible value in the cycle, one below the cycle length.",
       "patterns": [
         "modular-clock",
         "full-cycle-delay"

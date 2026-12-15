@@ -24,7 +24,8 @@
       "derivationTrace": "The difference sum is zero, so no replacement can improve it.",
       "inputExample": "{\"nums1\":[4,4],\"nums2\":[4,4]}",
       "description": "The result is zero.",
-      "testCriteria": [
+      "testCriteria": "The result is zero when the arrays already match.",
+      "patterns": [
         "binary-search-answer",
         "sorted-search"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "A replacement is optional, so the original difference must be kept when every candidate is worse.",
       "inputExample": "{\"nums1\":[2],\"nums2\":[9]}",
       "description": "The result equals the original absolute difference.",
-      "testCriteria": [
+      "testCriteria": "The original absolute difference is returned when no replacement helps.",
+      "patterns": [
         "binary-search-answer",
         "no-change-option"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "Duplicate values in the sorted copy must not break the nearest search or the single-best-saving choice.",
       "inputExample": "{\"nums1\":[5,5,8],\"nums2\":[1,8,8]}",
       "description": "The result matches the best single replacement, with duplicates handled.",
-      "testCriteria": [
+      "testCriteria": "The best single replacement saving is found correctly with duplicate candidates.",
+      "patterns": [
         "binary-search-answer",
         "duplicates"
       ]

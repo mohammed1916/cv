@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: return 0 when no transformation sequence exists",
       "inputExample": "{\"beginWord\":\"cat\",\"endWord\":\"dog\",\"wordList\":[\"cot\"]}",
       "description": "The end word is not reached through allowed one-letter changes.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The result must be the no-path case, since the end word is unreachable through one-letter changes.",
       "patterns": [
         "unreachable",
         "bfs-layers"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: beginWord is not required to be in wordList",
       "inputExample": "{\"beginWord\":\"cat\",\"endWord\":\"cot\",\"wordList\":[\"cot\"]}",
       "description": "The start word is added to the search, so a single change to the end word is enough.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The start word need not be in the list; the search must still find the chain through the added start word.",
       "patterns": [
         "start-not-in-list",
         "bfs-layers"
@@ -55,7 +55,7 @@
       "derivationTrace": "Words that share a wildcard pattern such as d*t are linked through a bucket map",
       "inputExample": "{\"beginWord\":\"map\",\"endWord\":\"pin\",\"wordList\":[\"mip\",\"pip\",\"pin\",\"pop\"]}",
       "description": "Bucket lookups avoid comparing every word with every other word.",
-      "testCriteria": "The shortest chain has 4 words, so the answer is 4.",
+      "testCriteria": "The chain length must count every word on the shortest path, including the start and end.",
       "patterns": [
         "bucket-neighbours",
         "bfs-layers"

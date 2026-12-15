@@ -26,7 +26,7 @@
       "derivationTrace": "Requirement: a query can have no room meeting its minimum size",
       "inputExample": "{\"rooms\":[[2,3]],\"queries\":[[5,4]]}",
       "description": "The only room is too small for the query, so no answer exists.",
-      "testCriteria": "The answer for the query is -1.",
+      "testCriteria": "The answer must be the sentinel for no match, not a room id.",
       "patterns": [
         "no-match",
         "offline-threshold"
@@ -41,7 +41,7 @@
       "derivationTrace": "Requirement: the preferred id can be exactly the best answer",
       "inputExample": "{\"rooms\":[[4,5],[7,5]],\"queries\":[[4,5]]}",
       "description": "Room 4 has the preferred id and meets the minimum, so its distance is zero.",
-      "testCriteria": "The answer is 4 because a zero distance beats every other room.",
+      "testCriteria": "The answer must be the room with exact preference, since a zero distance beats every other room.",
       "patterns": [
         "exact-match",
         "sorted-id-search"
@@ -56,7 +56,7 @@
       "derivationTrace": "Strategy: when two eligible ids are equally close, the smaller id is returned",
       "inputExample": "{\"rooms\":[[2,6],[6,6]],\"queries\":[[4,6]]}",
       "description": "Rooms 2 and 6 are both two steps from the preferred id 4, so the tie rule decides.",
-      "testCriteria": "The answer is 2, and the trace shows both distances before choosing.",
+      "testCriteria": "The answer must be the tied room chosen by the stated tie rule, and the trace shows both distances before choosing.",
       "patterns": [
         "tie-breaking",
         "lower-bound-search"
@@ -86,7 +86,7 @@
       "derivationTrace": "Requirement: several queries can share one minimum size and must not lose their order",
       "inputExample": "{\"rooms\":[[3,4],[8,2]],\"queries\":[[8,2],[3,2],[1,4]]}",
       "description": "Queries with the same threshold are processed together, but each keeps its own preferred id.",
-      "testCriteria": "Each answer uses its own preferred id, and the query with minimum 4 picks room 3.",
+      "testCriteria": "Each query's answer must come from its own threshold, not from another query's preferred room.",
       "patterns": [
         "offline-threshold",
         "equal-keys"

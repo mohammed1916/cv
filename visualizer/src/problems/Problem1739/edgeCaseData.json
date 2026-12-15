@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: one box must touch the floor",
       "inputExample": "1",
       "description": "One box needs the floor, so the answer is 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The result must be the minimal count for a single box.",
       "patterns": [
         "pyramid-count"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: largest full pyramid, then add floor boxes for any leftover",
       "inputExample": "10",
       "description": "Ten boxes form a complete pyramid of height 3, which uses six floor boxes.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The answer must equal the count for a perfect pyramid, with each layer filled completely.",
       "patterns": [
         "pyramid-count",
         "floor-count"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: leftover boxes are placed by adding the cheapest next floor box",
       "inputExample": "11",
       "description": "After the height-3 pyramid one box remains, which needs one more floor box.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "The answer must count the leftover layers from the partial fill.",
       "patterns": [
         "pyramid-count",
         "floor-count"

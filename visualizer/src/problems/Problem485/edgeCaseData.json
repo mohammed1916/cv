@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the array may contain only zeros, so no run ever starts",
       "inputExample": "0,0,0",
       "description": "Every zero resets the current run, so the best run never grows.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "With no ones present, the result must be the base count.",
       "patterns": ["running-count", "reset-on-zero"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the best run must be recorded even when no zero follows it",
       "inputExample": "1,0,1,1",
       "description": "The final run of two ones is the longest, and it ends at the array's end.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The run that ends at the last position must be counted, not dropped.",
       "patterns": ["running-count", "best-so-far"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the array may have length one",
       "inputExample": "1",
       "description": "With one value, the run is either the value or nothing.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single one must count as one run.",
       "patterns": ["running-count"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Visual rule: values may be separated by commas or by spaces",
       "inputExample": "1 1  0 1",
       "description": "A double space must not create an empty value.",
-      "testCriteria": "The answer is 2, read from the four values 1, 1, 0, 1.",
+      "testCriteria": "Zeros between runs must split them and must be counted as breaks.",
       "patterns": ["input-parsing"]
     }
   ]

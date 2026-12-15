@@ -24,7 +24,8 @@
       "derivationTrace": "Every substring has one letter, so the highest and lowest positive counts are equal.",
       "inputExample": "{\"s\":\"ccccc\"}",
       "description": "The total beauty is zero.",
-      "testCriteria": [
+      "testCriteria": "The total beauty is zero because every substring has equal counts.",
+      "patterns": [
         "frequency-sweep",
         "substring-expansion"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Each letter appears once in any substring, so the spread between positive counts is zero.",
       "inputExample": "{\"s\":\"abcd\"}",
       "description": "The total beauty is zero.",
-      "testCriteria": [
+      "testCriteria": "The total beauty is zero since each letter has one count per substring.",
+      "patterns": [
         "frequency-sweep",
         "substring-expansion"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "Absent letters must not be treated as a minimum of zero, so the minimum positive count is the single other letter.",
       "inputExample": "{\"s\":\"aaaab\"}",
       "description": "Substrings that include the lone letter use its count as the minimum and absent letters are ignored.",
-      "testCriteria": [
+      "testCriteria": "Absent letters are skipped, so the minimum is the count of the other letter.",
+      "patterns": [
         "frequency-sweep",
         "absent-letter-skip"
       ]

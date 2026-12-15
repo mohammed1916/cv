@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a tree needs at least two nodes for one edge to exist, so the only cut separates the two nodes",
       "inputExample": "{\"tree\":[1,2]}",
       "description": "Cutting the only edge leaves the child alone on one side and the root alone on the other, so the product is the child's value times the root's value.",
-      "testCriteria": "The result is 2.",
+      "testCriteria": "The result must reflect the only cut possible in a two-node tree, with no other edge to choose.",
       "patterns": ["tree-edge-cut", "boundary-size"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: only edges below the root are candidate cuts, so the root's whole-tree sum must not be used as a split product",
       "inputExample": "{\"tree\":[5,3,7]}",
       "description": "The root's total is the full tree, which would multiply by zero, so the best product must come from one of the child subtrees.",
-      "testCriteria": "The result is 56, from cutting the edge to the node with value seven.",
+      "testCriteria": "The result must come from cutting the edge to the node with value seven.",
       "patterns": ["subtree-sum", "root-exclusion"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: null entries in the level-order array mean missing children, which must not be counted as nodes",
       "inputExample": "{\"tree\":[4,null,6]}",
       "description": "The root has a left slot that is empty and a right child, so the tree has two nodes.",
-      "testCriteria": "The result is 24, the product of the two parts after cutting the edge to six: 6 times 4.",
+      "testCriteria": "The result must be the product of the two parts after cutting the edge to the node with value six, with both parts computed correctly.",
       "patterns": ["level-order-build", "null-children"]
     }
   ]

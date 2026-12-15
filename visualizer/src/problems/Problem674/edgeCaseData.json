@@ -3,18 +3,9 @@
   "folder": "Problem674",
   "number": "674",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Single linear scan",
-      "isMain": true
-    }
+    { "id": "main", "name": "Single linear scan", "isMain": true }
   ],
-  "tags": [
-    "Single element",
-    "Flat run",
-    "Reset",
-    "Negative values"
-  ],
+  "tags": ["Single element", "Flat run", "Reset", "Negative values"],
   "cases": [
     {
       "id": "req-single",
@@ -25,10 +16,8 @@
       "derivationTrace": "Requirement: the array may have length one",
       "inputExample": "[7]",
       "description": "The only element forms a run of length one.",
-      "testCriteria": "The solver returns 1.",
-      "patterns": [
-        "linear-scan-run"
-      ]
+      "testCriteria": "The solver must count the lone element as the only run.",
+      "patterns": ["linear-scan-run"]
     },
     {
       "id": "req-flat",
@@ -39,11 +28,8 @@
       "derivationTrace": "Requirement: continuous increasing means every step is strictly larger",
       "inputExample": "[4,4,4]",
       "description": "No step rises, so every run has length one.",
-      "testCriteria": "The solver returns 1, not 3.",
-      "patterns": [
-        "linear-scan-run",
-        "strict-comparison"
-      ]
+      "testCriteria": "The solver must not count equal neighbours as a longer run.",
+      "patterns": ["linear-scan-run", "strict-comparison"]
     },
     {
       "id": "str-reset",
@@ -54,10 +40,8 @@
       "derivationTrace": "Strategy: the current run resets at a falling step, so the best run may come after an earlier one",
       "inputExample": "[2,6,1,8,9,10,3]",
       "description": "The first run has length two, and the run from 1 to 10 is longer.",
-      "testCriteria": "The solver returns the length of the run 1, 8, 9, 10.",
-      "patterns": [
-        "linear-scan-run"
-      ]
+      "testCriteria": "The solver must return the length of the consecutive run, restarting the count when the run breaks.",
+      "patterns": ["linear-scan-run"]
     },
     {
       "id": "str-negative",
@@ -68,11 +52,8 @@
       "derivationTrace": "Strategy: the rise test uses the numeric difference, so negative runs must extend correctly",
       "inputExample": "[-5,-3,-1,0,2,2,3]",
       "description": "The run from -5 to 2 is five long; the flat pair resets, and the last run is two long.",
-      "testCriteria": "The solver returns 5.",
-      "patterns": [
-        "linear-scan-run",
-        "strict-comparison"
-      ]
+      "testCriteria": "The solver must count the run that spans the negative values, per algorithm.js.",
+      "patterns": ["linear-scan-run", "strict-comparison"]
     }
   ]
 }

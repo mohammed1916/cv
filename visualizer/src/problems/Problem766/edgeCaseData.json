@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-single-row",
+      "title": "Single row has no northwest neighbour",
       "origin": "requirements",
       "approach": null,
       "tag": "Single row",
@@ -31,6 +32,7 @@
     },
     {
       "id": "req-single-column",
+      "title": "Single column passes each diagonal",
       "origin": "requirements",
       "approach": null,
       "tag": "Single column",
@@ -44,6 +46,7 @@
     },
     {
       "id": "str-main-mismatch",
+      "title": "Mismatch with northwest neighbour detected",
       "origin": "strategy",
       "approach": "main",
       "tag": "Mismatch",
@@ -58,6 +61,7 @@
     },
     {
       "id": "str-main-wide",
+      "title": "Wide grid with constant diagonals",
       "origin": "strategy",
       "approach": "main",
       "tag": "Wide",

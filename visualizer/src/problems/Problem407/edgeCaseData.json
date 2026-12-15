@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: equal heights everywhere leave no basin",
       "inputExample": "[[1,1,1],[1,1,1],[1,1,1]]",
       "description": "Every cell is at the same height, so water cannot be held above any cell.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the empty water total for a flat row.",
       "patterns": ["heap-flood-fill"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the border level of 3 floods inward until it reaches the lower centre",
       "inputExample": "[[3,3,3],[3,1,3],[3,3,3]]",
       "description": "The centre cell is 1 and is surrounded by height 3, so it holds 2 units of water.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer must be the water held in the single pit only.",
       "patterns": ["heap-flood-fill"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the frontier level is set by the lowest border route, not by an interior wall",
       "inputExample": "[[5,5,5,5],[5,1,9,5],[5,5,5,5]]",
       "description": "The 9 in the middle of the top row is a wall, and the pit holds water up to the border level of 5.",
-      "testCriteria": "The answer is 4, because the pit is filled only to height 5.",
+      "testCriteria": "The answer must count water only up to the lower wall, because the pit fills only to that height.",
       "patterns": ["heap-flood-fill"]
     }
   ]

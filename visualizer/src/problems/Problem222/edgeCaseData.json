@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: zero nodes is allowed",
       "inputExample": "0",
       "description": "There is no root to count.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the count for an empty tree.",
       "patterns": [
         "tree-recursion",
         "edge-empty-input"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a tree with one node has one node",
       "inputExample": "1",
       "description": "The root has no children.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must count the one node.",
       "patterns": [
         "tree-recursion",
         "edge-single-node"

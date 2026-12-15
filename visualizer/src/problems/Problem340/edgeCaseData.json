@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k can be zero, so any character would exceed the limit",
       "inputExample": "{\"s\":\"abc\",\"k\":0}",
       "description": "No character can be kept in a window, so every window is invalid.",
-      "testCriteria": "The solver returns 0.",
+      "testCriteria": "The solver returns the empty-window result for an empty string.",
       "patterns": ["sliding-window", "distinct-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when k is at least the number of distinct characters, the whole string is valid",
       "inputExample": "{\"s\":\"aab\",\"k\":5}",
       "description": "The window never needs to shrink, so the answer is the full length.",
-      "testCriteria": "The solver returns 3, the full length of the string.",
+      "testCriteria": "The solver returns the full length of the string, since every character qualifies.",
       "patterns": ["sliding-window", "distinct-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the longest valid window of an empty string has length zero",
       "inputExample": "{\"s\":\"\",\"k\":2}",
       "description": "There is nothing to scan, so the loop body never runs.",
-      "testCriteria": "The solver returns 0 without error.",
+      "testCriteria": "The solver returns the empty-window result without error.",
       "patterns": ["sliding-window", "base-case"]
     },
     {

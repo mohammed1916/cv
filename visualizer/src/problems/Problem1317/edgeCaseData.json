@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 2, so both parts must be at least 1",
       "inputExample": "{\"n\":2}",
       "description": "With n equal to 2 the only split is 1 and 1, so the search must return that pair.",
-      "testCriteria": "The result is the pair 1 and 1, and neither part contains a zero.",
+      "testCriteria": "The result must be a pair whose parts both avoid the digit zero, found at the first candidate.",
       "patterns": ["candidate-search", "minimum-value"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: both parts must be zero-free, so a candidate can fail through its complement",
       "inputExample": "{\"n\":1010}",
       "description": "Several early candidates have a zero in the complement, so the search must reject them and keep going.",
-      "testCriteria": "The result is 11 and 999, and every earlier candidate was rejected because one of its two parts had a zero.",
+      "testCriteria": "The result must be a pair whose two parts both lack a zero digit, and every earlier candidate must be rejected because one part has a zero.",
       "patterns": ["candidate-search", "both-parts-check"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: n can be 10000, so the check must work on long numbers",
       "inputExample": "{\"n\":10000}",
       "description": "The largest n uses four-digit parts, which checks the zero test on values that have more than one digit.",
-      "testCriteria": "The result is a pair whose parts sum to 10000 with no zero digit in either part, such as 1 and 9999.",
+      "testCriteria": "The parts must sum to the input n, with no zero digit in either part, for a large n.",
       "patterns": ["candidate-search", "digit-zero-check"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: candidates are tried from one upward, so the first valid split is returned without checking the rest",
       "inputExample": "{\"n\":11}",
       "description": "The first candidate that works is 2 with complement 9, which shows the search stops early.",
-      "testCriteria": "The result is 2 and 9, and the search does not continue to later candidates.",
+      "testCriteria": "The result must be the first valid pair found, and the search must stop there without checking later candidates.",
       "patterns": ["candidate-search", "early-stop"]
     }
   ]

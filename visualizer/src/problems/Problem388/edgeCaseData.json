@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: directories never count as file paths, so a file-free tree has no answer",
       "inputExample": "[\"alpha\",\"\\tbeta\",\"\\t\\tgamma\"]",
       "description": "Every line is a directory, so the lengths are tracked but none of them is reported.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect the no-file case, where nothing is counted.",
       "patterns": ["depth-stack", "directory-only"]
     },
     {

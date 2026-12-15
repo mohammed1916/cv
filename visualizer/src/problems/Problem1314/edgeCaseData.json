@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the matrix can be 1 by 1, and the block is then clipped to that one cell",
       "inputExample": "{\"mat\":[[7]],\"k\":3}",
       "description": "The block is much larger than the matrix, so the bounds must be clipped on every side.",
-      "testCriteria": "The only answer is 7.",
+      "testCriteria": "The only answer must equal the full sum of the one block.",
       "patterns": ["block-sum", "clipped-bounds"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: a block centred near the border cannot extend past row 0 or the last column",
       "inputExample": "{\"mat\":[[1,0,2],[3,1,4]],\"k\":1}",
       "description": "With two rows and three columns, every block is clipped, so the corner, edge and centre cells must each use their own clipped rectangle.",
-      "testCriteria": "With k = 1 every block reaches the far edge of this 2 by 3 matrix. The answers are 5, 11, 7 in each row, because the left and right corners see only their clipped 2 by 2 block and the middle column sees all six cells.",
+      "testCriteria": "With k = 1 every block reaches the far edge of this matrix. Each row's answers must reflect the clipped block at the corners and the full block in the middle column.",
       "patterns": ["block-sum", "clipped-bounds"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Requirement: k can be as large as 8, so one block may cover every cell of a small matrix",
       "inputExample": "{\"mat\":[[9,9],[9,9]],\"k\":8}",
       "description": "When k exceeds the matrix size, every cell should receive the total of the whole matrix.",
-      "testCriteria": "Each of the four answers is 36.",
+      "testCriteria": "Each answer must equal the same full-matrix total.",
       "patterns": ["block-sum", "whole-matrix"]
     },
     {

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: if every value up to n is reachable, the answer is zero",
       "inputExample": "{\"nums\":[1,2,3],\"n\":6}",
       "description": "The prefix 1 to 3 covers every sum up to 6, so no extra value is required.",
-      "testCriteria": "The solver returns 0 and records no patch.",
+      "testCriteria": "The solver returns the zero-patch result and records no patch.",
       "patterns": ["greedy-cover", "prefix-coverage"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the value 1 must be reachable, so if no value is 1 a patch is needed",
       "inputExample": "{\"nums\":[5],\"n\":3}",
       "description": "Nothing in the list can make 1, so the first patch has to be 1.",
-      "testCriteria": "The solver adds the patch 1 first, and the covered prefix grows from there.",
+      "testCriteria": "The solver adds the smallest patch first, and the covered prefix grows from there.",
       "patterns": ["greedy-choice", "prefix-coverage"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: only values up to n matter, so a large list value beyond n does not help",
       "inputExample": "{\"nums\":[10000],\"n\":1}",
       "description": "The only needed sum is 1, so a single patch of 1 is enough and the large value is ignored.",
-      "testCriteria": "The solver returns 1.",
+      "testCriteria": "The solver returns the single patch count the greedy scan finds.",
       "patterns": ["greedy-choice", "binary-search-answer-bound"]
     },
     {

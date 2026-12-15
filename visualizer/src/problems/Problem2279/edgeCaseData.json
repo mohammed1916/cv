@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: additional rocks can be zero",
       "inputExample": "{\"capacity\":[5],\"rocks\":[1],\"additional_rocks\":0}",
       "description": "Nothing can be filled, so the answer is the number already full.",
-      "testCriteria": "The result is 0 here.",
+      "testCriteria": "No extra rocks are available, so the count must not gain any bags beyond those already full.",
       "patterns": [
         "greedy-choice"
       ]
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: capacity can be up to one hundred",
       "inputExample": "{\"capacity\":[100],\"rocks\":[0],\"additional_rocks\":100}",
       "description": "The whole additional amount goes into one bag.",
-      "testCriteria": "The bag is full, so the answer is 1.",
+      "testCriteria": "A bag that is already full must be counted, and no other bag changes the total.",
       "patterns": [
         "greedy-choice"
       ]

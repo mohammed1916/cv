@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, and each face starts a run of length one",
       "inputExample": "{\"n\":1,\"rollMax\":[1,2,3,4,5,6]}",
       "description": "A single roll has six outcomes, whatever the limits are.",
-      "testCriteria": "The result must be 6.",
+      "testCriteria": "With length one, each face must count once, with no pairs considered.",
       "patterns": ["run-length-dp", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: with limit 1 for every face, two equal rolls can never be adjacent",
       "inputExample": "{\"n\":2,\"rollMax\":[1,1,1,1,1,1]}",
       "description": "Any ordered pair of different faces is allowed, and no pair of equal faces is.",
-      "testCriteria": "The result must be 30, which is 6 times 5, and the solver must not count any repeated face pair.",
+      "testCriteria": "When every limit is one, the count must include each ordered pair of different faces and exclude equal pairs.",
       "patterns": ["run-length-dp", "repeat-limit"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: n can reach 5000 with large limits, so the count is huge",
       "inputExample": "{\"n\":5000,\"rollMax\":[15,15,15,15,15,15]}",
       "description": "With generous limits the count grows fast and must be reduced at each step.",
-      "testCriteria": "The result must be below 1000000007, and the run is performed without overflow.",
+      "testCriteria": "The result must be reduced modulo the stated prime at each step, and intermediate values must not overflow.",
       "patterns": ["run-length-dp", "modulo-reduction"]
     }
   ]

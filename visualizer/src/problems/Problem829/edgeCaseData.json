@@ -10,17 +10,19 @@
     {
       "id": "req-min",
       "title": "The smallest n has only one way",
+      "title": "The smallest n has only one way",
       "origin": "requirements",
       "approach": null,
       "tag": "Bounds",
       "derivationTrace": "Requirement: n is at least 1, so the single-number run is the only candidate",
       "inputExample": "1",
       "description": "With n = 1 only the run of length one fits, so the loop must test k = 1 and then stop.",
-      "testCriteria": "The answer is 1, and the trace stops after k = 1 because 1 + 2 is already larger than n.",
+      "testCriteria": "The answer must be the minimum count, and the trace must stop at the first k where the triangular sum already exceeds n.",
       "patterns": ["boundary-minimum", "triangular-bound"]
     },
     {
       "id": "req-cap",
+      "title": "A large n keeps the loop short",
       "title": "A large n keeps the loop short",
       "origin": "requirements",
       "approach": null,
@@ -34,17 +36,19 @@
     {
       "id": "strat-pow2",
       "title": "A power of two has a single run",
+      "title": "A power of two has a single run",
       "origin": "strategy",
       "approach": "main",
       "tag": "Powers of two",
       "derivationTrace": "Strategy: each length k is rejected unless the remainder divides evenly by k",
       "inputExample": "16",
       "description": "A power of two has no odd divisor above one, so no length beyond k = 1 can divide the remainder evenly.",
-      "testCriteria": "The answer is 1. Every length from 2 upward must show a remainder that is not divisible by k.",
+      "testCriteria": "The answer must match the single valid length. Every length from 2 upward must show a remainder that is not divisible by k.",
       "patterns": ["divisibility-check", "greedy-choice"]
     },
     {
       "id": "strat-divisors",
+      "title": "Several lengths can work at once",
       "title": "Several lengths can work at once",
       "origin": "strategy",
       "approach": "main",

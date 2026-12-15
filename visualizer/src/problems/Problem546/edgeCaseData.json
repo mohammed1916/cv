@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: at least one box",
       "inputExample": "5",
       "description": "A single box scores one point when removed.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single box must be handled as the base case of the removal count.",
       "patterns": [
         "interval-dp"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: a run of k boxes scores k squared",
       "inputExample": "2,2,2",
       "description": "Removing all three at once scores 3 squared.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "When all boxes share one colour, the score must count every box in the uniform run.",
       "patterns": [
         "interval-dp",
         "glued-count"
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: dp(i, j, k) with k boxes glued to the left",
       "inputExample": "1,3,1",
       "description": "Removing the middle box first lets the two outer boxes join and be removed together.",
-      "testCriteria": "The answer is 5: remove 3 first, then remove the joined 1s.",
+      "testCriteria": "Removing a middle group must merge the same-coloured groups around it, and the solver must account for the merged run.",
       "patterns": [
         "interval-dp",
         "glued-count",
@@ -69,7 +69,7 @@
       "derivationTrace": "Strategy: compare removing the front group now with merging an equal box later",
       "inputExample": "3,3,3,1,3",
       "description": "Removing the single 1 first joins the four 3s into one run that scores 16.",
-      "testCriteria": "The answer is 17.",
+      "testCriteria": "A glued run of equal colours must be scored as a single merged block, not as separate groups.",
       "patterns": [
         "interval-dp",
         "defer-merge"

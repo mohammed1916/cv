@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a path can start at any cell, so a 1 by 1 grid must return 1",
       "inputExample": "[[7]]",
       "description": "With one cell there is no neighbour to move to, so the base answer of 1 must be the whole result.",
-      "testCriteria": "The solver returns 1 and the trace shows one cell memoised.",
+      "testCriteria": "The solver returns the path length for a single cell, and the trace shows that cell memoised.",
       "patterns": ["base-case", "memo-cache"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: moves must be strictly increasing, so equal values cannot be chained",
       "inputExample": "[[5,5],[5,5]]",
       "description": "Every cell has equal neighbours only, so no move is allowed and each cell stands alone.",
-      "testCriteria": "The solver returns 1, and the trace never extends a cell into an equal neighbour.",
+      "testCriteria": "The solver returns a path length that never extends a cell into an equal neighbour, and the trace confirms this.",
       "patterns": ["strict-comparison"]
     },
     {

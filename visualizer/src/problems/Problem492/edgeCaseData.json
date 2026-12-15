@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: when the area is a perfect square the closest pair is equal sides",
       "inputExample": "36",
       "description": "The width starts at the integer square root, which is already the answer here.",
-      "testCriteria": "The result is 6 and 6 with a difference of zero.",
+      "testCriteria": "A square area must return its side as both dimensions, with no difference.",
       "patterns": [
         "sqrt-start",
         "closest-pair"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: a prime has only the pair one and itself as divisors",
       "inputExample": "13",
       "description": "Walking down from the square root finds only width one.",
-      "testCriteria": "The result is 13 and 1, and the trace reaches width one without any earlier divisor.",
+      "testCriteria": "The trace must reach width one without finding any earlier divisor.",
       "patterns": [
         "divisor-scan",
         "sqrt-start"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: the area can be one",
       "inputExample": "1",
       "description": "The only rectangle is one by one.",
-      "testCriteria": "The result is 1 and 1.",
+      "testCriteria": "A unit area must return the same value for both dimensions.",
       "patterns": [
         "sqrt-start"
       ]

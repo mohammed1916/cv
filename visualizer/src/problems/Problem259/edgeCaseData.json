@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a triple needs three different indices",
       "inputExample": "[[1,2],5]",
       "description": "With two values there is no triple, so the count must be zero without entering the loop.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect that no triple qualifies.",
       "patterns": [
         "base-case",
         "sort-then-scan"

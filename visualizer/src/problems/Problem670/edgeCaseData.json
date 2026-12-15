@@ -3,18 +3,9 @@
   "folder": "Problem670",
   "number": "670",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Last occurrence swap",
-      "isMain": true
-    }
+    { "id": "main", "name": "Last occurrence swap", "isMain": true }
   ],
-  "tags": [
-    "No swap",
-    "Single digit",
-    "Last occurrence",
-    "Leftmost digit"
-  ],
+  "tags": ["No swap", "Single digit", "Last occurrence", "Leftmost digit"],
   "cases": [
     {
       "id": "req-zero",
@@ -25,10 +16,8 @@
       "derivationTrace": "Requirement: zero is a valid input and has no second digit to swap",
       "inputExample": "0",
       "description": "The only digit has no partner, so the output must equal the input.",
-      "testCriteria": "The solver returns 0 without an index error.",
-      "patterns": [
-        "digit-scan"
-      ]
+      "testCriteria": "The solver must return without an index error for the zero-input case.",
+      "patterns": ["digit-scan"]
     },
     {
       "id": "req-descending",
@@ -39,11 +28,8 @@
       "derivationTrace": "Requirement: the answer may already be the largest arrangement",
       "inputExample": "7531",
       "description": "Every digit is larger than all digits to its right, so no swap can increase the number.",
-      "testCriteria": "The solver returns the same number, 7531.",
-      "patterns": [
-        "digit-scan",
-        "greedy-choice"
-      ]
+      "testCriteria": "The solver returns the same number unchanged, since no swap can raise it.",
+      "patterns": ["digit-scan", "greedy-choice"]
     },
     {
       "id": "str-last",
@@ -54,11 +40,8 @@
       "derivationTrace": "Strategy: the swap partner is the last position of the largest later digit, so the moved digit goes as far right as possible",
       "inputExample": "1993",
       "description": "The first digit 1 is smaller than a later 9, so the 9 that is furthest right is swapped with it.",
-      "testCriteria": "The output moves the 1 to the last 9 position and keeps the other 9 in front.",
-      "patterns": [
-        "digit-scan",
-        "greedy-choice"
-      ]
+      "testCriteria": "The output must move the chosen digit to the last eligible position and keep the rest in front.",
+      "patterns": ["digit-scan", "greedy-choice"]
     },
     {
       "id": "str-leftmost",
@@ -69,11 +52,8 @@
       "derivationTrace": "Strategy: only the first digit with a larger later digit is changed, because earlier positions matter more",
       "inputExample": "109",
       "description": "Digit 1 has a larger 9 later, so it is swapped first and the rest stays unchanged.",
-      "testCriteria": "The output starts with 9 and the other digits do not move past it.",
-      "patterns": [
-        "digit-scan",
-        "greedy-choice"
-      ]
+      "testCriteria": "The output must place the largest digit at the front, and the other digits must not move past it.",
+      "patterns": ["digit-scan", "greedy-choice"]
     }
   ]
 }

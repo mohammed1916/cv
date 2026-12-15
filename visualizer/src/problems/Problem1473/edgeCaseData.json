@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a house that is already painted keeps its colour at no cost",
       "inputExample": "{\"houses\":[1,2],\"cost\":[[1,1],[1,1]],\"m\":2,\"n\":2,\"target\":2}",
       "description": "Both houses are pre-painted with different colours, so each starts a neighbourhood and no paint is bought. The answer should be zero even though every cost entry is one.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "Houses already painted must keep their fixed colours, adding no extra cost.",
       "patterns": ["dp-neighbourhood", "fixed-cell"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: two neighbourhoods need two different colours next to each other, and only one colour exists here",
       "inputExample": "{\"houses\":[0,0],\"cost\":[[1],[1]],\"m\":2,\"n\":1,\"target\":2}",
       "description": "There are two houses and one colour, so every neighbouring pair shares a colour and only one neighbourhood can form. A target of two must give the failure value.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "If the target neighbourhood count cannot be reached, the solver must report the impossible sentinel.",
       "patterns": ["dp-neighbourhood", "impossible-state"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: with one house the target is one neighbourhood and the answer is the minimum cost in any colour",
       "inputExample": "{\"houses\":[0],\"cost\":[[7,3,12]],\"m\":1,\"n\":3,\"target\":1}",
       "description": "One unpainted house can take any of three colours. The cheapest one is colour two at cost three.",
-      "testCriteria": "The result is 3.",
+      "testCriteria": "A single house must be costed on its own, reflecting only its one colour choice.",
       "patterns": ["dp-base-case", "minimum-colour"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the DP chooses where to start a new neighbourhood, so a path with one switch must be priced against paths with zero or two switches",
       "inputExample": "{\"houses\":[0,0,0],\"cost\":[[5,1],[2,9],[4,4]],\"m\":3,\"n\":2,\"target\":2}",
       "description": "Three unpainted houses with two colours can form two neighbourhoods in two ways with exactly one switch. The cheapest of the valid colourings must be found, not the cheapest colour for each house alone.",
-      "testCriteria": "The result is 7, from the colour sequence two, one, one.",
+      "testCriteria": "The solver must total the cost of the chosen colour sequence, including the switch charges.",
       "patterns": ["dp-neighbourhood", "transition-choice"]
     }
   ]

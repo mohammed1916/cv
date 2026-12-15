@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a word counts only when its score is strictly higher than the query score",
       "inputExample": "{\"queries\":[\"bb\"],\"words\":[\"bb\",\"bbb\"]}",
       "description": "Both words have the same smallest-letter count as the query in one case and a higher one in the other, so the equal word must be excluded.",
-      "testCriteria": "The answer for the single query is 1, not 2.",
+      "testCriteria": "The count for the single query must include only scores strictly above its own score, not equal ones.",
       "patterns": ["strict-comparison", "boundary-counting"]
     },
     {

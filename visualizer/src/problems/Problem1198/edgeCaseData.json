@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with one row every value is common to all rows, so the smallest is the first entry",
       "inputExample": "[[3,8,20]]",
       "description": "There are no other rows to check against, so the pointers never need to move.",
-      "testCriteria": "The answer is the first value of the row, with no pointer advances.",
+      "testCriteria": "With one row there is nothing to compare, so the solver must return that row's first value without advancing a pointer.",
       "patterns": ["pointer-agreement", "single-row-baseline"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when no value appears in every row, the answer is the sentinel -1",
       "inputExample": "[[1,2,3],[4,5,6]]",
       "description": "The two rows share nothing. The pointers advance until one row runs out.",
-      "testCriteria": "The answer is -1, and the trace must show a row exhausting its pointer.",
+      "testCriteria": "When no value is shared, the trace must show a row exhausting its pointer, and the solver must return the not-found sentinel.",
       "patterns": ["pointer-agreement", "sentinel-result"]
     },
     {

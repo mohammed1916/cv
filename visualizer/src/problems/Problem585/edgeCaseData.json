@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the coordinate pair must appear in exactly one row, or the row is excluded",
       "inputExample": "[{\"pid\":1,\"tiv_2015\":10,\"tiv_2016\":100,\"lat\":1,\"lon\":1},{\"pid\":2,\"tiv_2015\":10,\"tiv_2016\":200,\"lat\":1,\"lon\":1}]",
       "description": "Both rows share the same tiv_2015 value and the same coordinates. The tiv_2015 rule passes, but the location is not unique for either row.",
-      "testCriteria": "The total is 0.",
+      "testCriteria": "The total must be empty when no row passes both location checks.",
       "patterns": ["group-count-exact-one"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: two counting passes build the counts, then one filtered pass sums the rows that pass both",
       "inputExample": "[{\"pid\":1,\"tiv_2015\":5,\"tiv_2016\":50,\"lat\":2,\"lon\":3},{\"pid\":2,\"tiv_2015\":5,\"tiv_2016\":70,\"lat\":4,\"lon\":4},{\"pid\":3,\"tiv_2015\":9,\"tiv_2016\":20,\"lat\":6,\"lon\":6}]",
       "description": "Rows 1 and 2 share a tiv_2015 value and each has its own location, so both qualify. Row 3 has a unique tiv_2015 value and must be left out even though its location is unique.",
-      "testCriteria": "The total is 120, the sum of tiv_2016 for rows 1 and 2.",
+      "testCriteria": "The total must add tiv_2016 only for the rows that qualify, leaving out the unique-value row.",
       "patterns": ["two-pass-count", "filtered-sum"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: tiv_2015 must be shared with another row, so a unique value excludes the row",
       "inputExample": "[{\"pid\":4,\"tiv_2015\":3,\"tiv_2016\":40,\"lat\":0,\"lon\":0}]",
       "description": "One row with no other row sharing its tiv_2015 value.",
-      "testCriteria": "The total is 0.",
+      "testCriteria": "The total must stay empty when no row shares its tiv_2015 value.",
       "patterns": ["group-count-exact-one"]
     }
   ]

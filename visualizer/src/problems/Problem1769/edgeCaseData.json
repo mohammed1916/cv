@@ -24,7 +24,8 @@
       "derivationTrace": "Every box should report zero moves, and the scan should never add cost because no ball is passed.",
       "inputExample": "[0,0,0,0]",
       "description": "Every answer is zero and the running cost stays zero in both passes.",
-      "testCriteria": [
+      "testCriteria": "Every box reports zero moves and the running cost never increases.",
+      "patterns": [
         "prefix-sum",
         "two-pass-scan"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "The cost to reach the single ball grows by one per box, so the left-to-right and right-to-left passes must add distances in the right direction.",
       "inputExample": "[0,0,0,1]",
       "description": "Costs decrease toward the ball and the ball box itself costs zero.",
-      "testCriteria": [
+      "testCriteria": "Boxes farther from the ball report larger costs, and the ball box reports zero.",
+      "patterns": [
         "prefix-sum",
         "two-pass-scan"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "When every box holds a ball, no ball needs to move far, and the box containing a ball should not be counted against itself.",
       "inputExample": "[1,1,1]",
       "description": "Check that the box with its own ball is not charged for that ball in either pass.",
-      "testCriteria": [
+      "testCriteria": "Each box's own ball is excluded from its cost in both passes.",
+      "patterns": [
         "prefix-sum",
         "self-exclusion"
       ]

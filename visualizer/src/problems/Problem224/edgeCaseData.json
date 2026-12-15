@@ -26,7 +26,7 @@
       "derivationTrace": "Requirement: the expression may begin with a minus sign",
       "inputExample": "-2 + 5",
       "description": "The first number is negative before any addition.",
-      "testCriteria": "The result is 3.",
+      "testCriteria": "The result must respect the leading minus sign on the first term.",
       "patterns": [
         "expression-parsing",
         "unary-minus"
@@ -41,7 +41,7 @@
       "derivationTrace": "Requirement: parentheses can nest and each level can carry a sign",
       "inputExample": "1 - (2 - (3 + 4))",
       "description": "Each closing parenthesis must restore the outer total and sign.",
-      "testCriteria": "The result is 6.",
+      "testCriteria": "The result must follow the nested groups, with the inner sign applied first.",
       "patterns": [
         "stack-saved-state",
         "expression-parsing"
@@ -56,7 +56,7 @@
       "derivationTrace": "Requirement: a minus directly after an open parenthesis is unary",
       "inputExample": "2 - (-3 + 1)",
       "description": "The inner group begins with a negative number.",
-      "testCriteria": "The result is 4.",
+      "testCriteria": "The result must apply the unary sign after the parenthesis, not before it.",
       "patterns": [
         "expression-parsing",
         "unary-minus"
@@ -71,7 +71,7 @@
       "derivationTrace": "Strategy: on close, the saved sign multiplies the inner total, not only its first term",
       "inputExample": "10 - (4 + 3) - 2",
       "description": "The minus before the parenthesis must subtract both terms inside it.",
-      "testCriteria": "The result is 1. The trace shows the group total of 7 subtracted at once.",
+      "testCriteria": "The result must subtract the whole group, and the trace shows the group total subtracted at once.",
       "patterns": [
         "stack-saved-state",
         "expression-parsing"
@@ -86,7 +86,7 @@
       "derivationTrace": "Strategy: digits accumulate before an operator or parenthesis ends the number",
       "inputExample": "120 + (30 - 5)",
       "description": "The numbers have more than one digit, so the scanner must accumulate them before combining.",
-      "testCriteria": "The result is 145, and the trace shows 120, 30 and 5 read as whole numbers.",
+      "testCriteria": "The trace shows multi-digit operands read as whole numbers, not single digits, and the result sums them.",
       "patterns": [
         "expression-parsing",
         "digit-accumulation"

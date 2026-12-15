@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the letter can be absent from s",
       "inputExample": "{\"letter\":\"z\",\"s\":\"abc\"}",
       "description": "The count is zero, so the percentage is zero.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "With no matching letter, the result must be the empty percentage.",
       "patterns": [
         "count-then-divide"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: s can consist only of the letter",
       "inputExample": "{\"letter\":\"a\",\"s\":\"aaa\"}",
       "description": "The percentage reaches its maximum.",
-      "testCriteria": "The result is 100.",
+      "testCriteria": "When every character matches, the result must be the full percentage.",
       "patterns": [
         "count-then-divide"
       ]

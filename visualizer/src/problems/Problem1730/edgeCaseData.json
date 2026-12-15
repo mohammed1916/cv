@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: when no food cell can be reached, the answer is -1",
       "inputExample": "[\"*O\",\"OO\"]",
       "description": "The grid has no food cell at all, so the search must end without a hit.",
-      "testCriteria": "The answer is -1 and the search explores until the queue is empty.",
+      "testCriteria": "The answer must signal that no route exists, and the search must explore until the queue is empty.",
       "patterns": [
         "bfs-shortest-path",
         "unreachable-result"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: X cells cannot be entered, so a sealed food cell is unreachable",
       "inputExample": "[\"*XO\",\"XXO\",\"OO#\"]",
       "description": "The start is boxed in by X cells, so the food cannot be reached even though it is in the grid.",
-      "testCriteria": "The answer is -1 because the search never leaves the start cell.",
+      "testCriteria": "The answer must signal failure because the search never leaves the start cell.",
       "patterns": [
         "bfs-shortest-path",
         "walls-block"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: the first neighbour popped from the queue at distance 1 is the answer",
       "inputExample": "[\"*#\"]",
       "description": "The food is one step away, so the search should stop after the first expansion.",
-      "testCriteria": "The answer is 1, and the start cell is not counted as food.",
+      "testCriteria": "The answer must equal the distance to the adjacent food, and the start cell must not count as food.",
       "patterns": [
         "bfs-shortest-path",
         "start-cell"

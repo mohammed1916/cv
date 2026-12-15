@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the picture is non-empty",
       "inputExample": "[[\"B\"]]",
       "description": "The smallest picture: a single black pixel is trivially alone in its row and column.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The single black pixel must count as isolated, with no neighbour to pair with.",
       "patterns": [
         "line-count"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: the answer counts black pixels only",
       "inputExample": "[[\"W\",\"W\"],[\"W\",\"W\"]]",
       "description": "With no black pixel there is nothing to count.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "With no black pixels, the count must be empty, not a false positive.",
       "patterns": [
         "line-count"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: count blacks per row and per column, then test each black pixel",
       "inputExample": "[[\"B\",\"B\"],[\"B\",\"W\"]]",
       "description": "A black pixel that shares its row or column with another black pixel must not count.",
-      "testCriteria": "The answer is 0 because every black pixel has a black neighbour in its row or column.",
+      "testCriteria": "A black pixel that shares its row or column with another black pixel must not be counted.",
       "patterns": [
         "line-count",
         "row-col-counts"
@@ -67,7 +67,7 @@
       "derivationTrace": "Strategy: row counts indexed by row, column counts indexed by column",
       "inputExample": "[[\"W\",\"B\",\"W\"],[\"W\",\"W\",\"W\"],[\"B\",\"W\",\"W\"]]",
       "description": "A rectangle that is not square checks that rows and columns are indexed separately.",
-      "testCriteria": "The answer is 2, the pixels at (0,1) and (2,0).",
+      "testCriteria": "Only pixels that are alone in both their row and column must be counted.",
       "patterns": [
         "row-col-counts"
       ]

@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: left and right fixed moves cancel, so only wildcards matter",
       "inputExample": "{\"moves\":\"LRLR\"}",
       "description": "Equal fixed moves in both directions leave the walk at the origin before any wildcard.",
-      "testCriteria": "Distance is zero.",
+      "testCriteria": "The distance must reflect the cancelled moves, with no remaining offset.",
       "patterns": [
         "counting",
         "cancel-then-wildcard"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: moves can be length 1",
       "inputExample": "{\"moves\":\"L\"}",
       "description": "One fixed move goes to position minus one.",
-      "testCriteria": "Distance is 1.",
+      "testCriteria": "The distance must match the length of the single move.",
       "patterns": [
         "counting"
       ]

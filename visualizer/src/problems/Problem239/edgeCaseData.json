@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: k is at least 1, so each window is a single value and its maximum is that value",
       "inputExample": "{\"nums\": [4, -2, 7], \"k\": 1}",
       "description": "Every window holds one element, so the output must match the input in order.",
-      "testCriteria": "The solver returns the three values unchanged.",
+      "testCriteria": "The solver returns each value unchanged, one per window.",
       "patterns": ["monotonic-deque"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: the deque front must be dropped once its index falls out of the window",
       "inputExample": "{\"nums\": [9, 1, 2, 3, 0], \"k\": 2}",
       "description": "The large value 9 is the maximum of the first window only. When it slides out, the maximum must come from the remaining values.",
-      "testCriteria": "The solver's first output is 9, and later outputs no longer include it.",
+      "testCriteria": "The solver's first output is the window maximum, and later outputs no longer include the expired front value.",
       "patterns": ["monotonic-deque", "sliding-window"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the rule drops only strictly smaller values, so equal values remain and must still expire correctly",
       "inputExample": "{\"nums\": [3, 3, 3, 1], \"k\": 2}",
       "description": "Several equal maxima sit in the deque at once. Each must leave on its own schedule rather than all at once.",
-      "testCriteria": "The solver returns the maximum 3 for each full window that contains a 3.",
+      "testCriteria": "The solver returns the repeated maximum for each full window that contains it.",
       "patterns": ["monotonic-deque"]
     },
     {

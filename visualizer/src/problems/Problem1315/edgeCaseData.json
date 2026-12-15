@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the tree can have one node, which has no parent and no grandparent",
       "inputExample": "{\"values\":[5]}",
       "description": "With only a root, no node can have a grandparent, so the walk must not add anything.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The result must reflect that no node has a grandparent, so nothing is added.",
       "patterns": ["tree-dfs-ancestors", "missing-ancestor"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a node counts only when its grandparent value is even",
       "inputExample": "{\"values\":[4,3,5,null,null,8]}",
       "description": "The root is even, so its grandchild counts, while the children of the odd node do not have an even grandparent.",
-      "testCriteria": "The answer is 8, the only node whose grandparent is 4. The nodes at depth one and two with no grandparent are skipped.",
+      "testCriteria": "The answer must equal the value of the single node whose grandparent is even, and nodes without a grandparent must be skipped.",
       "patterns": ["tree-dfs-ancestors", "grandparent-parity"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: nulls mark missing children, so the walk must skip the gaps and still find grandchildren",
       "inputExample": "{\"values\":[2,4,null,6,1]}",
       "description": "A left-leaning tree with one missing branch checks that a null child is not counted and that both grandchildren are found.",
-      "testCriteria": "The answer is 7: node 6 and node 1 both have grandparent 2, which is even.",
+      "testCriteria": "The answer must add every node whose grandparent is even, including two nodes that share the same even grandparent.",
       "patterns": ["tree-dfs-ancestors", "null-children"]
     },
     {

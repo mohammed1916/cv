@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the next pair must start strictly after the previous pair ends",
       "inputExample": "[[1,2],[2,3]]",
       "description": "The second pair starts exactly where the first one ends, which is not strictly after it, so the two pairs cannot both be used.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The second pair must be rejected because it does not start strictly after the first ends.",
       "patterns": ["greedy-by-end", "strict-comparison"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: a pair whose span contains others should be skipped in favour of the shorter ones it overlaps",
       "inputExample": "[[1,10],[2,3],[4,5]]",
       "description": "The long pair covers both short pairs. Taking the two short pairs gives a longer chain than taking the long one.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The solver must choose the two short pairs over the long pair that covers both.",
       "patterns": ["greedy-by-end", "interval-scheduling"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: sort by the second value, then take every pair whose start is past the last taken end",
       "inputExample": "[[5,9],[1,2],[3,4],[0,1]]",
       "description": "Taking pairs in input order would select the wrong ones. Sorted by end value, the greedy scan picks zero-to-one, three-to-four, and five-to-nine.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The greedy scan must process pairs sorted by end value so it picks the right ones.",
       "patterns": ["greedy-by-end", "sort-by-key"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the comparison with the last taken end must work for negative values as well",
       "inputExample": "[[-3,-1],[-2,0],[1,2]]",
       "description": "The middle pair starts before the first pair ends, so it is skipped. The last pair starts after the first ends and is taken.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The middle pair must be skipped, and the last pair must be taken after the first ends.",
       "patterns": ["greedy-by-end", "sign-handling"]
     }
   ]

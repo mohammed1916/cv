@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: altitude starts at 0, so 0 counts as a height reached",
       "inputExample": "[-5,2,1]",
       "description": "Every gain is negative or small, so the starting altitude is never beaten.",
-      "testCriteria": "The highest altitude is 0.",
+      "testCriteria": "The highest altitude must be the starting point itself.",
       "patterns": [
         "running-sum",
         "prefix-sum"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: zero is a valid gain and keeps the altitude level",
       "inputExample": "[0,0,0]",
       "description": "No change in altitude happens, so the highest value stays at the starting zero.",
-      "testCriteria": "The answer is 0 and the record does not change.",
+      "testCriteria": "The answer must be the starting altitude, and the record must not change.",
       "patterns": [
         "running-sum"
       ]
@@ -68,7 +68,7 @@
       "derivationTrace": "Requirement: gains are between -100 and 100 and a long climb stays exact",
       "inputExample": "[100,100,-100,100]",
       "description": "The altitude climbs to 200, drops back, then climbs to 200 again.",
-      "testCriteria": "The highest altitude is 200.",
+      "testCriteria": "The highest altitude must reflect the full sum of a long run of climbs, not just the last gain.",
       "patterns": [
         "running-sum",
         "prefix-sum"

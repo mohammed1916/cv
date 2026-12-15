@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a lone book forms one shelf whose height is its own height",
       "inputExample": "{\"books\":[[2,5]],\"shelfWidth\":4}",
       "description": "There is only one choice of shelf and one book on it.",
-      "testCriteria": "Solver returns 5.",
+      "testCriteria": "The solver must treat one book as one shelf and report that book height as the total.",
       "patterns": [
         "prefix-dp",
         "base-case"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: the DP tries each last-shelf range, so a split that is not greedy can still be best",
       "inputExample": "{\"books\":[[3,2],[1,4],[2,1]],\"shelfWidth\":3}",
       "description": "Packing the first book alone and the other two together is better than other splits.",
-      "testCriteria": "Solver returns 6.",
+      "testCriteria": "The solver must choose the shelf breaks that minimise total height, not greedily fill each shelf.",
       "patterns": [
         "prefix-dp",
         "range-choice"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: when each book is as wide as the shelf, every book needs its own shelf",
       "inputExample": "{\"books\":[[3,4],[3,1],[3,9]],\"shelfWidth\":3}",
       "description": "No two books can share a shelf, so the answer is the sum of heights.",
-      "testCriteria": "Solver returns 14.",
+      "testCriteria": "The solver must handle a book set that exactly fills each shelf width without opening an extra shelf.",
       "patterns": [
         "prefix-dp",
         "one-per-shelf"

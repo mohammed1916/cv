@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a start and end at the same tick still occupy that tick, inclusive of both ends",
       "inputExample": "{\"n\":1,\"logs\":[\"0:start:4\",\"0:end:4\"]}",
       "description": "One function runs for a single time unit. The end log is inclusive, so that unit must be charged.",
-      "testCriteria": "The result for function 0 is 1.",
+      "testCriteria": "The result for function 0 must charge its single tick, since the end log is inclusive.",
       "patterns": ["call-stack", "inclusive-interval"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: a start charges the caller up to the tick before the new call, and the callee's end resumes the caller",
       "inputExample": "{\"n\":2,\"logs\":[\"0:start:0\",\"1:start:2\",\"1:end:5\",\"0:end:6\"]}",
       "description": "The outer function runs at ticks zero and one, is paused while the inner function uses ticks two through five, then resumes for tick six.",
-      "testCriteria": "Function 0 must total 3 and function 1 must total 4, which together cover all seven ticks.",
+      "testCriteria": "The totals for both functions must together cover all seven ticks, with the paused time excluded.",
       "patterns": ["call-stack", "exclusive-time"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: after an end the stack pops, so the next start charges only its own span",
       "inputExample": "{\"n\":2,\"logs\":[\"0:start:0\",\"0:end:0\",\"1:start:1\",\"1:end:3\"]}",
       "description": "Function zero runs once and returns. Function one then runs three ticks, starting after the pop, and must not be charged for the earlier tick.",
-      "testCriteria": "Function 0 must total 1 and function 1 must total 3.",
+      "testCriteria": "The totals must charge each function only for its own ticks, excluding the time spent in the inner call.",
       "patterns": ["call-stack", "sibling-calls"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: at each tick only the function on top of the stack receives the time, so a deep chain must hand time back level by level",
       "inputExample": "{\"n\":3,\"logs\":[\"0:start:0\",\"1:start:1\",\"2:start:2\",\"2:end:3\",\"1:end:4\",\"0:end:5\"]}",
       "description": "Each function is entered one tick after its caller and exits in reverse order. The innermost call owns exactly its own ticks.",
-      "testCriteria": "Each function must total 2, with the sum of all totals equal to six ticks.",
+      "testCriteria": "Each function's total must reflect only its own ticks, and the totals must sum to the full tick count.",
       "patterns": ["call-stack", "nested-calls"]
     }
   ]

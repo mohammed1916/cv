@@ -24,7 +24,8 @@
       "derivationTrace": "The shorter sentence is covered by a common suffix after the inserted leading word.",
       "inputExample": "{\"sentence1\":\"ana ben\",\"sentence2\":\"cal ana ben\"}",
       "description": "The result is true.",
-      "testCriteria": [
+      "testCriteria": "The result is true when a leading word is the only inserted part.",
+      "patterns": [
         "prefix-suffix-match",
         "single-gap"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "The shorter sentence is covered by a common prefix and the extra words follow it.",
       "inputExample": "{\"sentence1\":\"ada bo\",\"sentence2\":\"ada bo eve\"}",
       "description": "The result is true.",
-      "testCriteria": [
+      "testCriteria": "The result is true when the extra words follow a common prefix.",
+      "patterns": [
         "prefix-suffix-match",
         "single-gap"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "Two unmatched blocks cannot be produced by one contiguous insertion, so the prefix and suffix must leave two gaps.",
       "inputExample": "{\"sentence1\":\"x y z\",\"sentence2\":\"x q y r z\"}",
       "description": "The result is false.",
-      "testCriteria": [
+      "testCriteria": "The result is false when the two unmatched blocks need two separate insertions.",
+      "patterns": [
         "prefix-suffix-match",
         "two-gap-reject"
       ]

@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: with one value both sides are empty, so both sums are zero",
       "inputExample": "[7]",
       "description": "The only index has no elements on either side.",
-      "testCriteria": "Index 0 is the answer because both side sums are zero.",
+      "testCriteria": "The only index must be the answer because both side sums are empty totals.",
       "patterns": [
         "prefix-sum",
         "boundary-index"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: when no index has equal sides the answer is -1",
       "inputExample": "[1,2,3]",
       "description": "Positive values that grow to the right never balance.",
-      "testCriteria": "The answer is -1 and the visual shows every comparison failing.",
+      "testCriteria": "The sentinel for no balanced index must be returned, and the visual shows every comparison failing.",
       "patterns": [
         "prefix-sum",
         "no-solution-sentinel"

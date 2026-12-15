@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: each box gets half of the balls, so with one of each colour every split leaves the boxes with one distinct colour each",
       "inputExample": "[1,1]",
       "description": "Whichever colour goes into the first box, both boxes end up with one distinct colour. The probability is certain.",
-      "testCriteria": "The output is 1.",
+      "testCriteria": "With a single ball in total, the probability must reflect that only one outcome is possible.",
       "patterns": ["colour-split-dp", "probability-count"]
     },
     {

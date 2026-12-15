@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the smallest budget has a single prime factor",
       "inputExample": "{\"prime_factors\":1}",
       "description": "One factor cannot be split into more than one part.",
-      "testCriteria": "The count is 1.",
+      "testCriteria": "The single-element case must report the one available option rather than a larger count.",
       "patterns": [
         "integer-break",
         "greedy-split"

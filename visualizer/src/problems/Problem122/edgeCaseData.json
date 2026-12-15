@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: no price rises means no gain",
       "inputExample": "{\"prices\":[5,5,5]}",
       "description": "Without a rise, no buy and sell can earn money.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The profit must be the no-trade result, since no rise exists to capture.",
       "patterns": [
         "greedy-choice",
         "flat-prices"
@@ -39,7 +39,7 @@
       "derivationTrace": "Constraint: the list can have one price",
       "inputExample": "{\"prices\":[8]}",
       "description": "With one day there is no pair of days.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must report no profit, because one day offers no pair of days.",
       "patterns": [
         "base-case",
         "greedy-choice"
@@ -54,7 +54,7 @@
       "derivationTrace": "The solver adds prices[i] - prices[i-1] whenever the price increases",
       "inputExample": "{\"prices\":[1,2,3,2,5]}",
       "description": "A steady climb has the same total whether taken as one trade or many small trades.",
-      "testCriteria": "The answer is 5: the rises 1 to 2, 2 to 3, and 2 to 5 add to 5.",
+      "testCriteria": "The total must add every separate rise, matching a single long climb taken as several trades.",
       "patterns": [
         "greedy-choice",
         "sum-of-rises"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: only upward moves count",
       "inputExample": "{\"prices\":[7,4,1]}",
       "description": "Each step down must not reduce the total.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The total must be unchanged by drops, which add no profit.",
       "patterns": [
         "greedy-choice",
         "no-profit"

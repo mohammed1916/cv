@@ -3,9 +3,17 @@
   "folder": "Problem581",
   "number": "581",
   "approaches": [
-    { "id": "main", "name": "Two-pass bounds scan", "isMain": true }
+    {
+      "id": "main",
+      "name": "Two-pass bounds scan",
+      "isMain": true
+    }
   ],
-  "tags": ["Bounds", "Sorted", "Duplicates"],
+  "tags": [
+    "Bounds",
+    "Sorted",
+    "Duplicates"
+  ],
   "cases": [
     {
       "id": "req-already-sorted",
@@ -16,8 +24,10 @@
       "derivationTrace": "Requirement: an already non-decreasing array needs no sorting, so the span is zero",
       "inputExample": "[1,2,2,5,9]",
       "description": "The array is non-decreasing even though one value repeats. Nothing is out of place.",
-      "testCriteria": "The answer is 0.",
-      "patterns": ["already-sorted"]
+      "testCriteria": "An already sorted array must give the empty span, with no work to do.",
+      "patterns": [
+        "already-sorted"
+      ]
     },
     {
       "id": "strat-early-large-value",
@@ -28,8 +38,11 @@
       "derivationTrace": "Strategy: the right boundary is the last index that is smaller than the running maximum",
       "inputExample": "[1,3,2,2,2]",
       "description": "The value 3 is early, but the values after it keep dropping below the running maximum. The right boundary is therefore the last of the small values, not the first.",
-      "testCriteria": "The answer is 4, the span from index 1 to index 4.",
-      "patterns": ["running-max", "running-min"]
+      "testCriteria": "A large value at an early index must extend the span to the last out-of-order index, not stop at the first one.",
+      "patterns": [
+        "running-max",
+        "running-min"
+      ]
     },
     {
       "id": "req-duplicate-minimum",
@@ -40,8 +53,11 @@
       "derivationTrace": "Requirement: comparisons must be strict, so equal neighbours do not extend the span",
       "inputExample": "[2,2,1,2,2]",
       "description": "The repeated 2s are fine on their own, but the 1 after them is smaller than the earlier values, so the left side must be pulled back to the start.",
-      "testCriteria": "The answer is 3, the span from index 0 to index 2.",
-      "patterns": ["strict-comparison", "running-min"]
+      "testCriteria": "Duplicates of the minimum must extend the span to the last copy, not only the first.",
+      "patterns": [
+        "strict-comparison",
+        "running-min"
+      ]
     },
     {
       "id": "req-single-element",
@@ -52,8 +68,10 @@
       "derivationTrace": "Requirement: the array can have length 1, which is always sorted",
       "inputExample": "[7]",
       "description": "One element cannot be out of order with anything.",
-      "testCriteria": "The answer is 0 and the bounds do not go out of range.",
-      "patterns": ["base-case"]
+      "testCriteria": "A single element must give an empty span, and the bounds must stay inside the array.",
+      "patterns": [
+        "base-case"
+      ]
     }
   ]
 }

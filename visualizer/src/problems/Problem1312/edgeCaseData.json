@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the string may have length 1, and then it is already a palindrome",
       "inputExample": "{\"s\":\"q\"}",
       "description": "The smallest input checks the base case of the table, where the answer must be zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the no-cost result for a fully matched input.",
       "patterns": ["interval-dp", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: if the whole string already reads the same both ways, no insertion is needed",
       "inputExample": "{\"s\":\"abcba\"}",
       "description": "Every pair of matching ends peels off to a shorter matching interval, so the answer should stay zero all the way down.",
-      "testCriteria": "The answer is 0 because every matching pair closes without cost.",
+      "testCriteria": "The answer must reflect that every matching pair closes without cost.",
       "patterns": ["interval-dp", "matching-ends"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: when the two ends differ, one insertion must mirror one of them",
       "inputExample": "{\"s\":\"leap\"}",
       "description": "Four letters with no repeated pattern at the ends forces the table to take the cheaper of dropping the left or right end.",
-      "testCriteria": "The answer is 3, which is the length minus the longest palindromic subsequence of length 1.",
+      "testCriteria": "The answer must equal the length minus the longest palindromic subsequence, which here is a single character.",
       "patterns": ["interval-dp", "mismatched-ends"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each substring reads from smaller inner intervals, so lengths must be filled in increasing order",
       "inputExample": "{\"s\":\"ab\"}",
       "description": "The shortest two-letter case reads only single-letter base cases, which shows the table must already hold those values.",
-      "testCriteria": "The answer is 1, from one insertion mirroring one end, and it depends on the base cases being set first.",
+      "testCriteria": "The answer must come from a single insertion mirroring one end, and it depends on the base cases being set first.",
       "patterns": ["interval-dp", "fill-by-length"]
     }
   ]

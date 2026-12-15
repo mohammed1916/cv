@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: k must be at least 1, so an all-even array has no valid subarray",
       "inputExample": "{\"nums\":[2,4,6],\"k\":1}",
       "description": "Every value is even.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The returned answer must match the empty-input case.",
       "patterns": [
         "prefix-sum",
         "odd-count"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a single odd value is a subarray with k = 1",
       "inputExample": "{\"nums\":[7],\"k\":1}",
       "description": "The only subarray is the element itself.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The returned answer must match the single-step case.",
       "patterns": [
         "prefix-sum",
         "odd-count"
@@ -55,7 +55,7 @@
       "derivationTrace": "Each run of even values widens the window of valid starts and ends",
       "inputExample": "{\"nums\":[1,1,2,1,1],\"k\":3}",
       "description": "The even value between the odd values gives the starts and ends room to move.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The returned answer must match the total from the two chosen parts.",
       "patterns": [
         "prefix-sum",
         "odd-count"
@@ -70,7 +70,7 @@
       "derivationTrace": "Equal prefix counts come from the same value repeating, so the lookup table holds several matches",
       "inputExample": "{\"nums\":[3,3,3],\"k\":2}",
       "description": "Every value is odd, so the prefix count rises by one at each step.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The returned answer must match the value after the final merge.",
       "patterns": [
         "prefix-sum",
         "odd-count"

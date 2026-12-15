@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: when every letter is distinct, no nonempty substring can occur twice",
       "inputExample": "{\"s\":\"abcd\"}",
       "description": "All letters differ, so every pair of positions has a run of zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The result must be zero, since no valid substring exists.",
       "patterns": ["pairwise-run-table", "no-match"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the two copies may overlap, so runs along one diagonal must be allowed to grow past the midpoint",
       "inputExample": "{\"s\":\"aaaaa\"}",
       "description": "The substring aaaa starts at positions 0 and 1, which overlap in three letters.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The result must count each qualifying substring, not only the longest.",
       "patterns": ["pairwise-run-table", "overlap-allowed"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the run table must compare distinct start positions, so a single shared letter pair gives a result",
       "inputExample": "{\"s\":\"xyzxy\"}",
       "description": "The substring xy occurs at the start and at position 3, with no overlap.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The result must match the longest valid run, not the first one found.",
       "patterns": ["pairwise-run-table", "distinct-starts"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: the problem allows overlapping occurrences, so a repeat can start within its own earlier copy",
       "inputExample": "{\"s\":\"abcabcab\"}",
       "description": "The substring abcab occurs at positions 0 and 3, overlapping in two letters. Longer repeats do not fit.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The result must count the deleted characters needed to make the string valid.",
       "patterns": ["pairwise-run-table", "overlap-allowed"]
     }
   ]

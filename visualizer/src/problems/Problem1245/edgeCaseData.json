@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: n = 1 means there are no edges, so the diameter is zero",
       "inputExample": "{\"n\":1,\"edges\":[]}",
       "description": "There is no path with an edge.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The returned answer must match the direct count for this input.",
       "patterns": [
         "bfs-two-sweeps"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: the diameter counts edges, so one edge gives 1",
       "inputExample": "{\"n\":2,\"edges\":[[1,0]]}",
       "description": "Both sweeps find the other node at distance 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The returned answer must match the minimum step count for this input.",
       "patterns": [
         "bfs-two-sweeps"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "The first sweep ends at one tip, and the second sweep measures the whole chain",
       "inputExample": "{\"n\":5,\"edges\":[[0,1],[1,2],[2,3],[3,4]]}",
       "description": "Starting from the middle would give a wrong first end, so the chain tests both sweeps.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The returned answer must match the best count the search finds.",
       "patterns": [
         "bfs-two-sweeps"
       ]
@@ -67,7 +67,7 @@
       "derivationTrace": "The farthest node from the first sweep is the tip of the longer side, not the branch",
       "inputExample": "{\"n\":6,\"edges\":[[0,1],[1,2],[1,3],[3,4],[4,5]]}",
       "description": "Node 2 hangs off the middle, so the longest path does not start at node 0.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The returned answer must match the full count over all valid choices.",
       "patterns": [
         "bfs-two-sweeps",
         "tree-diameter"

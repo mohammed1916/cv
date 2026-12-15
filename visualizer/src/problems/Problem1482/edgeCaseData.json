@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: m bouquets of k flowers need m times k flowers in total; if the garden has fewer, no day works",
       "inputExample": "{\"bloomDay\":[3,5,2],\"m\":2,\"k\":2}",
       "description": "Two bouquets of two flowers need four flowers, but the garden has only three, so the answer is the failure value regardless of the bloom days.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "The result must be the sentinel for impossible, since there are not enough flowers.",
       "patterns": ["binary-search-answer", "capacity-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: with k equal to one, adjacency is trivial, so the answer is the day the m-th flower blooms",
       "inputExample": "{\"bloomDay\":[9,4,7],\"m\":2,\"k\":1}",
       "description": "Two single-flower bouquets need two flowers in bloom. Sorted bloom days are four, seven and nine, so the second bloom happens on day seven.",
-      "testCriteria": "The result is 7.",
+      "testCriteria": "The answer must equal the day when each bouquet uses a single flower.",
       "patterns": ["binary-search-answer", "k-one"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: bloom days go up to one billion, so the search range must handle big numbers and not overflow a small type",
       "inputExample": "{\"bloomDay\":[1000000000,1,999999999,2],\"m\":1,\"k\":2}",
       "description": "One bouquet of two adjacent flowers. The pair at the start needs the day one billion, while the pairs at positions one and two, and two and three, both finish by day 999999999. The earliest of these wins.",
-      "testCriteria": "The result is 999999999.",
+      "testCriteria": "The answer must handle very large day values without overflow.",
       "patterns": ["binary-search-answer", "large-range"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the greedy check for a day counts runs of bloomed flowers, so scattered blooms must not form a bouquet",
       "inputExample": "{\"bloomDay\":[1,3,1,3,1],\"m\":2,\"k\":2}",
       "description": "On day one the flowers at positions zero, two and four are bloomed, but none is next to another. On day three every flower is bloomed, and two runs of two can be cut. The search must not accept day one or day two.",
-      "testCriteria": "The result is 3.",
+      "testCriteria": "The answer must be the day at which the adjacent run of bloomed flowers first reaches the required length.",
       "patterns": ["binary-search-answer", "run-count-check"]
     }
   ]

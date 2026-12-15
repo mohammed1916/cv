@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: k may be 0 and the whole array may already match",
       "inputExample": "{\"nums\":[4,4,4],\"k\":0}",
       "description": "With k zero and identical values the whole array is the answer.",
-      "testCriteria": "The best length equals the array length.",
+      "testCriteria": "The best length must equal the full array length.",
       "patterns": [
         "sliding-window",
         "positions-per-value"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: length can be 1",
       "inputExample": "{\"nums\":[3],\"k\":5}",
       "description": "A single element is trivially an equal subarray.",
-      "testCriteria": "Result is 1.",
+      "testCriteria": "The result must be the trivial length for a single element.",
       "patterns": [
         "sliding-window"
       ]
@@ -68,7 +68,7 @@
       "derivationTrace": "Strategy: compare the windows of every value, not only the first one seen",
       "inputExample": "{\"nums\":[1,4,4,2,4,1,4,4,4],\"k\":2}",
       "description": "The value 4 has the densest cluster, and the solver must move on from value 1 to find it.",
-      "testCriteria": "The chosen window must come from value 4.",
+      "testCriteria": "The chosen window must come from the value that gives the longest valid window.",
       "patterns": [
         "sliding-window",
         "positions-per-value"

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a window may hold only one of each character, so a run of one letter collapses to length one.",
       "inputExample": "\"aaaa\"",
       "description": "Each new character collides with the one just before it, so the window never grows past one position.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the length of the longest repeat-free window, which stays at its minimum size here.",
       "patterns": ["sliding-window"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the stored last index only blocks the window when it is at or after the left pointer.",
       "inputExample": "\"abba\"",
       "description": "The second b forces the left pointer forward, and the final a remembers an index that is now before the window, so it must not cause a collision.",
-      "testCriteria": "The answer is 2. A solver that ignores the left bound would shrink the window too far.",
+      "testCriteria": "The answer must respect the left bound. A solver that ignores the left bound would shrink the window too far.",
       "patterns": ["sliding-window", "last-index-map"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the input may be an empty string, and the answer must still be a length.",
       "inputExample": "\"\"",
       "description": "No character is ever read, so the window never forms.",
-      "testCriteria": "The answer is 0 and no frame reads a character that does not exist.",
+      "testCriteria": "The answer must come from an empty input, and no frame reads a character that does not exist.",
       "patterns": ["sliding-window"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: any character, not just letters, can repeat and break the window.",
       "inputExample": "\"a b a.\"",
       "description": "The space and the dot are ordinary characters, and the repeated letter a must still close the window at its first copy.",
-      "testCriteria": "The answer is 4, the window from the space through the dot, since the second a forces the left pointer past the first a.",
+      "testCriteria": "The answer must be the window that starts after the first repeated letter, with the space and dot counted as ordinary characters.",
       "patterns": ["sliding-window", "last-index-map"]
     }
   ]

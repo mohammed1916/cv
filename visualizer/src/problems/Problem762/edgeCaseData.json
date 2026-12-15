@@ -18,13 +18,14 @@
   "cases": [
     {
       "id": "req-single-one-bit",
+      "title": "Single power of two has one bit",
       "origin": "requirements",
       "approach": null,
       "tag": "Non-prime",
       "derivationTrace": "Requirement: a number with one set bit has a count of 1, which is not prime",
       "inputExample": "[1,1]",
       "description": "The only number is a power of two with one set bit.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the empty count for this single-bit range.",
       "patterns": [
         "bit-manipulation",
         "popcount"
@@ -32,13 +33,14 @@
     },
     {
       "id": "req-prime-count",
+      "title": "Number with two set bits is prime",
       "origin": "requirements",
       "approach": null,
       "tag": "Prime",
       "derivationTrace": "Requirement: a count of two is prime",
       "inputExample": "[3,3]",
       "description": "The number 3 has two set bits, which is prime.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must count only the single prime-valued entry.",
       "patterns": [
         "bit-manipulation",
         "popcount"
@@ -46,6 +48,7 @@
     },
     {
       "id": "str-main-range-mix",
+      "title": "Range mixes one, two and three bits",
       "origin": "strategy",
       "approach": "main",
       "tag": "Range",
@@ -60,13 +63,14 @@
     },
     {
       "id": "str-main-prime-three",
+      "title": "Three set bits is a prime count",
       "origin": "strategy",
       "approach": "main",
       "tag": "Prime",
       "derivationTrace": "Strategy: a count of three is prime, so 21 with binary 10101 counts",
       "inputExample": "[21,21]",
       "description": "21 has three set bits, a prime count.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must count the single prime popcount hit.",
       "patterns": [
         "bit-manipulation"
       ]

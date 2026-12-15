@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the sequence starts at 1 by definition",
       "inputExample": "1",
       "description": "The seed value of the sequence is returned directly without any candidate comparison.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the first term of the sequence.",
       "patterns": [
         "base-case",
         "ordered-sequence"

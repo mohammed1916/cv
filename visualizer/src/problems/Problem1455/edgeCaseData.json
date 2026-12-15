@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a word counts as having the search word as a prefix when it starts with it, including when they are equal",
       "inputExample": "{\"sentence\":\"tea tea\",\"searchWord\":\"tea\"}",
       "description": "The search word is an entire word in the sentence, so the first word is a match.",
-      "testCriteria": "The output is 1.",
+      "testCriteria": "The output must be the position of the word that matches as a whole, not a substring.",
       "patterns": ["prefix-match"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when several words qualify, the smallest one-based position is returned",
       "inputExample": "{\"sentence\":\"bake baker bakery\",\"searchWord\":\"bak\"}",
       "description": "Three words all start with the search word. Only the first position is returned.",
-      "testCriteria": "The output is 1, not the position of a later match.",
+      "testCriteria": "The output must be the first matching position, not the position of a later match.",
       "patterns": ["prefix-match", "first-hit-stop"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: if no word qualifies, the answer is -1",
       "inputExample": "{\"sentence\":\"cat dog\",\"searchWord\":\"bird\"}",
       "description": "Neither word begins with the search word, so there is no position to return.",
-      "testCriteria": "The output is -1.",
+      "testCriteria": "The output must be the no-match sentinel, not a position.",
       "patterns": ["prefix-match"]
     },
     {

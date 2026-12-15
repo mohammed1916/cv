@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a road needs reversing only when it points away from city zero",
       "inputExample": "{\"n\":3,\"connections\":[[1,0],[2,0]]}",
       "description": "Both roads already lead into city zero, so no road needs to be reversed.",
-      "testCriteria": "The output is 0.",
+      "testCriteria": "When every road already points toward zero, the solver must report that no reorientations are needed.",
       "patterns": ["tree-orientation", "dfs-from-root"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: each road drawn away from the root must be counted once",
       "inputExample": "{\"n\":3,\"connections\":[[0,1],[0,2]]}",
       "description": "Both roads start at city zero, so both must be reversed.",
-      "testCriteria": "The output is 2.",
+      "testCriteria": "When every road points away from zero, the solver must count every road as needing reversal.",
       "patterns": ["tree-orientation", "dfs-from-root"]
     },
     {

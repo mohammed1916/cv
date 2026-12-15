@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: k = 0 leaves a single piece holding every bar",
       "inputExample": "{\"sweetness\":[4,9,2],\"k\":0}",
       "description": "The minimum piece is the whole sum.",
-      "testCriteria": "The answer is 15.",
+      "testCriteria": "With no cut, the minimum piece must be the whole sum of the bars.",
       "patterns": [
         "binary-search-answer"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: k + 1 pieces of equal sum are the best possible split",
       "inputExample": "{\"sweetness\":[5,5,5,5],\"k\":3}",
       "description": "Four equal bars cut into four pieces leave each piece as its own sum.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "Equal bars split into equal pieces, so the search must return the sum of one bar, not a combined total.",
       "patterns": [
         "binary-search-answer",
         "greedy-choice"
@@ -54,7 +54,7 @@
       "derivationTrace": "The greedy scan closes a piece only when it reaches the candidate; leftover bars merge into the last piece",
       "inputExample": "{\"sweetness\":[1,2,3,10],\"k\":2}",
       "description": "A candidate of 4 fails because the first pieces absorb the small bars, so the search has to go lower.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The search must lower the candidate after a failed check, because the small bars at the start absorb the early pieces.",
       "patterns": [
         "binary-search-answer",
         "greedy-choice"
@@ -69,7 +69,7 @@
       "derivationTrace": "With candidate 0 every bar closes a piece, so the feasibility check accepts",
       "inputExample": "{\"sweetness\":[0,0,0],\"k\":1}",
       "description": "Every bar is a valid piece, so the binary search range collapses to zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The binary search range must collapse correctly when every bar is zero, and the solver must return the smallest valid candidate.",
       "patterns": [
         "binary-search-answer"
       ]

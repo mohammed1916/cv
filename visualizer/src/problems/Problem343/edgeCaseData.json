@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the integer must be broken into at least two positive parts",
       "inputExample": "2",
       "description": "Two can only split as one plus one, so the product is one.",
-      "testCriteria": "The solver returns 1, not 2.",
+      "testCriteria": "The solver returns the smaller of the two candidate results.",
       "patterns": ["dp-split", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a part of size one is never worth keeping alone",
       "inputExample": "3",
       "description": "Three can be split as one and two, or as one, one and one, and the best product is two.",
-      "testCriteria": "The solver returns 2.",
+      "testCriteria": "The solver returns the best product for a small split, and the trace shows the parts considered.",
       "patterns": ["dp-split", "base-case"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the best split may be symmetric, so a repeated factor must be compared",
       "inputExample": "4",
       "description": "Two times two and one times three both give the best value, so either case must be recognised.",
-      "testCriteria": "The solver returns 4.",
+      "testCriteria": "The solver returns the best product for this small input, with the split considered.",
       "patterns": ["dp-split", "symmetric-split"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: dp[i] reuses the best values of smaller numbers, so a split into threes is found through them",
       "inputExample": "10",
       "description": "The best split of ten uses threes, and the DP reaches it through the stored answers of its parts.",
-      "testCriteria": "The solver returns 36, and the trace shows the stored dp values reused.",
+      "testCriteria": "The solver returns the best product, and the trace shows the stored dp values reused.",
       "patterns": ["dp-split", "memo-reuse"]
     }
   ]

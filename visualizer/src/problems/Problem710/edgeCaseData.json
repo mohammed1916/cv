@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: one draw must map to an allowed value, so a blacklisted value below the boundary needs a free value above it",
       "inputExample": "{\"n\":6,\"blacklist\":[0,4],\"draws\":[0,1,2,3]}",
       "description": "Value 0 is blacklisted below the boundary m, while value 4 is blacklisted but already sits above it. The remap must skip 4 when it finds a replacement for 0.",
-      "testCriteria": "Draw 0 returns an allowed value at or above the boundary, never 4. Draws 1 to 3 return themselves because they are allowed.",
+      "testCriteria": "Draw 0 must map to an allowed value at or above the boundary, never a blacklisted one. Draws below the boundary must return themselves since they are allowed.",
       "patterns": ["blacklist-remap", "boundary-values"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the remap table pairs each low blacklisted value with a free high value in order, so two low values need two free high values",
       "inputExample": "{\"n\":5,\"blacklist\":[1,2],\"draws\":[0,1,2]}",
       "description": "Two low values are blacklisted, and the allowed values at the top of the range must be assigned to them in turn.",
-      "testCriteria": "Draw 0 is returned as itself, while draws 1 and 2 each return a distinct free value from the top of the range. No pick equals 1 or 2.",
+      "testCriteria": "Allowed draws must come back unchanged, while blacklisted draws must each get a distinct free value from the top of the range. No pick may be a blacklisted value.",
       "patterns": ["blacklist-remap", "uniform-random"]
     },
     {

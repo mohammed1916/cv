@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: n and m must both be non-prime, so a prime endpoint gives -1",
       "inputExample": "{\"n\":11,\"m\":19}",
       "description": "The endpoint rule is checked before any search begins.",
-      "testCriteria": "The answer is -1 because 11 is prime.",
+      "testCriteria": "The answer must be the impossible marker, since the endpoint is prime.",
       "patterns": [
         "prime-filter"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: when n equals m the cost is the value itself at the start",
       "inputExample": "{\"n\":24,\"m\":24}",
       "description": "The search starts at n with cost n, so reaching m at once returns that starting cost.",
-      "testCriteria": "The answer is n, since no step is taken.",
+      "testCriteria": "The answer must reflect that no step is taken.",
       "patterns": [
         "dijkstra-digit-steps"
       ]

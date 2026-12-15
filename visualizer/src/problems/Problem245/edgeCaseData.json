@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: when both query words are the same, the pair must be two different indices",
       "inputExample": "[[\"a\", \"b\", \"a\", \"c\", \"a\"], \"a\", \"a\"]",
       "description": "The word a occurs three times. A position is never paired with itself, so the smallest gap comes from two different occurrences.",
-      "testCriteria": "The solver returns 2, the smallest gap between two different a positions.",
+      "testCriteria": "The solver returns the smallest gap between two different a positions.",
       "patterns": ["latest-position-pair"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Strategy: the latest position of the query word must be compared with the current one as soon as it repeats",
       "inputExample": "[[\"x\", \"x\", \"y\"], \"x\", \"x\"]",
       "description": "The two occurrences are next to each other, so the gap is the smallest possible.",
-      "testCriteria": "The solver returns 1.",
+      "testCriteria": "The solver returns the gap of the adjacent equal pair.",
       "patterns": ["latest-position-pair"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: with different query words the rule reduces to the gap between two roles",
       "inputExample": "[[\"m\", \"u\", \"m\", \"v\"], \"m\", \"v\"]",
       "description": "The word m appears twice before v. The closest m to v decides the answer.",
-      "testCriteria": "The solver returns 1.",
+      "testCriteria": "The solver returns the gap for the adjacent matching pair.",
       "patterns": ["latest-position-pair"]
     },
     {

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 1 and m is at least 1, so the single flip forms a run of length 1",
       "inputExample": "{\"arr\":[1],\"m\":1}",
       "description": "The only flip creates a run of exactly one, so the last step with such a run is step 1.",
-      "testCriteria": "The result is 1 and the loop runs once.",
+      "testCriteria": "The result must be the single-step answer, and the loop runs once.",
       "patterns": ["run-endpoints", "single-step"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "The solver updates last only when a run of length m exists after a step, so later steps that create longer runs do not overwrite it",
       "inputExample": "{\"arr\":[2,1,3],\"m\":2}",
       "description": "A run of length two exists after step 2, then step 3 joins everything into length three. The answer must stay at the earlier moment.",
-      "testCriteria": "The result is 2, and the frame after step 3 shows no group of length two.",
+      "testCriteria": "The result must be the last step that creates the target group, and the frame after step 3 shows no group of length two.",
       "patterns": ["run-endpoints", "last-occurrence"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Runs jump from length one to length three, so a run of exactly two never appears",
       "inputExample": "{\"arr\":[3,1,2],\"m\":2}",
       "description": "Each flip either adds a single one or merges everything at once. The count of runs of length two stays at zero, so the answer is -1.",
-      "testCriteria": "The result is -1 and no frame reports a group of length two.",
+      "testCriteria": "The result must be the sentinel for impossible, and no frame reports a group of length two.",
       "patterns": ["run-endpoints", "no-valid-moment"]
     },
     {

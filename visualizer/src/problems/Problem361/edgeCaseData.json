@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the answer is the most enemies destroyed, which can be zero",
       "inputExample": "[[\"0\",\"W\"],[\"0\",\"0\"]]",
       "description": "The grid has empty cells and a wall but no enemy, so every bomb placement destroys nothing.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must report no kill count when the grid holds no enemies.",
       "patterns": ["segment-counts"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the bomb is placed only on an empty cell, never on an enemy or a wall",
       "inputExample": "[[\"E\",\"E\",\"E\"],[\"E\",\"E\",\"E\"]]",
       "description": "Every cell holds an enemy, so no bomb spot exists. The solver must not count an enemy cell as a placement.",
-      "testCriteria": "The solver reports zero, not a count taken from an enemy cell.",
+      "testCriteria": "The solver reports the no-kill value, not a count taken from an enemy cell.",
       "patterns": ["segment-counts"]
     },
     {

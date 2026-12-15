@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: indices must be distinct, but the values may be equal, so the second copy must find the first.",
       "inputExample": "{\"nums\": [3, 3], \"target\": 6}",
       "description": "Both entries share one value, so the only valid answer uses both positions. It shows that equal values can complete each other.",
-      "testCriteria": "The answer is the two distinct indices 0 and 1, not the same index twice.",
+      "testCriteria": "The answer must be two distinct indices, not the same index used twice.",
       "patterns": ["hash-map-lookup"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the map is checked before the current value is stored, so a value cannot match its own position.",
       "inputExample": "{\"nums\": [4, 2, 4], \"target\": 8}",
       "description": "The value 4 appears twice and 4 + 4 = 8, but a single 4 at index 0 cannot be paired with itself. The earlier copy is the only valid partner for index 2.",
-      "testCriteria": "The solver returns indices 0 and 2, which proves the lookup happens before the store.",
+      "testCriteria": "The solver returns the earlier pair, which proves the lookup happens before the store.",
       "patterns": ["hash-map-lookup", "store-after-check"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: values range over negatives as well as positives, so complements can be negative.",
       "inputExample": "{\"nums\": [-3, 0, 4, -1], \"target\": -4}",
       "description": "The complement of a negative value is also negative, and zero must be handled like any other number.",
-      "testCriteria": "The answer is indices 0 and 3, because -3 + -1 equals -4.",
+      "testCriteria": "The answer must be the pair whose negative values add up to the target, with the sign handled correctly.",
       "patterns": ["hash-map-lookup", "complement-search"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: any two positions may form the answer, including the last two.",
       "inputExample": "{\"nums\": [9, 8, 7, 1, 2], \"target\": 3}",
       "description": "The answer is only found at the last index, so the scan must not stop early.",
-      "testCriteria": "The answer is indices 3 and 4.",
+      "testCriteria": "The answer must be the pair at the end of the array, found without stopping the scan early.",
       "patterns": ["hash-map-lookup"]
     }
   ]

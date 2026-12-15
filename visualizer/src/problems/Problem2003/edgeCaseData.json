@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the root alone may hold any value, and the smallest missing value depends on that value",
       "inputExample": "{\"parents\":[-1],\"nums\":[5]}",
       "description": "The only subtree is the root, and value 1 is absent there.",
-      "testCriteria": "The answer for the root is 1.",
+      "testCriteria": "The root's answer must be the smallest value missing from its subtree in this one-node tree.",
       "patterns": [
         "subtree-mex"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: when no node holds 1 every subtree answer is 1",
       "inputExample": "{\"parents\":[-1,0,0],\"nums\":[2,3,4]}",
       "description": "No subtree contains 1, so every answer is the smallest positive value.",
-      "testCriteria": "Each node reports 1.",
+      "testCriteria": "Each node must report the smallest value missing from its own subtree when the value one is absent.",
       "patterns": [
         "subtree-mex",
         "path-to-target"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: only ancestors of the node holding 1 need a full subtree check; other nodes answer 1",
       "inputExample": "{\"parents\":[-1,0,1,1,0],\"nums\":[3,1,4,2,6]}",
       "description": "The value 1 sits deep in one branch, so the ancestors must be recomputed while others stay trivial.",
-      "testCriteria": "The visual must highlight the climb path and show off-path nodes with 1.",
+      "testCriteria": "The visual must highlight the climb path and show off-path nodes with their own missing value.",
       "patterns": [
         "path-to-target",
         "subtree-mex"

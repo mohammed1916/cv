@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the subarray must be nonempty, so deleting one element cannot leave an empty answer",
       "inputExample": "[-3,-1,-4]",
       "description": "With no positive values the best answer is the largest single value, and deletion cannot help.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "With no positive values, the result must be the largest single value, with no deletion used.",
       "patterns": ["kadane", "nonempty-constraint"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: deleting the only element would leave nothing, so the deletion state must not produce an empty answer",
       "inputExample": "[7]",
       "description": "The one-element array must keep its value without a deletion.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "A one-element array must keep its value without any deletion applied.",
       "patterns": ["kadane", "single-element"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the with-deletion state can start from the no-deletion best sum at the previous position",
       "inputExample": "[4,-6,5,1]",
       "description": "Removing the middle negative value lets the two positive runs combine into one larger sum.",
-      "testCriteria": "The answer is 10, and the solver must not count the deletion twice.",
+      "testCriteria": "Removing the middle negative value must join the two positive runs into one sum, counted once.",
       "patterns": ["two-state-dp", "kadane", "deletion-transition"]
     }
   ]

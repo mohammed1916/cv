@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: when no axis-aligned rectangle exists, the answer is 0",
       "inputExample": "[[1,1],[2,2],[3,5]]",
       "description": "Three points with no shared x or y pairs that complete a rectangle.",
-      "testCriteria": "The answer is 0. The best value must stay at its sentinel and be reported as 0.",
+      "testCriteria": "The best value must stay at its sentinel and be reported unchanged when no rectangle qualifies.",
       "patterns": ["diagonal-pair", "sentinel-result"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: four points can be the only rectangle, so the set lookup must succeed for the single diagonal",
       "inputExample": "[[0,0],[0,2],[3,0],[3,2]]",
       "description": "The four corners of a 3 by 2 rectangle, and nothing else.",
-      "testCriteria": "The answer is 6, the area of the only rectangle.",
+      "testCriteria": "The result must be the area of the only rectangle, computed from its width and height.",
       "patterns": ["diagonal-pair", "point-set-lookup"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the solver only accepts pairs whose x and y both differ, so a diamond whose diagonals are horizontal or vertical must not be counted",
       "inputExample": "[[0,1],[1,0],[2,1],[1,2]]",
       "description": "These four points form a diamond. Its pairs share a coordinate, so none of them passes the differing-x-and-y test.",
-      "testCriteria": "The answer is 0. A solver that counts tilted rectangles would report a positive area.",
+      "testCriteria": "The solver must not count tilted rectangles, so the reported area stays at the sentinel.",
       "patterns": ["diagonal-pair", "axis-check"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: every diagonal is checked, so the solver must keep the smallest area over all candidates, not the first one it finds",
       "inputExample": "[[1,1],[1,3],[3,1],[3,3],[2,2],[2,4],[4,2],[4,4]]",
       "description": "Two overlapping squares each have area 4. The grid of points creates several candidate diagonals to compare.",
-      "testCriteria": "The answer is 4. The running minimum must update across candidates and never return a larger area.",
+      "testCriteria": "The running minimum must update across candidates and never return a larger area than the smallest found.",
       "patterns": ["diagonal-pair", "running-minimum"]
     }
   ]

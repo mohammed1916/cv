@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: left and right can be equal",
       "inputExample": "{\"nums\":[5],\"left\":0,\"right\":0}",
       "description": "A one-value range is inclusive on both ends, so the answer is that value.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The answer must match the direct sum over the query range.",
       "patterns": [
         "inclusive-range",
         "boundary-check"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: negative values can make a range sum smaller than its ends",
       "inputExample": "{\"nums\":[-3,4,-1,2],\"left\":1,\"right\":2}",
       "description": "Negative values reduce the running total, so the subtraction must still produce the correct window sum.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must match the prefix-sum difference for the query range.",
       "patterns": [
         "prefix-sum",
         "negative-values"

@@ -24,7 +24,8 @@
       "derivationTrace": "With the first square dark, zero offsets on both axes give an even sum and a dark result.",
       "inputExample": "\"a1\"",
       "description": "The result is false, meaning not white.",
-      "testCriteria": [
+      "testCriteria": "The result is false, matching the dark origin square.",
+      "patterns": [
         "parity-coloring"
       ]
     },
@@ -37,7 +38,8 @@
       "derivationTrace": "Both axes advance by seven, so the parity stays even and the color matches the origin.",
       "inputExample": "\"h8\"",
       "description": "The result is false, matching the origin color.",
-      "testCriteria": [
+      "testCriteria": "The opposite corner reports the same color as the origin.",
+      "patterns": [
         "parity-coloring"
       ]
     },
@@ -50,7 +52,8 @@
       "derivationTrace": "Moving one file changes the parity by one, so the color must flip.",
       "inputExample": "\"b1\"",
       "description": "The result is true, meaning white.",
-      "testCriteria": [
+      "testCriteria": "The result is true, since one file step flips the parity.",
+      "patterns": [
         "parity-coloring",
         "adjacent-flip"
       ]

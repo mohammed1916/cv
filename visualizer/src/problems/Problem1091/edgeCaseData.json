@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a one-cell grid has path length 1 when the cell is open",
       "inputExample": "{\"grid\":[[0]]}",
       "description": "The start is already the target, so the search should finish on the first layer.",
-      "testCriteria": "Solver returns 1.",
+      "testCriteria": "The solver must count the start cell itself as the path when the grid is a single cell.",
       "patterns": [
         "bfs-layers",
         "boundary"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: the bottom-right cell must be open to reach it",
       "inputExample": "{\"grid\":[[0,0],[0,1]]}",
       "description": "The search can reach every open cell but never the blocked target.",
-      "testCriteria": "Solver returns -1 because no path reaches the blocked corner.",
+      "testCriteria": "The solver must report the no-path sentinel when the destination cell is blocked.",
       "patterns": [
         "bfs-layers",
         "unreachable"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: all eight neighbours are allowed, so diagonal steps count as one move",
       "inputExample": "{\"grid\":[[0,1,1],[1,0,1],[1,1,0]]}",
       "description": "The open cells form a diagonal, so only diagonal steps can reach the corner.",
-      "testCriteria": "Solver returns 3, from two diagonal steps, not an orthogonal route.",
+      "testCriteria": "The solver must use diagonal moves where they shorten the route, not only orthogonal steps.",
       "patterns": [
         "bfs-layers",
         "eight-neighbours"

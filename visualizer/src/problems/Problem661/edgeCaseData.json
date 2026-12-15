@@ -3,17 +3,9 @@
   "folder": "Problem661",
   "number": "661",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Neighbourhood average with floor",
-      "isMain": true
-    }
+    { "id": "main", "name": "Neighbourhood average with floor", "isMain": true }
   ],
-  "tags": [
-    "Matrix",
-    "Averaging",
-    "Boundary"
-  ],
+  "tags": ["Matrix", "Averaging", "Boundary"],
   "cases": [
     {
       "id": "req-single-cell",
@@ -24,10 +16,8 @@
       "derivationTrace": "Requirement: an image can be a single cell with no neighbours",
       "inputExample": "[[9]]",
       "description": "The only cell averages itself.",
-      "testCriteria": "The output is 9.",
-      "patterns": [
-        "neighbourhood-average"
-      ]
+      "testCriteria": "The output must equal the single cell's own value, with no averaging needed.",
+      "patterns": ["neighbourhood-average"]
     },
     {
       "id": "req-corner-cells",
@@ -39,10 +29,7 @@
       "inputExample": "[[0, 255], [255, 0]]",
       "description": "A corner has three or four cells in its window, not nine.",
       "testCriteria": "Each corner averages only the cells inside the image.",
-      "patterns": [
-        "neighbourhood-average",
-        "boundary-clip"
-      ]
+      "patterns": ["neighbourhood-average", "boundary-clip"]
     },
     {
       "id": "strat-floor-average",
@@ -54,10 +41,7 @@
       "inputExample": "[[1, 2, 0], [3, 4, 5]]",
       "description": "Averages land between integers, so the rounding rule decides the output.",
       "testCriteria": "Every output cell must equal the floor of the average of its window, as algorithm.js computes.",
-      "patterns": [
-        "neighbourhood-average",
-        "floor-rounding"
-      ]
+      "patterns": ["neighbourhood-average", "floor-rounding"]
     }
   ]
 }

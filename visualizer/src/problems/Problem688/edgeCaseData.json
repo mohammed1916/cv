@@ -3,18 +3,9 @@
   "folder": "Problem688",
   "number": "688",
   "approaches": [
-    {
-      "id": "main",
-      "name": "DP over board probabilities",
-      "isMain": true
-    }
+    { "id": "main", "name": "DP over board probabilities", "isMain": true }
   ],
-  "tags": [
-    "Zero moves",
-    "Corner start",
-    "Single square",
-    "Mass leaves board"
-  ],
+  "tags": ["Zero moves", "Corner start", "Single square", "Mass leaves board"],
   "cases": [
     {
       "id": "req-zero",
@@ -25,11 +16,8 @@
       "derivationTrace": "Requirement: zero moves is valid, so the start square alone gives probability one",
       "inputExample": "{\"n\":3,\"k\":0,\"row\":1,\"column\":1}",
       "description": "The knight has not moved, so it is certainly on the board.",
-      "testCriteria": "The solver returns 1.",
-      "patterns": [
-        "probability-dp",
-        "board-mass"
-      ]
+      "testCriteria": "The solver must return the full mass when no part is removed.",
+      "patterns": ["probability-dp", "board-mass"]
     },
     {
       "id": "req-corner",
@@ -40,11 +28,8 @@
       "derivationTrace": "Requirement: a corner square has two legal knight moves on a three by three board",
       "inputExample": "{\"n\":3,\"k\":1,\"row\":0,\"column\":0}",
       "description": "Each of the two legal moves has probability one eighth, so two of them remain on the board.",
-      "testCriteria": "The solver returns 0.25.",
-      "patterns": [
-        "probability-dp",
-        "board-mass"
-      ]
+      "testCriteria": "The solver must return the value for a corner cell, computed from its own share only.",
+      "patterns": ["probability-dp", "board-mass"]
     },
     {
       "id": "req-single",
@@ -55,11 +40,8 @@
       "derivationTrace": "Requirement: n can be one, and then every knight move leaves the board",
       "inputExample": "{\"n\":1,\"k\":3,\"row\":0,\"column\":0}",
       "description": "There is no other square, so any move takes the knight off the board.",
-      "testCriteria": "The solver returns 0.",
-      "patterns": [
-        "probability-dp",
-        "board-mass"
-      ]
+      "testCriteria": "The solver must return zero for a single-cell board, with nothing left.",
+      "patterns": ["probability-dp", "board-mass"]
     },
     {
       "id": "str-leave",
@@ -70,11 +52,8 @@
       "derivationTrace": "Strategy: mass moving off the board must not be counted again on later steps",
       "inputExample": "{\"n\":3,\"k\":2,\"row\":0,\"column\":1}",
       "description": "Some of the mass from the first move leaves the board and only the remaining squares continue.",
-      "testCriteria": "The solver returns a value below one, and the total equals the mass still on the board.",
-      "patterns": [
-        "probability-dp",
-        "board-mass"
-      ]
+      "testCriteria": "The solver's value must stay below the full amount, and the total must equal the mass still on the board.",
+      "patterns": ["probability-dp", "board-mass"]
     }
   ]
 }

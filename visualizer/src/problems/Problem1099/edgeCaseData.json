@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: if no pair sum is below the limit, the answer is -1",
       "inputExample": "{\"values\":[10,20,30],\"limit\":15}",
       "description": "The smallest possible pair is 30, already above the limit.",
-      "testCriteria": "Solver returns -1.",
+      "testCriteria": "The solver must return the no-pair sentinel when no two values fit under the limit.",
       "patterns": [
         "two-pointers",
         "no-answer"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: the test is strictly below the limit, so an exact match is skipped",
       "inputExample": "{\"values\":[6,6,1],\"limit\":12}",
       "description": "The two 6s sum exactly to the limit, so only the pair with 1 is allowed.",
-      "testCriteria": "Solver returns 7.",
+      "testCriteria": "The solver must treat the limit as strict, so a pair whose sum equals it is excluded.",
       "patterns": [
         "two-pointers",
         "strict-comparison"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: the two values must come from different positions, not one value used twice",
       "inputExample": "{\"values\":[1,1],\"limit\":3}",
       "description": "Two equal values exist, so the pair is valid only because they are different entries.",
-      "testCriteria": "Solver returns 2.",
+      "testCriteria": "The solver must never pair an index with itself, even when one value would double to fit the limit.",
       "patterns": [
         "two-pointers",
         "distinct-positions"

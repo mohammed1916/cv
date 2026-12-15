@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the numbers are positive, so a target smaller than all of them cannot be reached",
       "inputExample": "{\"nums\":[4,6],\"target\":3}",
       "description": "No nonempty sequence can add up to 3 because every number is larger than 3.",
-      "testCriteria": "The count is 0 and the table keeps zero for every reachable sum above 0 that cannot be built.",
+      "testCriteria": "The count is the zero value, and unreachable sums keep a zero count in the table.",
       "patterns": ["dp-ordered-sequences", "unreachable-state"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the list can have one value, so the only sequences repeat it",
       "inputExample": "{\"nums\":[3],\"target\":9}",
       "description": "Only one number is available, so the sequence is forced to be three copies of 3.",
-      "testCriteria": "The count is exactly 1.",
+      "testCriteria": "The count reflects the single unique way to repeat the lone value.",
       "patterns": ["dp-ordered-sequences", "single-choice"]
     },
     {

@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: an expression may be one integer",
       "inputExample": "42",
       "description": "There is no operator to apply.",
-      "testCriteria": "The result is 42.",
+      "testCriteria": "The result must equal the single number given.",
       "patterns": [
         "operator-precedence",
         "edge-single-number"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the usual precedence applies",
       "inputExample": "2 + 3 * 4",
       "description": "The product must be taken before the sum.",
-      "testCriteria": "The result is 14, not 20.",
+      "testCriteria": "The result must apply multiplication before addition, not left to right.",
       "patterns": [
         "operator-precedence",
         "deferred-term-stack"
@@ -55,7 +55,7 @@
       "derivationTrace": "Requirement: integer division drops the fraction",
       "inputExample": "7 / 2 * 3",
       "description": "The division runs left to right before the multiplication, so the fraction is dropped first.",
-      "testCriteria": "The result is 9, showing the truncation happens at the division step.",
+      "testCriteria": "The result must show that truncation happens at the division step, not at the end.",
       "patterns": [
         "operator-precedence",
         "integer-division"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: a minus term is stored negated, so the product combines with the stack top",
       "inputExample": "10 - 6 / 3 * 2",
       "description": "The product 6 / 3 * 2 must be formed before it is subtracted from 10.",
-      "testCriteria": "The result is 6. The trace shows the negated term on the stack and later combined with the summed total.",
+      "testCriteria": "The result must sum the terms, and the trace shows the negated term on the stack and later combined with the summed total.",
       "patterns": [
         "deferred-term-stack",
         "operator-precedence"

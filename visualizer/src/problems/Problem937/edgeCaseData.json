@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: digit logs are not sorted, so they must appear in their original relative order",
       "inputExample": "[\"x2 5 9\",\"p1 4 8\",\"q7 0 3\"]",
       "description": "Every log is a digit log, so the output should match the input exactly.",
-      "testCriteria": "The output equals the input order. A solver that sorts digit logs would reorder them.",
+      "testCriteria": "The output must keep the input order, since a solver that sorts digit logs would reorder them.",
       "patterns": ["stable-partition", "digit-logs-kept"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: letter logs move ahead of all digit logs, whatever their original positions",
       "inputExample": "[\"x2 5 9\",\"b1 zz top\",\"a3 kite\"]",
       "description": "A digit log is first in the input. Both letter logs move in front of it.",
-      "testCriteria": "The letter logs come first, sorted by content, and the digit log is last.",
+      "testCriteria": "Letter logs must come first and be sorted by content, with the digit log last.",
       "patterns": ["custom-comparator", "stable-partition"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the comparator uses content first, so two logs with the same content must be ordered by identifier, and a shorter content string sorts first",
       "inputExample": "[\"m2 cat dog\",\"a1 cat dog\",\"z9 cat\"]",
       "description": "Two logs share the content cat dog and differ by identifier. The third log has the shorter content cat, which is a prefix of the others.",
-      "testCriteria": "The output is z9 cat, then a1 cat dog, then m2 cat dog.",
+      "testCriteria": "Content order must place the shorter content before the longer one that starts with it.",
       "patterns": ["custom-comparator", "identifier-tie-break"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: identifiers are compared as strings, so a leading digit does not make an identifier count as a number",
       "inputExample": "[\"9z ab\",\"1y ab\"]",
       "description": "The contents match, so the identifiers decide. Their first characters are digits, which a plain string comparison orders by character code.",
-      "testCriteria": "The output is 1y ab, then 9z ab. The comparison must be by text.",
+      "testCriteria": "Logs with equal content must be ordered by identifier, and the comparison must be textual.",
       "patterns": ["custom-comparator", "identifier-tie-break"]
     }
   ]

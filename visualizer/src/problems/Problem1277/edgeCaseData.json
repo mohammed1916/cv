@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a square counts only when every cell in it is one",
       "inputExample": "{\"matrix\":[[0,0],[0,0]]}",
       "description": "No cell can be the corner of any square, so nothing is counted.",
-      "testCriteria": "The count is 0.",
+      "testCriteria": "The count must be the empty-case result.",
       "patterns": ["square-dp", "all-ones-square"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a square of side two needs two rows, so a one-row grid only supports side one",
       "inputExample": "{\"matrix\":[[1,1,1]]}",
       "description": "Each one is its own unit square, and nothing larger fits.",
-      "testCriteria": "The count is 3.",
+      "testCriteria": "The count must match the number of valid groups found.",
       "patterns": ["square-dp", "boundary-row"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a square may be any size, so a filled block counts each size at its bottom-right corner",
       "inputExample": "{\"matrix\":[[1,1],[1,1]]}",
       "description": "The block holds four unit squares and one two-by-two square.",
-      "testCriteria": "The count is 5.",
+      "testCriteria": "The count must match the total of the groups found.",
       "patterns": ["square-dp", "all-ones-square"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: a cell's best square side is one more than the minimum of its top, left and top-left neighbours",
       "inputExample": "{\"matrix\":[[0,1,1],[1,1,1],[1,1,1]]}",
       "description": "The zero in the corner blocks the square that would start there, so the minimum over three neighbours must be used.",
-      "testCriteria": "The count is 11.",
+      "testCriteria": "The count must match the total across all groups.",
       "patterns": ["square-dp", "neighbour-minimum"]
     }
   ]

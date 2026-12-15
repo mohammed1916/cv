@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the start cell can hold an obstacle, which leaves no route at all",
       "inputExample": "{\"obstacleGrid\": [[1, 0], [0, 0]]}",
       "description": "The start must contribute a count of zero, so every route built from it is zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the count for a blocked start, with no routes from the start.",
       "patterns": ["grid-dp", "blocked-cell-zero"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the bottom-right cell can be blocked, so the table value there must be zero",
       "inputExample": "{\"obstacleGrid\": [[0, 0], [0, 1]]}",
       "description": "Routes can reach the cells above and to the left of the finish, but none may enter the finish itself.",
-      "testCriteria": "The answer is 0, even though the cells before the finish have routes.",
+      "testCriteria": "The answer must reflect that an obstacle at the finish blocks every route, even though earlier cells have routes.",
       "patterns": ["grid-dp", "blocked-cell-zero"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Forcing an interior cell to zero removes its routes from every cell that depends on it",
       "inputExample": "{\"obstacleGrid\": [[0, 0, 0], [0, 1, 0], [0, 0, 0]]}",
       "description": "The centre obstacle stops the routes that would pass through it, so the cells after it count only the routes that go around.",
-      "testCriteria": "The centre cell is 0 in the table, and the answer matches the solver.",
+      "testCriteria": "The centre cell must read as blocked in the table, and the answer matches the solver.",
       "patterns": ["grid-dp", "blocked-cell-zero"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "A single open cell is both start and finish, so the table has one entry of one",
       "inputExample": "{\"obstacleGrid\": [[0]]}",
       "description": "The only cell is open, so it starts one empty route.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single open route through the one open cell.",
       "patterns": ["grid-dp", "blocked-cell-zero"]
     }
   ]

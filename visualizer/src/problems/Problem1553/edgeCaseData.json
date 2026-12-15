@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 1, and the base case returns the count directly for 0 or 1",
       "inputExample": "{\"n\":1}",
       "description": "A single orange can be eaten in one day, and no halving or thirding applies.",
-      "testCriteria": "The first frame is a base frame and the result is 1.",
+      "testCriteria": "The first frame is a base frame, and the result must be the base value.",
       "patterns": ["base-case", "memoized-dp"]
     },
     {

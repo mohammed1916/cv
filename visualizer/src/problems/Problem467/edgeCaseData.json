@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the string can have length one, and its only substring is that letter",
       "inputExample": "a",
       "description": "The only substring is a single letter that is part of the wraparound base.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single element must give the minimal answer with no wraparound.",
       "patterns": ["best-run-per-letter"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the base string runs a to z and then repeats, so z followed by a is a valid consecutive pair",
       "inputExample": "zab",
       "description": "Each single letter, the pairs za and ab, and the whole string zab all appear in the wraparound base, giving six distinct substrings.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "A wrap-around case must include the segment crossing the array end.",
       "patterns": ["best-run-per-letter", "wrap-consecutive"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: substrings are counted as distinct strings, so a repeated letter run must not be counted once per position",
       "inputExample": "aaa",
       "description": "The distinct substrings are a, aa and aaa.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "Repeated values must extend the run rather than start a new one.",
       "patterns": ["best-run-per-letter"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each ending letter keeps its longest run, so a run broken by a non-consecutive letter must start over",
       "inputExample": "abcdba",
       "description": "The run abcd gives the longest runs ending in a, b, c and d, but the later b and a start new runs, so the best run ending in b stays at two.",
-      "testCriteria": "The answer is 10, which is the sum of the best runs for a, b, c and d.",
+      "testCriteria": "The total must add the best run for each letter, not only the longest single run.",
       "patterns": ["best-run-per-letter", "wrap-consecutive"]
     }
   ]

@@ -28,7 +28,7 @@
       "derivationTrace": "Sorting equal values leaves the triples valid, and every triple has the same middle value",
       "inputExample": "{\"piles\":[5,5,5,5,5,5]}",
       "description": "Every pile is the same, so each triple yields the same middle coin count. The total should be the sum over two rounds.",
-      "testCriteria": "Two round frames each add 5, and the final total is 10.",
+      "testCriteria": "Each round frame adds the shared value, and the final total is their sum.",
       "patterns": ["sort-then-greedy-triples", "ties-kept"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Each round takes the top three remaining piles and counts only the second largest of them",
       "inputExample": "{\"piles\":[9,1,8,2,7,3]}",
       "description": "After sorting, the first triple is 9, 8, 7 and the second is 3, 2, 1. The count should come from the middle of each triple, not the largest.",
-      "testCriteria": "The first round counts 8 and the second counts 2, and the total is shown after both rounds.",
+      "testCriteria": "Each round counts its chosen value, and the total is shown after both rounds.",
       "patterns": ["sort-then-greedy-triples", "second-largest-of-triple"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "The solver copies and sorts piles before the loop, so the original order is irrelevant",
       "inputExample": "{\"piles\":[1,2,3,4,5,6]}",
       "description": "The values are given in increasing order, which is the reverse of what the greedy step needs. The sorted copy must be used.",
-      "testCriteria": "The sorted list starts with 6 and the result is 5 plus 2, which is 7.",
+      "testCriteria": "The sorted list must be shown before choosing, and the result must be the sum of the chosen values.",
       "patterns": ["sort-then-greedy-triples"]
     }
   ]

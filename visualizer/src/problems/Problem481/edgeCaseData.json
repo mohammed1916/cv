@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be zero, so the count of ones in an empty prefix is zero",
       "inputExample": "0",
       "description": "No characters are read, so no ones can be counted.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "A zero-length or all-zero case must return the base value.",
       "patterns": ["self-describing-sequence", "empty-prefix"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the first three characters are the fixed seed 1, 2, 2",
       "inputExample": "3",
       "description": "The seed already contains a single one, so a prefix of length three is counted from it alone.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The seed case must produce the one-step result after the first update.",
       "patterns": ["self-describing-sequence", "seed-prefix"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: each character read tells how many copies to append, so the pointer must stay behind the end of the string",
       "inputExample": "10",
       "description": "The first ten characters are 1221121221, and the digits alternate in the order the run lengths name them.",
-      "testCriteria": "The answer is 5, the number of ones among those ten characters.",
+      "testCriteria": "The pointer must count only the ones inside the window, not the whole string.",
       "patterns": ["self-describing-sequence", "read-pointer"]
     },
     {

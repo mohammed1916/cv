@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: n can be 2, which leaves exactly one legal split",
       "inputExample": "{\"nums\":[0,0]}",
       "description": "Both sides must be nonempty, so with two values the only split is between them.",
-      "testCriteria": "The answer is 1 when the two single-value sides are equal.",
+      "testCriteria": "The count must reflect only the split where the two single-value sides are equal.",
       "patterns": [
         "prefix-sum",
         "bound-substitution"

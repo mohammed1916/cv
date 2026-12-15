@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the loop repeats while the carry is nonzero, so the end condition must be reached for opposite-sign extremes",
       "inputExample": "[-1000,1000]",
       "description": "The two operands cancel, so the first XOR is large and the carries must die out before the loop can stop.",
-      "testCriteria": "The loop terminates and the returned value is 0.",
+      "testCriteria": "The loop ends once the carry becomes zero, and the returned value is the final sum.",
       "patterns": ["bit-manipulation", "loop-termination"]
     }
   ]

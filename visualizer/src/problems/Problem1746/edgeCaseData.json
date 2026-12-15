@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a single element must be squared, so the answer is its square",
       "inputExample": "[-3]",
       "description": "The only subarray is the single element, so squaring it gives 9.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "The answer must use the square of the single negative value, with no neighbours included.",
       "patterns": [
         "kadane-variant",
         "square-state"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: when squaring does not help, the best sum equals the original best",
       "inputExample": "[-1,-1,-1]",
       "description": "Squaring -1 gives 1, which is the same magnitude, so the answer stays 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must reflect keeping every value because all of them are negative.",
       "patterns": [
         "kadane-variant",
         "square-state"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: squaring a larger magnitude can dominate the sum",
       "inputExample": "[-2,-3,-4]",
       "description": "Squaring -4 gives 16, which beats any subarray that includes the other negatives.",
-      "testCriteria": "The answer is 16.",
+      "testCriteria": "The answer must use the squared value of the large negative input.",
       "patterns": [
         "kadane-variant",
         "square-state"

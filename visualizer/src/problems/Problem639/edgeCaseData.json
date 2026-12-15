@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the digit 0 has no letter of its own, so a zero must pair with the digit before it",
       "inputExample": "\"06\"",
       "description": "The first character is zero and cannot stand alone. The pair 06 is also not a valid code, so no decoding exists.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be empty when no valid decoding exists.",
       "patterns": ["zero-handling", "impossible-state"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a star stands for any digit from one to nine, and zero is excluded",
       "inputExample": "\"*\"",
       "description": "The star can be any letter from A to I, so there are nine decodings and none for zero.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "The answer must count every star choice that yields a valid letter.",
       "patterns": ["wildcard-digit", "base-case"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: at each position add the single-character branch and, when the previous digit allows it, the two-character branch",
       "inputExample": "\"1*\"",
       "description": "The one before the star allows every pair from ten to nineteen, so the two-character branch adds nine more readings to the single-character branch.",
-      "testCriteria": "The answer is 18.",
+      "testCriteria": "The two-character branch must add its readings to the single-character branch.",
       "patterns": ["linear-dp", "two-digit-branch"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: after a two, the second character can only be a digit from zero to six for a valid pair",
       "inputExample": "\"2*\"",
       "description": "After a two, only the pairs twenty through twenty-six are valid, so the pair branch contributes six readings instead of nine.",
-      "testCriteria": "The answer is 15.",
+      "testCriteria": "After a two, the pair branch must count only the valid pairs in the restricted range.",
       "patterns": ["linear-dp", "two-digit-branch"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Strategy: each prefix count grows by a factor near fifteen, so every addition must reduce modulo 1e9+7",
       "inputExample": "\"****************************************\"",
       "description": "Forty stars produce counts far beyond the modulus, so the running values must be reduced at each step.",
-      "testCriteria": "The answer must equal the linear recurrence reduced modulo 1000000007 at every position.",
+      "testCriteria": "The answer must equal the linear recurrence reduced modulo the modulus at every position.",
       "patterns": ["linear-dp", "modular-arithmetic"]
     }
   ]

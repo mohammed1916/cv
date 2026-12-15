@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: profit can be zero when no sale helps",
       "inputExample": "{\"prices\":[6,5,4,3]}",
       "description": "Every later price is lower, so no transaction can help.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The profit must be the no-trade result, since every later price is lower.",
       "patterns": [
         "state-machine-dp",
         "no-profit"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: at most two transactions are allowed",
       "inputExample": "{\"prices\":[1,4,2,6,3,8]}",
       "description": "Two separate rises can give more than one long rise that is split by a dip.",
-      "testCriteria": "The answer is the total from two separate trades.",
+      "testCriteria": "The total must add the profit from two separate trades, not merge them.",
       "patterns": [
         "state-machine-dp",
         "two-transactions"
@@ -55,7 +55,7 @@
       "derivationTrace": "buy1, sell1, buy2 and sell2 are updated for each price in order",
       "inputExample": "{\"prices\":[2,8,1,5,3,9]}",
       "description": "The second buy must use the profit from the first sell, not a fresh start.",
-      "testCriteria": "The answer is 14: buy at 2 and sell at 8, then buy at 1 and sell at 9.",
+      "testCriteria": "The total must add the profit from both trades, where the second buy uses the first sell result.",
       "patterns": [
         "state-machine-dp",
         "one-pass"
@@ -70,7 +70,7 @@
       "derivationTrace": "Visual limit: at most 60 prices",
       "inputExample": "{\"prices\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]}",
       "description": "Long lists need the same limit as the other stock traces.",
-      "testCriteria": "Lists over 60 prices return a limit message.",
+      "testCriteria": "Lists over the price limit must return a limit message.",
       "patterns": [
         "input-validation"
       ]

@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a single character is a palindrome of length one",
       "inputExample": "\"a\"",
       "description": "The only substring is the character itself, so the count is one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The count must include only the single character.",
       "patterns": [
         "base-case",
         "odd-centre"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: every substring of a constant string is a palindrome, so the count is the number of substrings",
       "inputExample": "\"aaaa\"",
       "description": "Each of the ten substrings of four equal letters reads the same in both directions.",
-      "testCriteria": "The answer is 10.",
+      "testCriteria": "The count must include every substring of equal letters, each of which is a palindrome.",
       "patterns": [
         "center-expansion",
         "full-match"
@@ -55,7 +55,7 @@
       "derivationTrace": "Strategy: an even-length palindrome has its centre between two characters, which must be tried as well",
       "inputExample": "\"abba\"",
       "description": "The even centre in the middle yields two palindromes, bb and abba, that odd centres alone would miss.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The count must include the even-centre palindromes that odd centres alone would miss.",
       "patterns": [
         "center-expansion",
         "even-centre"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: expansion from a centre must stop as soon as the two ends differ",
       "inputExample": "\"abcdcb\"",
       "description": "The centre at the d expands to cdc and then bcdcb, and then stops at the edge of the string. Expansion from other centres stops at the first mismatched pair, and continuing past it would count invalid substrings.",
-      "testCriteria": "The answer is 8.",
+      "testCriteria": "The expansion must stop at the first mismatched pair, and the count must include only valid substrings.",
       "patterns": [
         "center-expansion",
         "early-termination"

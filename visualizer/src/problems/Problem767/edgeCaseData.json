@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-single-letter",
+      "title": "Single letter is already valid",
       "origin": "requirements",
       "approach": null,
       "tag": "Single",
@@ -31,6 +32,7 @@
     },
     {
       "id": "req-impossible",
+      "title": "Dominant letter over half blocks arrangement",
       "origin": "requirements",
       "approach": null,
       "tag": "Impossible",
@@ -44,6 +46,7 @@
     },
     {
       "id": "str-main-odd-length",
+      "title": "Odd length starts most frequent at zero",
       "origin": "strategy",
       "approach": "main",
       "tag": "Odd length",
@@ -57,6 +60,7 @@
     },
     {
       "id": "str-main-frequency-order",
+      "title": "Most frequent letter never adjacent to itself",
       "origin": "strategy",
       "approach": "main",
       "tag": "Frequency",

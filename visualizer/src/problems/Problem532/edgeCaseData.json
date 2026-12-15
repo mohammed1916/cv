@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: k can be 0, so the partner is the same value",
       "inputExample": "{\"nums\":[2,2,2],\"k\":0}",
       "description": "With k = 0 a pair needs a repeated value, and the same value must count only once.",
-      "testCriteria": "The answer is 1, the one distinct value that repeats.",
+      "testCriteria": "With k at zero, the count must cover only values that repeat, not every distinct value.",
       "patterns": [
         "value-count",
         "unique-pairs"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: values range over negatives too",
       "inputExample": "{\"nums\":[-3,-1,2,4],\"k\":2}",
       "description": "Negative numbers still pair by difference, and the pair (a, a + k) must be read in signed order.",
-      "testCriteria": "The answer is 2: the pairs (-3,-1) and (2,4).",
+      "testCriteria": "Negative values must be paired by the same difference rule, not discarded by sign.",
       "patterns": [
         "value-count",
         "probe-partner"
@@ -55,7 +55,7 @@
       "derivationTrace": "Strategy: one entry per distinct value, probed once for value plus k",
       "inputExample": "{\"nums\":[1,3,1,3,5],\"k\":2}",
       "description": "Two copies of 1 and of 3 must not create extra pairs; a pair is identified by its distinct values.",
-      "testCriteria": "The answer is 2: the pairs (1,3) and (3,5).",
+      "testCriteria": "Each distinct pair must be counted once even when a value appears several times.",
       "patterns": [
         "unique-pairs",
         "value-count"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: a missing partner must not be counted",
       "inputExample": "{\"nums\":[1,2,4],\"k\":5}",
       "description": "When no value has a partner exactly k away, the probe finds nothing.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "When no value has a partner at the required distance, the result must be the empty count.",
       "patterns": [
         "probe-partner"
       ]

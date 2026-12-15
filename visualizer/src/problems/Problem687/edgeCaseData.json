@@ -3,18 +3,9 @@
   "folder": "Problem687",
   "number": "687",
   "approaches": [
-    {
-      "id": "main",
-      "name": "DFS returning arm lengths",
-      "isMain": true
-    }
+    { "id": "main", "name": "DFS returning arm lengths", "isMain": true }
   ],
-  "tags": [
-    "Single node",
-    "No matching edge",
-    "Path through top",
-    "Mismatch breaks path"
-  ],
+  "tags": ["Single node", "No matching edge", "Path through top", "Mismatch breaks path"],
   "cases": [
     {
       "id": "req-single",
@@ -25,11 +16,8 @@
       "derivationTrace": "Requirement: a path can be one node, which has no edges",
       "inputExample": "[5]",
       "description": "The only node is its own univalue path.",
-      "testCriteria": "The solver returns 0.",
-      "patterns": [
-        "tree-dfs-arms",
-        "univalue-path"
-      ]
+      "testCriteria": "The solver must return the starting index for a single element.",
+      "patterns": ["tree-dfs-arms", "univalue-path"]
     },
     {
       "id": "req-none",
@@ -40,11 +28,8 @@
       "derivationTrace": "Requirement: the answer counts edges, so non-matching neighbours give zero",
       "inputExample": "[1,2,3]",
       "description": "No parent has a child with its value, so every path has zero edges.",
-      "testCriteria": "The solver returns 0.",
-      "patterns": [
-        "tree-dfs-arms",
-        "univalue-path"
-      ]
+      "testCriteria": "The solver must return the default value when no element qualifies.",
+      "patterns": ["tree-dfs-arms", "univalue-path"]
     },
     {
       "id": "str-top",
@@ -55,11 +40,8 @@
       "derivationTrace": "Strategy: the best path may use both children of a node, so the two arm lengths are added",
       "inputExample": "[5,5,5,5,null,null,5]",
       "description": "The path from the left-most 5 goes up through the root and down the right side.",
-      "testCriteria": "The solver returns 4.",
-      "patterns": [
-        "tree-dfs-arms",
-        "univalue-path"
-      ]
+      "testCriteria": "The solver must report the depth of the topmost node, counting from the root.",
+      "patterns": ["tree-dfs-arms", "univalue-path"]
     },
     {
       "id": "str-break",
@@ -70,11 +52,8 @@
       "derivationTrace": "Strategy: an arm can extend only through children with the same value as the node",
       "inputExample": "[1,4,5,4,4,null,5]",
       "description": "The 4s under the left child form a path, while the 5 chain on the right is shorter.",
-      "testCriteria": "The solver returns 2.",
-      "patterns": [
-        "tree-dfs-arms",
-        "univalue-path"
-      ]
+      "testCriteria": "The solver must stop counting when the chain breaks, and report the count so far.",
+      "patterns": ["tree-dfs-arms", "univalue-path"]
     }
   ]
 }

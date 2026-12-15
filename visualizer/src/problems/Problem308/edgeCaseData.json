@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a one-cell matrix is a rectangle of one cell",
       "inputExample": "{\"matrix\":[[5]],\"operations\":[{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":0,\"col2\":0},{\"type\":\"update\",\"row\":0,\"col\":0,\"value\":2},{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":0,\"col2\":0}]}",
       "description": "The smallest case checks the query and the update together.",
-      "testCriteria": "The answers are 5 and then 2.",
+      "testCriteria": "The answers must follow the query order, each taken from the state at its time.",
       "patterns": [
         "boundary-check",
         "point-update"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: a query from the top-left corner uses only one block of covering cells",
       "inputExample": "{\"matrix\":[[1,4],[3,-2]],\"operations\":[{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":1,\"col2\":0}]}",
       "description": "Corner queries are the simplest prefix case, and they confirm the indexing is one-based.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The answer must match the column sum at that moment.",
       "patterns": [
         "fenwick-2d",
         "corner-prefix"
@@ -69,7 +69,7 @@
       "derivationTrace": "Strategy: an update inside a queried rectangle changes its answer",
       "inputExample": "{\"matrix\":[[1,2],[3,4]],\"operations\":[{\"type\":\"update\",\"row\":1,\"col\":1,\"value\":9},{\"type\":\"sumRegion\",\"row1\":0,\"col1\":0,\"row2\":1,\"col2\":1}]}",
       "description": "The updated cell lies inside the later query. Every covering block must reflect the new value.",
-      "testCriteria": "The total includes the new value 9.",
+      "testCriteria": "The total includes the newly added value.",
       "patterns": [
         "point-update",
         "fenwick-2d"

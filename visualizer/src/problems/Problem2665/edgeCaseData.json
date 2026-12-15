@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the operation list may be empty, so the initial value is the only output",
       "inputExample": "{\"init\":0,\"ops\":[]}",
       "description": "The counter is created but never changed.",
-      "testCriteria": "The output is the initial value only.",
+      "testCriteria": "The output must be the initial value, with no changes applied.",
       "patterns": [
         "closure-state",
         "empty-sequence"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: reset must return to a negative initial value, not to zero",
       "inputExample": "{\"init\":-100,\"ops\":[\"decrement\",\"reset\"]}",
       "description": "Reset goes back to the value the counter was built with.",
-      "testCriteria": "After reset, the value is -100.",
+      "testCriteria": "After reset, the value must match the reset input, not the previous value.",
       "patterns": [
         "closure-state",
         "reset-to-init"

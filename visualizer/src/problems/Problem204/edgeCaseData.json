@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: n can be 0, and the count is of primes strictly less than n, so the answer is 0",
       "inputExample": "0",
       "description": "The range of candidates is empty or contains only 1, which is not prime. The sieve should not mark anything or count anything.",
-      "testCriteria": "The count is 0 for n = 0 and n = 1, and no composite marking happens.",
+      "testCriteria": "The count must be empty for the smallest limits, and no composite marking happens.",
       "patterns": ["sieve", "empty-range"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: the count is strictly less than n, so n = 2 must give 0",
       "inputExample": "2",
       "description": "The number 2 is prime but is not below 2. The candidate range must stop before n.",
-      "testCriteria": "The count is 0 and 2 is not counted.",
+      "testCriteria": "The count must respect the strict upper bound, so 2 is not counted when the limit is 2.",
       "patterns": ["sieve", "strict-bound"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: for prime i, multiples below i*i were already marked by smaller primes, so marking starts at i*i",
       "inputExample": "30",
       "description": "The number 4 is the first composite that the prime 2 marks at its square. The count below 30 must treat 2, 3, 5 and so on as survivors.",
-      "testCriteria": "The trace marks 4 from prime 2 and starts the mark for prime 3 at 9, then reports the survivors below 30.",
+      "testCriteria": "The trace marks the first multiple from prime 2 and starts prime 3 at its square, then reports the survivors below the limit.",
       "patterns": ["sieve", "square-start"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: a composite k has a divisor d with d*d <= k, so testing divisors beyond the root adds nothing",
       "inputExample": "49",
       "description": "The number 49 has the divisor 7 whose square equals 49 exactly. The test must include the equal case, or the square would be counted as prime.",
-      "testCriteria": "The trace tests divisors up to 7 inclusive and reports 49 as not prime.",
+      "testCriteria": "The trace tests divisors up to the square root inclusively and reports the square of a prime as not prime.",
       "patterns": ["trial-division", "square-root-limit"]
     },
     {

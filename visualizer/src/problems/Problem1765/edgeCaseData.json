@@ -24,7 +24,9 @@
       "inputExample": "[[1,0],[0,0]]",
       "description": "Distances spread from the single source.",
       "testCriteria": "Heights must equal Manhattan distance from the water cell.",
-      "patterns": "multi-source-bfs"
+      "patterns": [
+        "multi-source-bfs"
+      ]
     },
     {
       "id": "strat-all",
@@ -36,7 +38,9 @@
       "inputExample": "[[0,0],[0,0]]",
       "description": "No cell is farther than zero from water.",
       "testCriteria": "Every height must be zero.",
-      "patterns": "multi-source-bfs"
+      "patterns": [
+        "multi-source-bfs"
+      ]
     },
     {
       "id": "strat-long",
@@ -48,7 +52,9 @@
       "inputExample": "[[1,1,1,1,0]]",
       "description": "Heights increase by one per layer away from the source.",
       "testCriteria": "The visual must show layer-by-layer expansion.",
-      "patterns": "multi-source-bfs"
+      "patterns": [
+        "multi-source-bfs"
+      ]
     }
   ]
 }

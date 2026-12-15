@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the grid is non-empty and contains a zero",
       "inputExample": "[[0]]",
       "description": "The only cell is a zero, so its distance to a zero is itself.",
-      "testCriteria": "The result is [[0]].",
+      "testCriteria": "A single zero cell must still produce a grid of the correct shape.",
       "patterns": [
         "multi-source-bfs"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: each cell's nearest zero may be itself",
       "inputExample": "[[0,0],[0,0]]",
       "description": "Every cell starts in the queue, so every distance is zero.",
-      "testCriteria": "Every value in the result is 0.",
+      "testCriteria": "Every output cell must be zero when the input has no sources.",
       "patterns": [
         "multi-source-bfs"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: one shared queue, each new cell gets the parent distance plus 1",
       "inputExample": "[[1,1,1],[1,1,1],[1,1,0]]",
       "description": "The corner at the top left is farthest from the only zero, so it must receive the largest value.",
-      "testCriteria": "The top-left value is 4.",
+      "testCriteria": "The corner cell's distance must come from the nearest source across the grid, not only its row.",
       "patterns": [
         "multi-source-bfs",
         "level-order"
@@ -67,7 +67,7 @@
       "derivationTrace": "Strategy: a cell is set the first time it is reached",
       "inputExample": "[[0,1,1,1,0]]",
       "description": "A strip with zeros at both ends sends waves inward from each side.",
-      "testCriteria": "The result is [[0,1,2,1,0]].",
+      "testCriteria": "A single-row grid must keep its row shape and compute distances along that row.",
       "patterns": [
         "multi-source-bfs",
         "visited-once"

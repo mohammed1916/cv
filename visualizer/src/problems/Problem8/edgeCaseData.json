@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: reading stops at the first character that cannot extend the number, so later digits are ignored.",
       "inputExample": "\"  +0 7\"",
       "description": "The leading spaces are skipped and the sign is read, then the zero ends at the space, so the later seven never joins.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the starting value, since the zero ends the parse before any later digit.",
       "patterns": ["phase-parser", "stop-on-invalid"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: characters after the digits are not part of the number.",
       "inputExample": "\"27x9\"",
       "description": "The number is 27, and the x stops the parser before the trailing 9 is read.",
-      "testCriteria": "The answer is 27.",
+      "testCriteria": "The answer must stop at the first non-digit, so the trailing digit is ignored.",
       "patterns": ["phase-parser", "stop-on-invalid"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the digits are accumulated and the result is clamped to the signed 32-bit range once the value is known.",
       "inputExample": "\"-99999999999\"",
       "description": "The magnitude is far beyond the negative bound, so the answer is the lowest signed 32-bit value.",
-      "testCriteria": "The answer is -2147483648, and the clamp-min phase fires.",
+      "testCriteria": "The answer must be clamped to the lowest signed 32-bit value, and the clamp-min phase must fire.",
       "patterns": ["phase-parser", "clamp-range"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: a sign must be followed by a digit to form a number.",
       "inputExample": "\"+-12\"",
       "description": "The plus sign is read, then the minus sign is not a digit, so no number is formed.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the starting value, since no digits follow the sign.",
       "patterns": ["phase-parser", "stop-on-invalid"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: the input may contain only whitespace, which means no digits at all.",
       "inputExample": "\"   \"",
       "description": "All characters are skipped and the parser reaches the end with no digits.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the starting value, since no digits are read.",
       "patterns": ["phase-parser"]
     },
     {
@@ -76,7 +76,7 @@
       "derivationTrace": "Requirement: zeros at the start of the digits do not change the value.",
       "inputExample": "\"000123\"",
       "description": "The zeros are read as digits and multiply the running value by ten without effect.",
-      "testCriteria": "The answer is 123.",
+      "testCriteria": "The answer must ignore the leading zeros and read the remaining digits.",
       "patterns": ["phase-parser"]
     }
   ]

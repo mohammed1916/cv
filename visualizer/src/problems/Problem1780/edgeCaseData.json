@@ -24,7 +24,8 @@
       "derivationTrace": "The ternary form contains a digit two, which would need one power used twice, so the answer is rejected.",
       "inputExample": "{\"n\":5}",
       "description": "The result is false.",
-      "testCriteria": [
+      "testCriteria": "The answer is false because a ternary digit of two forces a repeated power.",
+      "patterns": [
         "base-conversion",
         "digit-check"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "A single power written with one nonzero digit is a valid sum of distinct powers.",
       "inputExample": "{\"n\":27}",
       "description": "The result is true and the loop ends after the single nonzero digit.",
-      "testCriteria": [
+      "testCriteria": "The answer is true and the digit check stops after the single nonzero digit.",
+      "patterns": [
         "base-conversion",
         "digit-check"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "The smallest positive value is one power of three, so the check should accept it.",
       "inputExample": "{\"n\":1}",
       "description": "The result is true.",
-      "testCriteria": [
+      "testCriteria": "The smallest positive input is accepted as true.",
+      "patterns": [
         "base-conversion",
         "boundary"
       ]

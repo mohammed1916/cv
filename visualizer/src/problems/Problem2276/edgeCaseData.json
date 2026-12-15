@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a count can be asked before any range is added",
       "inputExample": "[[\"count\"]]",
       "description": "Nothing is covered yet, so the answer is zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "With no intervals added, the count must stay at the empty total.",
       "patterns": [
         "segment-tree",
         "range-cover"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: l can equal r, and ranges can repeat",
       "inputExample": "[[\"add\",7,7],[\"add\",7,7],[\"count\"]]",
       "description": "Adding the same integer again must not count it twice.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single point interval must add only that integer to the total.",
       "patterns": [
         "segment-tree",
         "range-cover"

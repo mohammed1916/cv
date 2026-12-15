@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the grid can be 1 by 1, so the only route is that cell's own cost",
       "inputExample": "{\"grid\": [[5]]}",
       "description": "The route starts and ends on the same cell, so its cost is just that cell.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The answer must be the cost of the one cell, since the route starts and ends there.",
       "patterns": ["grid-dp", "cheapest-predecessor"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: costs are non-negative, so zero is a valid cost and must not be mistaken for unvisited",
       "inputExample": "{\"grid\": [[0, 0], [0, 0]]}",
       "description": "A table that uses zero to mean unfilled would misread a real zero cost, so filled cells must be tracked separately from their values.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must treat a real zero cost as a value, not as an unfilled cell.",
       "patterns": ["grid-dp", "cheapest-predecessor"]
     },
     {

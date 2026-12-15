@@ -24,7 +24,8 @@
       "derivationTrace": "No augmenting path exists from any participant, so no pair is formed.",
       "inputExample": "{\"grid\":[[0,0],[0,0]]}",
       "description": "The result is zero.",
-      "testCriteria": [
+      "testCriteria": "The matching is zero when no participant has an acceptable partner.",
+      "patterns": [
         "bipartite-matching",
         "augmenting-path"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "The first participant must move to the other partner so the second participant can take the contested one.",
       "inputExample": "{\"grid\":[[1,1],[0,1]]}",
       "description": "The result is two and the reassignment chain is visible.",
-      "testCriteria": [
+      "testCriteria": "The matching is two and the reassignment chain is visible.",
+      "patterns": [
         "bipartite-matching",
         "augmenting-path"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "With every pair allowed, the matching is limited only by the smaller side.",
       "inputExample": "{\"grid\":[[1,1,1],[1,1,1],[1,1,1]]}",
       "description": "The result equals the number of participants on the smaller side.",
-      "testCriteria": [
+      "testCriteria": "The matching size equals the smaller side when every pair is acceptable.",
+      "patterns": [
         "bipartite-matching",
         "upper-bound"
       ]

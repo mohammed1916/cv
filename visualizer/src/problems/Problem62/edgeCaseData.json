@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: m and n can both be 1, so the start is already the finish",
       "inputExample": "{\"m\": 1, \"n\": 1}",
       "description": "No move is needed, so exactly one route, the empty one, exists.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single route, with no move made.",
       "patterns": ["grid-dp", "route-count-table"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: with one row, only right moves are possible, so there is one route",
       "inputExample": "{\"m\": 1, \"n\": 5}",
       "description": "Every cell in the only row has a count of one, because the cell above does not exist.",
-      "testCriteria": "The answer is 1, and the table is a row of ones.",
+      "testCriteria": "The answer must match a single row of cells, where each cell has only one route from the left.",
       "patterns": ["grid-dp", "route-count-table"]
     },
     {

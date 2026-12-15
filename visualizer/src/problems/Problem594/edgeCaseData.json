@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the largest and smallest must differ by exactly one",
       "inputExample": "[5,5,5]",
       "description": "Original case: one distinct value only, so no subsequence can span a difference of one.",
-      "testCriteria": "Result is 0.",
+      "testCriteria": "The result must be the empty-case value when no two values differ by one.",
       "patterns": [
         "no-pair-zero"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: values may be negative, and the difference is still one",
       "inputExample": "[-1,-1,0,0,0]",
       "description": "Original case: a pair of values below zero paired with a larger group.",
-      "testCriteria": "Result is 5.",
+      "testCriteria": "The result must count the pair of values below zero together with the larger group.",
       "patterns": [
         "negative-values"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: for each value v, the candidate length is count(v) plus count(v+1), with only v and v+1 used",
       "inputExample": "[4,4,4,5,6]",
       "description": "Original case: the value 4 occurs three times and 5 once, so the pair gives four elements. The value 6 has no neighbour 7 and must not add in.",
-      "testCriteria": "Result is 4.",
+      "testCriteria": "The result must count the repeated value's copies and ignore the value without a neighbour.",
       "patterns": [
         "frequency-map",
         "neighbour-pair"
@@ -68,7 +68,7 @@
       "derivationTrace": "Requirement: a difference of two or more cannot be harmonious",
       "inputExample": "[10,30,50]",
       "description": "Original case: distinct values that are all at least ten apart.",
-      "testCriteria": "Result is 0.",
+      "testCriteria": "The result must be the empty-case value when all values are far apart.",
       "patterns": [
         "gap-rejection"
       ]

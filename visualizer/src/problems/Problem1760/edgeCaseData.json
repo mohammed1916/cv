@@ -24,7 +24,9 @@
       "inputExample": "[9,3]",
       "description": "The maximum bag size equals the largest value.",
       "testCriteria": "The result must be the largest bag.",
-      "patterns": "binary-search-answer"
+      "patterns": [
+        "binary-search-answer"
+      ]
     },
     {
       "id": "strat-unit",
@@ -36,7 +38,9 @@
       "inputExample": "[7,4]",
       "description": "With enough operations, every bag can be reduced to size one.",
       "testCriteria": "The visual must show the required split count for the candidate.",
-      "patterns": "binary-search-answer"
+      "patterns": [
+        "binary-search-answer"
+      ]
     },
     {
       "id": "req-single",
@@ -48,7 +52,9 @@
       "inputExample": "[10]",
       "description": "The answer depends on how many splits are allowed for one bag.",
       "testCriteria": "The result must respect the operation limit.",
-      "patterns": "binary-search-answer"
+      "patterns": [
+        "binary-search-answer"
+      ]
     }
   ]
 }

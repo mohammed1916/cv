@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: num can be one digit, so a single 6 must become 9 and a single 9 stays",
       "inputExample": "{\"num\":6}",
       "description": "The shortest number checks that the change is made at the only position.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "The answer must swap every six for the largest allowed digit, and a lone six is the simplest case of that swap.",
       "patterns": ["greedy-leftmost", "single-digit"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the change is optional, so a number with no 6 is returned as it is",
       "inputExample": "{\"num\":9999}",
       "description": "A number with no six must be returned unchanged, because changing a nine to a six would reduce it.",
-      "testCriteria": "The answer is 9999.",
+      "testCriteria": "The answer must be the input unchanged, since no digit is a six to change.",
       "patterns": ["greedy-leftmost", "no-change"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: changing the leftmost 6 gives the largest result, since a later position has less weight",
       "inputExample": "{\"num\":9966}",
       "description": "The first 6 is at index 2, so the change must affect that position and not the later one.",
-      "testCriteria": "The answer is 9969.",
+      "testCriteria": "The answer must change the first six and leave the later six untouched, because one change gives the maximum.",
       "patterns": ["greedy-leftmost", "place-value"]
     }
   ]

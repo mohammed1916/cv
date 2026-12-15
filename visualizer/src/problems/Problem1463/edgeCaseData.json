@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the robots start at the two top corners, so with one row they collect those two cells and nothing else",
       "inputExample": "[[3,9]]",
       "description": "There is no movement down, so the answer is the sum of the two starting cells.",
-      "testCriteria": "The output is 12.",
+      "testCriteria": "With a single row, the solver must return the best value from the two robots’ starting cells only.",
       "patterns": ["grid-dp", "boundary-start"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: if both robots stand on the same cell in a row, its cherries are collected once",
       "inputExample": "[[0,5,0],[0,5,0]]",
       "description": "Both robots can meet on the middle cell of the second row. That cell must contribute once to the total.",
-      "testCriteria": "The output does not count the value five twice.",
+      "testCriteria": "The output must not count a cell twice when both robots land on it.",
       "patterns": ["grid-dp", "shared-cell-once"]
     },
     {

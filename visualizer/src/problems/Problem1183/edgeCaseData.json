@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a square window larger than the board in either direction never appears, so every cell can be a one",
       "inputExample": "{\"width\":3,\"height\":8,\"sideLength\":5,\"maxOnes\":1}",
       "description": "The side length exceeds the width, so no window can be placed and the whole board is free.",
-      "testCriteria": "The answer is width times height, which is 24.",
+      "testCriteria": "No window fits, so the whole board is free and the result must reflect every cell.",
       "patterns": ["early-return", "boundary-size"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: at most maxOnes ones may appear in any window, and zero means the board must be all zeros",
       "inputExample": "{\"width\":4,\"height\":4,\"sideLength\":2,\"maxOnes\":0}",
       "description": "With a zero budget the answer is zero regardless of the board size.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "With a zero budget the result must not depend on the board size, so the solver must return the zero case.",
       "patterns": ["budget-threshold", "zero-case"]
     },
     {

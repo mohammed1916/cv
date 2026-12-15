@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: with one home, the meeting point is that home and the distance is zero",
       "inputExample": "[[0,0,0],[0,1,0]]",
       "description": "A single home has no travel cost, so the answer must be zero. This checks that the median is taken over a list with one entry.",
-      "testCriteria": "The total distance is 0.",
+      "testCriteria": "The total distance must be the zero-movement case, with every point already at the median.",
       "patterns": [
         "median-per-axis",
         "boundary-check"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: with an even number of homes any point between the middle two is optimal",
       "inputExample": "[[1,0,0,1]]",
       "description": "Two homes in the same row make every column between them optimal. The distance must equal the gap between them, however the median is chosen.",
-      "testCriteria": "The total distance equals 3.",
+      "testCriteria": "The total distance must equal the sum of the row and column offsets.",
       "patterns": [
         "median-per-axis",
         "manhattan-separable"
@@ -69,7 +69,7 @@
       "derivationTrace": "Strategy: a single row with spread-out columns uses only the column median",
       "inputExample": "[[1,0,1,0,1]]",
       "description": "All homes share one row, so the row term is zero and only the column median matters.",
-      "testCriteria": "The answer uses the column median and the row term is 0.",
+      "testCriteria": "The answer uses the column median, and the row term adds nothing.",
       "patterns": [
         "median-per-axis",
         "single-axis"

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: values not in arr2 follow the listed ones in ascending order",
       "inputExample": "{\"arr1\":[9,4,9,2,7],\"arr2\":[7,9]}",
       "description": "The values 2 and 4 are not listed. They must be placed after the listed block, and they must come out in ascending order even though they appear in a different order in arr1.",
-      "testCriteria": "The result is 7, 9, 9, 2, 4.",
+      "testCriteria": "The result must place elements from the first array that are not in the second at the end, in ascending order.",
       "patterns": ["counting-sort", "custom-order"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: every copy of a listed value must be written together in the listed block",
       "inputExample": "{\"arr1\":[5,5,5,0],\"arr2\":[0,5]}",
       "description": "The value 5 appears three times and must be emitted as a block of three after the single 0.",
-      "testCriteria": "The result is 0, 5, 5, 5.",
+      "testCriteria": "The result must keep every repeated copy of a listed value together, in the order the list gives.",
       "patterns": ["counting-sort", "custom-order"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: count once, then write the listed value once and append nothing",
       "inputExample": "{\"arr1\":[1],\"arr2\":[1]}",
       "description": "Both arrays hold one element, so the counting step has a single entry to write. The output must contain that element once.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must return the single element unchanged when only one element exists.",
       "patterns": ["counting-sort", "custom-order"]
     }
   ]

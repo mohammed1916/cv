@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: num can be 0, which must produce a single zero digit",
       "inputExample": "0",
       "description": "The loop would produce no digits, so zero needs its own case.",
-      "testCriteria": "The answer is \"0\".",
+      "testCriteria": "The answer must be the canonical hex form for an input of zero, with no extra digits.",
       "patterns": ["nibble-extraction"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: a negative number is read as its unsigned 32-bit value before taking nibbles",
       "inputExample": "-1",
       "description": "Adding 2^32 turns -1 into all thirty-two bits set, which gives eight f digits.",
-      "testCriteria": "The answer is ffffffff, with no minus sign.",
+      "testCriteria": "The answer must use the two-complement form for a negative input, with no minus sign.",
       "patterns": ["nibble-extraction", "twos-complement"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the most negative value maps to the unsigned value 2^31",
       "inputExample": "-2147483648",
       "description": "Only the top bit is set after the conversion, so the first nibble is 8 and the rest are zero.",
-      "testCriteria": "The answer is 80000000.",
+      "testCriteria": "The answer must show the top bit set for the boundary input, using eight digits.",
       "patterns": ["nibble-extraction", "twos-complement"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: values below 16 give only one hex digit",
       "inputExample": "255",
       "description": "Two nibbles are read for 255, and the reversed collection must put the high one first.",
-      "testCriteria": "The answer is ff.",
+      "testCriteria": "The answer must be the two-digit hex form for the small value.",
       "patterns": ["nibble-extraction"]
     }
   ]

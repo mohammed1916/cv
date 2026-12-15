@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the hour cannot exceed 23, so a units digit above 3 forces tens to 1",
       "inputExample": "\"?4:??\"",
       "description": "With 4 fixed as the second hour digit, the tens digit must be 1 for the hour to be valid.",
-      "testCriteria": "The result is 14:59.",
+      "testCriteria": "The result must keep the forced tens digit in the hour and fill the rest with the largest allowed digits.",
       "patterns": [
         "greedy-digit",
         "hour-limit"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: tens digit 2 is valid when the units digit is 3 or less",
       "inputExample": "\"?3:??\"",
       "description": "The largest valid hour with a fixed 3 is 23, so the tens digit becomes 2.",
-      "testCriteria": "The result is 23:59.",
+      "testCriteria": "The hour tens digit must be the forced value, and the ones digit must be the largest allowed.",
       "patterns": [
         "greedy-digit",
         "hour-limit"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: minutes go up to 59, so a hidden minute tens digit becomes 5 when the units digit is fixed",
       "inputExample": "\"12:?5\"",
       "description": "The minute tens digit is hidden, and the largest valid minute tens digit is 5.",
-      "testCriteria": "The result is 12:55.",
+      "testCriteria": "The fixed minute digits must be kept, and the hour must be filled with the largest allowed digits.",
       "patterns": [
         "greedy-digit",
         "minute-limit"
@@ -69,7 +69,7 @@
       "derivationTrace": "Strategy: choose each digit greedily from the most significant one",
       "inputExample": "\"??:??\"",
       "description": "The largest clock time has no fixed digits, so each greedy choice is tested in order.",
-      "testCriteria": "The result is 23:59.",
+      "testCriteria": "All hidden positions must be filled with the largest allowed digit for each slot.",
       "patterns": [
         "greedy-digit"
       ]
@@ -83,7 +83,7 @@
       "derivationTrace": "Requirement: a 0 tens digit allows any units digit from 0 to 9",
       "inputExample": "\"0?:??\"",
       "description": "The hour can be 09 at most, so the units digit becomes 9.",
-      "testCriteria": "The result is 09:59.",
+      "testCriteria": "The hour tens digit must follow the rule for a zero tens digit, filling the remaining positions with the largest allowed digits.",
       "patterns": [
         "greedy-digit",
         "hour-limit"

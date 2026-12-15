@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the percentage is rounded to two decimals, so a one-in-three share must be visible",
       "inputExample": "{\"deliveries\":[{\"delivery_id\":1,\"customer_id\":4,\"order_date\":\"2021-03-01\",\"customer_pref_delivery_date\":\"2021-03-01\"},{\"delivery_id\":2,\"customer_id\":5,\"order_date\":\"2021-03-02\",\"customer_pref_delivery_date\":\"2021-03-09\"},{\"delivery_id\":3,\"customer_id\":6,\"order_date\":\"2021-03-03\",\"customer_pref_delivery_date\":\"2021-03-12\"}]}",
       "description": "One match in three rows produces a repeating decimal that must be rounded.",
-      "testCriteria": "The reported share is 33.33.",
+      "testCriteria": "The reported share must be rounded to two decimal places, not left as the exact fraction.",
       "patterns": ["rounding", "ratio-aggregation"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: count each row where the two date columns are equal, so the comparison must treat the same day as equal",
       "inputExample": "{\"deliveries\":[{\"delivery_id\":7,\"customer_id\":8,\"order_date\":\"2022-07-09\",\"customer_pref_delivery_date\":\"2022-07-09\"},{\"delivery_id\":8,\"customer_id\":9,\"order_date\":\"2022-07-10\",\"customer_pref_delivery_date\":\"2022-07-11\"}]}",
       "description": "Only the first row has matching dates, so exactly one delivery is immediate.",
-      "testCriteria": "The result counts one immediate delivery out of two.",
+      "testCriteria": "The result must count only the orders whose delivery date equals the order date, and no others.",
       "patterns": ["conditional-count", "date-equality"]
     }
   ]

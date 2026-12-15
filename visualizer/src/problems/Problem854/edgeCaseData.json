@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the answer is a count of swaps, which can be zero",
       "inputExample": "[\"abc\",\"abc\"]",
       "description": "The strings are already the same, so the search starts at its goal.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must report that no moves are needed, not a positive count.",
       "patterns": ["bfs-swap-states"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: at the first mismatch, swap in a letter that fixes that position; the search must find the cheapest order",
       "inputExample": "[\"aabbcc\",\"bbaacc\"]",
       "description": "Two pairs of positions swap letters with each other. Each pair needs one swap, and the search should not spend extra swaps.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The solver must count the reachable steps exactly, without stopping at the first success.",
       "patterns": ["bfs-swap-states", "first-mismatch"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: a cycle of length k needs k minus one swaps, so the search must follow the whole cycle",
       "inputExample": "[\"abcdef\",\"bcdefa\"]",
       "description": "Every position is wrong and the letters form one cycle. Fixing one position at a time is the only route.",
-      "testCriteria": "The answer is 5, which is the cycle length minus one.",
+      "testCriteria": "The answer must equal the cycle length minus one, not the full cycle length.",
       "patterns": ["bfs-swap-states", "cycle-decomposition"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: length 1 to 8 with the same letters, so a single swap is the smallest non-zero case",
       "inputExample": "[\"ab\",\"ba\"]",
       "description": "The smallest case where the strings differ needs one swap.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The solver must return the single minimal choice, not the total of all options.",
       "patterns": ["bfs-swap-states"]
     }
   ]

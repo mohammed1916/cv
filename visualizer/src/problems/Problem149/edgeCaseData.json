@@ -3,9 +3,18 @@
   "folder": "Problem149",
   "number": "149",
   "approaches": [
-    { "id": "main", "name": "Anchor and reduced direction", "isMain": true }
+    {
+      "id": "main",
+      "name": "Anchor and reduced direction",
+      "isMain": true
+    }
   ],
-  "tags": ["Small", "Vertical", "Sign", "Gcd"],
+  "tags": [
+    "Small",
+    "Vertical",
+    "Sign",
+    "Gcd"
+  ],
   "cases": [
     {
       "id": "req-single-point",
@@ -16,8 +25,11 @@
       "derivationTrace": "Requirement: at least one point is given, so the answer must still be defined",
       "inputExample": "[[0,0]]",
       "description": "With a single point there are no pairs to compare, and the best count must still come out as one.",
-      "testCriteria": "The answer is 1.",
-      "patterns": ["greedy-choice", "hash-count"]
+      "testCriteria": "The result must be the lone-point case, where the best count is only that point.",
+      "patterns": [
+        "greedy-choice",
+        "hash-count"
+      ]
     },
     {
       "id": "req-vertical-run",
@@ -28,8 +40,11 @@
       "derivationTrace": "Requirement: coordinates can share an x value, so dx can be zero and gcd handling must not divide by zero",
       "inputExample": "[[1,1],[1,2],[1,3],[2,5]]",
       "description": "Three points share x = 1. Their offsets have dx = 0, which must still form one direction bucket.",
-      "testCriteria": "The answer is 3, from the vertical line through the first three points.",
-      "patterns": ["direction-normalization", "hash-count"]
+      "testCriteria": "The best count must be the vertical run through the first three points, which share one x coordinate.",
+      "patterns": [
+        "direction-normalization",
+        "hash-count"
+      ]
     },
     {
       "id": "str-opposite-offsets",
@@ -40,8 +55,11 @@
       "derivationTrace": "Strategy: the sign fix must make (2,4) and (-1,-2) land in the same bucket for the anchor at the origin",
       "inputExample": "[[0,0],[2,4],[-1,-2],[3,1]]",
       "description": "Points on both sides of the anchor lie on the same line. Without a sign fix they would be split into two buckets.",
-      "testCriteria": "The solver must count the two points on the same side and the one on the opposite side as one line through the anchor.",
-      "patterns": ["direction-normalization", "hash-count"]
+      "testCriteria": "The solver must group the points on the same side of the anchor as one line through it, not as separate lines.",
+      "patterns": [
+        "direction-normalization",
+        "hash-count"
+      ]
     },
     {
       "id": "str-gcd-reduction",
@@ -52,8 +70,11 @@
       "derivationTrace": "Strategy: offsets (2,2) and (4,4) must both reduce to the same direction before counting",
       "inputExample": "[[0,0],[2,2],[4,4],[1,3]]",
       "description": "The first two offsets from the anchor are multiples of one another, so dividing by the gcd is what puts them in the same bucket.",
-      "testCriteria": "The answer is 3, because the three collinear points share the diagonal direction.",
-      "patterns": ["gcd-reduction", "hash-count"]
+      "testCriteria": "The result must reflect that the diagonal points share a reduced direction key, so they count together.",
+      "patterns": [
+        "gcd-reduction",
+        "hash-count"
+      ]
     }
   ]
 }

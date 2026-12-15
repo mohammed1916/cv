@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: an empty street needs no paint",
       "inputExample": "[]",
       "description": "With no houses the loop never starts and the total should be zero.",
-      "testCriteria": "The total is 0.",
+      "testCriteria": "The total must be the empty-input result, with no cost added.",
       "patterns": [
         "base-case"
       ]

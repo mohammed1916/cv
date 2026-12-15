@@ -24,7 +24,8 @@
       "derivationTrace": "A zero revenue row fails the strict positive test while a positive row in the same year passes.",
       "inputExample": "{\"rows\":[{\"customer_id\":1,\"year\":2021,\"revenue\":0},{\"customer_id\":2,\"year\":2021,\"revenue\":1}]}",
       "description": "Only the customer with positive revenue is returned.",
-      "testCriteria": [
+      "testCriteria": "Only the customer with strictly positive revenue in the target year is returned.",
+      "patterns": [
         "sql-filter",
         "strict-comparison"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Positive revenue in other years must not qualify the customer for the target year.",
       "inputExample": "{\"rows\":[{\"customer_id\":5,\"year\":2019,\"revenue\":500},{\"customer_id\":5,\"year\":2022,\"revenue\":700}]}",
       "description": "The result is empty.",
-      "testCriteria": [
+      "testCriteria": "The result is empty when positive revenue appears only in other years.",
+      "patterns": [
         "sql-filter",
         "year-filter"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "An empty table should give an empty result without errors.",
       "inputExample": "{\"rows\":[]}",
       "description": "The result has no rows.",
-      "testCriteria": [
+      "testCriteria": "An empty input yields an empty result without errors.",
+      "patterns": [
         "sql-filter",
         "empty-input"
       ]

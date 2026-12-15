@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the needle may be longer than the haystack, which leaves no window at all",
       "inputExample": "{\"haystack\":\"ab\",\"needle\":\"abc\"}",
       "description": "There is no start index where the needle could fit, so the answer is -1.",
-      "testCriteria": "The visual shows that no window fits and the answer is -1.",
+      "testCriteria": "The visual must show that no window fits, so the answer is the not-found sentinel.",
       "patterns": ["window-scan", "length-guard"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the answer is -1 when the needle never appears contiguously",
       "inputExample": "{\"haystack\":\"banana\",\"needle\":\"bnn\"}",
       "description": "Every letter of the needle occurs in the haystack, but never in that order and adjacency.",
-      "testCriteria": "Each window fails at some character, the scan reaches the last valid start, and the answer is -1.",
+      "testCriteria": "Each window fails at some character, the scan reaches the last valid start, and the answer is the not-found sentinel.",
       "patterns": ["window-scan", "mismatch-early-exit"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: the needle may be as long as the haystack, which leaves exactly one window",
       "inputExample": "{\"haystack\":\"abc\",\"needle\":\"abc\"}",
       "description": "There is only one start index, and it either matches completely or the answer is -1.",
-      "testCriteria": "Exactly one window is checked, and the answer is index zero.",
+      "testCriteria": "Exactly one window is checked, and the answer is the first start index.",
       "patterns": ["window-scan", "single-window"]
     }
   ]

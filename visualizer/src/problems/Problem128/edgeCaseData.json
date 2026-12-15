@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: repeated values count once",
       "inputExample": "[1,2,2,3]",
       "description": "A repeated value must not add to the streak length.",
-      "testCriteria": "The longest streak is 3 (values 1, 2, 3).",
+      "testCriteria": "A repeated value must not extend the streak length.",
       "patterns": [
         "duplicates",
         "hash-set-streak"
@@ -54,7 +54,7 @@
       "derivationTrace": "The solver counts upward from a number only when number minus one is absent",
       "inputExample": "[30,10,20,11,12,40]",
       "description": "Counting from every value would repeat work inside the same streak.",
-      "testCriteria": "The longest streak is 3 (10, 11, 12).",
+      "testCriteria": "The longest streak must count consecutive values only, starting from the true start of the run.",
       "patterns": [
         "hash-set-streak",
         "streak-start"
@@ -69,7 +69,7 @@
       "derivationTrace": "Constraint: values may be negative",
       "inputExample": "[-2,-1,0,4]",
       "description": "Streaks can cross zero, so the start check must not assume positive values.",
-      "testCriteria": "The longest streak is 3 (-2, -1, 0).",
+      "testCriteria": "The longest streak must be able to cross zero, so the start check must not assume positive values.",
       "patterns": [
         "signed-values",
         "hash-set-streak"

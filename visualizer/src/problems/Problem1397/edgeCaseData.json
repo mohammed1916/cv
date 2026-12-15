@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the answer counts strings that do not contain evil at all",
       "inputExample": "{\"n\":2,\"s1\":\"aa\",\"s2\":\"ab\",\"evil\":\"a\"}",
       "description": "Both strings in the range begin with a, so both contain the forbidden single letter.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must reject strings whose range contains the forbidden substring, leaving no good strings.",
       "patterns": ["digit-dp", "kmp-automaton"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: s1 may equal s2, so the range may contain a single string",
       "inputExample": "{\"n\":2,\"s1\":\"xy\",\"s2\":\"xy\",\"evil\":\"z\"}",
       "description": "The range holds only xy, and it does not contain z, so it is good.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "When the bounds are equal, the solver must count only the strings of that single length.",
       "patterns": ["digit-dp", "range-bounds"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the digit DP over one position should subtract the forbidden letter from the alphabet",
       "inputExample": "{\"n\":1,\"s1\":\"a\",\"s2\":\"z\",\"evil\":\"m\"}",
       "description": "All 26 letters lie in the range, and only m is forbidden.",
-      "testCriteria": "The answer is 25.",
+      "testCriteria": "The count must include every allowed string at the given length, not only the smallest one.",
       "patterns": ["digit-dp", "kmp-automaton"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the automaton must keep a partial match, and a repeated pattern can overlap itself",
       "inputExample": "{\"n\":3,\"s1\":\"aaa\",\"s2\":\"aab\",\"evil\":\"aa\"}",
       "description": "Both strings in the range contain aa, and the overlapping suffix must keep the automaton in a matched state rather than resetting to zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must handle a forbidden pattern that overlaps the prefix and must not count those strings.",
       "patterns": ["digit-dp", "kmp-automaton"]
     }
   ]

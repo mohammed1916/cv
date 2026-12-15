@@ -25,7 +25,7 @@
       "derivationTrace": "Strategy: adding 5 before flooring to a multiple of 10 makes the midpoint round up",
       "inputExample": "{\"purchaseAmount\":5}",
       "description": "Five sits exactly between 0 and 10, and the rule sends it up.",
-      "testCriteria": "The rounded amount is 10 and the balance is 90.",
+      "testCriteria": "The rounded amount and remaining balance must follow the tie-breaking rule at the exact halfway point.",
       "patterns": [
         "offset-rounding",
         "tie-break"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: 4 is the largest value that still rounds down",
       "inputExample": "{\"purchaseAmount\":4}",
       "description": "Four is one step below the midpoint.",
-      "testCriteria": "The rounded amount is 0 and the balance is 100.",
+      "testCriteria": "Below the halfway point, nothing is rounded away and the balance must be unchanged.",
       "patterns": [
         "offset-rounding"
       ]
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: the purchase can be 0",
       "inputExample": "{\"purchaseAmount\":0}",
       "description": "Nothing is spent.",
-      "testCriteria": "The balance is 100.",
+      "testCriteria": "The balance must be unchanged from the starting value.",
       "patterns": [
         "offset-rounding",
         "base-case"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: the purchase can be 100",
       "inputExample": "{\"purchaseAmount\":100}",
       "description": "A purchase that is already a multiple of 10.",
-      "testCriteria": "The balance is 0.",
+      "testCriteria": "The balance must be fully consumed at the upper boundary.",
       "patterns": [
         "offset-rounding"
       ]

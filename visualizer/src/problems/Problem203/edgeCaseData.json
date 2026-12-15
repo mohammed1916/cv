@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: val may not appear in the list, and then every node is kept",
       "inputExample": "[7, 2, 9]\n5",
       "description": "Every node is compared and none matches. The prev pointer advances through the whole list.",
-      "testCriteria": "The returned list is 7, 2, 9 and every node is kept.",
+      "testCriteria": "The returned list keeps every input node in its original order, and no node is removed.",
       "patterns": ["dummy-head", "no-match"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the dummy node lets the head use the same removal step as any other node",
       "inputExample": "[5, 1, 5]\n5",
       "description": "The head and the tail both equal val and must go. The dummy node is what makes removing the head safe.",
-      "testCriteria": "The returned list is just 1, and the trace shows the head removed without a special branch.",
+      "testCriteria": "The returned list must hold only the one remaining node, and the trace shows the head removed without a special branch.",
       "patterns": ["dummy-head", "head-removal"]
     },
     {

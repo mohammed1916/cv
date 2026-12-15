@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: every chosen word must be unique in itself",
       "inputExample": "[\"aa\",\"bb\"]",
       "description": "Each word clashes with itself, so no non-empty choice is valid.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "A word that clashes with itself must not be chosen, so the solver must report no valid non-empty selection.",
       "patterns": [
         "bitmask-letters",
         "backtracking-prune"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: with one unique word the answer is its length",
       "inputExample": "[\"abc\"]",
       "description": "The single word has no repeated letter.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "A single word with no repeated letter must be chosen, so the result must be that word's length.",
       "patterns": [
         "bitmask-letters"
       ]
@@ -54,7 +54,7 @@
       "derivationTrace": "The search keeps the pair of words with no shared letter, which beats the single middle word",
       "inputExample": "[\"ab\",\"bc\",\"cd\"]",
       "description": "The middle word shares a letter with both neighbours, so the search must skip it.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The search must skip the middle word that clashes with both neighbours, and keep the best combination of the others.",
       "patterns": [
         "bitmask-letters",
         "backtracking-prune"
@@ -69,7 +69,7 @@
       "derivationTrace": "Two copies of the same word clash with each other, so only one can be chosen",
       "inputExample": "[\"a\",\"a\"]",
       "description": "Both copies have the same letter.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "Two copies with the same letter must not both be selected, so only one may count.",
       "patterns": [
         "bitmask-letters",
         "backtracking-prune"

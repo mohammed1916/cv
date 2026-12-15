@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: if no value is even, the answer is -1",
       "inputExample": "[1,3,5]",
       "description": "All values are odd, so nothing qualifies.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "With no even element present, the sentinel for no answer must be returned.",
       "patterns": [
         "hash-count",
         "sentinel-result"

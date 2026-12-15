@@ -56,7 +56,7 @@
       "derivationTrace": "Strategy: the repeated digit sum preserves the remainder modulo nine, so a non-zero multiple of nine ends at nine",
       "inputExample": "990",
       "description": "The first round produces a two-digit total that is itself a multiple of nine, and the next round reaches the final digit.",
-      "testCriteria": "The answer is 9, which checks that the loop repeats until one digit remains.",
+      "testCriteria": "The answer must be the final single digit, which checks that the loop repeats until one digit remains.",
       "patterns": [
         "digit-sum-loop",
         "modular-invariant"

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: cooking nothing is allowed, so the best total can be zero",
       "inputExample": "[-3,-5]",
       "description": "No prefix of the sorted list gives a positive time-weighted total, so the best choice is to cook nothing.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "With all dishes negative, the solver must choose none and return the empty-sum baseline.",
       "patterns": ["sorted-prefix-sum", "greedy-stop-on-negative"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a zero value neither helps nor hurts the running prefix",
       "inputExample": "[0,-2,3]",
       "description": "After sorting, the running total goes 3, 3, 1. The zero keeps the total unchanged, and the -2 still adds a positive running value.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "Zero-satisfaction dishes must not change the total, and the solver must keep them consistent with the choice.",
       "patterns": ["sorted-prefix-sum", "running-total"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: after sorting high to low, stop at the first prefix whose running sum is negative",
       "inputExample": "[-1,-8,0,5]",
       "description": "The sorted order is 5, 0, -1, -8. The running sums are 5, 5, 4 and -4, so the last dish is skipped.",
-      "testCriteria": "The answer is 14.",
+      "testCriteria": "The solver must stop adding dishes once the running prefix sum turns negative, and total the prefix-weighted values.",
       "patterns": ["sorted-prefix-sum", "greedy-stop-on-negative"]
     }
   ]

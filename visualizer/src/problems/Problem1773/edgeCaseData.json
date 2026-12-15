@@ -24,7 +24,8 @@
       "derivationTrace": "A value that appears in the type column must not count when the rule selects the color column.",
       "inputExample": "{\"items\":[[\"tablet\",\"gold\",\"nova\"],[\"phone\",\"silver\",\"zeta\"]],\"ruleKey\":\"color\",\"ruleValue\":\"tablet\"}",
       "description": "The count is zero because only the selected field is compared.",
-      "testCriteria": [
+      "testCriteria": "Matches in other fields are ignored and the count is zero.",
+      "patterns": [
         "field-select",
         "single-pass-count"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "With no equal value in the selected field, the counter must stay at its starting value.",
       "inputExample": "{\"items\":[[\"phone\",\"silver\",\"zeta\"]],\"ruleKey\":\"name\",\"ruleValue\":\"kite\"}",
       "description": "The returned count is zero.",
-      "testCriteria": [
+      "testCriteria": "The returned count is zero when no selected field equals the requested value.",
+      "patterns": [
         "single-pass-count"
       ]
     },
@@ -51,7 +53,8 @@
       "derivationTrace": "Repeated matches are each counted, so the result is not capped at one.",
       "inputExample": "{\"items\":[[\"box\",\"red\",\"a\"],[\"cup\",\"blue\",\"a\"],[\"hat\",\"green\",\"b\"]],\"ruleKey\":\"name\",\"ruleValue\":\"a\"}",
       "description": "The count equals the number of items whose name field matches.",
-      "testCriteria": [
+      "testCriteria": "Every matching item is counted, so the result can exceed one.",
+      "patterns": [
         "single-pass-count"
       ]
     }

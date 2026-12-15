@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the in-order walk uses recursion, so a left-leaning chain tests the depth of that recursion",
       "inputExample": "{\"root\": [4, 2, null, 1], \"k\": 2}",
       "description": "Each node has only a left child, so the walk goes down before it visits anything. The second smallest value is the root's left child.",
-      "testCriteria": "The solver returns 2 for this tree and k.",
+      "testCriteria": "The solver returns the value at rank k for this tree, following the left spine.",
       "patterns": ["in-order-walk", "recursion-depth"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: stopping at the k-th visit means the right subtree of the answer must never be explored",
       "inputExample": "{\"root\": [4, 2, 6, 1, 3, 5, 7], \"k\": 3}",
       "description": "The third smallest value is a node whose right subtree still holds larger values. Those values must not affect the answer.",
-      "testCriteria": "The solver returns the third smallest value and its trace stops at that visit.",
+      "testCriteria": "The solver returns the value at rank k, and its trace stops at that visit.",
       "patterns": ["in-order-walk", "early-stop"]
     }
   ]

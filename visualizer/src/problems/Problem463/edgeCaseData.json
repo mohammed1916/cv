@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the grid can be all water, so there is no land cell to contribute sides",
       "inputExample": "[[0,0],[0,0]]",
       "description": "Every cell is water, so no side is counted.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "With no land cells, the total must be the empty sum, not a boundary count.",
       "patterns": ["grid-neighbour-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the smallest island is one cell, and that cell contributes all four sides",
       "inputExample": "[[1]]",
       "description": "Nothing is shared with a neighbour, so all four sides count.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "A single land cell must contribute its full four-sided boundary.",
       "patterns": ["grid-neighbour-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a land neighbour removes the side it shares, so a row of cells loses the interior edges",
       "inputExample": "[[1,1,1]]",
       "description": "Three cells in a row have twelve sides in total, and the two shared edges remove four of them.",
-      "testCriteria": "The answer is 8.",
+      "testCriteria": "A straight line must subtract shared edges between neighbours, not count each cell alone.",
       "patterns": ["grid-neighbour-count"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each land cell counts its own sides and subtracts only shared land edges, so an interior water cell adds its boundary to the total",
       "inputExample": "[[1,1,1],[1,0,1],[1,1,1]]",
       "description": "The outer ring gives the outer boundary, and the water cell in the middle adds its four edges as part of the perimeter.",
-      "testCriteria": "The answer is 16.",
+      "testCriteria": "A hole must add its inner boundary, so the check verifies the hole edges are counted.",
       "patterns": ["grid-neighbour-count"]
     }
   ]

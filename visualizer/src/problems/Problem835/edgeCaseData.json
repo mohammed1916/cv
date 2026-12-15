@@ -10,17 +10,19 @@
     {
       "id": "req-no-ones",
       "title": "Image A has no ones",
+      "title": "Image A has no ones",
       "origin": "requirements",
       "approach": null,
       "tag": "Empty",
       "derivationTrace": "Requirement: an image may contain only zeros, so there are no pairs to vote",
       "inputExample": "{\"A\":[[0,0],[0,0]],\"B\":[[1,0],[0,0]]}",
       "description": "Nothing in A can overlap anything in B, so the overlap is zero.",
-      "testCriteria": "The result is 0. The vote table stays empty and the loop never records a vote.",
+      "testCriteria": "The result must be the empty count. The vote table stays empty and the loop never records a vote.",
       "patterns": ["vote-table", "empty-input"]
     },
     {
       "id": "req-one-by-one",
+      "title": "A single shared one",
       "title": "A single shared one",
       "origin": "requirements",
       "approach": null,
@@ -28,11 +30,12 @@
       "derivationTrace": "Requirement: the images can be 1 by 1, so the only shift is zero",
       "inputExample": "{\"A\":[[1]],\"B\":[[1]]}",
       "description": "One pair of ones gives exactly one vote, for the zero shift.",
-      "testCriteria": "The result is 1, with the shift (0, 0) as the only vote.",
+      "testCriteria": "The result must be the single-vote count, with the zero shift as the only recorded vote.",
       "patterns": ["boundary-minimum", "vote-table"]
     },
     {
       "id": "strat-two-votes",
+      "title": "Two pairs agree on one shift",
       "title": "Two pairs agree on one shift",
       "origin": "strategy",
       "approach": "main",
@@ -40,11 +43,12 @@
       "derivationTrace": "Strategy: each pair of ones adds one vote for its offset, so matching offsets add up",
       "inputExample": "{\"A\":[[0,0,0],[0,1,1],[0,0,0]],\"B\":[[1,1,0],[0,0,0],[0,0,0]]}",
       "description": "Two different ones in A both land on the same ones in B when shifted by (-1, -1).",
-      "testCriteria": "The shift (-1, -1) must collect two votes, so the result is 2.",
+      "testCriteria": "The shift (-1, -1) must collect the most votes, and the result must equal that vote count.",
       "patterns": ["vote-table", "offset-counting"]
     },
     {
       "id": "strat-tie",
+      "title": "Tied shifts",
       "title": "Tied shifts",
       "origin": "strategy",
       "approach": "main",
@@ -52,7 +56,7 @@
       "derivationTrace": "Strategy: the answer is the largest vote count, and the shift that reaches it does not change the value",
       "inputExample": "{\"A\":[[1,0],[0,0]],\"B\":[[1,1],[0,0]]}",
       "description": "Two shifts each receive a single vote, so the maximum is reached by more than one shift.",
-      "testCriteria": "The result is 1 whichever shift is picked first.",
+      "testCriteria": "The result must be the same whichever tied shift is picked first.",
       "patterns": ["vote-table", "argmax-tie"]
     }
   ]

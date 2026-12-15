@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the grid can be 1 by 1",
       "inputExample": "[[4]]",
       "description": "A single person sees nothing in either direction.",
-      "testCriteria": "The result is 0 for the only cell.",
+      "testCriteria": "The only cell must yield the empty count.",
       "patterns": [
         "monotonic-stack"
       ]

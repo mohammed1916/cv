@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a 1 by 1 matrix has one prefix value equal to the cell",
       "inputExample": "{\"matrix\":[[9]],\"k\":1}",
       "description": "The only prefix XOR is the single cell, so k = 1 returns it.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "The answer must be the value of the only cell, with no XOR combining needed.",
       "patterns": [
         "prefix-xor-2d",
         "sort-kth"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: every rectangle starts at the origin, so one row gives a running XOR",
       "inputExample": "{\"matrix\":[[6,1,2]],\"k\":3}",
       "description": "Each prefix is the XOR of the cells up to that point in the row.",
-      "testCriteria": "The answer follows from the three running XOR values.",
+      "testCriteria": "The answer must follow from the running XOR values across the row.",
       "patterns": [
         "prefix-xor-2d",
         "sort-kth"
@@ -70,7 +70,7 @@
       "derivationTrace": "Requirement: k can equal the number of cells, which selects the smallest value",
       "inputExample": "{\"matrix\":[[3,5],[6,1]],\"k\":4}",
       "description": "The last entry in the descending list is the smallest prefix value.",
-      "testCriteria": "The answer is the smallest prefix XOR.",
+      "testCriteria": "The answer must be the smallest prefix XOR value.",
       "patterns": [
         "sort-kth",
         "prefix-xor-2d"

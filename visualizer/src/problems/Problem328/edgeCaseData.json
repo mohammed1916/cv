@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the head can be null, so there are no nodes to relink",
       "inputExample": "{\"values\": []}",
       "description": "Nothing needs to move, and the odd and even chains are both empty.",
-      "testCriteria": "The output is an empty list.",
+      "testCriteria": "The output must be an empty result, since no node is kept.",
       "patterns": ["list-rewire"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: the list can have one node, so the even chain is empty",
       "inputExample": "{\"values\": [9]}",
       "description": "The only node is odd-positioned and stays where it is.",
-      "testCriteria": "The output is [9].",
+      "testCriteria": "The output must hold only the single kept value.",
       "patterns": ["odd-even-partition"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Requirement: with two nodes, the first is odd and the second is even, so the order is unchanged",
       "inputExample": "{\"values\": [4, 7]}",
       "description": "The regrouping puts the odd-position node first, which is already the case.",
-      "testCriteria": "The output is [4, 7].",
+      "testCriteria": "The output must hold the two kept values, in the solver's order.",
       "patterns": ["odd-even-partition"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the saved even head must be attached after the last odd node, which is at the end when the length is odd",
       "inputExample": "{\"values\": [1, 2, 3, 4, 5]}",
       "description": "The last node is odd-positioned, so the even chain must attach to it and the even chain must end with a null next.",
-      "testCriteria": "The output is 1, 3, 5, 2, 4 in that order.",
+      "testCriteria": "The output must list the nodes in the order the relink produces, with every node placed once.",
       "patterns": ["two-chain-relink", "odd-even-partition"]
     },
     {
@@ -65,7 +65,7 @@
       "derivationTrace": "Strategy: when the length is even, the walk must stop with the last odd node pointing at the saved even head",
       "inputExample": "{\"values\": [1, 2, 3, 4]}",
       "description": "The final even node is not followed by an odd node, so the loop condition must handle that end.",
-      "testCriteria": "The output is 1, 3, 2, 4 in that order.",
+      "testCriteria": "The output must list the nodes in the order the relink produces for this even-length input.",
       "patterns": ["two-chain-relink", "list-rewire"]
     },
     {

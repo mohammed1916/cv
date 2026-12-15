@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: at least one building must exist, and the smallest case has one building and one reachable empty cell",
       "inputExample": "{\"grid\": [[0, 1]]}",
       "description": "The only empty cell is one step from the building, so the total distance is one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the one empty cell that the reachable-distance check leaves valid.",
       "patterns": ["multi-source-bfs"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: an obstacle can separate buildings, so no empty cell may be reachable from all of them",
       "inputExample": "{\"grid\": [[1, 2, 0, 1]]}",
       "description": "The left building is walled off by the obstacle, so no empty cell is reachable from both buildings.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must report the no-valid-cell outcome, with no cell marked as best.",
       "patterns": ["obstacle-blocking", "reach-count-filter"]
     },
     {

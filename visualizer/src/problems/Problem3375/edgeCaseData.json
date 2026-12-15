@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: values can only be lowered to a level that is at least k",
       "inputExample": "{\"nums\":[3,5,7],\"k\":4}",
       "description": "One value below k can never rise, so the answer is -1 by the greedy rule.",
-      "testCriteria": "The answer is -1 when any value is below k.",
+      "testCriteria": "The answer must be the impossible marker when any value is below k.",
       "patterns": [
         "impossible-check"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: when every value is k, no operation is needed",
       "inputExample": "{\"nums\":[4,4,4],\"k\":4}",
       "description": "Nothing is above k, so the count of distinct levels above k is empty.",
-      "testCriteria": "The count of operations is zero.",
+      "testCriteria": "The operation count must be the no-operation case when every value already equals k.",
       "patterns": [
         "distinct-level-count"
       ]

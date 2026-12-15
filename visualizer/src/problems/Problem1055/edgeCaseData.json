@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the answer is -1 when some target letter never appears in the source",
       "inputExample": "{\"source\":\"abc\",\"target\":\"abd\"}",
       "description": "The letter d is not in the source, so no number of subsequences can spell the target.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must be the sentinel for impossible, meaning the solver reports no valid result.",
       "patterns": ["greedy-subsequence", "impossible-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when the target is a subsequence of the source, one piece is enough",
       "inputExample": "{\"source\":\"abc\",\"target\":\"abc\"}",
       "description": "Taking every letter of the source in order forms the target directly.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single valid step, not the sentinel.",
       "patterns": ["greedy-subsequence", "single-pass"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the first piece stops when the source runs out, so a repeated letter at the end of the target starts a new piece",
       "inputExample": "{\"source\":\"aab\",\"target\":\"aaaa\"}",
       "description": "The first piece matches two a letters, then the b cannot help. The second piece covers the last two a letters.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer must count the required steps from the chosen path, not the path length.",
       "patterns": ["greedy-subsequence", "restart-piece"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the target runs against the source order, so each piece can take only one letter",
       "inputExample": "{\"source\":\"abc\",\"target\":\"cbaa\"}",
       "description": "Each letter of the target comes earlier in the source than the previous one, so every piece takes one letter until the last two a letters.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The answer must count the steps needed to reach the final state, not the number of candidates.",
       "patterns": ["greedy-subsequence", "restart-piece"]
     }
   ]

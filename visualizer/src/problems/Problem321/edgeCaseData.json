@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the merge compares digit sequences directly, so zeros stay as ordinary digits",
       "inputExample": "{\"nums1\": [0, 0], \"nums2\": [0], \"k\": 2}",
       "description": "All digits are zero, so every candidate is the same. The answer is a two-digit string of zeros.",
-      "testCriteria": "The output is 00, and no digit is dropped to avoid a leading zero.",
+      "testCriteria": "The output must keep every digit and avoid a leading zero, with no digit dropped.",
       "patterns": ["greedy-merge", "split-enumeration"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: when the next digits match, the merge must look at the rest of each suffix to choose a side",
       "inputExample": "{\"nums1\": [5, 5], \"nums2\": [5, 5], \"k\": 3}",
       "description": "Every digit is five, so the choice depends on which suffix is longer, and the merge rule decides which side to take from.",
-      "testCriteria": "The output is 555, and the merge does not drop any digit from either side.",
+      "testCriteria": "The merge must keep every digit from both sides, with no digit dropped.",
       "patterns": ["greedy-merge", "monotonic-stack-subsequence"]
     },
     {

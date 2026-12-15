@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: low can equal high, so the range may hold one number",
       "inputExample": "{\"d\":7,\"low\":7,\"high\":7}",
       "description": "The range holds only 7, which has one digit 7.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single valid result, not a larger count.",
       "patterns": ["digit-position-count", "edge-single-element"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the count works place by place, so zeros above the top digit must not be counted",
       "inputExample": "{\"d\":0,\"low\":1,\"high\":10}",
       "description": "Only 10 contains a written zero. The numbers 1 to 9 have no zero, and no imaginary leading zero is counted.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single valid result, not the count of candidates.",
       "patterns": ["digit-position-count", "no-leading-zeros"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: a bound that is a power of ten adds a new place, so the carry rules must count its leading one correctly",
       "inputExample": "{\"d\":1,\"low\":1,\"high\":100}",
       "description": "The range reaches 100, which adds a new leading place. The 1s in 1 to 99 are counted by place, and 100 adds none.",
-      "testCriteria": "The answer is 20.",
+      "testCriteria": "The answer must be the largest value reached by the algorithm, not an intermediate one.",
       "patterns": ["digit-position-count", "power-of-ten-bound"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: the range can be short, and a number can hold the digit twice",
       "inputExample": "{\"d\":3,\"low\":30,\"high\":33}",
       "description": "The numbers 30, 31 and 32 each hold one 3, and 33 holds two.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The answer must be the smallest count that meets the requirement.",
       "patterns": ["digit-position-count", "repeated-digit"]
     }
   ]

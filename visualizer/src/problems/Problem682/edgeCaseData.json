@@ -3,18 +3,9 @@
   "folder": "Problem682",
   "number": "682",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Stack simulation",
-      "isMain": true
-    }
+    { "id": "main", "name": "Stack simulation", "isMain": true }
   ],
-  "tags": [
-    "Single score",
-    "Cancel to empty",
-    "Derived scores",
-    "Negative scores"
-  ],
+  "tags": ["Single score", "Cancel to empty", "Derived scores", "Negative scores"],
   "cases": [
     {
       "id": "req-single",
@@ -25,10 +16,8 @@
       "derivationTrace": "Requirement: a single integer operation is valid",
       "inputExample": "[\"5\"]",
       "description": "The record has one score, so the total is that score.",
-      "testCriteria": "The solver returns 5.",
-      "patterns": [
-        "stack-simulation"
-      ]
+      "testCriteria": "The solver must return the single stored score unchanged.",
+      "patterns": ["stack-simulation"]
     },
     {
       "id": "req-cancel",
@@ -39,10 +28,8 @@
       "derivationTrace": "Requirement: C removes the last valid score, so the record can become empty",
       "inputExample": "[\"7\",\"C\"]",
       "description": "After the cancel the record holds no score.",
-      "testCriteria": "The solver returns 0.",
-      "patterns": [
-        "stack-simulation"
-      ]
+      "testCriteria": "The solver must return the empty total after the cancellation.",
+      "patterns": ["stack-simulation"]
     },
     {
       "id": "str-derived",
@@ -54,10 +41,7 @@
       "inputExample": "[\"2\",\"D\",\"+\"]",
       "description": "D pushes double the 2, and + pushes the sum of the last two scores.",
       "testCriteria": "The solver returns the sum of the three stored scores.",
-      "patterns": [
-        "stack-simulation",
-        "derived-values"
-      ]
+      "patterns": ["stack-simulation", "derived-values"]
     },
     {
       "id": "str-negative",
@@ -69,10 +53,7 @@
       "inputExample": "[\"-3\",\"-6\",\"+\",\"C\"]",
       "description": "The + adds two negative scores; C then removes that derived score.",
       "testCriteria": "The solver returns the total of the two remaining negative scores.",
-      "patterns": [
-        "stack-simulation",
-        "derived-values"
-      ]
+      "patterns": ["stack-simulation", "derived-values"]
     }
   ]
 }

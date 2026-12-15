@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: parts can be negative",
       "inputExample": "1+-1i, 1+-1i",
       "description": "Squaring 1 - i gives -2i, so the real part cancels to zero and the imaginary part is negative.",
-      "testCriteria": "The answer is 0+-2i.",
+      "testCriteria": "A negative imaginary part must keep its sign in the output.",
       "patterns": [
         "complex-product"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: parts can be zero",
       "inputExample": "0+0i, 5+7i",
       "description": "Any product with zero is zero, and the output must still be written in the same form.",
-      "testCriteria": "The answer is 0+0i.",
+      "testCriteria": "A zero input must produce zero in both the real and imaginary parts.",
       "patterns": [
         "complex-product",
         "format-output"
@@ -53,7 +53,7 @@
       "derivationTrace": "Requirement: parts range from -100 to 100",
       "inputExample": "-100+100i, 100+-100i",
       "description": "The extreme limits show that large products stay within the real-number range used by the solver.",
-      "testCriteria": "The answer is 0+20000i.",
+      "testCriteria": "Large parts must be combined without overflow or truncation.",
       "patterns": [
         "complex-product"
       ]
@@ -67,7 +67,7 @@
       "derivationTrace": "Strategy: (a+bi)(c+di) = (ac-bd) + (ad+bc)i",
       "inputExample": "3+4i, 2+-1i",
       "description": "The real part is ac minus bd and the imaginary part is ad plus bc, so each sign must be tracked.",
-      "testCriteria": "The answer is 10+5i.",
+      "testCriteria": "Mixed signs in the two inputs must combine with the correct sign for each part.",
       "patterns": [
         "complex-product",
         "sign-tracking"

@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: most entries are zero, so a fully zero matrix is a valid sparse input",
       "inputExample": "{\"mat1\": [[0, 0], [0, 0]], \"mat2\": [[5, -1], [2, 3]]}",
       "description": "Every product is skipped, so the result must still have the right shape and be all zeros.",
-      "testCriteria": "The result is a 2 by 2 matrix of zeros and no product is accumulated.",
+      "testCriteria": "The result keeps the output shape, and no product is accumulated.",
       "patterns": ["skip-zero-entries"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: skipping zeros must not skip non-zero products that happen to sum to zero",
       "inputExample": "{\"mat1\": [[2, -2]], \"mat2\": [[4], [4]]}",
       "description": "Both products are non-zero but add to zero, so the accumulator must keep the cancelled value rather than dropping the cell.",
-      "testCriteria": "The single result cell is zero, and the trace shows two non-zero products added into it.",
+      "testCriteria": "The single result cell must be built only from the non-zero products, and the trace shows two of them added into it.",
       "patterns": ["skip-zero-entries", "accumulate-into-cell"]
     },
     {

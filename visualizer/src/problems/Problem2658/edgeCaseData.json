@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a grid of zeros has no water to start from",
       "inputExample": "{\"grid\":[[0,0],[0,0]]}",
       "description": "The search has no start cell, so the answer is the empty best.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the neutral value because no cell qualifies.",
       "patterns": [
         "flood-fill",
         "no-start"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: one cell is the smallest patch and must still be scored",
       "inputExample": "{\"grid\":[[5]]}",
       "description": "The fill starts and ends in one step.",
-      "testCriteria": "The answer is the cell’s value.",
+      "testCriteria": "The answer must be the lone cell’s own value.",
       "patterns": [
         "flood-fill",
         "single-cell"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: with no land, the flood fill covers the whole grid once",
       "inputExample": "{\"grid\":[[1,2],[3,4]]}",
       "description": "Every cell belongs to one patch, so the visit must not double count.",
-      "testCriteria": "The answer is the total of all cells.",
+      "testCriteria": "The answer must be the total of all cells.",
       "patterns": [
         "flood-fill",
         "visited-once"

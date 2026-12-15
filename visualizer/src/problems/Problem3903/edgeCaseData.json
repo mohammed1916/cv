@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: one element has zero instability",
       "inputExample": "[7]",
       "description": "The first index should pass with zero instability.",
-      "testCriteria": "The result is index zero.",
+      "testCriteria": "The returned index must be the position of the single element.",
       "patterns": [
         "singleton"
       ]
@@ -67,7 +67,7 @@
       "derivationTrace": "Requirement: when every index fails the answer is -1",
       "inputExample": "{\"nums\":[1,9,1],\"k\":0}",
       "description": "The scan should finish and report the absent value.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "The result must be the not-found sentinel.",
       "patterns": [
         "no-answer"
       ]

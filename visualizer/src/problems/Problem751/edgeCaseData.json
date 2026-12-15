@@ -17,6 +17,7 @@
   "cases": [
     {
       "id": "req-single-address",
+      "title": "A single address is one full prefix",
       "origin": "requirements",
       "approach": null,
       "tag": "Single",
@@ -31,6 +32,7 @@
     },
     {
       "id": "req-full-slash-24",
+      "title": "Aligned 256 addresses form one block",
       "origin": "requirements",
       "approach": null,
       "tag": "Boundary",
@@ -45,6 +47,7 @@
     },
     {
       "id": "str-main-unaligned-start",
+      "title": "Odd start forces a small first block",
       "origin": "strategy",
       "approach": "main",
       "tag": "Alignment",

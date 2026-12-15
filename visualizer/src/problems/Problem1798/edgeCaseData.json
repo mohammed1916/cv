@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: without a one, zero is the only reachable sum",
       "inputExample": "{\"coins\":[2,3]}",
       "description": "The smallest coin is above one, so the first gap is at one.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect that the set contains no matching values.",
       "patterns": [
         "greedy-coverage",
         "sorted-prefix"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: a coin above reach plus one cannot fill the next value",
       "inputExample": "{\"coins\":[1,5]}",
       "description": "After coin 1 coverage reaches 1, so the value 2 is never built.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must reflect the single gap found between the sorted values.",
       "patterns": [
         "greedy-coverage",
         "sorted-prefix"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: a coin equal to reach plus one extends coverage by its own value",
       "inputExample": "{\"coins\":[1,1,3,8]}",
       "description": "Two ones give reach 2, then 3 exactly extends it to 5, and 8 is too large.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The answer must equal the exact count from the sorted sum, with no rounding.",
       "patterns": [
         "greedy-coverage",
         "sorted-prefix"

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: every day needs at least one job, so fewer jobs than days is impossible",
       "inputExample": "{\"jobDifficulty\":[4,2],\"d\":3}",
       "description": "Two jobs cannot fill three nonempty days, so there is no valid schedule.",
-      "testCriteria": "The result is -1 and the table is not built.",
+      "testCriteria": "The result must be the impossible sentinel value, and the table must not be built.",
       "patterns": ["feasibility-check", "boundary-size"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: with one day the only split is the whole list, so the cost is the hardest job",
       "inputExample": "{\"jobDifficulty\":[3,9,1],\"d\":1}",
       "description": "All three jobs fall on one day, so the total difficulty equals the largest single value.",
-      "testCriteria": "The result is 9, which is the maximum of the list.",
+      "testCriteria": "The result must be the largest single value in the list, since all work falls on one day.",
       "patterns": ["boundary-size", "max-per-block"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: when the number of jobs equals the number of days, each day holds exactly one job",
       "inputExample": "{\"jobDifficulty\":[5,1,8],\"d\":3}",
       "description": "The only valid split gives each day one job, so the answer is the sum of all difficulties.",
-      "testCriteria": "The result is 14.",
+      "testCriteria": "The result must equal the cost of one job per day, with no grouping of jobs.",
       "patterns": ["boundary-size", "forced-split"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: difficulty can be zero, so a day of only zero jobs costs nothing",
       "inputExample": "{\"jobDifficulty\":[0,0,0,0],\"d\":2}",
       "description": "Every job costs nothing, so any valid split is free.",
-      "testCriteria": "The result is 0, and the zero base cell is not confused with an unreachable one.",
+      "testCriteria": "The result must be the zero-cost value, and the zero base cell must not be confused with an unreachable one.",
       "patterns": ["zero-cost", "unreachable-cell"]
     }
   ]

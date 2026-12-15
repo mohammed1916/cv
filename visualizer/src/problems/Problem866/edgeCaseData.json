@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, and the answer is the first prime palindrome at or above it",
       "inputExample": "1",
       "description": "The first palindrome that is prime is the smallest one, a single digit.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The solver must return the smallest valid answer that the search reaches first.",
       "patterns": ["palindrome-generation", "primality-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: an even-length palindrome is divisible by 11, so 11 is the only one that can be prime",
       "inputExample": "8",
       "description": "The range from 8 to 11 has no odd-length prime palindrome before 11, and 11 is the one even-length prime palindrome.",
-      "testCriteria": "The answer is 11.",
+      "testCriteria": "The solver must return the value at the second step of the search, not the first candidate.",
       "patterns": ["palindrome-generation", "even-length-skip"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the search generates only odd-length palindromes after the special case of 11",
       "inputExample": "1000",
       "description": "Four-digit palindromes are skipped by design, so the search jumps to the five-digit range.",
-      "testCriteria": "The answer is the first prime palindrome at or above 1000, which has an odd number of digits.",
+      "testCriteria": "The answer must be the first prime palindrome at or above the given bound, and it has an odd number of digits.",
       "patterns": ["palindrome-generation", "even-length-skip"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the half-counter loop has a fixed bound, so the largest n must still reach an answer",
       "inputExample": "100000000",
       "description": "The input is the largest allowed value, so the search must continue past 10^8 without exhausting its loop bound.",
-      "testCriteria": "The answer is the first prime palindrome at or above 100000000, and the solver finishes within its loop limit.",
+      "testCriteria": "The answer must be the first prime palindrome at or above the large bound, and the solver must finish within its loop limit.",
       "patterns": ["palindrome-generation", "loop-bound"]
     }
   ]

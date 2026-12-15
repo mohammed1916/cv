@@ -10,17 +10,19 @@
     {
       "id": "req-single-string",
       "title": "One string",
+      "title": "One string",
       "origin": "requirements",
       "approach": null,
       "tag": "Identical",
       "derivationTrace": "Requirement: the list can hold one string, which forms one group",
       "inputExample": "[\"a\"]",
       "description": "With nothing to compare against, the single string is its own group.",
-      "testCriteria": "The result is 1, and no union operation is performed.",
+      "testCriteria": "The result must be the single-group count, and no union operation is performed.",
       "patterns": ["boundary-minimum", "union-find"]
     },
     {
       "id": "req-duplicates",
+      "title": "Repeated strings",
       "title": "Repeated strings",
       "origin": "requirements",
       "approach": null,
@@ -28,11 +30,12 @@
       "derivationTrace": "Requirement: equal strings need zero swaps, so they are always similar",
       "inputExample": "[\"abc\",\"abc\"]",
       "description": "Two identical strings need no swap at all to match.",
-      "testCriteria": "The result is 1. The two strings must be joined, not counted separately.",
+      "testCriteria": "The result must count one group, because the two strings must be joined, not counted separately.",
       "patterns": ["union-find", "duplicate-handling"]
     },
     {
       "id": "strat-chain",
+      "title": "Groups join through a middle string",
       "title": "Groups join through a middle string",
       "origin": "strategy",
       "approach": "main",
@@ -40,11 +43,12 @@
       "derivationTrace": "Strategy: union-find joins similar pairs transitively, so a chain forms one component",
       "inputExample": "[\"abcd\",\"bacd\",\"badc\"]",
       "description": "The first and last strings differ in four positions, but each is similar to the middle one.",
-      "testCriteria": "The result is 1. The first and last strings must end in the same group through the middle string.",
+      "testCriteria": "The result must show one group, with the first and last strings joined through the middle string.",
       "patterns": ["union-find", "transitive-merge"]
     },
     {
       "id": "strat-far-apart",
+      "title": "Every pair needs two swaps",
       "title": "Every pair needs two swaps",
       "origin": "strategy",
       "approach": "main",
@@ -52,7 +56,7 @@
       "derivationTrace": "Strategy: strings that differ in four positions are not similar, so no union happens",
       "inputExample": "[\"abcd\",\"badc\",\"cdab\",\"dcba\"]",
       "description": "All four strings are anagrams, but no pair is one swap apart.",
-      "testCriteria": "The result is 4, one group per string.",
+      "testCriteria": "The result must count one group per string when no pair is similar.",
       "patterns": ["union-find", "pair-similarity"]
     }
   ]

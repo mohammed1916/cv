@@ -10,17 +10,19 @@
     {
       "id": "req-end-gap",
       "title": "An empty run at the end has only one neighbour",
+      "title": "An empty run at the end has only one neighbour",
       "origin": "requirements",
       "approach": null,
       "tag": "Bounds",
       "derivationTrace": "Requirement: an empty seat may have a seated person on only one side, so the solver must ignore the missing side",
       "inputExample": "[0,0,0,1]",
       "description": "The leftmost seats have no seated person to their left. The best seat is the far end, whose only neighbour is three seats away.",
-      "testCriteria": "The answer is the distance from seat 0 to the single person, not Infinity or 0.",
+      "testCriteria": "The answer must be the distance from the open end to the single person, not an infinite or unset value.",
       "patterns": ["boundary-gap", "sorted-extremes"]
     },
     {
       "id": "strat-even-gap",
+      "title": "A gap with two best seats",
       "title": "A gap with two best seats",
       "origin": "strategy",
       "approach": "main",
@@ -34,17 +36,19 @@
     {
       "id": "req-two-seats",
       "title": "The smallest legal room",
+      "title": "The smallest legal room",
       "origin": "requirements",
       "approach": null,
       "tag": "Minimum size",
       "derivationTrace": "Requirement: at least one empty and one taken seat, length 2",
       "inputExample": "[0,1]",
       "description": "With two seats there is exactly one empty seat, and it sits next to the only person.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the distance to the nearest person, computed for two seats.",
       "patterns": ["boundary-gap"]
     },
     {
       "id": "strat-long-run",
+      "title": "One person at the far end",
       "title": "One person at the far end",
       "origin": "strategy",
       "approach": "main",
@@ -52,7 +56,7 @@
       "derivationTrace": "Strategy: the scan must keep the largest distance seen even when only the right neighbour exists for many seats",
       "inputExample": "[0,0,0,0,0,0,1]",
       "description": "Six empty seats lead up to one person. The first seat is the farthest from everyone.",
-      "testCriteria": "The answer is 6 and the chosen seat is seat 0.",
+      "testCriteria": "The answer must be the longest run's distance, and the chosen seat must be the open-end seat.",
       "patterns": ["boundary-gap", "running-maximum"]
     }
   ]

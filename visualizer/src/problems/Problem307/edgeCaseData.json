@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a one-element array is a range of size one",
       "inputExample": "{\"nums\":[4],\"operations\":[{\"type\":\"sumRange\",\"left\":0,\"right\":0},{\"type\":\"update\",\"index\":0,\"value\":-1},{\"type\":\"sumRange\",\"left\":0,\"right\":0}]}",
       "description": "The one-element case checks both the query and the update before any larger range is involved.",
-      "testCriteria": "The answers are 4 and then -1.",
+      "testCriteria": "The answers must follow the query order, and the second answer must reflect a negative change.",
       "patterns": [
         "boundary-check",
         "point-update-range-query"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: update sets a value, so the stored delta is new minus old",
       "inputExample": "{\"nums\":[2,2,2],\"operations\":[{\"type\":\"update\",\"index\":0,\"value\":-1},{\"type\":\"sumRange\",\"left\":0,\"right\":2}]}",
       "description": "An update replaces the old value. Adding the new value without subtracting the old one would give the wrong total.",
-      "testCriteria": "The total after the update is 3.",
+      "testCriteria": "The total after the update must reflect the new value.",
       "patterns": [
         "delta-from-old-value",
         "fenwick-tree"

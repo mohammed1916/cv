@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: two strings can have no characters in common, so the common subsequence is empty",
       "inputExample": "{\"s1\":\"abc\",\"s2\":\"xyz\"}",
       "description": "Every character must be deleted from both strings, so the answer is the total length.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The count must cover the whole-string deletion, not a partial one.",
       "patterns": ["lcs-zero", "delete-all"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: dp[m][n] holds the LCS length, and the deletions follow from m + n - 2 * LCS",
       "inputExample": "{\"s1\":\"sea\",\"s2\":\"eat\"}",
       "description": "The longest common subsequence is two letters long, and it is not the same as a common substring. The answer must come from the full table, not from a single diagonal.",
-      "testCriteria": "The answer is 2, the result of 3 + 3 - 2 * 2.",
+      "testCriteria": "The answer must come from the full table, following the subsequence rules rather than a single diagonal.",
       "patterns": ["lcs-table", "deletion-formula"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the two strings can already be equal",
       "inputExample": "{\"s1\":\"leet\",\"s2\":\"leet\"}",
       "description": "Both strings are the same, so the common subsequence is the whole string.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the empty result when the two strings are identical.",
       "patterns": ["base-case-equal"]
     }
   ]

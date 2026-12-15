@@ -3,9 +3,18 @@
   "folder": "Problem198",
   "number": "198",
   "approaches": [
-    { "id": "main", "name": "Rolling dynamic programming", "isMain": true }
+    {
+      "id": "main",
+      "name": "Rolling dynamic programming",
+      "isMain": true
+    }
   ],
-  "tags": ["Single House", "Zero Values", "Adjacent Choice", "Ends"],
+  "tags": [
+    "Single House",
+    "Zero Values",
+    "Adjacent Choice",
+    "Ends"
+  ],
   "cases": [
     {
       "id": "req-single",
@@ -17,7 +26,10 @@
       "inputExample": "[5]",
       "description": "There is no neighbour to conflict with. The rolling state must start with the one house's value.",
       "testCriteria": "The answer is the single value, and the trace never reads a previous-previous state that does not exist.",
-      "patterns": ["rolling-dp", "single-element"]
+      "patterns": [
+        "rolling-dp",
+        "single-element"
+      ]
     },
     {
       "id": "req-zeros",
@@ -28,8 +40,11 @@
       "derivationTrace": "Requirement: house values can be 0, so the best total can be 0 without any special case",
       "inputExample": "[0, 0, 0, 0]",
       "description": "Robbing or skipping gives the same value, so the total stays 0 throughout the run.",
-      "testCriteria": "Every rolling state is 0 and the final answer is 0.",
-      "patterns": ["rolling-dp", "zero-value"]
+      "testCriteria": "Every rolling state must remain at the empty total, and the final answer must match it.",
+      "patterns": [
+        "rolling-dp",
+        "zero-value"
+      ]
     },
     {
       "id": "strat-skip-middle",
@@ -41,7 +56,10 @@
       "inputExample": "[2, 9, 3, 1, 8]",
       "description": "The best total is 17, from the 9 and the 8 with the houses between them skipped. The trace has to show the state choosing to skip the 3 and the 1 instead of taking them.",
       "testCriteria": "At each step the state shows the larger of the two options, and the final answer is the maximum non-adjacent total.",
-      "patterns": ["rolling-dp", "greedy-choice-check"]
+      "patterns": [
+        "rolling-dp",
+        "greedy-choice-check"
+      ]
     },
     {
       "id": "strat-ends",
@@ -52,8 +70,11 @@
       "derivationTrace": "Strategy: the recurrence starts from the first house, so a large last value must still be reachable",
       "inputExample": "[1, 1, 1, 400]",
       "description": "The best answer is the first and last houses together, which is 401. The trace must not stop early at the small values in front.",
-      "testCriteria": "The final answer is 401, and the state at the last house shows taking it on top of the state from the first house.",
-      "patterns": ["rolling-dp", "boundary-index"]
+      "testCriteria": "The result must be the larger total from taking the first and last houses together, not stopping early at the small values in front.",
+      "patterns": [
+        "rolling-dp",
+        "boundary-index"
+      ]
     }
   ]
 }

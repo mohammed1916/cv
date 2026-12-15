@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: a connected network needs at least n minus 1 cables, so fewer cables means the answer is impossible",
       "inputExample": "{\"n\":6,\"links\":[[0,1],[2,3]]}",
       "description": "Two cables for six computers leaves four groups, so the answer must signal that the network cannot be connected.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must be the impossible value, because there are too few cables to connect everything.",
       "patterns": ["component-count", "impossible-check"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: a cable inside an existing group can be moved, so extra cables beyond n minus 1 are useful",
       "inputExample": "{\"n\":4,\"links\":[[0,1],[0,2],[1,2]]}",
       "description": "Three cables join three computers in one group and leave computer 3 alone, so one spare cable can be moved to reach it.",
-      "testCriteria": "The answer is 1 move.",
+      "testCriteria": "The answer must count the single move that moves a spare cable to connect the last computer.",
       "patterns": ["component-count", "spare-edge"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Requirement: if one component holds every computer, no cable needs to move",
       "inputExample": "{\"n\":4,\"links\":[[0,1],[0,2],[0,3]]}",
       "description": "The network is already one group, so the count of extra components must be zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the zero-move case, since everything is already connected.",
       "patterns": ["component-count", "no-move"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: a cable joining two computers already in one set must not lower the group count",
       "inputExample": "{\"n\":3,\"links\":[[0,1],[1,2],[2,0]]}",
       "description": "The third cable closes a cycle, which is the case that tests whether the union step skips computers already joined.",
-      "testCriteria": "The answer is 0, because one group holds all three computers, and the cycle adds no group change.",
+      "testCriteria": "The answer must reflect that one group already holds all computers, so the extra cycle adds no change to the group count.",
       "patterns": ["union-find", "cycle-skip"]
     }
   ]

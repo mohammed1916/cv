@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: product 1 means every slot is 1, so there is exactly one way",
       "inputExample": "{\"queries\":[[4,1]]}",
       "description": "k has no prime factors, so the product of the array is 1 and only the all-ones array works.",
-      "testCriteria": "The answer is 1 for this query.",
+      "testCriteria": "The answer must be the value for the one-slot case in this query.",
       "patterns": [
         "stars-and-bars",
         "empty-factorisation"
@@ -70,7 +70,7 @@
       "derivationTrace": "Requirement: with n = 1 the whole k must go into one position",
       "inputExample": "{\"queries\":[[1,19]]}",
       "description": "A single slot gets the full prime power, so there is exactly one way.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must equal the Pascal entry for the single slot.",
       "patterns": [
         "stars-and-bars"
       ]

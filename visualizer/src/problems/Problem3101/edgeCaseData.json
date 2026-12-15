@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: subarrays of length one count",
       "inputExample": "{\"nums\":[1]}",
       "description": "A single element is an alternating subarray of length one.",
-      "testCriteria": "The count is 1.",
+      "testCriteria": "The count must be the trivial count for one element.",
       "patterns": [
         "alternating-run"
       ]

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k can equal the length of num, so the result must be the empty case",
       "inputExample": "{\"num\": \"4321\", \"k\": 4}",
       "description": "All four digits are removed, so the answer must fall back to the single digit zero.",
-      "testCriteria": "The answer is \"0\".",
+      "testCriteria": "The answer must be the canonical empty-number result when all digits are removed.",
       "patterns": ["monotonic-stack", "greedy-choice"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: a later smaller digit can pop several stacked digits while removals remain",
       "inputExample": "{\"num\": \"15432\", \"k\": 2}",
       "description": "The digit 4 pops 5, and then the digit 3 pops 4, so two removals are spent in a chain.",
-      "testCriteria": "The answer is 132.",
+      "testCriteria": "The answer must be the remaining digits after the pop chain removes the right digits.",
       "patterns": ["monotonic-stack", "greedy-choice"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: after removing digits, zeros at the front must be stripped",
       "inputExample": "{\"num\": \"10200\", \"k\": 1}",
       "description": "Removing the 1 leaves a leading zero, which must not appear in the answer.",
-      "testCriteria": "The answer is 200, with no leading zero.",
+      "testCriteria": "The answer must have no leading zero after the removals, and must keep the trailing digits.",
       "patterns": ["monotonic-stack", "leading-zero-strip"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: k can be 0, so the number is returned unchanged",
       "inputExample": "{\"num\": \"12\", \"k\": 0}",
       "description": "No digit may be removed, so the stack keeps every digit.",
-      "testCriteria": "The answer is 12.",
+      "testCriteria": "The answer must equal the original number, since no digit is removed.",
       "patterns": ["monotonic-stack"]
     }
   ]

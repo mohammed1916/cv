@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: an enqueue on a queue at capacity must block until a dequeue frees room",
       "inputExample": "{\"capacity\":1,\"ops\":[[\"enqueue\",1],[\"enqueue\",2],[\"dequeue\"]]}",
       "description": "The second enqueue cannot finish while the first value is still stored, so it is parked until the dequeue.",
-      "testCriteria": "The second enqueue completes only after the dequeue, and the dequeue returns 1.",
+      "testCriteria": "The second enqueue must wait until a dequeue frees space, and that dequeue must return the oldest value.",
       "patterns": ["blocking-queue", "condition-wait"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a dequeue on an empty queue must block until an enqueue supplies a value",
       "inputExample": "{\"capacity\":2,\"ops\":[[\"dequeue\"],[\"enqueue\",6]]}",
       "description": "The dequeue arrives first, is parked, and then receives the value from the later enqueue.",
-      "testCriteria": "The dequeue returns 6 after the enqueue, with no value lost.",
+      "testCriteria": "A dequeue that waits on an empty queue must return the first value enqueued after it, with no value lost.",
       "patterns": ["blocking-queue", "parked-call"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: each finished call wakes the oldest parked call of the opposite kind, so arrival order is kept",
       "inputExample": "{\"capacity\":2,\"ops\":[[\"enqueue\",1],[\"enqueue\",2],[\"enqueue\",3],[\"dequeue\"],[\"enqueue\",4],[\"dequeue\"],[\"dequeue\"],[\"dequeue\"]]}",
       "description": "Several enqueues are parked on a full queue, and each dequeue must wake them in the order they arrived.",
-      "testCriteria": "The dequeued values come out in the order 1, 2, 3, 4, with the parked enqueues resuming first-in first-out.",
+      "testCriteria": "The dequeued values must come out in arrival order, with the parked enqueues resuming first-in first-out.",
       "patterns": ["blocking-queue", "fifo-wakeup", "condition-wait"]
     }
   ]

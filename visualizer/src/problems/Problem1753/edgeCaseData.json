@@ -24,7 +24,9 @@
       "inputExample": "[1,1,1]",
       "description": "One stone is left unmatched after the moves.",
       "testCriteria": "The result must reflect the leftover parity.",
-      "patterns": "greedy-bound"
+      "patterns": [
+        "greedy-bound"
+      ]
     },
     {
       "id": "strat-dominant",
@@ -36,7 +38,9 @@
       "inputExample": "[9,2,1]",
       "description": "The large pile can only pair with the other piles until they run out.",
       "testCriteria": "The visual must stop at the point where partners are exhausted.",
-      "patterns": "dominant-pile"
+      "patterns": [
+        "dominant-pile"
+      ]
     },
     {
       "id": "req-equal",
@@ -48,7 +52,9 @@
       "inputExample": "[4,4,4]",
       "description": "Balanced piles pair without any remainder.",
       "testCriteria": "The result must equal half the total.",
-      "patterns": "greedy-bound"
+      "patterns": [
+        "greedy-bound"
+      ]
     }
   ]
 }

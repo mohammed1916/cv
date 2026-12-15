@@ -3,9 +3,18 @@
   "folder": "Problem562",
   "number": "562",
   "approaches": [
-    { "id": "main", "name": "Four-direction dynamic programming", "isMain": true }
+    {
+      "id": "main",
+      "name": "Four-direction dynamic programming",
+      "isMain": true
+    }
   ],
-  "tags": ["Single cell", "All zeros", "Anti-diagonal line", "Diagonal line"],
+  "tags": [
+    "Single cell",
+    "All zeros",
+    "Anti-diagonal line",
+    "Diagonal line"
+  ],
   "cases": [
     {
       "id": "req-single",
@@ -16,8 +25,11 @@
       "derivationTrace": "Requirement: a line can have length one, so a lone 1 counts",
       "inputExample": "[[1]]",
       "description": "The smallest matrix checks that the run starts at 1 when a cell has no neighbours.",
-      "testCriteria": "The result is 1.",
-      "patterns": ["line-run", "base-case"]
+      "testCriteria": "A single cell with a one must form the shortest run.",
+      "patterns": [
+        "line-run",
+        "base-case"
+      ]
     },
     {
       "id": "req-zeros",
@@ -28,8 +40,11 @@
       "derivationTrace": "Requirement: the answer is the longest run of ones, and an all-zero matrix has none",
       "inputExample": "[[0,0],[0,0]]",
       "description": "Every cell breaks every direction, so the best run must remain at its starting value.",
-      "testCriteria": "The result is 0, not 1, because no cell is a one.",
-      "patterns": ["line-run", "base-case"]
+      "testCriteria": "A grid with no ones must return the no-run result, not a run of one.",
+      "patterns": [
+        "line-run",
+        "base-case"
+      ]
     },
     {
       "id": "req-anti",
@@ -40,8 +55,11 @@
       "derivationTrace": "Requirement: the line may run anti-diagonally, going up and to the right",
       "inputExample": "[[0,1],[1,0]]",
       "description": "The two ones are not horizontal, vertical or main-diagonal neighbours, so only the anti-diagonal direction connects them.",
-      "testCriteria": "The result is the length of the anti-diagonal pair, so the top-right direction must be scanned.",
-      "patterns": ["line-run", "four-directions"]
+      "testCriteria": "The anti-diagonal pair must be detected by scanning the top-right direction.",
+      "patterns": [
+        "line-run",
+        "four-directions"
+      ]
     },
     {
       "id": "strat-main-diagonal",
@@ -53,7 +71,10 @@
       "inputExample": "[[1,1,0],[0,1,1],[0,0,1]]",
       "description": "The horizontal runs here are at most two, while the diagonal from the top-left corner is longer.",
       "testCriteria": "The diagonal run must be tracked on its own, not only horizontal and vertical runs.",
-      "patterns": ["line-run", "four-directions"]
+      "patterns": [
+        "line-run",
+        "four-directions"
+      ]
     }
   ]
 }

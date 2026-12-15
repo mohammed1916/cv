@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: at least one key exists, so the answer is the distance to collect all keys",
       "inputExample": "[\"@a\"]",
       "description": "The only key is one step away, and no lock stands in the way.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The solver must report the minimum step count for this straight path, not a blocked result.",
       "patterns": ["bfs-key-mask", "state-space"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the key mask in each BFS state decides whether a lock cell is passable",
       "inputExample": "[\"@aAb\"]",
       "description": "The lock A sits between the two keys. The search must collect a first, which unlocks the cell, and then reach b.",
-      "testCriteria": "The answer is 3, and the solver must not treat the lock as a wall after a is collected.",
+      "testCriteria": "The solver must not treat the lock as a wall after the key is collected, so it reaches the goal.",
       "patterns": ["bfs-key-mask", "state-space", "locked-door"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: keys can be unreachable, and then the answer is -1",
       "inputExample": "[\"@A.a\"]",
       "description": "The key a can only be reached through the lock A, and the lock needs that same key first.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The solver must report that the goal is unreachable, returning the sentinel value.",
       "patterns": ["bfs-key-mask", "state-space"]
     }
   ]

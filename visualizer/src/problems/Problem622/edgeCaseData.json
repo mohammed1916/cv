@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: capacity k can be 1, so the first enqueue must make the queue full",
       "inputExample": "{\"k\":1,\"ops\":[[\"enQueue\",8],[\"isFull\"],[\"enQueue\",3],[\"Rear\"]]}",
       "description": "The second enqueue must be rejected because the single slot is taken.",
-      "testCriteria": "The rejected enqueue reports false and Rear still returns 8.",
+      "testCriteria": "The rejected enqueue must report false and leave Rear unchanged.",
       "patterns": ["ring-buffer", "boundary-size"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the tail is (head + size) mod k, so after dequeues the new values must wrap to the start",
       "inputExample": "{\"k\":4,\"ops\":[[\"enQueue\",7],[\"enQueue\",3],[\"enQueue\",9],[\"deQueue\"],[\"enQueue\",5],[\"enQueue\",2],[\"Front\"],[\"Rear\"]]}",
       "description": "After one dequeue, later enqueues reuse the freed front slot and continue past the array's end.",
-      "testCriteria": "Front returns 3 and Rear returns 2, so the wrap is correct.",
+      "testCriteria": "Front and Rear must follow the wrapped indices correctly.",
       "patterns": ["ring-buffer", "modular-index"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: size reaches zero after the last dequeue, and reads on an empty queue must use the empty branch",
       "inputExample": "{\"k\":3,\"ops\":[[\"enQueue\",6],[\"deQueue\"],[\"deQueue\"],[\"isEmpty\"],[\"Front\"]]}",
       "description": "The second dequeue fails on an empty queue, and the following reads must report emptiness.",
-      "testCriteria": "The second dequeue returns false, isEmpty returns true, and Front returns -1.",
+      "testCriteria": "The second dequeue must report false, emptiness must be true, and Front must return the empty sentinel.",
       "patterns": ["ring-buffer", "empty-check"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the buffer stores raw values, so both ends of the allowed range must round-trip",
       "inputExample": "{\"k\":2,\"ops\":[[\"enQueue\",-1000],[\"enQueue\",999],[\"Rear\"],[\"Front\"],[\"isFull\"]]}",
       "description": "The smallest and a near-largest value are stored and read back without any change.",
-      "testCriteria": "Rear returns 999, Front returns -1000, and the queue reports full.",
+      "testCriteria": "Rear and Front must return the stored extreme values, and the queue must report full.",
       "patterns": ["ring-buffer", "value-round-trip"]
     }
   ]

@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the input can have one point",
       "inputExample": "[[3,7]]",
       "description": "No pair of points defines a segment, so the answer is zero.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "A single point must produce the no-line result, since no segment exists.",
       "patterns": [
         "slope-compare"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: many points can share one slope",
       "inputExample": "[[1,1],[2,2],[3,3],[4,4]]",
       "description": "Equal slopes share one segment, so the count stays at one line.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "Collinear points must merge into one segment, not be counted separately.",
       "patterns": [
         "slope-compare",
         "cross-multiplication"

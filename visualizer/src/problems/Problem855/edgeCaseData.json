@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with nobody seated, every seat is equally good, so the leftmost is chosen",
       "inputExample": "{\"n\":10,\"ops\":[[\"seat\"]]}",
       "description": "The room is empty, so the first arrival takes the first seat.",
-      "testCriteria": "The seated index is 0.",
+      "testCriteria": "The first seated index must be the leftmost position, the edge of the row.",
       "patterns": ["farthest-seat", "tie-breaking"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the seat at either end is counted as a gap with only one neighbour",
       "inputExample": "{\"n\":10,\"ops\":[[\"seat\"],[\"seat\"]]}",
       "description": "After seat 0 is taken, the farthest seat is the last one, which has no neighbour on its right.",
-      "testCriteria": "The second seated index is 9.",
+      "testCriteria": "The second seated index must be the position at the far end, not the one nearest the first seat.",
       "patterns": ["farthest-seat", "boundary-gap"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: after a leave, the sorted list of seated indices changes, so the next pick must be recomputed",
       "inputExample": "{\"n\":6,\"ops\":[[\"seat\"],[\"seat\"],[\"seat\"],[\"leave\",5],[\"seat\"]]}",
       "description": "Seats 0, 5 and 2 are taken, then seat 5 is vacated. The last arrival must pick from the updated room rather than reuse the earlier choice.",
-      "testCriteria": "The final seated index is 5, because the right end is now the widest gap.",
+      "testCriteria": "The final seat must go where the widest gap is, which is now the right end, not the middle.",
       "patterns": ["farthest-seat", "dynamic-seat-set"]
     }
   ]

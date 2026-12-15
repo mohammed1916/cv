@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-no-match",
+      "title": "No occurrence means no pairs",
       "origin": "requirements",
       "approach": null,
       "tag": "No match",
@@ -32,6 +33,7 @@
     },
     {
       "id": "str-main-overlap",
+      "title": "Overlapping words cover the whole string",
       "origin": "strategy",
       "approach": "main",
       "tag": "Overlap",
@@ -46,6 +48,7 @@
     },
     {
       "id": "str-main-adjacent",
+      "title": "Adjacent single letters avoid duplicate tags",
       "origin": "strategy",
       "approach": "main",
       "tag": "Adjacent",
@@ -59,6 +62,7 @@
     },
     {
       "id": "req-repeat-occurrences",
+      "title": "Overlapping repeated occurrences all count",
       "origin": "requirements",
       "approach": null,
       "tag": "Repeat",

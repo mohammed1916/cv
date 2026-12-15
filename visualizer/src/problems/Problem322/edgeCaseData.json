@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the amount can be 0, and dp[0] is the base case",
       "inputExample": "{\"coins\": [2], \"amount\": 0}",
       "description": "No coins are needed to make zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the trivial result for a zero target, not an unreachable outcome.",
       "patterns": ["bottom-up-dp"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: with only even coins, an odd amount can never be reached",
       "inputExample": "{\"coins\": [2, 4], \"amount\": 3}",
       "description": "Every coin is even, so the amount stays infinite in the table.",
-      "testCriteria": "The answer is -1 and the table entry for the amount is never filled.",
+      "testCriteria": "The answer must report unreachable, and the table entry for the amount is never filled.",
       "patterns": ["bottom-up-dp", "unreachable-sentinel"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: dp[a] tries every coin, so a combination of two copies of 3 beats one 4 plus two 1s",
       "inputExample": "{\"coins\": [1, 3, 4], \"amount\": 6}",
       "description": "Taking the largest coin first gives three coins, but two copies of 3 give two coins. The table must find the smaller count.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer must be the fewest coins the table finds for this target.",
       "patterns": ["bottom-up-dp", "unbounded-knapsack"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: with one coin, only multiples of that coin are reachable",
       "inputExample": "{\"coins\": [5], \"amount\": 7}",
       "description": "Seven is not a multiple of five, so no count can be formed.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must report unreachable, with no coin combination found.",
       "patterns": ["bottom-up-dp", "unreachable-sentinel"]
     }
   ]

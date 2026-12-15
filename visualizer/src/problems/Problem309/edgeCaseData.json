@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the list can have length 1, so no buy and later sell can happen",
       "inputExample": "[5]",
       "description": "With one day there is no later day to sell on, so the best profit is zero.",
-      "testCriteria": "The answer is 0 and the trace never shows a sale.",
+      "testCriteria": "The answer must reflect that no trade is made, and the trace never shows a sale.",
       "patterns": ["cooldown-state-machine"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: prices may only decrease, so every sale is below its buy",
       "inputExample": "[9,7,4,1]",
       "description": "Every later price is lower than the one before, so no sale can beat its purchase.",
-      "testCriteria": "The answer is 0 and the sold state never rises above its starting value.",
+      "testCriteria": "The answer must reflect no profit, and the sold state never rises above its starting value.",
       "patterns": ["hold-sold-states"]
     },
     {

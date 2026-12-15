@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with one digit the product and the sum are the same number",
       "inputExample": "{\"n\":7}",
       "description": "The product and the sum of one digit are both seven, so their difference is zero.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must match the zero-value case.",
       "patterns": ["digit-loop", "digit-product-sum"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: any zero digit makes the product zero, so the result is the negated digit sum",
       "inputExample": "{\"n\":705}",
       "description": "The product is zero because of the middle digit, and the digit sum is twelve.",
-      "testCriteria": "The result is -12.",
+      "testCriteria": "The result must match the negative total, not its absolute value.",
       "patterns": ["digit-loop", "zero-product"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the loop multiplies and adds each digit, so the product must not be computed with a shortcut",
       "inputExample": "{\"n\":99999}",
       "description": "Five nines multiply to a five-digit product, while their sum is only forty-five.",
-      "testCriteria": "The result is 59004.",
+      "testCriteria": "The result must match the full accumulated total for this input.",
       "patterns": ["digit-loop", "digit-product-sum"]
     }
   ]

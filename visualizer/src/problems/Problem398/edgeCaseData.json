@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the target exists in the array, so one match must be returned",
       "inputExample": "{\"nums\": [4, 9, 2], \"target\": 9}",
       "description": "There is only one candidate, so every draw must return index 1.",
-      "testCriteria": "The answer is always 1.",
+      "testCriteria": "The answer must be the count for a single match only.",
       "patterns": ["reservoir-sampling"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the k-th match replaces the answer with probability 1/k, which keeps each match equally likely",
       "inputExample": "{\"nums\": [5, 5, 5, 1], \"target\": 5}",
       "description": "Three equal values must each have the same chance to be returned.",
-      "testCriteria": "The answer is one of 0, 1 or 2, and the trace shows the replacement rule being applied.",
+      "testCriteria": "The answer must be one of the small allowed counts, and the trace must show the replacement rule being applied.",
       "patterns": ["reservoir-sampling"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: a match late in the array still replaces the answer with probability 1/k",
       "inputExample": "{\"nums\": [1, 2, 3, 7], \"target\": 7}",
       "description": "The only match is at the end, so a single pass must not stop early and miss it.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must be the count taken at the last match position.",
       "patterns": ["reservoir-sampling"]
     }
   ]

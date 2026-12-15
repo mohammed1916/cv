@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: an all-zero matrix has no square",
       "inputExample": "[[\"0\",\"0\"],[\"0\",\"0\"]]",
       "description": "No square of ones exists.",
-      "testCriteria": "The output area is 0.",
+      "testCriteria": "The output area must be empty, with no square found.",
       "patterns": [
         "dp-grid",
         "edge-no-ones"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a 1 by 1 square is valid",
       "inputExample": "[[\"1\"]]",
       "description": "The smallest possible square is one cell.",
-      "testCriteria": "The output area is 1.",
+      "testCriteria": "The output area must equal the area of the one qualifying cell.",
       "patterns": [
         "dp-grid",
         "edge-single-cell"
@@ -55,7 +55,7 @@
       "derivationTrace": "Requirement: a long rectangle only contributes side 1",
       "inputExample": "[[\"1\",\"1\",\"1\",\"1\"]]",
       "description": "A row of ones has height one, so the largest square has side one.",
-      "testCriteria": "The output area is 1, not the strip's length.",
+      "testCriteria": "The output area must be a single cell's area, not the strip's length.",
       "patterns": [
         "dp-grid",
         "square-not-rectangle"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: dp at a corner is one more than the minimum of top, left and diagonal",
       "inputExample": "[[\"1\",\"1\",\"0\"],[\"1\",\"1\",\"1\"],[\"0\",\"1\",\"1\"]]",
       "description": "The bottom-right corner can extend only as far as its weakest neighbour allows.",
-      "testCriteria": "The trace shows the minimum of three neighbours chosen at the corner, and the final area matches a 2 by 2 square.",
+      "testCriteria": "The trace shows the minimum of three neighbours chosen at the corner, and the final area matches the square built from that corner.",
       "patterns": [
         "square-dp",
         "min-of-neighbours"

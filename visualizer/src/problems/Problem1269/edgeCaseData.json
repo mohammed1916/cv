@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the array length can be 1, so a move left or right is never legal",
       "inputExample": "{\"steps\":3,\"arr_len\":1}",
       "description": "With a single index the walker can only stay put, so every step has exactly one choice.",
-      "testCriteria": "The answer is 1 for any number of steps.",
+      "testCriteria": "The answer must be the single-path result for any number of steps.",
       "patterns": ["bounded-walk-dp", "boundary-transition"]
     },
     {

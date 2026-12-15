@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a one-cell grid has a path made of that single cell",
       "inputExample": "[[7]]",
       "description": "The start and target are the same cell, so the path value is just that cell.",
-      "testCriteria": "Solver returns 7.",
+      "testCriteria": "The solver must return the lone cell own value as the best minimum.",
       "patterns": [
         "best-first-search",
         "boundary"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: the search keeps expanding the highest-minimum frontier, so it can route around a weak cell",
       "inputExample": "[[9,1,9],[9,1,9],[9,9,9]]",
       "description": "The direct middle route is weak, while the outer route keeps every cell high.",
-      "testCriteria": "Solver returns 9, not 1.",
+      "testCriteria": "The solver must choose the detour whose lowest cell is highest, not the shortest path through a low cell.",
       "patterns": [
         "best-first-search",
         "frontier-max"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: the start cell is part of the path, so its value caps the minimum",
       "inputExample": "[[2,9],[9,9]]",
       "description": "Every path starts at the value 2, so the minimum cannot exceed 2.",
-      "testCriteria": "Solver returns 2.",
+      "testCriteria": "The solver must cap the answer at the start cell value when it is the lowest cell on the route.",
       "patterns": [
         "best-first-search",
         "start-cap"

@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a string can use a single letter, so no pair exists",
       "inputExample": "{\"s\":\"a\"}",
       "description": "With one distinct letter there is no pair of letters, and the variance is zero.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "A single-letter string must give the no-pair result, since no two different letters exist.",
       "patterns": [
         "letter-pair-scan"
       ]

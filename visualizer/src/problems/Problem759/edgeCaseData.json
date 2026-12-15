@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-touching",
+      "title": "Touching intervals merge without a gap",
       "origin": "requirements",
       "approach": null,
       "tag": "Touching",
@@ -32,6 +33,7 @@
     },
     {
       "id": "req-nested",
+      "title": "Fully nested block is absorbed",
       "origin": "requirements",
       "approach": null,
       "tag": "Nested",
@@ -45,6 +47,7 @@
     },
     {
       "id": "str-main-gaps",
+      "title": "Separate merged blocks leave two gaps",
       "origin": "strategy",
       "approach": "main",
       "tag": "Gap",

@@ -24,7 +24,8 @@
       "derivationTrace": "Toppings only add cost, so once every base exceeds the target the cheapest base with no toppings should win.",
       "inputExample": "{\"baseCosts\":[9,12],\"toppingCosts\":[1,2],\"target\":5}",
       "description": "The answer is the cheapest base alone, and no topping combination lowers the distance.",
-      "testCriteria": [
+      "testCriteria": "The cheapest base with no toppings is returned, since toppings only add distance.",
+      "patterns": [
         "subset-sums",
         "combine-options"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Two different totals sit on opposite sides of the target at the same distance, so the tie-break rule decides the answer.",
       "inputExample": "{\"baseCosts\":[4],\"toppingCosts\":[3,6],\"target\":7}",
       "description": "The chosen total is the lower of the two equally distant totals.",
-      "testCriteria": [
+      "testCriteria": "The lower of the two equally distant totals is returned.",
+      "patterns": [
         "subset-sums",
         "tie-break"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "When a base matches the target exactly, adding no topping gives distance zero, which nothing can beat.",
       "inputExample": "{\"baseCosts\":[6,2],\"toppingCosts\":[5],\"target\":2}",
       "description": "The result is the exact base cost with no topping added.",
-      "testCriteria": [
+      "testCriteria": "The exact base cost is returned with no topping, giving distance zero.",
+      "patterns": [
         "subset-sums",
         "exact-match"
       ]

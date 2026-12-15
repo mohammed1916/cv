@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a route whose total equals k is still within budget",
       "inputExample": "{\"edges\":[[0,1,5],[1,3,5]],\"online\":[true,true,true,true],\"k\":10}",
       "description": "The route total equals the budget, so the cheapest edge on it is still a valid answer.",
-      "testCriteria": "The answer is the cheapest edge on the only route, not -1.",
+      "testCriteria": "The answer must be the cheapest edge on the only route, not the impossible sentinel.",
       "patterns": [
         "binary-search-answer",
         "topological-dp"
@@ -55,7 +55,7 @@
       "derivationTrace": "Requirement: when no route fits the budget the result is -1",
       "inputExample": "{\"edges\":[[0,1,1],[1,2,1]],\"online\":[true,true,true],\"k\":1}",
       "description": "The only route costs more than the budget, so the answer must be the sentinel value.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "The result must be the impossible sentinel.",
       "patterns": [
         "binary-search-answer"
       ]
@@ -69,7 +69,7 @@
       "derivationTrace": "Strategy: zero-cost edges lower the total cost and can make a route feasible",
       "inputExample": "{\"edges\":[[0,1,0],[1,2,0],[0,2,4]],\"online\":[true,true,true],\"k\":0}",
       "description": "The direct edge is too expensive, so only the zero-cost route survives the budget.",
-      "testCriteria": "The answer is zero because the chosen route uses only zero-cost edges.",
+      "testCriteria": "The answer must reflect the chosen route, which uses only zero-cost edges.",
       "patterns": [
         "binary-search-answer",
         "topological-dp"

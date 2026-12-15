@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k can be 0, and the only permutation with no inverted pair is the identity",
       "inputExample": "{\"n\":4,\"k\":0}",
       "description": "When k is zero, every element must stay in ascending order, so exactly one arrangement qualifies.",
-      "testCriteria": "The answer is 1 for any n when k is 0.",
+      "testCriteria": "The count must be the same for any n when k is zero.",
       "patterns": ["base-case", "inversion-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: at most n(n-1)/2 inversions exist, reached only by the fully reversed order",
       "inputExample": "{\"n\":3,\"k\":3}",
       "description": "The maximum inversion count for three items is three, and only the reversed arrangement reaches it.",
-      "testCriteria": "The answer is 1 when k equals n(n-1)/2.",
+      "testCriteria": "The count must reach its single maximum when k equals the largest possible inversion total.",
       "patterns": ["upper-bound-check", "inversion-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: k above n(n-1)/2 cannot be reached by any arrangement",
       "inputExample": "{\"n\":3,\"k\":4}",
       "description": "Four inversions are impossible with three items, so the count is zero rather than a negative or garbage value.",
-      "testCriteria": "The answer is 0 when k is greater than n(n-1)/2.",
+      "testCriteria": "The count must be zero when k exceeds the largest possible inversion total.",
       "patterns": ["upper-bound-check", "impossible-state"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Strategy: each window is a prefix-sum difference, which can go negative before the modulus is applied",
       "inputExample": "{\"n\":12,\"k\":60}",
       "description": "Large rows make the stored counts wrap around the modulus, so the subtraction must add the modulus back before the result is stored.",
-      "testCriteria": "Every stored value must lie in 0 to 1000000006, and the answer must equal the reduced count.",
+      "testCriteria": "Every stored value must lie in the modulus range, and the answer must equal the reduced count.",
       "patterns": ["prefix-sum", "modular-arithmetic"]
     }
   ]

@@ -24,7 +24,9 @@
       "inputExample": "\"abc\"",
       "description": "No letter has its counterpart present.",
       "testCriteria": "The result must be the empty string.",
-      "patterns": "substring-check"
+      "patterns": [
+        "substring-check"
+      ]
     },
     {
       "id": "req-entire",
@@ -36,7 +38,9 @@
       "inputExample": "\"aAbB\"",
       "description": "The whole string is valid.",
       "testCriteria": "The result must be the full string.",
-      "patterns": "substring-check"
+      "patterns": [
+        "substring-check"
+      ]
     },
     {
       "id": "strat-tie",
@@ -48,7 +52,9 @@
       "inputExample": "\"AbcabCBAb\"",
       "description": "Two candidates may tie in length; the earlier one must win.",
       "testCriteria": "The visual must show the earlier start being retained.",
-      "patterns": "longest-valid-window"
+      "patterns": [
+        "longest-valid-window"
+      ]
     }
   ]
 }

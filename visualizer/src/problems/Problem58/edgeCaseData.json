@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the string can be a single word, so the last word is the whole string",
       "inputExample": "hello",
       "description": "The scan reaches the start of the string without seeing a space, so the count covers every letter.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The answer must be the full length of the single word.",
       "patterns": ["reverse-scan"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the last word can be as short as one letter",
       "inputExample": "a b",
       "description": "The count must stop at the space and report a length of one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the length of the only word, stopping at the space.",
       "patterns": ["reverse-scan"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "The scan starts from the right, so it must first skip any run of trailing spaces",
       "inputExample": "  river  ",
       "description": "The answer should ignore the spaces at both ends and count only the letters of river.",
-      "testCriteria": "The answer is 5, and the trace shows the trailing spaces being skipped before counting.",
+      "testCriteria": "The answer must be the length of the last word, and the trace must show the trailing spaces being skipped before counting.",
       "patterns": ["reverse-scan", "skip-trailing-space"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Earlier words never matter, so the scan must stop at the first space it meets after the last word",
       "inputExample": "lemon   sky lamp",
       "description": "The last word is lamp, and the earlier words and their gaps must not change the count.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The answer must be the length of the last word, not the length of the first.",
       "patterns": ["reverse-scan", "skip-trailing-space"]
     }
   ]

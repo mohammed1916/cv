@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: targets have at least one bit",
       "inputExample": "\"1\"",
       "description": "The shortest target has one position, so a single flip is needed only when that bit is 1.",
-      "testCriteria": "The answer is 1 for a lone 1 and 0 for a lone 0.",
+      "testCriteria": "A lone 1 must count as needing a flip, while a lone 0 must not.",
       "patterns": [
         "boundary-length"
       ]

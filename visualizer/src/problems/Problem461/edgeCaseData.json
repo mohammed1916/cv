@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: both inputs can be zero, so the XOR is zero and nothing is counted",
       "inputExample": "0, 0",
       "description": "Both values have no set bits, so their XOR has no set bits.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "Zero input must hit the base case and report no set bits.",
       "patterns": ["bit-xor", "popcount"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the inputs can differ in exactly one position",
       "inputExample": "1, 0",
       "description": "The values differ only in the lowest bit, so the XOR is 1 and has one set bit.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single set bit must count as exactly one step, not zero or two.",
       "patterns": ["bit-xor", "popcount"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: values go up to 2^31 - 1, so the count loop must handle thirty-one bits",
       "inputExample": "2147483647, 0",
       "description": "The first value has all thirty-one low bits set and the second has none, so every bit differs.",
-      "testCriteria": "The answer is 31.",
+      "testCriteria": "The all-ones maximum must be handled without overflow and counted in full.",
       "patterns": ["bit-xor", "popcount"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: XOR marks differing bits only, so identical values must produce a zero that the bit count stops on immediately",
       "inputExample": "3, 3",
       "description": "Every bit matches, so the XOR is zero and the bit-count loop should end without counting anything.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "Equal operands must report no differing positions, so the base case holds.",
       "patterns": ["bit-xor", "popcount"]
     }
   ]

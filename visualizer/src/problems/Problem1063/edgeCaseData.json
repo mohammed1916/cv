@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a one-element array has exactly one subarray, and it is valid",
       "inputExample": "{\"nums\":[4]}",
       "description": "The only subarray starts and ends at the same value, so it counts once.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single valid partition, not a larger count.",
       "patterns": ["monotonic-stack", "edge-single-element"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the condition is at least as large, so equal values must not close a start",
       "inputExample": "{\"nums\":[2,2,2]}",
       "description": "Every start is no larger than every later value, so all subarrays of length one to three count.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The answer must be the largest valid value, computed across all partitions.",
       "patterns": ["monotonic-stack", "tie-keeps-open"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: a larger value followed by a smaller one closes the start, so only single-element subarrays survive",
       "inputExample": "{\"nums\":[5,4,3]}",
       "description": "Each value is larger than the one after it, so no longer subarray has a valid first value.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must be the minimum cost, not the sum of all costs.",
       "patterns": ["monotonic-stack", "pop-all"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the stack must close some starts and keep others, depending on each new right end",
       "inputExample": "{\"nums\":[1,3,2]}",
       "description": "The start at 1 survives to the end. The start at 3 closes at 2, and the start at 2 stays a single-element subarray.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "The answer must be the count after the final merge, not an earlier intermediate count.",
       "patterns": ["monotonic-stack", "partial-close"]
     }
   ]

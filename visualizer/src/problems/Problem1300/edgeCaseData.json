@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the target may be 0, which a cap of 0 reaches exactly",
       "inputExample": "{\"arr\":[4,9,2],\"target\":0}",
       "description": "The lowest possible cap already gives the exact target, so the search converges to the bottom of its range.",
-      "testCriteria": "The search settles at cap 0, the neighbour comparison is skipped because no lower cap exists, and the answer is 0.",
+      "testCriteria": "The search settles at the lowest cap, the neighbour comparison is skipped because no lower cap exists, and the answer is that lowest cap.",
       "patterns": ["binary-search-answer", "monotone-capped-sum", "lower-bound"]
     },
     {

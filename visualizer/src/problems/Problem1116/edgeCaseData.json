@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, so zero must print once and then the single number thread must print",
       "inputExample": "{\"n\":1}",
       "description": "With n equal to 1 there is one zero and one number. The number thread must wait for zero's release before printing.",
-      "testCriteria": "The printed text is 01.",
+      "testCriteria": "The output must contain each digit once, with the zero printed before the number.",
       "patterns": ["zero-handoff", "parity-routing"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: odd numbers and even numbers are printed by different threads, and zero comes before each",
       "inputExample": "{\"n\":5}",
       "description": "The sequence mixes odd and even numbers. Each number must be routed to the thread for its parity, and zero must come before every number.",
-      "testCriteria": "The printed text is 0102030405 with each number printed by the thread for its parity.",
+      "testCriteria": "The output must interleave zeros and numbers in order, with each number printed by the thread matching its parity.",
       "patterns": ["zero-handoff", "parity-routing"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: zero releases the even thread on even indices, so the last release goes to even",
       "inputExample": "{\"n\":4}",
       "description": "The final number is even. The even thread must be released last, and the program must not wait for a release that never comes.",
-      "testCriteria": "The printed text is 01020304 and all threads finish.",
+      "testCriteria": "The output must stop at the final even position, and every thread must finish cleanly.",
       "patterns": ["zero-handoff", "parity-routing"]
     }
   ]

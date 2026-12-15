@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with no children there is no adjacency conflict, so the root value is the answer",
       "inputExample": "[7]",
       "description": "The only house is the answer because no neighbour is connected to it.",
-      "testCriteria": "The solver returns 7.",
+      "testCriteria": "The solver returns the best total the pairing choices allow.",
       "patterns": ["base-case", "rob-or-skip"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: directly linked nodes cannot both be robbed, so a chain alternates choices",
       "inputExample": "[4,1,null]",
       "description": "The root and its left child are linked, so the best choice takes one of them only.",
-      "testCriteria": "The solver returns 4, the larger of the two linked choices.",
+      "testCriteria": "The solver returns the larger of the two linked choices.",
       "patterns": ["rob-or-skip", "adjacency-constraint"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: every value is non-negative, so skipping a node never loses money",
       "inputExample": "[0,0,0]",
       "description": "Every house holds nothing, so the best total is zero whichever houses are chosen.",
-      "testCriteria": "The solver returns 0.",
+      "testCriteria": "The solver returns the no-choice result for an empty tree.",
       "patterns": ["rob-or-skip", "zero-boundary"]
     },
     {

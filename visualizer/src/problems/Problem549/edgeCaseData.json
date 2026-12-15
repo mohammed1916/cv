@@ -3,9 +3,18 @@
   "folder": "Problem549",
   "number": "549",
   "approaches": [
-    { "id": "main", "name": "Post-order DFS with rising and falling chains", "isMain": true }
+    {
+      "id": "main",
+      "name": "Post-order DFS with rising and falling chains",
+      "isMain": true
+    }
   ],
-  "tags": ["Single node", "Bend at a node", "Equal values", "Missing children"],
+  "tags": [
+    "Single node",
+    "Bend at a node",
+    "Equal values",
+    "Missing children"
+  ],
   "cases": [
     {
       "id": "req-single",
@@ -16,8 +25,11 @@
       "derivationTrace": "Requirement: the answer counts nodes on a path, and a lone root is a path",
       "inputExample": "[7]",
       "description": "With no children there is nothing to join, so the walk must still count the root itself.",
-      "testCriteria": "The result is 1. The root's rising and falling chains both start and end at the root.",
-      "patterns": ["post-order-dfs", "chain-length"]
+      "testCriteria": "A single node must give the trivial one-node length, with both chains starting and ending at the root.",
+      "patterns": [
+        "post-order-dfs",
+        "chain-length"
+      ]
     },
     {
       "id": "req-bend",
@@ -29,7 +41,10 @@
       "inputExample": "[2,1,3]",
       "description": "A falling arm and a rising arm meet at the middle value, so the best path crosses the root rather than staying in one branch.",
       "testCriteria": "The solver must combine both children through the root. Taking only one branch gives a shorter answer.",
-      "patterns": ["bend-through-node", "post-order-dfs"]
+      "patterns": [
+        "bend-through-node",
+        "post-order-dfs"
+      ]
     },
     {
       "id": "req-equal",
@@ -40,8 +55,11 @@
       "derivationTrace": "Requirement: each step must change the value by exactly one, so a zero change breaks the path",
       "inputExample": "[1,1,1]",
       "description": "Two children with the same value as the parent look close but are not consecutive, so no longer path forms.",
-      "testCriteria": "The answer must stay at the length of one node. Equal values must not be treated as a step.",
-      "patterns": ["chain-length", "step-rule"]
+      "testCriteria": "Equal values must not count as a step, so the chain must not grow across them.",
+      "patterns": [
+        "chain-length",
+        "step-rule"
+      ]
     },
     {
       "id": "strat-main-bend",
@@ -53,7 +71,10 @@
       "inputExample": "[3,2,4,null,null,5,1]",
       "description": "The rising run 2, 3, 4, 5 passes through a node whose right child is missing from the left side, so the parent must read finished child results.",
       "testCriteria": "The solver must read child results before it combines them at the parent. A top-down pass that reads children too early would undercount.",
-      "patterns": ["post-order-dfs", "bend-through-node"]
+      "patterns": [
+        "post-order-dfs",
+        "bend-through-node"
+      ]
     }
   ]
 }

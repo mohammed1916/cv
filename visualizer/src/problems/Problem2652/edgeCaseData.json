@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: n can be 1, where no positive integer up to n is a multiple of 3, 5 or 7",
       "inputExample": "{\"n\":1}",
       "description": "The range holds only one value and it qualifies for none of the divisors.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the empty total for the smallest possible range.",
       "patterns": [
         "enumerate-range",
         "empty-sum"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: a plain loop to n must still be correct at the largest n",
       "inputExample": "{\"n\":1000}",
       "description": "A full scan to the top of the range should match the sum of qualifying values.",
-      "testCriteria": "The total equals the sum of every qualifying value up to 1000.",
+      "testCriteria": "The total must equal the sum of every qualifying value up to the upper limit.",
       "patterns": [
         "enumerate-range",
         "upper-bound"

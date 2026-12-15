@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with one element the only arrangement keeps that element in place",
       "inputExample": "1",
       "description": "A single item must return to its own position, so no valid rearrangement exists.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be zero when a single item has no valid rearrangement.",
       "patterns": ["base-case", "derangement"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: with two elements the single swap is the only arrangement with no fixed point",
       "inputExample": "2",
       "description": "The swap moves both items, so exactly one derangement exists.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must count the single valid swap arrangement.",
       "patterns": ["base-case", "derangement"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: D(i) = (i - 1) times the sum of D(i - 1) and D(i - 2), seeded with D(0) = 1 and D(1) = 0",
       "inputExample": "5",
       "description": "Five is far enough from the seeds that the recurrence must be applied several times in order, not just once.",
-      "testCriteria": "The answer is 44, reached through the chain of smaller values.",
+      "testCriteria": "The answer must follow the chain of smaller values in the recurrence.",
       "patterns": ["recurrence", "dynamic-programming"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the unreduced values grow very fast, so each step must be reduced modulo 1e9+7",
       "inputExample": "200",
       "description": "Without reduction the intermediate values overflow safe integer range long before n reaches 200.",
-      "testCriteria": "Every stored value must be below 1000000007, and the result must equal the recurrence reduced at each step.",
+      "testCriteria": "Every stored value must be below the modulus, and the result must equal the recurrence reduced at each step.",
       "patterns": ["recurrence", "modular-arithmetic"]
     }
   ]

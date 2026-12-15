@@ -25,7 +25,9 @@
       "inputExample": "[2,3,5,7]",
       "description": "Each prime has only itself as a factor, so no union should occur and every component has size one.",
       "testCriteria": "Largest component must be one and no unions should be recorded between distinct primes.",
-      "patterns": "union-find"
+      "patterns": [
+        "union-find"
+      ]
     },
     {
       "id": "strat-owner",
@@ -37,7 +39,9 @@
       "inputExample": "[4,6,9,15]",
       "description": "Later numbers that share a prime are unioned to the first owner of that prime.",
       "testCriteria": "The visual must show each later number attached to the owner of its shared prime.",
-      "patterns": "prime-owner"
+      "patterns": [
+        "prime-owner"
+      ]
     },
     {
       "id": "strat-chain",
@@ -49,7 +53,9 @@
       "inputExample": "[6,10,15]",
       "description": "Pairs 6-10 and 10-15 share factors; the chain must join all three into one component.",
       "testCriteria": "Component size must count the whole chain, not only directly sharing pairs.",
-      "patterns": "transitive-union"
+      "patterns": [
+        "transitive-union"
+      ]
     }
   ]
 }

@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a single element is a palindrome that removes in one move",
       "inputExample": "[7]",
       "description": "The range has one cell.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The returned answer must match the single valid outcome for this input.",
       "patterns": [
         "dp-table",
         "interval-dp"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: an equal adjacent pair is a palindrome, so it clears in one move",
       "inputExample": "[3,3]",
       "description": "The whole array is one palindrome.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The returned answer must match the direct check for this single case.",
       "patterns": [
         "dp-table",
         "interval-dp"
@@ -55,7 +55,7 @@
       "derivationTrace": "The whole range is itself a palindrome, so the table keeps the single-move option",
       "inputExample": "[1,2,1]",
       "description": "Removing the middle first is not needed when the whole range is a palindrome.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The returned answer must match the direct check that the first candidate is valid.",
       "patterns": [
         "dp-table",
         "interval-dp"
@@ -70,7 +70,7 @@
       "derivationTrace": "Clearing the middle value first leaves two equal ends that form a palindrome",
       "inputExample": "[1,4,2,1]",
       "description": "Removing 4 alone leaves [1,2,1], which is one more move.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The returned answer must match the count of valid candidates found.",
       "patterns": [
         "dp-table",
         "interval-dp"

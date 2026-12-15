@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the capacity can be zero, so a put must not store anything and a get must miss",
       "inputExample": "0 | put 1 1, get 1",
       "description": "The put has no room, so the later get finds no key.",
-      "testCriteria": "The get returns -1.",
+      "testCriteria": "Every get must return the missing-key sentinel when the cache holds nothing.",
       "patterns": ["lfu-frequency-buckets"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: a put on an existing key replaces its value and increases its use count",
       "inputExample": "2 | put 1 1, put 1 2, get 1",
       "description": "The second put changes the value of key 1 and also raises its frequency, so the get must see the new value.",
-      "testCriteria": "The get returns 2.",
+      "testCriteria": "The get must return the updated value after the key is written again.",
       "patterns": ["lfu-frequency-buckets"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: each frequency keeps its keys oldest first, so the eviction victim is the front of the lowest non-empty list",
       "inputExample": "2 | put 4 4, put 5 5, get 5, put 6 6, get 4, get 6",
       "description": "Key 4 is untouched at frequency one, and key 5 was used more recently. When key 6 arrives, the older frequency-one key 4 must be the victim.",
-      "testCriteria": "The get for key 4 returns -1, and the get for key 6 returns 6.",
+      "testCriteria": "The get for the evicted key must return the sentinel, while the get for the kept key must return its stored value.",
       "patterns": ["lfu-frequency-buckets", "lru-tie-break"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Alternative timestamp scan: the minimum (frequency, last use) is evicted, and with one slot every new key replaces the previous one",
       "inputExample": "1 | put 7 1, put 8 2, get 7, get 8",
       "description": "Storing key 8 must evict key 7, so key 7 is gone and key 8 remains.",
-      "testCriteria": "The get for 7 returns -1 and the get for 8 returns 2.",
+      "testCriteria": "The get for the evicted key must return the sentinel, and the get for the newer key must return its stored value.",
       "patterns": ["timestamp-scan", "lfu-frequency-buckets"]
     }
   ]

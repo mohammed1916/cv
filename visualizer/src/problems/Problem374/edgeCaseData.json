@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the pick can be 1, so every too-high answer must narrow the right side toward the left edge",
       "inputExample": "{\"n\":6,\"pick\":1}",
       "description": "Every guess above the pick is too high, so the search keeps moving the right bound down to the left edge.",
-      "testCriteria": "Each too-high response shrinks the right bound, and the final answer is 1.",
+      "testCriteria": "Each too-high response shrinks the right bound, and the final answer is the left edge of the range.",
       "patterns": ["binary-search-answer", "boundary-convergence"]
     },
     {

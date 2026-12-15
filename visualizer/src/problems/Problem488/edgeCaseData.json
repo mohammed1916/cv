@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the board must be cleared with the balls held, and a colour not in hand cannot help",
       "inputExample": "{\"board\":\"RRYY\",\"hand\":\"B\"}",
       "description": "Only blue balls can be inserted, and no blue insertion can join the reds or yellows.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "An impossible case must return the sentinel for no valid move.",
       "patterns": ["search-with-memo", "dead-end"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: removing a run can bring two equal balls together, which must collapse again",
       "inputExample": "{\"board\":\"RRBBR\",\"hand\":\"B\"}",
       "description": "Inserting one blue into the blue pair makes a run of three, which clears and brings the two outer reds together into a second run.",
-      "testCriteria": "The answer is 1, because a single insertion clears the whole row through the chain.",
+      "testCriteria": "The result must reflect one insertion clearing the whole row through the chain.",
       "patterns": ["collapse-chain", "search-with-memo"]
     },
     {

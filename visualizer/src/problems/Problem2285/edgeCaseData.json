@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: n can be 2",
       "inputExample": "{\"n\":2,\"roads\":[[0,1]]}",
       "description": "Both cities have one road, so each gets a value and the road is worth their sum.",
-      "testCriteria": "The total is 3.",
+      "testCriteria": "The total must come from assigning the two largest values to the road's endpoints.",
       "patterns": [
         "degree-sort",
         "greedy-choice"

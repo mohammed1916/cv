@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: at least two points, and the pair must be within the distance cap",
       "inputExample": "{\"points\":[[0,4],[3,-2]],\"k\":3}",
       "description": "The only pair has x difference 3, which equals k.",
-      "testCriteria": "Returns y1 + y2 + x difference, which is 5.",
+      "testCriteria": "Must return the sum of both vertical gaps plus the horizontal difference, as the formula says.",
       "patterns": [
         "monotonic-deque",
         "pair-value"
@@ -39,7 +39,7 @@
       "derivationTrace": "The deque keeps only candidates within k in x, so the first and last point can still pair",
       "inputExample": "{\"points\":[[1,3],[2,-5],[4,6]],\"k\":3}",
       "description": "The best pair skips the middle point, and its x difference is exactly k.",
-      "testCriteria": "Returns 12, from the first and last points.",
+      "testCriteria": "Must return the combined value taken from the first and last points.",
       "patterns": [
         "monotonic-deque",
         "window-expiry"
@@ -54,7 +54,7 @@
       "derivationTrace": "The deque ranks candidates by y minus x, which can be negative",
       "inputExample": "{\"points\":[[-3,-1],[-1,-8],[0,2]],\"k\":2}",
       "description": "The pair at the end is outside the cap, so only the first two points compete.",
-      "testCriteria": "Returns -5.",
+      "testCriteria": "Must return the negative result the formula gives for this input.",
       "patterns": [
         "monotonic-deque",
         "sign-handling"

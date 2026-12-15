@@ -10,17 +10,19 @@
     {
       "id": "req-flat",
       "title": "No strict climb",
+      "title": "No strict climb",
       "origin": "requirements",
       "approach": null,
       "tag": "Flat",
       "derivationTrace": "Requirement: a mountain needs strictly rising then falling values",
       "inputExample": "[2,2,2]",
       "description": "Every neighbouring pair is equal, so no slope exists.",
-      "testCriteria": "The result is 0. Both up and down counts stay at zero.",
+      "testCriteria": "The result must be the no-mountain value. Both up and down counts stay at zero.",
       "patterns": ["slope-counts", "strict-comparison"]
     },
     {
       "id": "req-too-short",
+      "title": "Two values cannot form a mountain",
       "title": "Two values cannot form a mountain",
       "origin": "requirements",
       "approach": null,
@@ -28,11 +30,12 @@
       "derivationTrace": "Requirement: a mountain needs a peak with a climb and a descent",
       "inputExample": "[1,2]",
       "description": "There is a climb but no descent, so no index can be a peak.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the no-mountain value for an input too short to climb.",
       "patterns": ["slope-counts", "boundary-minimum"]
     },
     {
       "id": "strat-plateau",
+      "title": "A plateau breaks the slope",
       "title": "A plateau breaks the slope",
       "origin": "strategy",
       "approach": "main",
@@ -40,11 +43,12 @@
       "derivationTrace": "Strategy: a repeated value resets the up count and the down count",
       "inputExample": "[0,2,2,1,0]",
       "description": "The two equal 2s stop the climb before the apparent peak, so no index has both counts positive.",
-      "testCriteria": "The result is 0. The trace must show the climb resetting at the equal pair.",
+      "testCriteria": "The result must show no mountain. The trace must show the climb resetting at the equal pair.",
       "patterns": ["slope-counts", "strict-comparison"]
     },
     {
       "id": "strat-two-valleys",
+      "title": "Several mountains",
       "title": "Several mountains",
       "origin": "strategy",
       "approach": "main",
@@ -58,13 +62,14 @@
     {
       "id": "req-zero-height",
       "title": "A zero edge height",
+      "title": "A zero edge height",
       "origin": "requirements",
       "approach": null,
       "tag": "Zero height",
       "derivationTrace": "Requirement: heights can be 0, so the valleys at the ends are valid",
       "inputExample": "[0,1,0]",
       "description": "The smallest mountain has zero heights at both ends.",
-      "testCriteria": "The result is 3.",
+      "testCriteria": "The result must be the length of the longest mountain, with the zero-height step handled correctly.",
       "patterns": ["boundary-minimum", "peak-scan"]
     }
   ]

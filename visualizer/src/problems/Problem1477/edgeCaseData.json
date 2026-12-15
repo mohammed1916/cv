@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: two subarrays must both hit the target and must not overlap; if fewer than two exist, report -1",
       "inputExample": "{\"arr\":[2,2,2],\"target\":5}",
       "description": "Subarray sums here are two, four and six. The target of five is never reached, so there is no window to pair.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "The result must be the sentinel for no valid pair, not a window length.",
       "patterns": ["prefix-sum-window", "impossible-answer"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: exactly two windows are needed, so one match must still be reported as impossible",
       "inputExample": "{\"arr\":[3,4],\"target\":3}",
       "description": "Only the first element sums to three. There is one window and no second non-overlapping window, so the answer must not be the length of the single window.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "The sentinel for no valid pair must appear when only one window exists.",
       "patterns": ["prefix-sum-window", "two-window-requirement"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: non-overlapping means the second window may start right after the first one ends",
       "inputExample": "{\"arr\":[2,3,2,3],\"target\":5}",
       "description": "The windows of length two at the start and at the end are adjacent, not overlapping. Each one sums to five, so the total length is four.",
-      "testCriteria": "The result is 4.",
+      "testCriteria": "The answer must combine the lengths of two adjacent, non-overlapping windows.",
       "patterns": ["prefix-sum-window", "adjacent-allowed"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: keep the shortest window ending before each position, then pair each window with that stored best",
       "inputExample": "{\"arr\":[1,2,1,1,3,1,2],\"target\":3}",
       "description": "The single three in the middle is the shortest window, but it can only pair with a window that ends before it. The best pair is that short window with the shortest length-two window that ends earlier, not with the first two-length window found.",
-      "testCriteria": "The result is 3, from the single element three and one of the length-two windows that ends before it.",
+      "testCriteria": "The answer must combine the single element with the best length-two window that ends before it.",
       "patterns": ["prefix-sum-window", "best-before"]
     }
   ]

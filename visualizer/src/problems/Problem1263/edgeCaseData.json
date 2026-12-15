@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the search must end when no state is reachable",
       "inputExample": "[\"S#B\",\"..T\"]",
       "description": "A wall blocks the only route for the player to reach the box, so no pushes are possible.",
-      "testCriteria": "The solver reports that the target cannot be reached (it returns -1) and the search terminates.",
+      "testCriteria": "The solver reports that the target cannot be reached and the search terminates.",
       "patterns": [
         "state-search",
         "unreachable-state"

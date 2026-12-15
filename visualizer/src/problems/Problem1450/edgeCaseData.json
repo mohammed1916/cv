@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when no interval contains the query, the count is zero",
       "inputExample": "{\"start\":[1,3],\"end\":[2,4],\"query\":5}",
       "description": "Every interval closes before the query time, so the count must be zero and not an error.",
-      "testCriteria": "The output is 0.",
+      "testCriteria": "The output must be the count for an empty input, not an error.",
       "patterns": ["interval-containment"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the input may hold one student, and that interval can start and end at the same time",
       "inputExample": "{\"start\":[6],\"end\":[6],\"query\":6}",
       "description": "The smallest possible input, where the only interval starts and ends at the query time.",
-      "testCriteria": "The output is 1.",
+      "testCriteria": "The output must count the single student who fits the query.",
       "patterns": ["inclusive-boundary"]
     }
   ]

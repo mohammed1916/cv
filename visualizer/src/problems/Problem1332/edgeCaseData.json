@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the string may have length zero, which needs no removals at all",
       "inputExample": "{\"s\":\"\"}",
       "description": "Nothing is left to remove, so the answer is zero.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must reflect the empty input, which needs no removal steps.",
       "patterns": ["boundary-size", "palindrome-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a single letter is itself a palindrome, so one removal clears it",
       "inputExample": "{\"s\":\"b\"}",
       "description": "The one letter forms one palindromic subsequence.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the single-removal case, since a lone letter is one palindrome.",
       "patterns": ["boundary-size", "palindrome-check"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the pointers must meet in the middle without a centre letter, so the loop has to stop when l is no longer less than r",
       "inputExample": "{\"s\":\"abba\"}",
       "description": "Every mirrored pair matches with no middle letter, which tests the stopping condition on an even length.",
-      "testCriteria": "The result is 1, and the loop does not read past the middle.",
+      "testCriteria": "The result must be the single-removal case, and the loop must not read past the middle.",
       "patterns": ["two-pointers", "palindrome-check"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: any single mismatch means two removals, so the scan must keep going past matching outer pairs until it finds the first unequal mirrored pair",
       "inputExample": "{\"s\":\"ababba\"}",
       "description": "The two outer pairs match, so the first comparisons look like a palindrome until the innermost pair differs.",
-      "testCriteria": "The result is 2. The answer does not depend on how many outer pairs matched before the mismatch.",
+      "testCriteria": "The result must be the two-removal case, and the answer must not depend on how many outer pairs matched before the mismatch.",
       "patterns": ["two-pointers", "two-removals"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: the alphabet has two letters, and a string of one letter is always a palindrome",
       "inputExample": "{\"s\":\"bbbb\"}",
       "description": "All letters are the same, so the whole string is removed in one step.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the single-removal case, since removing all identical letters takes one step.",
       "patterns": ["palindrome-check", "duplicate-values"]
     }
   ]

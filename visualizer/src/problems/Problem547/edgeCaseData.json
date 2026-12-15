@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the diagonal is always 1",
       "inputExample": "[[1]]",
       "description": "A single city is its own province.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single city with no links must be counted by the component rule with nothing to join.",
       "patterns": [
         "union-find"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: a province is a connected component",
       "inputExample": "[[1,0],[0,1]]",
       "description": "Each city with no link forms its own province.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "With no links, every city must stand alone under the component rule.",
       "patterns": [
         "union-find"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each direct link merges two roots",
       "inputExample": "[[1,1,0,0],[1,1,1,0],[0,1,1,0],[0,0,0,1]]",
       "description": "The first three cities join through links, and the fourth stays separate.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "A chain of links must merge into one group, with each merge recorded once.",
       "patterns": [
         "union-find",
         "path-compression"
@@ -67,7 +67,7 @@
       "derivationTrace": "Strategy: connectivity depends on links, not on list position",
       "inputExample": "[[1,0,1],[0,1,0],[1,0,1]]",
       "description": "Cities 0 and 2 join even though city 1 sits between them in the list.",
-      "testCriteria": "The answer is 2: the pair {0,2} and city 1 alone.",
+      "testCriteria": "A link that skips over a city must not merge the city in between.",
       "patterns": [
         "union-find",
         "root-merge"

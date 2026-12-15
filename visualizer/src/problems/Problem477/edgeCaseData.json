@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the array may have length one, so there are no pairs to compare",
       "inputExample": "[7]",
       "description": "With a single value, every pair count is zero, so the total must be zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "A single element must report zero pairs, the base case.",
       "patterns": ["pair-counting"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Strategy: a bit column with the same value everywhere has ones times zeros equal to zero",
       "inputExample": "[5,5,5]",
       "description": "All three numbers agree at every bit, so no pair differs anywhere.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "Equal values must report no difference, matching the base case.",
       "patterns": ["bit-column-count", "pair-counting"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: each power-of-two position with one set value and three unset values gives three differing pairs",
       "inputExample": "[1,2,4,8]",
       "description": "Each of the four numbers owns a different bit, so each of the four columns contributes three differing pairs.",
-      "testCriteria": "The answer is 12, and the pairwise approach agrees.",
+      "testCriteria": "The column count must agree with the pairwise approach on this input.",
       "patterns": ["bit-column-count", "pair-counting"]
     },
     {

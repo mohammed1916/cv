@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k can be 1, so the first missing value may sit before the last element",
       "inputExample": "{\"nums\":[1,2,4],\"k\":1}",
       "description": "The gap at 3 lies between two present values, so the answer comes from inside the array.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must be the smallest missing value, found from the first gap.",
       "patterns": ["binary-search-answer", "missing-count-boundary"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: k can exceed the missing values inside the array, so the answer extends past nums end",
       "inputExample": "{\"nums\":[4,7,9],\"k\":10}",
       "description": "Only three gaps lie inside the array, so the tenth missing number must be found by adding k minus those gaps to the last element.",
-      "testCriteria": "The answer is 16.",
+      "testCriteria": "The answer must be the sum of the missing values in range, not the count.",
       "patterns": ["binary-search-answer", "extend-past-end"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the array may hold one value, so the missing count at index 0 is always zero",
       "inputExample": "{\"nums\":[5],\"k\":2}",
       "description": "With one value, every missing number lies above it, so the second one is 5 + 2.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "The answer must be the value at the last position, not the first one.",
       "patterns": ["binary-search-answer", "edge-single-element"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the search looks for the last index with fewer than k missing values, so a count equal to k must not stop too early",
       "inputExample": "{\"nums\":[2,3,7,8],\"k\":3}",
       "description": "Index 2 already has three missing values before it, so the answer is found from the index just before it.",
-      "testCriteria": "The answer is 6, the third missing number after 2.",
+      "testCriteria": "The answer must be the third missing number after the first gap, counting only missing values.",
       "patterns": ["binary-search-answer", "boundary-exact"]
     }
   ]

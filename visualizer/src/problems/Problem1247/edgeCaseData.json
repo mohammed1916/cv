@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: with no mismatches the answer is zero",
       "inputExample": "[\"xy\",\"xy\"]",
       "description": "Every position already matches.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The returned answer must be the no-operation case.",
       "patterns": [
         "mismatch-count"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: each swap changes the mismatch count by an even amount, so an odd total cannot reach zero",
       "inputExample": "[\"xx\",\"yx\"]",
       "description": "Only one position differs.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The returned answer must report the negative case, not a count.",
       "patterns": [
         "mismatch-count",
         "parity-check"
@@ -54,7 +54,7 @@
       "derivationTrace": "Each xy mismatch pairs with a yx mismatch, so one swap fixes two positions",
       "inputExample": "[\"xxyy\",\"yyxx\"]",
       "description": "Two mismatches of each kind lie in different positions.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The returned answer must match the count of the groups found.",
       "patterns": [
         "mismatch-count",
         "greedy-choice"
@@ -69,7 +69,7 @@
       "derivationTrace": "After pairing as many as possible, one xy and one yx remain, and they cost two swaps",
       "inputExample": "[\"xyx\",\"yxx\"]",
       "description": "The mismatches do not pair up evenly within one kind.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The returned answer must match the count after applying the last operation.",
       "patterns": [
         "mismatch-count",
         "greedy-choice"

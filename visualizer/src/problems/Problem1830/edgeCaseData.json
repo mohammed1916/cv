@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: length can be 1, so the rank loop must handle a single position",
       "inputExample": "{\"s\":\"q\"}",
       "description": "A one-letter string is already the smallest arrangement, so no distinct arrangement sorts before it.",
-      "testCriteria": "The answer is 0 and the trace reaches the return step without a subtraction that would go negative.",
+      "testCriteria": "The answer must be the no-smaller-arrangement outcome, and the trace reaches the return step without a subtraction that would go negative.",
       "patterns": [
         "boundary-length-one",
         "rank-counting"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: identical letters must not be counted as different arrangements",
       "inputExample": "{\"s\":\"zzzz\"}",
       "description": "Every letter is the same, so the string is the only distinct arrangement.",
-      "testCriteria": "The answer is 0; equal copies must not inflate the count.",
+      "testCriteria": "Equal copies must not inflate the count; the answer must stay at the no-smaller-arrangement outcome.",
       "patterns": [
         "multinomial-count",
         "repeated-letters"

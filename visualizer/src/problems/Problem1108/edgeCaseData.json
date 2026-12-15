@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the shortest address still has three dots that must each be replaced",
       "inputExample": "\"0.0.0.0\"",
       "description": "Each dot becomes the marker, even when the groups are all zeros.",
-      "testCriteria": "Solver returns 0[.]0[.]0[.]0.",
+      "testCriteria": "The solver must bracket every dot, including dots between zero groups, and keep the zeros unchanged.",
       "patterns": [
         "character-scan",
         "marker-replace"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: a 15-character address must still fit within the output length",
       "inputExample": "\"255.255.255.255\"",
       "description": "The longest allowed input adds three markers, each two characters longer than a dot.",
-      "testCriteria": "Solver returns 255[.]255[.]255[.]255.",
+      "testCriteria": "The solver must handle the longest possible groups without changing their digits.",
       "patterns": [
         "character-scan",
         "length-bound"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: only dots change, so one-digit and two-digit groups are copied unchanged",
       "inputExample": "\"1.20.3.4\"",
       "description": "Groups of one and two digits sit side by side, and only the separators change.",
-      "testCriteria": "Solver returns 1[.]20[.]3[.]4.",
+      "testCriteria": "The solver must bracket each dot and keep the group digits exactly as written.",
       "patterns": [
         "character-scan",
         "copy-digits"

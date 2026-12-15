@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: a pair needs two indices i less than j",
       "inputExample": "{\"nums\":[9],\"low\":1,\"high\":50}",
       "description": "Only one index exists, so the answer is zero.",
-      "testCriteria": "The count is 0 and the trace does not search an empty trie.",
+      "testCriteria": "The count must reflect no pairs, and the trace must not search an empty trie.",
       "patterns": [
         "trie-count-below"
       ]

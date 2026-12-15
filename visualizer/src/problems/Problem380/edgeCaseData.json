@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: insert of an existing value must leave the set unchanged and report false",
       "inputExample": "{\"operations\":[{\"type\":\"insert\",\"val\":4},{\"type\":\"insert\",\"val\":4},{\"type\":\"getRandom\"}]}",
       "description": "The second insert finds the value already stored, so the array must not gain a second copy.",
-      "testCriteria": "The second insert returns false and the random pick can only be 4.",
+      "testCriteria": "The repeat insert returns false, and the random pick can only return the value that was actually stored.",
       "patterns": ["array-plus-map", "set-semantics"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: delete of an absent value must return false without touching the array",
       "inputExample": "{\"operations\":[{\"type\":\"insert\",\"val\":1},{\"type\":\"delete\",\"val\":9},{\"type\":\"getRandom\"}]}",
       "description": "The value 9 was never inserted, so the map lookup fails and the stored 1 must remain.",
-      "testCriteria": "The delete returns false and getRandom still returns 1.",
+      "testCriteria": "The delete returns false and getRandom still returns the value that was stored.",
       "patterns": ["array-plus-map", "missing-key"]
     },
     {

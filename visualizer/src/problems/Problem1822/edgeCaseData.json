@@ -24,7 +24,8 @@
       "derivationTrace": "A zero anywhere makes the product zero regardless of the negatives before it.",
       "inputExample": "{\"nums\":[-2,-5,0,3]}",
       "description": "The result is zero.",
-      "testCriteria": [
+      "testCriteria": "The product is zero whenever a zero appears, regardless of negatives.",
+      "patterns": [
         "sign-parity",
         "zero-check"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Only the parity of negative factors decides the sign, so one negative gives a negative product.",
       "inputExample": "{\"nums\":[-4,2,5,6]}",
       "description": "The result is negative and no magnitudes are multiplied.",
-      "testCriteria": [
+      "testCriteria": "The product is negative when the count of negatives is odd, with the sign decided by parity alone.",
+      "patterns": [
         "sign-parity",
         "zero-check"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "With one positive value and no zero, the sign is positive.",
       "inputExample": "{\"nums\":[7]}",
       "description": "The result is one.",
-      "testCriteria": [
+      "testCriteria": "The single positive factor gives a product of one.",
+      "patterns": [
         "sign-parity",
         "boundary"
       ]

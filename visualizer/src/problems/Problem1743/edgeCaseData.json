@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: from the endpoint, move to the neighbour that was not just visited",
       "inputExample": "[[1,2],[3,2],[3,4]]",
       "description": "The walk must choose the next neighbour of 2 that is not 1, which is 3.",
-      "testCriteria": "The output is 1, 2, 3, 4.",
+      "testCriteria": "The output must list the chain values in order from start to end, with the middle value in its place.",
       "patterns": [
         "endpoint-start",
         "graph-walk"

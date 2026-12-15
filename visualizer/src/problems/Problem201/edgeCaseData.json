@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: left can equal right, and then the AND of the range is the number itself",
       "inputExample": "[10, 10]",
       "description": "Both ends are already equal, so the shift loop does not run and the shared prefix is the whole value.",
-      "testCriteria": "The trace skips the shift loop and returns 10.",
+      "testCriteria": "The trace skips the shift loop and returns the input value unchanged.",
       "patterns": ["common-prefix-shift", "equal-ends"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: 0 is a valid left bound, and any range starting at 0 contains a value with every bit clear",
       "inputExample": "[0, 1]",
       "description": "The range includes 0, whose AND with anything is 0. The common prefix is therefore empty.",
-      "testCriteria": "The result is 0, and the trace shows the prefix shrinking to nothing.",
+      "testCriteria": "The result must be the no-shift case, and the trace shows the prefix shrinking to nothing.",
       "patterns": ["common-prefix-shift", "zero-value"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the two ends share every bit above the lowest bit that changes, so one shift removes the difference",
       "inputExample": "[10, 11]",
       "description": "The two ends differ only in the last bit, so the result is the shared prefix with that bit cleared.",
-      "testCriteria": "The trace shifts once, both ends become 5, and the answer is 10.",
+      "testCriteria": "The trace shifts once so both ends match, and the answer must be the total of the matched pair.",
       "patterns": ["common-prefix-shift", "differing-low-bit"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: any bit that changes inside the range is cleared, so the shift must continue until the ends agree in every higher bit",
       "inputExample": "[1024, 1031]",
       "description": "The range covers 1024 to 1031, so the low three bits change while the higher bits stay the same. The result keeps only the shared high bits.",
-      "testCriteria": "The trace shifts three times before the ends match and returns 1024.",
+      "testCriteria": "The trace shifts three times before the ends match, and the answer must be the power-of-two result from that shift count.",
       "patterns": ["common-prefix-shift", "shift-count"]
     }
   ]

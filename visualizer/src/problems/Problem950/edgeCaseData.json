@@ -25,7 +25,9 @@
       "inputExample": "[2,1]",
       "description": "Shows the smallest case where the rotation step moves a card that must be revealed later.",
       "testCriteria": "The visual must show the final deck order and the reveal sequence producing ascending values.",
-      "patterns": "queue-simulation"
+      "patterns": [
+        "queue-simulation"
+      ]
     },
     {
       "id": "strat-slots",
@@ -37,7 +39,9 @@
       "inputExample": "[3,1,4,2,5]",
       "description": "Positions are simulated first, then sorted values are written into those slots rather than simulating card values.",
       "testCriteria": "The solver must show that the sorted values fill slots in the exact simulated reveal order.",
-      "patterns": "slot-assignment"
+      "patterns": [
+        "slot-assignment"
+      ]
     },
     {
       "id": "strat-sorted",
@@ -49,7 +53,9 @@
       "inputExample": "[1,2,3,4,5,6]",
       "description": "An ascending input does not produce an ascending deck; the simulation still reorders slots.",
       "testCriteria": "The final order must differ from the input order when the reveal permutation is non-trivial.",
-      "patterns": "queue-simulation"
+      "patterns": [
+        "queue-simulation"
+      ]
     }
   ]
 }

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: any subtree whose total is zero is deleted, and the root's subtree is the whole tree",
       "inputExample": "{\"parent\":[-1,0,0],\"value\":[0,1,-1]}",
       "description": "The root's total is zero, so deleting its subtree leaves no nodes at all.",
-      "testCriteria": "The remaining node count is 0.",
+      "testCriteria": "The remaining node count must be the empty-tree result.",
       "patterns": ["subtree-sum", "post-order"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: deletion removes the node and everything below it, even children whose own values are nonzero",
       "inputExample": "{\"parent\":[-1,0,0,1,1],\"value\":[4,1,-1,-1,0]}",
       "description": "Node 1 and its children sum to zero, so node 1, node 3 and node 4 all go, while the root and node 2 stay.",
-      "testCriteria": "The remaining node count is 2.",
+      "testCriteria": "The remaining node count must match the two nodes left after removal.",
       "patterns": ["subtree-sum", "subtree-removal"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the smallest tree has one node, and its only subtree is itself",
       "inputExample": "{\"parent\":[-1],\"value\":[7]}",
       "description": "The only subtree sums to seven, so nothing is deleted.",
-      "testCriteria": "The remaining node count is 1.",
+      "testCriteria": "The remaining node count must match the single node left.",
       "patterns": ["subtree-sum", "post-order"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: sums are computed bottom-up before any removal decision, so a node's own value alone is not enough",
       "inputExample": "{\"parent\":[-1,0,1],\"value\":[2,-1,1]}",
       "description": "Node 1 has value -1 on its own, but its subtree adds up to zero, so the whole branch below the root is removed.",
-      "testCriteria": "The remaining node count is 1, the root only.",
+      "testCriteria": "The remaining node count must cover the root only.",
       "patterns": ["post-order", "subtree-sum"]
     }
   ]

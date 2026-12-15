@@ -3,9 +3,17 @@
   "folder": "Problem154",
   "number": "154",
   "approaches": [
-    { "id": "main", "name": "Binary search with a duplicate fallback", "isMain": true }
+    {
+      "id": "main",
+      "name": "Binary search with a duplicate fallback",
+      "isMain": true
+    }
   ],
-  "tags": ["Duplicates", "Shrink", "Hidden Break"],
+  "tags": [
+    "Duplicates",
+    "Shrink",
+    "Hidden Break"
+  ],
   "cases": [
     {
       "id": "req-all-equal",
@@ -16,8 +24,10 @@
       "derivationTrace": "Requirement: duplicates are allowed, so the array may have no visible break at all",
       "inputExample": "[3,3,3,3]",
       "description": "Every probe equals the right end, so the search has to drop values one at a time without ever seeing a drop.",
-      "testCriteria": "The answer is 3, and the search must terminate.",
-      "patterns": ["duplicate-end-shrink"]
+      "testCriteria": "The result must be the common value, and the search must terminate.",
+      "patterns": [
+        "duplicate-end-shrink"
+      ]
     },
     {
       "id": "req-hidden-break",
@@ -28,8 +38,11 @@
       "derivationTrace": "Requirement: the rotation point can be hidden by repeated values, so equal ends cannot be trusted to show the side",
       "inputExample": "[1,3,1,1]",
       "description": "The first probe is larger than the right end, but the right end's equal copy means the minimum is still present on the right.",
-      "testCriteria": "The answer is 1, found after the right end is reduced.",
-      "patterns": ["duplicate-end-shrink", "rotation-point"]
+      "testCriteria": "The result must be the minimum found after the right end is reduced.",
+      "patterns": [
+        "duplicate-end-shrink",
+        "rotation-point"
+      ]
     },
     {
       "id": "str-equal-middle-shrink",
@@ -40,8 +53,11 @@
       "derivationTrace": "Strategy: when the middle equals the right end, the right end must be dropped rather than discarding a half",
       "inputExample": "[10,1,10,10,10]",
       "description": "The middle and right end both read 10, so the search removes a right value and rechecks instead of guessing a side.",
-      "testCriteria": "The answer is 1, so the shrink step must not skip the drop.",
-      "patterns": ["duplicate-end-shrink", "half-discard"]
+      "testCriteria": "The result must be the minimum, and the shrink step must not skip the drop.",
+      "patterns": [
+        "duplicate-end-shrink",
+        "half-discard"
+      ]
     }
   ]
 }

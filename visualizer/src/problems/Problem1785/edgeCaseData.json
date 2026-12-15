@@ -24,7 +24,8 @@
       "derivationTrace": "The signed gap is zero, so no value needs to be appended.",
       "inputExample": "{\"nums\":[3,4],\"limit\":2,\"goal\":7}",
       "description": "The count is zero.",
-      "testCriteria": [
+      "testCriteria": "The count is zero because the signed gap is already zero.",
+      "patterns": [
         "gap-closing",
         "bounded-steps"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Each appended value closes exactly the limit, so the count is the gap divided by the limit.",
       "inputExample": "{\"nums\":[0],\"limit\":5,\"goal\":-15}",
       "description": "The count equals the gap divided by the limit and every appended value has the limit magnitude.",
-      "testCriteria": [
+      "testCriteria": "The count equals the gap divided by the limit, and each appended value has the limit magnitude.",
+      "patterns": [
         "gap-closing",
         "bounded-steps"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "When the gap is not a multiple of the limit, a final smaller value closes the remainder and the sign must be kept.",
       "inputExample": "{\"nums\":[1],\"limit\":4,\"goal\":10}",
       "description": "The count rounds up and the final appended value is smaller in magnitude than the limit with the gap sign.",
-      "testCriteria": [
+      "testCriteria": "The count rounds up, and the last appended value keeps the gap's sign with a smaller magnitude.",
+      "patterns": [
         "gap-closing",
         "remainder-step"
       ]

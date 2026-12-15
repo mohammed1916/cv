@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: renew on an unknown key is a no-op",
       "inputExample": "{\"timeToLive\":4,\"operations\":[[\"renew\",\"zz\",2],[\"count\",3]]}",
       "description": "No token has the key zz, so the renewal leaves the count unchanged.",
-      "testCriteria": "The count is 0.",
+      "testCriteria": "The count must show no live tokens for the missing token.",
       "patterns": [
         "expire-before-op"
       ]

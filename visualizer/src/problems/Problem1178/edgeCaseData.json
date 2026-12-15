@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: every valid word must contain the puzzle's first letter, so words without it cannot count for that puzzle",
       "inputExample": "{\"words\":[\"bcd\",\"abc\"],\"puzzles\":[\"abcdefg\"]}",
       "description": "One word has only letters from the puzzle but misses the first letter. It must be ignored for that puzzle.",
-      "testCriteria": "Only the word containing the first letter is counted, so the answer is 1.",
+      "testCriteria": "Only the word containing the first letter may count, and the other word must be excluded.",
       "patterns": ["letter-bitmask", "required-letter"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a word can repeat letters, but its bitmask records each letter only once",
       "inputExample": "{\"words\":[\"aaaabbb\",\"ab\"],\"puzzles\":[\"abcdefg\"]}",
       "description": "Two words are different in length but the same as sets, so they must be counted the same way.",
-      "testCriteria": "Both words count for the puzzle, so the answer is 2.",
+      "testCriteria": "Both words must count for the puzzle, with no word counted twice.",
       "patterns": ["letter-bitmask", "set-semantics"]
     },
     {

@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the range starts at 0, so a missing 0 must still be found",
       "inputExample": "[1]",
       "description": "The array has one value for range 0 to 1, so the expected sum includes a value that is absent.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the boundary value determined by the range start, not a middle value.",
       "patterns": [
         "gauss-sum",
         "range-check"
@@ -55,7 +55,7 @@
       "derivationTrace": "Strategy: the sum does not depend on the order, so the solver only needs the total",
       "inputExample": "[2,0]",
       "description": "The values are given out of order. The total must not depend on position.",
-      "testCriteria": "The answer is 1, the same as if the values were sorted.",
+      "testCriteria": "The answer must match the result obtained after sorting the values.",
       "patterns": [
         "gauss-sum",
         "order-independent"

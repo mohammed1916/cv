@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 1, and with n equal to 1 the array is already a single value at the target",
       "inputExample": "1",
       "description": "With one odd value there is no lower half, so no operations are needed.",
-      "testCriteria": "The loop never runs, and the result shown is 0.",
+      "testCriteria": "The loop never runs, and the result must be the initial zero total.",
       "patterns": ["target-deficit", "empty-half"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the array for n equal to 2 is 1 and 3, and the target is 2",
       "inputExample": "2",
       "description": "The lower half holds one value that must rise by one to reach the target, so the total is small and easy to check by hand.",
-      "testCriteria": "The visual shows one deficit of size 1 for the value at index 0 and the final total matches the solver.",
+      "testCriteria": "The visual shows a single deficit for the value at index 0, and the final total matches the solver.",
       "patterns": ["target-deficit", "pair-toward-target"]
     },
     {

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: only each customer's first order counts, so a later immediate order must not change the share",
       "inputExample": "{\"deliveries\":[{\"delivery_id\":1,\"customer_id\":1,\"order_date\":\"2020-01-05\",\"customer_pref_delivery_date\":\"2020-01-08\"},{\"delivery_id\":2,\"customer_id\":1,\"order_date\":\"2020-02-02\",\"customer_pref_delivery_date\":\"2020-02-02\"}]}",
       "description": "The customer's first order is delayed, and their second order is immediate. Only the first order should be judged.",
-      "testCriteria": "The share is 0 because the only counted order is not immediate.",
+      "testCriteria": "The share must reflect that the only first order is not immediate, so it must not be counted as immediate.",
       "patterns": ["first-per-group", "subquery-filter"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the denominator is the number of customers, not the number of deliveries",
       "inputExample": "{\"deliveries\":[{\"delivery_id\":5,\"customer_id\":3,\"order_date\":\"2022-04-01\",\"customer_pref_delivery_date\":\"2022-04-01\"},{\"delivery_id\":6,\"customer_id\":3,\"order_date\":\"2022-04-05\",\"customer_pref_delivery_date\":\"2022-04-05\"},{\"delivery_id\":7,\"customer_id\":4,\"order_date\":\"2022-04-02\",\"customer_pref_delivery_date\":\"2022-04-06\"}]}",
       "description": "Customer 3 has two orders but only the first one is counted, so there are two customers in the denominator.",
-      "testCriteria": "The reported share is 50.00.",
+      "testCriteria": "The reported share must be rounded to two decimal places, with trailing zeros kept.",
       "patterns": ["first-per-group", "rounding", "denominator-choice"]
     }
   ]

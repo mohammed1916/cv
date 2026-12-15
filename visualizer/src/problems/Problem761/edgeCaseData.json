@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-single-pair",
+      "title": "Already primitive string cannot split",
       "origin": "requirements",
       "approach": null,
       "tag": "Single pair",
@@ -31,13 +32,14 @@
     },
     {
       "id": "str-main-two-blocks",
+      "title": "Two equal primitives stay in order",
       "origin": "strategy",
       "approach": "main",
       "tag": "Concatenation",
       "derivationTrace": "Strategy: a concatenation of primitives is split at each return to zero and sorted descending",
       "inputExample": "[\"1010\"]",
       "description": "Two equal primitives are separate blocks and must stay in order.",
-      "testCriteria": "The result is 1010 in descending order.",
+      "testCriteria": "The result must place the blocks in descending order.",
       "patterns": [
         "recursion-decomposition",
         "sorting"
@@ -45,19 +47,21 @@
     },
     {
       "id": "str-main-nested-inner",
+      "title": "Nested inner block rebuilt from interior",
       "origin": "strategy",
       "approach": "main",
       "tag": "Nested",
       "derivationTrace": "Strategy: the interior of each primitive is recursively rearranged before wrapping",
       "inputExample": "[\"111000\"]",
       "description": "A primitive wrapped around a nested inner block must be rebuilt from its interior.",
-      "testCriteria": "The result is 111000 with the interior processed.",
+      "testCriteria": "The result must process the inner blocks first, with the outer order intact.",
       "patterns": [
         "recursion-decomposition"
       ]
     },
     {
       "id": "str-main-sort-pieces",
+      "title": "Reordering primitives gives largest arrangement",
       "origin": "strategy",
       "approach": "main",
       "tag": "Sorting",

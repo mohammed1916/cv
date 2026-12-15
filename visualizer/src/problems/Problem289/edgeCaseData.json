@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a corner cell has only three in-bounds neighbours",
       "inputExample": "[[1]]",
       "description": "A one-cell board has no in-bounds neighbours, so the single live cell dies. It checks that neighbour lookups stay inside the board.",
-      "testCriteria": "The result is a single dead cell; the neighbour count for the only cell is 0.",
+      "testCriteria": "The result is a single dead cell, since the only cell has no live neighbours.",
       "patterns": [
         "bounds-check",
         "neighbour-count"

@@ -10,17 +10,19 @@
     {
       "id": "req-too-small",
       "title": "Grid smaller than a window",
+      "title": "Grid smaller than a window",
       "origin": "requirements",
       "approach": null,
       "tag": "Size",
       "derivationTrace": "Requirement: a 3 by 3 window must fit inside the grid",
       "inputExample": "[[1,2],[3,4]]",
       "description": "A two-by-two grid has no 3 by 3 window at all.",
-      "testCriteria": "The result is 0. The window loop must not run.",
+      "testCriteria": "The result must be the empty count, and the window loop must not run.",
       "patterns": ["window-scan", "boundary-minimum"]
     },
     {
       "id": "strat-centre-five",
+      "title": "A magic square with centre five",
       "title": "A magic square with centre five",
       "origin": "strategy",
       "approach": "main",
@@ -28,11 +30,12 @@
       "derivationTrace": "Strategy: the centre cell must be 5 before the other checks run",
       "inputExample": "[[6,1,8],[7,5,3],[2,9,4]]",
       "description": "All nine digits are distinct and every line sums to fifteen, with five in the middle.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must count the single magic square centred on the 5.",
       "patterns": ["window-scan", "magic-sum"]
     },
     {
       "id": "req-zero-digit",
+      "title": "A zero beside the square",
       "title": "A zero beside the square",
       "origin": "requirements",
       "approach": null,
@@ -40,11 +43,12 @@
       "derivationTrace": "Requirement: values run from 0 to 15, so a 0 can appear outside a valid window",
       "inputExample": "[[6,1,8,0],[7,5,3,0],[2,9,4,0]]",
       "description": "The left window is magic, but the windows that include the zero column are not.",
-      "testCriteria": "The result is 1. The windows containing a 0 must be rejected by the digit check.",
+      "testCriteria": "The result must count only the windows that pass the digit check.",
       "patterns": ["window-scan", "digit-range"]
     },
     {
       "id": "req-corner-window",
+      "title": "The square sits in the corner",
       "title": "The square sits in the corner",
       "origin": "requirements",
       "approach": null,
@@ -52,7 +56,7 @@
       "derivationTrace": "Requirement: any top-left corner of a window must be tried, including the last valid one",
       "inputExample": "[[0,0,0,0],[0,6,1,8],[0,7,5,3],[0,2,9,4]]",
       "description": "The only magic window starts one row and one column in from the top-left corner.",
-      "testCriteria": "The result is 1, so the scan must reach the bottom-right window position.",
+      "testCriteria": "The scan must reach the bottom-right window position, and that window must be counted.",
       "patterns": ["window-scan", "boundary-maximum"]
     }
   ]

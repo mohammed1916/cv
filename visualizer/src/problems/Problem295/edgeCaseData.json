@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: after one value, the median is that value",
       "inputExample": "[5]",
       "description": "The smallest stream has one value, so both halves are small. The median must come from the only element without an index error.",
-      "testCriteria": "The median reported after one insert equals 5.",
+      "testCriteria": "The median reported after one insert must equal the inserted value.",
       "patterns": [
         "running-median",
         "boundary-check"

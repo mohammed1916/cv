@@ -24,7 +24,8 @@
       "derivationTrace": "With equal sums the gap is zero, so no value should change.",
       "inputExample": "{\"nums1\":[2,3],\"nums2\":[4,1]}",
       "description": "The operation count is zero.",
-      "testCriteria": [
+      "testCriteria": "The operation count is zero when the two sums are already equal.",
+      "patterns": [
         "greedy-choice",
         "gap-closing"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Even changing every value to its best possible bound cannot close the gap, so feasibility must be checked before any greedy step.",
       "inputExample": "{\"nums1\":[1,1,1,1,1,1,1],\"nums2\":[6]}",
       "description": "The result reports impossibility because the total available gain is smaller than the gap.",
-      "testCriteria": [
+      "testCriteria": "Impossibility is reported when even the best possible bounds cannot close the gap.",
+      "patterns": [
         "greedy-choice",
         "feasibility-bound"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "The largest available gain alone covers the remaining gap, so the greedy order should stop after one change.",
       "inputExample": "{\"nums1\":[1,1,1],\"nums2\":[6,1]}",
       "description": "Exactly one operation is reported and it uses the largest gain.",
-      "testCriteria": [
+      "testCriteria": "Exactly one operation is reported, using the largest available gain.",
+      "patterns": [
         "greedy-choice",
         "gap-closing"
       ]

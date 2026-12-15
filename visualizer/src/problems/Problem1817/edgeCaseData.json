@@ -24,7 +24,8 @@
       "derivationTrace": "Repeated logs in one minute must count once, so the user lands in the bucket for one distinct minute.",
       "inputExample": "{\"logs\":[[7,3],[7,3],[7,3]],\"k\":3}",
       "description": "The bucket for one minute has one user and the bucket for three has none.",
-      "testCriteria": [
+      "testCriteria": "The one-minute bucket has one user and the three-minute bucket is empty.",
+      "patterns": [
         "set-dedupe",
         "bucket-count"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Each user has one distinct minute, so all users fall into the first bucket.",
       "inputExample": "{\"logs\":[[1,1],[2,4],[3,9]],\"k\":4}",
       "description": "The bucket for one minute holds every user and the other buckets stay empty.",
-      "testCriteria": [
+      "testCriteria": "The one-minute bucket holds every user and the other buckets stay empty.",
+      "patterns": [
         "set-dedupe",
         "bucket-count"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "A user with as many distinct minutes as k must be counted in the last bucket.",
       "inputExample": "{\"logs\":[[5,1],[5,2],[5,3],[6,1]],\"k\":3}",
       "description": "The last bucket holds exactly the user with three distinct minutes.",
-      "testCriteria": [
+      "testCriteria": "The last bucket holds exactly the user with k distinct minutes.",
+      "patterns": [
         "set-dedupe",
         "bucket-count",
         "boundary"

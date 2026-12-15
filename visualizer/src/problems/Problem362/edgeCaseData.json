@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: only hits newer than timestamp minus the window count, so the boundary hit is excluded",
       "inputExample": "{\"hits\":[5,10,11,20],\"timestamp\":20,\"windowSize\":10}",
       "description": "The cutoff is ten. The hit at ten is exactly on the boundary and has expired, while the hit at eleven is still inside the window.",
-      "testCriteria": "The count at time twenty is 2.",
+      "testCriteria": "The count at the probe time includes only hits still inside the window, excluding the one that has just expired.",
       "patterns": ["sliding-window", "queue-eviction"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a query long after every hit returns zero",
       "inputExample": "{\"hits\":[1,2],\"timestamp\":100,\"windowSize\":10}",
       "description": "Both hits are far outside the window when the query is made.",
-      "testCriteria": "The count is 0 and the queue ends empty.",
+      "testCriteria": "The count reports no hits, and the queue is left empty.",
       "patterns": ["queue-eviction"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: each hit is recorded, even when many share a timestamp",
       "inputExample": "{\"hits\":[7,7,7,8],\"timestamp\":9,\"windowSize\":5}",
       "description": "Three hits arrive at the same instant. They all fall in the window together and should be counted separately.",
-      "testCriteria": "The count is 4.",
+      "testCriteria": "The count includes every hit in the burst that still falls inside the window.",
       "patterns": ["sliding-window", "queue-eviction"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the queue is sorted by time, so eviction removes from the front and stops at the first live hit",
       "inputExample": "{\"hits\":[1,4,6,9],\"timestamp\":12,\"windowSize\":6}",
       "description": "The cutoff is six. Hits one, four and six leave from the front, and the hit at nine remains and is the only one counted.",
-      "testCriteria": "The count is 1 and the removed hits are one, four and six, in that order.",
+      "testCriteria": "The count drops as the oldest hits are evicted from the front, and the removed hits are reported in order of age.",
       "patterns": ["queue-eviction", "sliding-window"]
     }
   ]

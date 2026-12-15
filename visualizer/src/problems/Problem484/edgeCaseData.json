@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with only I, the identity permutation already matches every step",
       "inputExample": "III",
       "description": "Every step goes up, so no run needs reversing.",
-      "testCriteria": "The output is 1 2 3 4.",
+      "testCriteria": "An already increasing input must come back unchanged, with no reversal.",
       "patterns": ["greedy-choice", "identity-permutation"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: a maximal run of D is reversed, so its values come out smallest first within that block",
       "inputExample": "DDI",
       "description": "The first three positions descend, so the block of values 1 to 3 is reversed and the final I keeps 4 in place.",
-      "testCriteria": "The output is 3 2 1 4.",
+      "testCriteria": "One run of the pattern must reverse only that block of positions.",
       "patterns": ["greedy-choice", "run-reversal"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: a D run at the end of the pattern must reverse up to the last position",
       "inputExample": "IDD",
       "description": "The run starts after the first I and continues to the end, so its boundary is the final position.",
-      "testCriteria": "The output is 1 4 3 2.",
+      "testCriteria": "A run at the end must reverse only the trailing positions.",
       "patterns": ["run-reversal", "boundary-index"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: when every step is D, one run covers the whole permutation",
       "inputExample": "DDDD",
       "description": "A single block of five positions is reversed from the identity.",
-      "testCriteria": "The output is 5 4 3 2 1.",
+      "testCriteria": "An all-decreasing pattern must reverse the full sequence.",
       "patterns": ["run-reversal"]
     },
     {

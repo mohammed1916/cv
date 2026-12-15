@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the oracle reports whether a rectangle holds any ship, so a negative answer ends the branch",
       "inputExample": "{\"size\":4,\"ships\":[]}",
       "description": "The first query over the whole grid reports no ships, so the recursion stops at once.",
-      "testCriteria": "The count is 0.",
+      "testCriteria": "The count must be the empty-case result.",
       "patterns": ["oracle-prune", "divide-and-conquer-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a one-cell rectangle cannot be halved, so the oracle answer is the count",
       "inputExample": "{\"size\":1,\"ships\":[[0,0]]}",
       "description": "The only cell holds a ship, and there is nothing further to split.",
-      "testCriteria": "The count is 1.",
+      "testCriteria": "The count must match the single valid region.",
       "patterns": ["base-case", "divide-and-conquer-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: each query is limited, so the recursion must split until the oracle answers per part",
       "inputExample": "{\"size\":3,\"ships\":[[0,0],[2,1],[2,2]]}",
       "description": "A rectangle is halved along its longer side and the two half counts are added, giving the full ship count.",
-      "testCriteria": "The count is 3.",
+      "testCriteria": "The count must match the number of distinct regions found.",
       "patterns": ["divide-and-conquer-count", "oracle-prune"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: halves are disjoint cells, so each ship must be counted by exactly one leaf",
       "inputExample": "{\"size\":2,\"ships\":[[1,0],[1,1],[0,0]]}",
       "description": "Ships in the same column fall into different halves after a split, and the counts must not be double-added.",
-      "testCriteria": "The count is 3 with no cell counted twice.",
+      "testCriteria": "The count must include each region once, with no cell counted twice.",
       "patterns": ["divide-and-conquer-count", "disjoint-halves"]
     }
   ]

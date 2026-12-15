@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a node can have no children, so the splice must return an empty replacement",
       "inputExample": "{\"tree\":[8,4,12,2,6,10,14],\"key\":2}",
       "description": "The key 2 is a leaf under 4. Its parent should keep 6 as its right child and lose only the left child.",
-      "testCriteria": "The result has the values 8, 4, 12, 6, 10 and 14, and 4 has no left child.",
+      "testCriteria": "The result must keep all remaining values, and the former parent must not keep a stale child link.",
       "patterns": ["bst-search-delete"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the splice branch must return the single child, not an empty node",
       "inputExample": "{\"tree\":[5,3,null,2],\"key\":3}",
       "description": "The key 3 has only a left child, 2. The parent 5 should now point to 2 directly.",
-      "testCriteria": "The result is 5 with left child 2 and no right child.",
+      "testCriteria": "The replacement must be the single child that took the deleted node's place, with its missing side left empty.",
       "patterns": ["bst-search-delete", "splice-single-child"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: when both children exist, the replacement must be the smallest value in the right subtree, and that value must be removed from its old place",
       "inputExample": "{\"tree\":[10,5,15,null,null,12,20],\"key\":10}",
       "description": "The root 10 has two children. Its successor is 12, the leftmost node of the right subtree, and 12 must disappear from under 15.",
-      "testCriteria": "The new root is 12, 15 keeps only its right child 20, and 5 is unchanged.",
+      "testCriteria": "The new root must be the in-order successor of the deleted root, the successor's old place must keep only its right child, and the left subtree must be unchanged.",
       "patterns": ["bst-search-delete", "inorder-successor"]
     }
   ]

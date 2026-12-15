@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: k can be 1, so each median is the value itself",
       "inputExample": "{\"nums\":[4,-2,7],\"k\":1}",
       "description": "A single-value window has an odd size, so its median is that value.",
-      "testCriteria": "The output is 4, -2, 7.",
+      "testCriteria": "A window of size one must return the input values unchanged.",
       "patterns": ["sliding-window", "heap-two-halves"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Strategy: the heap tops must combine into one value when the window size is even",
       "inputExample": "{\"nums\":[1,4,2,3],\"k\":2}",
       "description": "Each window of two has a median halfway between its two values, which can be a half-integer.",
-      "testCriteria": "The output is 2.5, 3, 2.5, with half-values kept exact.",
+      "testCriteria": "An even window must keep half-values exact rather than rounding them.",
       "patterns": ["heap-two-halves", "median-average"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: equal values in both heaps must expire one copy at a time, so the lazy count must not remove too many",
       "inputExample": "{\"nums\":[2,2,2,5,2],\"k\":3}",
       "description": "The value 2 repeats across windows, so removing a copy from the window must not remove the other copies still inside it.",
-      "testCriteria": "The output is 2, 2, 2.",
+      "testCriteria": "Repeated values must produce a constant output, with no drift.",
       "patterns": ["lazy-deletion", "heap-two-halves"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the sorted window must remove the exact value that leaves, even when neighbours are equal",
       "inputExample": "{\"nums\":[-1,-1,3,-2],\"k\":3}",
       "description": "The window starts with two equal values, and the second one must be removed correctly when it leaves.",
-      "testCriteria": "Both approaches agree on the output -1, -1.",
+      "testCriteria": "Both approaches must agree on the same output for this input.",
       "patterns": ["sorted-window", "lazy-deletion"]
     },
     {

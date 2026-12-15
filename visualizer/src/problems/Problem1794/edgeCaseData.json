@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: both strings may have length one",
       "inputExample": "{\"s\":\"a\",\"t\":\"a\"}",
       "description": "The only candidate pair has gap zero.",
-      "testCriteria": "The count is 1.",
+      "testCriteria": "The count must reflect the single valid pair, with no others.",
       "patterns": [
         "pairwise-scan",
         "min-gap"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: pairs that do not match letters never count",
       "inputExample": "{\"s\":\"abc\",\"t\":\"xyz\"}",
       "description": "No pair matches, so the best gap is never set.",
-      "testCriteria": "The count is 0 and the solver does not report a gap.",
+      "testCriteria": "The count must show no pairs, and the solver must not report a gap.",
       "patterns": [
         "pairwise-scan",
         "min-gap"

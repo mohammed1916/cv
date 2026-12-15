@@ -33,7 +33,7 @@ Each problem folder gets one file: `src/problems/<Folder>/edgeCaseData.json`. It
 ## Rules
 
 - `origin` is `requirements` (from the problem's constraints) or `strategy` (from the chosen approach).
-- For `strategy` cases, `approach` is the approach `id` that the case tests. For `requirements` cases, `approach` is `null`.
+- For `strategy` cases, `approach` is the approach `id` that the case tests. For `requirements` cases, `approach` is the approach `id` the constraint bears on (for example the only approach in a single-approach folder), or `null` when no approach applies. A requirement case still counts as `requirements` origin.
 - Alternatives: every approach in `approaches` may have its own strategy cases. Do not copy the main approach's cases for an alternative unless they really apply.
 - `tags` are the filter names. Every case's `tag` must be in `tags`.
 - `patterns` is free-form, lowercase, hyphenated. Use the same name for the same idea across problems (for example `sliding-window`, `two-pointers`, `monotonic-stack`, `prefix-sum`, `heap-two-halves`, `greedy-choice`, `binary-search-answer`). Aggregation happens later, so consistency matters more than completeness.

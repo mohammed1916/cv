@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the number 1 counts as the first term even though it has no prime factors",
       "inputExample": "{\"n\": 1, \"primes\": [2, 3, 5]}",
       "description": "Asking for the first term returns the starting value before any prime is applied.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the base case, the first term of the sequence.",
       "patterns": ["multi-pointer-merge"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: the list can hold one prime, so the sequence is powers of that prime",
       "inputExample": "{\"n\": 6, \"primes\": [7]}",
       "description": "With one prime, the sequence is 1, 7, 49, and so on, so the sixth term is a fifth power.",
-      "testCriteria": "The answer is 7 raised to the fifth power.",
+      "testCriteria": "The answer must be the chosen prime raised to the requested exponent.",
       "patterns": ["multi-pointer-merge"]
     },
     {

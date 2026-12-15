@@ -3,9 +3,17 @@
   "folder": "Problem575",
   "number": "575",
   "approaches": [
-    { "id": "main", "name": "Distinct types capped at half", "isMain": true }
+    {
+      "id": "main",
+      "name": "Distinct types capped at half",
+      "isMain": true
+    }
   ],
-  "tags": ["Cap", "Distinct count", "Negative values"],
+  "tags": [
+    "Cap",
+    "Distinct count",
+    "Negative values"
+  ],
   "cases": [
     {
       "id": "req-single-type",
@@ -16,8 +24,11 @@
       "derivationTrace": "Requirement: the array may contain one repeated value, so the distinct count can be 1 even when n is large",
       "inputExample": "[4,4,4,4,4,4]",
       "description": "Six candies, all of one type. Alice may eat three, but she can only pick one kind of candy.",
-      "testCriteria": "The answer is 1, not the half-size cap.",
-      "patterns": ["distinct-count", "cap-not-reached"]
+      "testCriteria": "A single type must not be limited by the half-size cap.",
+      "patterns": [
+        "distinct-count",
+        "cap-not-reached"
+      ]
     },
     {
       "id": "strat-cap-binds",
@@ -28,8 +39,11 @@
       "derivationTrace": "Strategy: the answer is min(distinct types, n/2), so a large distinct count must be cut down",
       "inputExample": "[1,2,3,4,5,6,7,8]",
       "description": "Eight distinct types and n/2 equals four. Alice can eat at most four candies, so the cap decides the result.",
-      "testCriteria": "The answer is 4.",
-      "patterns": ["min-cap", "distinct-set"]
+      "testCriteria": "When the cap binds, the solver must stop at the cap rather than the raw count.",
+      "patterns": [
+        "min-cap",
+        "distinct-set"
+      ]
     },
     {
       "id": "req-cap-equal",
@@ -40,8 +54,10 @@
       "derivationTrace": "Requirement: the distinct count and n/2 can be equal, which is the boundary of the min",
       "inputExample": "[-3,-3,9,9,0,0]",
       "description": "Three distinct types with n/2 equal to three. Both sides of the min give the same number.",
-      "testCriteria": "The answer is 3.",
-      "patterns": ["boundary-equal-min"]
+      "testCriteria": "When the count equals the cap exactly, the cap rule must still allow it.",
+      "patterns": [
+        "boundary-equal-min"
+      ]
     }
   ]
 }

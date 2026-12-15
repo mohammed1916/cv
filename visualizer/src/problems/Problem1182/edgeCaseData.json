@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: if the requested colour is absent, the answer for that query must be a sentinel rather than a position",
       "inputExample": "{\"colors\":[1,1,1],\"queries\":[[0,2],[2,1]]}",
       "description": "Colour 2 never appears, so the query has no nearest index to return.",
-      "testCriteria": "The answer for the colour-2 query is -1 and the colour-1 answer is the nearest index.",
+      "testCriteria": "A colour that never appears must return the not-found sentinel, while a present colour returns its nearest index.",
       "patterns": ["sentinel-result", "group-by-key"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: distance zero is valid when the query index itself has the requested colour",
       "inputExample": "{\"colors\":[4,2,4],\"queries\":[[1,2],[0,4]]}",
       "description": "The query index is itself a hit, so the answer is that index with distance zero.",
-      "testCriteria": "The answer for query [1,2] is 1 and for query [0,4] is 0.",
+      "testCriteria": "When the query index already holds the colour, the answer must be that index itself, with zero distance.",
       "patterns": ["binary-search-boundary", "exact-match"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the binary search for each colour's sorted list must handle insertion points at both ends",
       "inputExample": "{\"colors\":[3,1,3,1],\"queries\":[[0,3],[3,3],[1,1]]}",
       "description": "A query at index zero or at the last index can be the only candidate on one side, so the search must not step outside the list.",
-      "testCriteria": "The answers are 0, 2, and 1, each the nearest index holding the requested colour.",
+      "testCriteria": "Each answer must be the nearest index holding the requested colour, and the search must not step outside the list at either end.",
       "patterns": ["binary-search-boundary", "edge-index"]
     }
   ]

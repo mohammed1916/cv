@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the array may have length one, and the chain from that index is just the index itself",
       "inputExample": "{\"arr\":[7],\"d\":1}",
       "description": "With no other index to jump to, the longest chain has length one.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the trivial chain length for a single index, with no jumps possible.",
       "patterns": ["boundary-size", "memo-chain"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: jumps must land on strictly smaller values, so equal neighbours never form a chain",
       "inputExample": "{\"arr\":[3,3,3],\"d\":2}",
       "description": "No index can jump to another with the same value, so every chain has length one.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the trivial chain length, since equal values allow no jump.",
       "patterns": ["strict-inequality", "duplicate-values"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: an increasing array lets each index jump left through all smaller values, so the chain from the last index is the longest",
       "inputExample": "{\"arr\":[1,2,3,4,5],\"d\":5}",
       "description": "From the last index the chain can step through every smaller value to the first index.",
-      "testCriteria": "The result is 5.",
+      "testCriteria": "The result must be the full length of the run, since the values rise or fall without a break.",
       "patterns": ["memo-chain", "monotone-input"]
     }
   ]

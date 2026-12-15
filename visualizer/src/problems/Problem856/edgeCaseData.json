@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the string has at least two characters, and the innermost pair has no content",
       "inputExample": "\"()\"",
       "description": "A bare pair is worth 1, which is the base rule that everything else doubles from.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The result must be the single valid option, not a count of everything considered.",
       "patterns": ["stack-scores", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: each closing pair doubles its inside score, so depth multiplies the value",
       "inputExample": "\"((()))\"",
       "description": "The innermost bare pair scores 1. Each enclosing pair doubles the score once more.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The solver must find the same largest total the reference walk produces, not an earlier partial one.",
       "patterns": ["stack-scores", "doubling-on-close"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: sibling pairs add together before the enclosing pair doubles their sum",
       "inputExample": "\"(()())\"",
       "description": "Two bare pairs sit side by side inside one outer pair. Their sum is 2, and the outer pair doubles it.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "The result must reach the same maximum as the full pass, and the solver must not stop early.",
       "patterns": ["stack-scores", "sibling-sum"]
     }
   ]

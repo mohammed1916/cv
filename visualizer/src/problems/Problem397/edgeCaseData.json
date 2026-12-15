@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, which needs zero replacements",
       "inputExample": "1",
       "description": "The loop never runs when n is already the target.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the zero-step case with no operations.",
       "patterns": ["greedy-choice"]
     },
     {

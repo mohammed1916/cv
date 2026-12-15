@@ -17,6 +17,7 @@
   "cases": [
     {
       "id": "req-single-digit",
+      "title": "One-digit passwords must all appear",
       "origin": "requirements",
       "approach": null,
       "tag": "Single digit",
@@ -31,6 +32,7 @@
     },
     {
       "id": "req-one-choice",
+      "title": "Only zero digit yields repeated zeros",
       "origin": "requirements",
       "approach": null,
       "tag": "Small",
@@ -44,6 +46,7 @@
     },
     {
       "id": "str-main-every-window",
+      "title": "Every password must appear as a window",
       "origin": "strategy",
       "approach": "main",
       "tag": "Eulerian",

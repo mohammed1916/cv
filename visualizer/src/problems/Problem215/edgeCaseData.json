@@ -55,7 +55,7 @@
       "derivationTrace": "Requirement: the value range includes negatives",
       "inputExample": "{\"nums\": [-1,-5,-3], \"k\": 1}",
       "description": "The largest value is the maximum even when all values are negative.",
-      "testCriteria": "The result is -1, not zero or the first value.",
+      "testCriteria": "The result must be the kth value among the negatives, not zero or the first value.",
       "patterns": [
         "min-heap",
         "negative-values"

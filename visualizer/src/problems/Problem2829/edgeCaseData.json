@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: n can be 1, so the first candidate must be taken at once",
       "inputExample": "{\"n\":1,\"k\":1}",
       "description": "With one value needed, candidate 1 has partner 0, which is not a positive value, so it is taken immediately.",
-      "testCriteria": "The chosen set is just 1 and the sum equals 1.",
+      "testCriteria": "The chosen set must contain only the first value, and the sum must equal that single chosen value.",
       "patterns": [
         "greedy-choice",
         "partner-skip"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: scan candidates upward and skip any whose k-partner was taken earlier",
       "inputExample": "{\"n\":3,\"k\":5}",
       "description": "Candidates 1 and 2 are taken, so 3 and 4 are skipped as partners of 2 and 1. Candidate 5 pairs with 0 and is taken.",
-      "testCriteria": "The trace must show 3 and 4 skipped and 5 taken.",
+      "testCriteria": "The trace must show the partner values skipped and the next value taken.",
       "patterns": [
         "greedy-choice",
         "partner-skip"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: k may be up to 40, far above n, so partners may never collide",
       "inputExample": "{\"n\":4,\"k\":40}",
       "description": "Partners of small candidates lie far above the chosen range, so the first n candidates are all taken.",
-      "testCriteria": "Chosen values are 1 to 4 with no skips.",
+      "testCriteria": "Chosen values must be the first consecutive run with no skips.",
       "patterns": [
         "greedy-choice"
       ]

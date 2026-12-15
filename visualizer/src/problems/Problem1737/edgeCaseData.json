@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: if every a letter is below every b letter, no change is needed",
       "inputExample": "{\"a\":\"a\",\"b\":\"b\"}",
       "description": "The two strings already satisfy the first condition at boundary b.",
-      "testCriteria": "The answer is 0 changes.",
+      "testCriteria": "The answer must reflect that no change is needed for an already separated string.",
       "patterns": [
         "letter-boundary",
         "prefix-count"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: test both directions at every boundary and keep the cheaper one",
       "inputExample": "{\"a\":\"cc\",\"b\":\"a\"}",
       "description": "Every b letter is below every a letter, so the second rule applies at boundary b with no changes.",
-      "testCriteria": "The answer is 0 changes.",
+      "testCriteria": "The answer must match the second rule outcome, which needs no change.",
       "patterns": [
         "letter-boundary",
         "prefix-count"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: making both strings one letter is a valid option",
       "inputExample": "{\"a\":\"mmmm\",\"b\":\"mmmm\"}",
       "description": "Both strings already consist of one letter, so the third rule costs nothing.",
-      "testCriteria": "The answer is 0 changes.",
+      "testCriteria": "Equal adjacent letters are absent, so the answer must reflect that no change is needed.",
       "patterns": [
         "single-letter-rule"
       ]

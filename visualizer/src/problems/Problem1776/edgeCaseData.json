@@ -24,7 +24,8 @@
       "derivationTrace": "Each car is slower than the car ahead, so no collision time should be produced.",
       "inputExample": "{\"cars\":[[1,1],[2,2],[5,3]]}",
       "description": "Every collision value is the sentinel for no collision.",
-      "testCriteria": [
+      "testCriteria": "Every pair reports the no-collision sentinel because no rear car catches up.",
+      "patterns": [
         "monotonic-stack",
         "fleet-merge"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Cars at the same speed never close the gap, so only the slower-behind cars can collide.",
       "inputExample": "{\"cars\":[[0,4],[3,4],[6,2]]}",
       "description": "The same-speed pairs report no collision and only valid pairs report a time.",
-      "testCriteria": [
+      "testCriteria": "Equal-speed pairs report no collision while valid pairs report a time.",
+      "patterns": [
         "monotonic-stack",
         "fleet-merge"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "The collision instant can fall between integer times, so the output must keep the fractional value.",
       "inputExample": "{\"cars\":[[1,4],[2,1]]}",
       "description": "The reported time is not rounded and matches the exact distance divided by the relative speed.",
-      "testCriteria": [
+      "testCriteria": "The collision time keeps its fractional part, matching the exact distance over relative speed.",
+      "patterns": [
         "precision-check"
       ]
     }

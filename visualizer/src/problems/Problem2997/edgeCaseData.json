@@ -21,9 +21,10 @@
       "origin": "requirements",
       "approach": null,
       "tag": "All Equal",
+      "derivationTrace": "Requirement: when the XOR already equals k, no operation is needed",
       "inputExample": "{\"nums\":[6,3],\"k\":5}",
       "description": "When the XOR of the array already equals k, no operation is needed.",
-      "testCriteria": "The answer must be 0.",
+      "testCriteria": "The answer must be the trivial result for equal inputs, with no differing bits.",
       "patterns": [
         "xor-fold",
         "bit-difference"
@@ -35,9 +36,10 @@
       "origin": "strategy",
       "approach": "main",
       "tag": "Zero Array",
+      "derivationTrace": "Strategy: with all zeros the XOR is zero, so each set bit of k needs one change",
       "inputExample": "{\"nums\":[0,0,0],\"k\":15}",
       "description": "Every element is zero, so the XOR is zero and each set bit of k needs one change.",
-      "testCriteria": "The answer must be the number of set bits in 15, which is 4.",
+      "testCriteria": "The answer must be the number of set bits in the given value, not the number of zero bits.",
       "patterns": [
         "xor-fold",
         "bit-difference"
@@ -49,9 +51,10 @@
       "origin": "requirements",
       "approach": null,
       "tag": "Single Bit",
+      "derivationTrace": "Requirement: a single differing bit position needs exactly one flip",
       "inputExample": "{\"nums\":[4,1],\"k\":1}",
       "description": "Only one bit position differs between the XOR and k, so a single flip is enough.",
-      "testCriteria": "The answer must be 1.",
+      "testCriteria": "The answer must be the single operation needed for one differing bit.",
       "patterns": [
         "bit-difference"
       ]

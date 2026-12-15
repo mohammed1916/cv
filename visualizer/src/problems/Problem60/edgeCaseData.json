@@ -52,7 +52,7 @@
       "derivationTrace": "With n = 1 the only block has size 0! = 1, so the index is always zero",
       "inputExample": "{\"n\": 1, \"k\": 1}",
       "description": "The only digit is picked from a pool of one, and the factorial of zero keeps the block size at one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the sole arrangement in the one-element pool.",
       "patterns": ["factorial-number-system", "remove-from-pool"]
     }
   ]

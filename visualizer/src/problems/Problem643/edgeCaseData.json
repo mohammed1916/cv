@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k can equal the array length, leaving exactly one window",
       "inputExample": "{\"nums\":[4,-2,7],\"k\":3}",
       "description": "Only one window of length three exists, so its average is the answer.",
-      "testCriteria": "The answer is 3.0.",
+      "testCriteria": "The answer must equal the average of the only window.",
       "patterns": ["fixed-window", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the maximum average can be negative, so the initial best must not start at zero",
       "inputExample": "{\"nums\":[-5,-1,-9,-2],\"k\":2}",
       "description": "Every window has a negative sum. Starting the best value at zero would report a wrong answer.",
-      "testCriteria": "The answer is -3.0.",
+      "testCriteria": "The answer must be the best window average, even when every window sum is negative.",
       "patterns": ["fixed-window", "negative-values"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: each step adds the entering value and removes the leaving value from the window sum",
       "inputExample": "{\"nums\":[8,-3,-3,8,-1,5],\"k\":2}",
       "description": "The window sums change sign several times. The best window is the one with eight and negative one, and it is found only if every slide is updated correctly.",
-      "testCriteria": "The answer is 3.5.",
+      "testCriteria": "The answer must reflect the best window after every slide is updated correctly.",
       "patterns": ["fixed-window", "sliding-window"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: with k equal to one, each slide replaces the only value, so the answer is the maximum element",
       "inputExample": "{\"nums\":[-2,0,-7],\"k\":1}",
       "description": "The window holds one value at a time. The result must be the largest entry, which is zero and not a negative value.",
-      "testCriteria": "The answer is 0.0.",
+      "testCriteria": "The answer must be the largest entry, not a negative value, when the window holds one value at a time.",
       "patterns": ["fixed-window", "sliding-window"]
     }
   ]

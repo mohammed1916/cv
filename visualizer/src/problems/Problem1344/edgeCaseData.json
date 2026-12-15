@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the time may be twelve o'clock exactly, where both hands point at zero degrees",
       "inputExample": "12:00",
       "description": "Both hands are at the top of the dial, so the angle is zero.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the zero angle, since the hands overlap.",
       "patterns": ["angle-wrap", "boundary-time"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the hour can be from one to twelve, so the hour hand must be converted from twelve to zero",
       "inputExample": "3:00",
       "description": "The hour hand is at ninety degrees and the minute hand is at the top.",
-      "testCriteria": "The result is 90.",
+      "testCriteria": "The result must be the quarter-turn angle, the shorter gap between the hands.",
       "patterns": ["hour-hand-angle", "boundary-time"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the direct gap can exceed half the dial, so the answer is the smaller of the gap and three hundred sixty minus the gap",
       "inputExample": "9:00",
       "description": "The hour hand sits at two hundred seventy degrees and the minute hand at the top, so the direct gap is long and the other way round is shorter.",
-      "testCriteria": "The result is 90, which is the complement of the direct gap of 270 degrees.",
+      "testCriteria": "The result must be the shorter way round, the complement of the direct gap that exceeds half a circle.",
       "patterns": ["angle-wrap", "min-of-two-arcs"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: the two arcs can be equal, which happens when the hands are exactly half a turn apart",
       "inputExample": "6:00",
       "description": "The hour hand is at one hundred eighty degrees and the minute hand is at the top, so the two arcs match.",
-      "testCriteria": "The result is 180.",
+      "testCriteria": "The result must be the half-turn angle, since the hands are opposite.",
       "patterns": ["angle-wrap", "boundary-time"]
     }
   ]

@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: repeated copies of one digit leave no second value",
       "inputExample": "{\"s\":\"aa7b77\"}",
       "description": "Digit 7 repeats, and letters do not count.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The result must signal that no valid number is possible.",
       "patterns": [
         "top-two-distinct"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: a string with no digits has no second digit",
       "inputExample": "{\"s\":\"abc\"}",
       "description": "The scan finds nothing to track.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The result must signal that no valid number is possible, since no digit is present.",
       "patterns": [
         "top-two-distinct"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: zero is a digit, so it can be the second largest",
       "inputExample": "{\"s\":\"10a0\"}",
       "description": "The largest digit is 1, and the only other digit is zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The result must be the zero-valued case, not the signal for no result.",
       "patterns": [
         "top-two-distinct"
       ]

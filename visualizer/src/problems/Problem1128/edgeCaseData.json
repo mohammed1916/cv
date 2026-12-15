@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a domino can be rotated, so [a, b] and [b, a] are equivalent",
       "inputExample": "[[1,2],[2,1]]",
       "description": "The second domino is the first one turned around. Normalising the order must make them share a key.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must count the pair created by a single flip, not a larger group.",
       "patterns": ["normalised-key", "pair-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: any two equivalent dominoes form a pair, so three equal ones give three pairs",
       "inputExample": "[[3,3],[3,3],[3,3]]",
       "description": "Three equal dominoes form every possible pair of two, which is three pairs. The count must not stop after the first match.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must count every equal pair, including those from a value that repeats three times.",
       "patterns": ["normalised-key", "pair-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: each key is counted before it is added, so a new key contributes no pairs",
       "inputExample": "[[1,4],[4,2],[2,1]]",
       "description": "Each domino has a different normalised pair of values, so no two share a key even though values repeat across dominoes.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the zero-count case when no two entries can match.",
       "patterns": ["normalised-key", "pair-count"]
     }
   ]

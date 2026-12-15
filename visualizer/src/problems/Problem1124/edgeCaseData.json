@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: an interval needs more tiring days than others, so a run with none gives 0",
       "inputExample": "[1,2,3]",
       "description": "Every day is at or below the threshold. No interval can be well-performing, so the answer is zero.",
-      "testCriteria": "The longest interval length is 0.",
+      "testCriteria": "The longest interval must be reported as zero when no day is tiring.",
       "patterns": ["prefix-balance", "first-occurrence"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the whole array can qualify, so the score must be checked for the full prefix",
       "inputExample": "[9,10,11]",
       "description": "Every day scores plus one, so the full prefix is positive and must be reported as the best interval.",
-      "testCriteria": "The longest interval length is 3.",
+      "testCriteria": "The longest interval must span the whole array when every day is tiring.",
       "patterns": ["prefix-balance", "first-occurrence"]
     },
     {

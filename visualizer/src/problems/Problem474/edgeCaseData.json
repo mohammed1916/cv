@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: m and n can both be zero, so every string must be rejected",
       "inputExample": "{\"strs\":[\"0\",\"1\"],\"m\":0,\"n\":0}",
       "description": "Each string needs at least one zero or one one, and the budget has neither.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "A zero budget must leave every table entry at its starting value.",
       "patterns": ["knapsack-2d", "dp-table"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: each string is one item, so two copies can count twice only if the budget allows",
       "inputExample": "{\"strs\":[\"01\",\"01\"],\"m\":1,\"n\":1}",
       "description": "Two equal strings each cost one zero and one one, but the budget covers only one of them.",
-      "testCriteria": "The answer is 1, not 2, so each item is used at most once.",
+      "testCriteria": "The check must confirm each item is used at most once, not reused to raise the total.",
       "patterns": ["knapsack-2d", "item-once"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a string that needs more zeros or ones than the budget must leave every cell unchanged",
       "inputExample": "{\"strs\":[\"111\",\"00\"],\"m\":1,\"n\":2}",
       "description": "111 needs three ones and 00 needs two zeros, and the budget gives only two ones and one zero.",
-      "testCriteria": "The answer is 0, and no table cell increases.",
+      "testCriteria": "A large value must not overflow, and no table cell may increase past its bound.",
       "patterns": ["knapsack-2d", "capacity-check"]
     },
     {

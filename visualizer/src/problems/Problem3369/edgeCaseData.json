@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: on a tie in frequency the smallest value is the mode",
       "inputExample": "{\"calls\":[[\"addNumber\",7],[\"addNumber\",3],[\"addNumber\",7],[\"addNumber\",3],[\"getMode\"]]}",
       "description": "Two values share the highest count, so the tie rule decides the answer.",
-      "testCriteria": "The reported mode is 3, the smaller of the two most frequent values.",
+      "testCriteria": "The reported mode must be the smaller of the two most frequent values, not the larger.",
       "patterns": [
         "tie-break-ranking"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the queue removes the oldest arrival, even when the same value still sits later in the tracker",
       "inputExample": "{\"calls\":[[\"addNumber\",5],[\"addNumber\",5],[\"addNumber\",8],[\"removeFirstAddedNumber\"],[\"getMode\"],[\"getMedian\"]]}",
       "description": "After removal one copy of 5 remains, so the count of 5 drops but does not vanish.",
-      "testCriteria": "Mode and median reflect one remaining 5 and the 8, not a full removal of the value.",
+      "testCriteria": "Mode and median must reflect the remaining copy of the repeated value and the other value, not a full removal of it.",
       "patterns": [
         "queue-removal",
         "frequency-count"
@@ -68,7 +68,7 @@
       "derivationTrace": "Requirement: the mean is floored, so a non-whole mean rounds down",
       "inputExample": "{\"calls\":[[\"addNumber\",1],[\"addNumber\",2],[\"getMean\"]]}",
       "description": "The mean of 1 and 2 is 1.5, and the report must show the floored whole number.",
-      "testCriteria": "The mean is floored (1), not rounded to nearest.",
+      "testCriteria": "The mean must be rounded down, not to nearest.",
       "patterns": [
         "floored-mean"
       ]

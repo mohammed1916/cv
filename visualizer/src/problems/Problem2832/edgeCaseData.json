@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: n can be 1",
       "inputExample": "[5]",
       "description": "With no neighbours, the range is the single position.",
-      "testCriteria": "Range length is 1.",
+      "testCriteria": "The range length must be the trivial length for one position.",
       "patterns": [
         "monotonic-stack",
         "nearest-greater"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: stop only on strictly greater values, so equal neighbours stay inside",
       "inputExample": "[3,3,3]",
       "description": "Every position is the maximum of the whole array because no value is strictly greater.",
-      "testCriteria": "Every range covers all three positions.",
+      "testCriteria": "Every range covers all positions in the equal run.",
       "patterns": [
         "monotonic-stack",
         "nearest-greater",
@@ -55,7 +55,7 @@
       "derivationTrace": "Strategy: the global maximum has no strictly greater boundary on either side",
       "inputExample": "[1,4,2,3,1]",
       "description": "The peak of four covers the full array, while smaller values are cut by the peak.",
-      "testCriteria": "The peak range covers all five positions and the small values are shortened.",
+      "testCriteria": "The peak range covers all positions and the smaller values are shortened.",
       "patterns": [
         "monotonic-stack",
         "nearest-greater"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: two 4s with a 2 between them; the equal 4 must not be a boundary",
       "inputExample": "[4,2,4,1]",
       "description": "The first and third positions both reach across the equal value, so the tie rule is tested directly.",
-      "testCriteria": "Both 4s report the full array length.",
+      "testCriteria": "Both equal values must report the full array length.",
       "patterns": [
         "monotonic-stack",
         "tie-handling"

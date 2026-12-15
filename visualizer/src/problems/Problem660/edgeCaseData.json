@@ -3,17 +3,9 @@
   "folder": "Problem660",
   "number": "660",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Base-9 digits reread in base 10",
-      "isMain": true
-    }
+    { "id": "main", "name": "Base-9 digits reread in base 10", "isMain": true }
   ],
-  "tags": [
-    "Math",
-    "Base Conversion",
-    "Number Theory"
-  ],
+  "tags": ["Math", "Base Conversion", "Number Theory"],
   "cases": [
     {
       "id": "req-first-value",
@@ -24,10 +16,8 @@
       "derivationTrace": "Requirement: n is at least one",
       "inputExample": "{\"n\": 1}",
       "description": "The first integer without a 9 is 1 itself.",
-      "testCriteria": "The answer is 1.",
-      "patterns": [
-        "base-conversion"
-      ]
+      "testCriteria": "The answer must be the smallest valid value, the first number in the skip sequence.",
+      "patterns": ["base-conversion"]
     },
     {
       "id": "req-skip-nine",
@@ -38,11 +28,8 @@
       "derivationTrace": "Requirement: the ninth valid integer jumps over 9",
       "inputExample": "{\"n\": 9}",
       "description": "The numbers 1 to 8 are valid, and the next valid one is 10.",
-      "testCriteria": "The answer is 10, not 9.",
-      "patterns": [
-        "base-conversion",
-        "skip-digit"
-      ]
+      "testCriteria": "The answer must jump over the forbidden digit, not return it.",
+      "patterns": ["base-conversion", "skip-digit"]
     },
     {
       "id": "strat-large-count",
@@ -54,10 +41,7 @@
       "inputExample": "{\"n\": 1000000}",
       "description": "The digit count stays small, so the conversion is quick even for large n.",
       "testCriteria": "The answer must match the base-9 reading in algorithm.js, with no digit 9 in the result.",
-      "patterns": [
-        "base-conversion",
-        "digit-mapping"
-      ]
+      "patterns": ["base-conversion", "digit-mapping"]
     }
   ]
 }

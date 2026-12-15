@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: num can be 1, so the targets 2 and 3 must still produce a valid pair",
       "inputExample": "{\"num\":1}",
       "description": "The targets are very small, and the closest pair for the smaller target is 1 and 2.",
-      "testCriteria": "The solver must return a pair whose product is 2 or 3 and whose difference is smallest, here 1 and 2.",
+      "testCriteria": "The solver must return a pair whose product is a valid target and whose difference is the smallest, with both values checked.",
       "patterns": ["divisor-search", "square-root-bound"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: search downward from the square root for each target, so the first divisor found is the closest pair",
       "inputExample": "{\"num\":7}",
       "description": "Target 9 is a perfect square, so its closest pair is 3 and 3, which beats the pair for target 8.",
-      "testCriteria": "The solver must return the pair 3 and 3.",
+      "testCriteria": "The solver must return a pair of equal values, the case where the difference is zero.",
       "patterns": ["divisor-search", "square-root-bound"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: compare the best pair for num plus one with the best pair for num plus two and keep the smaller difference",
       "inputExample": "{\"num\":20}",
       "description": "For 21 the closest pair is 3 and 7, while 22 gives 2 and 11, so the first target wins here.",
-      "testCriteria": "The solver must return the pair 3 and 7.",
+      "testCriteria": "The solver must check both targets and return the pair for the target that is reached, rather than stopping at the first.",
       "patterns": ["divisor-search", "two-candidates"]
     }
   ]

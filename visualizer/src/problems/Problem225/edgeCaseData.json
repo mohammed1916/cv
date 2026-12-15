@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a new stack has no elements",
       "inputExample": "[[\"empty\"]]",
       "description": "The stack starts with nothing in it.",
-      "testCriteria": "The empty check reports true.",
+      "testCriteria": "The empty check must report the stack as empty immediately after creation.",
       "patterns": [
         "two-queue-stack",
         "edge-empty-input"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the stack is last in, first out",
       "inputExample": "[[\"push\",1],[\"push\",2],[\"pop\"],[\"top\"]]",
       "description": "The second value must leave first.",
-      "testCriteria": "The pop returns 2, and the following top returns 1.",
+      "testCriteria": "The pop returns the most recently pushed value, and the following top returns the value beneath it.",
       "patterns": [
         "two-queue-stack",
         "lifo-order"
@@ -55,7 +55,7 @@
       "derivationTrace": "Requirement: removing every element empties the stack",
       "inputExample": "[[\"push\",5],[\"pop\"],[\"empty\"]]",
       "description": "After one push and one pop nothing remains.",
-      "testCriteria": "The empty check reports true.",
+      "testCriteria": "The empty check must report the stack as empty once every value has been removed.",
       "patterns": [
         "two-queue-stack",
         "lifo-order"
@@ -70,7 +70,7 @@
       "derivationTrace": "Strategy: after each push the older items move behind the new one",
       "inputExample": "[[\"push\",1],[\"push\",2],[\"push\",3],[\"top\"],[\"pop\"],[\"top\"]]",
       "description": "The queue front must be the stack top after every push. Without re-queuing, the front would be the oldest value.",
-      "testCriteria": "The first top returns 3, and after the pop the next top returns 2.",
+      "testCriteria": "The top must return the most recent value, and after the pop the next top must return the one beneath it.",
       "patterns": [
         "queue-rotation",
         "two-queue-stack"

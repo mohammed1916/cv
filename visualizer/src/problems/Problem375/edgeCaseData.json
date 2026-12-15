@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, so no wrong guess can ever happen",
       "inputExample": "1",
       "description": "With one candidate the first guess is always correct, so no money is spent.",
-      "testCriteria": "The answer is 0 and the table has a single committed interval.",
+      "testCriteria": "The answer is the zero cost, and the table has a single committed interval.",
       "patterns": ["interval-dp", "single-candidate"]
     },
     {

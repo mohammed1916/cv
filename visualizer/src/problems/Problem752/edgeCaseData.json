@@ -18,13 +18,14 @@
   "cases": [
     {
       "id": "req-start-dead",
+      "title": "Blocked start admits no moves",
       "origin": "requirements",
       "approach": null,
       "tag": "Dead ends",
       "derivationTrace": "Requirement: the starting state must be checked against dead ends before searching",
       "inputExample": "[[\"0000\"],\"1111\"]",
       "description": "The start is itself a dead end, so no move is possible.",
-      "testCriteria": "The solver returns -1 immediately.",
+      "testCriteria": "The solver must return the unreachable sentinel immediately.",
       "patterns": [
         "bfs-shortest-path",
         "blocked-states"
@@ -32,26 +33,28 @@
     },
     {
       "id": "req-target-is-start",
+      "title": "Target equal to start needs no moves",
       "origin": "requirements",
       "approach": null,
       "tag": "Target",
       "derivationTrace": "Requirement: zero moves are needed when the target is already the start",
       "inputExample": "[[],\"0000\"]",
       "description": "The target equals the starting state with nothing blocked.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the zero-step answer, since start and target coincide.",
       "patterns": [
         "bfs-shortest-path"
       ]
     },
     {
       "id": "str-main-wrap",
+      "title": "Target reached by wrapping the first wheel",
       "origin": "strategy",
       "approach": "main",
       "tag": "Wrap",
       "derivationTrace": "Strategy: each wheel wraps 9 to 0 and 0 to 9, so one move can reach a far digit",
       "inputExample": "[[],\"9000\"]",
       "description": "The target is reachable by moving the first wheel backwards once across the wrap.",
-      "testCriteria": "The result is 1 because the wrap-around move is counted.",
+      "testCriteria": "The wrap-around move must be counted as a single step.",
       "patterns": [
         "bfs-shortest-path",
         "wrap-around"
@@ -59,13 +62,14 @@
     },
     {
       "id": "str-main-target-dead",
+      "title": "Blocked target ends the search empty",
       "origin": "strategy",
       "approach": "main",
       "tag": "Target",
       "derivationTrace": "Strategy: a dead-end target can never be reached, so the queue runs out",
       "inputExample": "[[\"1234\"],\"1234\"]",
       "description": "The target is blocked, so the search must end with no path.",
-      "testCriteria": "The result is -1 after the queue empties.",
+      "testCriteria": "The result must be the unreachable sentinel once the queue empties.",
       "patterns": [
         "bfs-shortest-path",
         "blocked-states"

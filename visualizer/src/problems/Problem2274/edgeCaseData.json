@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: bottom can equal top",
       "inputExample": "{\"bottom\":6,\"top\":6,\"special\":[]}",
       "description": "The only floor is a candidate for the longest run.",
-      "testCriteria": "The answer is 1 when no special floor sits there.",
+      "testCriteria": "The count must reflect the single floor range when no special floor sits there.",
       "patterns": [
         "gap-sentinels",
         "bound-substitution"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the special list can be empty",
       "inputExample": "{\"bottom\":1,\"top\":5,\"special\":[]}",
       "description": "The whole range is one run, so its length is the answer.",
-      "testCriteria": "The result is top minus bottom plus one.",
+      "testCriteria": "With no special floors, the whole range from bottom to top must count as one run.",
       "patterns": [
         "gap-sentinels"
       ]

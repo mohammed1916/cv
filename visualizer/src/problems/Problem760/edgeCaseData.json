@@ -17,6 +17,7 @@
   "cases": [
     {
       "id": "req-single-value",
+      "title": "Single value matches at one position",
       "origin": "requirements",
       "approach": null,
       "tag": "Single",
@@ -30,6 +31,7 @@
     },
     {
       "id": "req-duplicates",
+      "title": "Duplicate values map to distinct positions",
       "origin": "requirements",
       "approach": null,
       "tag": "Duplicates",
@@ -43,6 +45,7 @@
     },
     {
       "id": "str-main-occurrence-order",
+      "title": "Repeated value takes earliest unused position",
       "origin": "strategy",
       "approach": "main",
       "tag": "Duplicates",
@@ -56,6 +59,7 @@
     },
     {
       "id": "req-negative",
+      "title": "Negative values are looked up normally",
       "origin": "requirements",
       "approach": null,
       "tag": "Negative",

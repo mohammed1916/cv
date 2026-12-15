@@ -23,7 +23,7 @@
       "derivationTrace": "Constraint: the tree may have one node",
       "inputExample": "[4]",
       "description": "Nothing has to move when there is only a root.",
-      "testCriteria": "The flattened structure is still the single node 4.",
+      "testCriteria": "The flattened structure must still be the single root node.",
       "patterns": [
         "base-case",
         "pointer-splice"
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: every left child must be moved into the right chain",
       "inputExample": "[1,2,null,3]",
       "description": "A left chain has no right subtree yet, so each left subtree must be spliced in front of the right side.",
-      "testCriteria": "The output follows the preorder order 1, 2, 3 along right links.",
+      "testCriteria": "The output must follow preorder along right links, with each node visited once.",
       "patterns": [
         "pointer-splice",
         "preorder"
@@ -53,7 +53,7 @@
       "derivationTrace": "Each step finds the rightmost node of the left subtree and attaches the old right subtree",
       "inputExample": "[2,1,5,null,3,4]",
       "description": "The splice must keep the left subtree before the right subtree.",
-      "testCriteria": "Preorder is 2, 1, 3, 5, 4 along right links and no left link remains.",
+      "testCriteria": "The output must follow preorder along right links, with the left subtree first and no left link remaining.",
       "patterns": [
         "morris-splice",
         "rightmost-node"
@@ -68,7 +68,7 @@
       "derivationTrace": "Constraint: level-order input may contain nulls for missing children",
       "inputExample": "[0,null,1]",
       "description": "Missing children must be skipped, not turned into empty nodes.",
-      "testCriteria": "The output has exactly two nodes, 0 then 1.",
+      "testCriteria": "The output must contain exactly the two nodes, in preorder.",
       "patterns": [
         "null-children"
       ]

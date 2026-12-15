@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: target 0 means every coin shows tails",
       "inputExample": "{\"prob\":[0.5,0.5],\"target\":0}",
       "description": "Only one outcome counts, so the answer is a product of the tails chances.",
-      "testCriteria": "The probability is 0.25.",
+      "testCriteria": "Only one outcome counts, so the probability must multiply the tail chances rather than add them.",
       "patterns": [
         "dp-table",
         "independent-events"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: probabilities of 0 and 1 leave no randomness",
       "inputExample": "{\"prob\":[1,0,1],\"target\":2}",
       "description": "Each coin is fixed, so the count is fixed too.",
-      "testCriteria": "The probability is 1.",
+      "testCriteria": "Fixed coins must give a certain result, with no randomness left in the answer.",
       "patterns": [
         "dp-table",
         "independent-events"
@@ -55,7 +55,7 @@
       "derivationTrace": "The table fills the count row by row, and the last cell is the product of all probabilities",
       "inputExample": "{\"prob\":[0.2,0.9,0.4],\"target\":3}",
       "description": "Only the top row of the table matters, which is the running product.",
-      "testCriteria": "The probability is 0.072.",
+      "testCriteria": "The result must come from the top row of the running-product table, checked against a direct product of all coin chances.",
       "patterns": [
         "dp-table",
         "prefix-product"
@@ -70,7 +70,7 @@
       "derivationTrace": "A tail keeps the same count, so each new coin adds two paths to the table",
       "inputExample": "{\"prob\":[0.6,0.5],\"target\":1}",
       "description": "Exactly one head comes from either coin landing heads while the other lands tails.",
-      "testCriteria": "The probability is 0.5.",
+      "testCriteria": "The result must sum the exactly-one-head outcomes across both coins, not count each coin separately.",
       "patterns": [
         "dp-table"
       ]

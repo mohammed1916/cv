@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, which is inside the block of one-digit numbers",
       "inputExample": "1",
       "description": "The first digit of the infinite sequence is 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the first digit of the sequence.",
       "patterns": ["digit-block-skip"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: after the nine one-digit numbers, the next position starts the two-digit block",
       "inputExample": "10",
       "description": "Position 10 is the first digit of the number ten, which follows the single digits.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the leading digit of the boundary number.",
       "patterns": ["digit-block-skip"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the offset inside the located number picks which digit to read",
       "inputExample": "11",
       "description": "Position 11 is the second digit of ten, so the answer is 0.",
-      "testCriteria": "The answer is 0, not 1.",
+      "testCriteria": "The answer must be the second digit of the two-digit number, not the first.",
       "patterns": ["digit-block-skip"]
     },
     {

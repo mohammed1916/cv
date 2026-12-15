@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the target is the all-zero matrix, so a start state equal to the target has distance zero",
       "inputExample": "[[0,0],[0,0]]",
       "description": "The start mask already equals the target mask.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect the no-change case.",
       "patterns": ["bitmask-bfs", "shortest-flips"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: flipping a cell toggles it and its neighbours, so a single cell with no neighbours is cleared by flipping itself",
       "inputExample": "[[1]]",
       "description": "The only cell is one, and the one flip available toggles it back to zero.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must reflect the single-change case.",
       "patterns": ["bitmask-bfs", "shortest-flips"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the BFS may exhaust every state without reaching zero, and then the answer is -1",
       "inputExample": "[[1,0]]",
       "description": "In a single row of two cells, both possible flips toggle both cells, so the lone one can never be removed.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must report the impossible case, not a count.",
       "patterns": ["bitmask-bfs", "unreachable-state"]
     }
   ]

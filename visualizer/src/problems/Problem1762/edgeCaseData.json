@@ -24,7 +24,9 @@
       "inputExample": "[2,1]",
       "description": "No building to the right blocks the last position.",
       "testCriteria": "The result must contain only the last index.",
-      "patterns": "right-to-left-scan"
+      "patterns": [
+        "right-to-left-scan"
+      ]
     },
     {
       "id": "strat-equal",
@@ -36,7 +38,9 @@
       "inputExample": "[4,4,4]",
       "description": "Equal heights do not give a view.",
       "testCriteria": "The result must contain only the last building.",
-      "patterns": "right-to-left-scan"
+      "patterns": [
+        "right-to-left-scan"
+      ]
     },
     {
       "id": "req-all",
@@ -48,7 +52,9 @@
       "inputExample": "[5,4,3]",
       "description": "Each building is taller than all to its right.",
       "testCriteria": "All indices must be reported in order.",
-      "patterns": "right-to-left-scan"
+      "patterns": [
+        "right-to-left-scan"
+      ]
     }
   ]
 }

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a word can be one letter, and the first letter costs nothing to type",
       "inputExample": "{\"word\":\"A\"}",
       "description": "The first letter is typed by a finger that has not moved yet, so the distance must be zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the zero-cost case, since a single letter needs no finger movement.",
       "patterns": ["memo-dp", "first-letter-free"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a repeated letter can be typed by the finger already on it at no cost",
       "inputExample": "{\"word\":\"ZOOM\"}",
       "description": "Two equal letters in a row show that staying on the same key adds no distance, and that the other finger's position also matters.",
-      "testCriteria": "The answer is the cheapest total for ZOOM, where the second O reuses a finger already resting on it.",
+      "testCriteria": "The answer must be the cheapest total for the word, where the repeated letter reuses a finger already resting on it.",
       "patterns": ["memo-dp", "repeat-costs-nothing"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: with two fingers, the third distinct letter needs one of them to travel",
       "inputExample": "{\"word\":\"ABC\"}",
       "description": "Three letters in one row use both fingers for the first two, then the third must travel from one of them.",
-      "testCriteria": "The answer is the distance from the cheaper finger to C, which is 1 from B.",
+      "testCriteria": "The answer must be the distance from the cheaper finger to the target letter, measured on the keyboard grid.",
       "patterns": ["memo-dp", "finger-choice"]
     },
     {

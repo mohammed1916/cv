@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: each single letter is a valid substring, so a string with no repeats counts its own length",
       "inputExample": "xyz",
       "description": "Every run has length one, so the answer is just the number of characters.",
-      "testCriteria": "The count is 3.",
+      "testCriteria": "Each position must add one substring, since no run is longer than one letter.",
       "patterns": ["run-length", "single-element"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a run of length L contributes every substring inside it, which is L times L plus one over two",
       "inputExample": "mmmmmm",
       "description": "One run of six identical letters contributes all of its inner substrings.",
-      "testCriteria": "The count is 21.",
+      "testCriteria": "The count must include every substring of the single long run, not only the whole run.",
       "patterns": ["run-length", "triangular-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: keep the current run length and add it to the total at every position",
       "inputExample": "aabbbca",
       "description": "The run length must restart when the letter changes so that letters from one run never extend another.",
-      "testCriteria": "The count is 3 plus 6 plus 1 plus 1 for the runs aa, bbb, c and a, which is 11.",
+      "testCriteria": "The count must add each run's contribution by its length, and the solver must not double count runs that share a boundary.",
       "patterns": ["run-length", "reset-on-change"]
     }
   ]

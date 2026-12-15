@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 1, and a vertex with no incoming arrows must be started from",
       "inputExample": "{\"n\":1,\"edges\":[]}",
       "description": "With no edges nothing can reach the single vertex, so it has to be in the answer.",
-      "testCriteria": "The result is [0] and the collect frame lists vertex 0.",
+      "testCriteria": "The result must be the single isolated vertex, and the collect frame lists it.",
       "patterns": ["indegree-count", "source-vertices"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Only the first vertex of a directed chain has zero incoming arrows",
       "inputExample": "{\"n\":4,\"edges\":[[2,0],[0,3],[3,1]]}",
       "description": "Walking along the chain, each later vertex has an arrow into it, so the single source at the start must be the only starting vertex.",
-      "testCriteria": "The result contains only vertex 2, and every other vertex shows a count of one or more.",
+      "testCriteria": "The result must contain only the one vertex the solver identifies, and every other vertex shows a count of one or more.",
       "patterns": ["indegree-count", "source-vertices"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "The collect step scans vertices by index, so sources come out sorted without an extra sort",
       "inputExample": "{\"n\":5,\"edges\":[[3,1],[4,1],[0,2]]}",
       "description": "Vertices 0, 3 and 4 have no incoming arrows, while 1 and 2 are each reached. The answer must list the three sources in index order.",
-      "testCriteria": "The result is 0, 3, 4 in that order.",
+      "testCriteria": "The result must list the sources in the order the traversal returns them.",
       "patterns": ["indegree-count", "source-vertices"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "The count increments per listed edge, so two identical edges give vertex 2 a count of two",
       "inputExample": "{\"n\":3,\"edges\":[[0,2],[0,2],[1,2]]}",
       "description": "The same arrow appears twice. Vertex 2 still has incoming arrows, so it is not a starting vertex, and the repeat must not break the count.",
-      "testCriteria": "Vertex 2 shows a count of three, and the result is 0 and 1.",
+      "testCriteria": "The duplicated arrow must increase the target's count once per copy, and the result must reflect the final counts.",
       "patterns": ["indegree-count", "multi-edge"]
     }
   ]

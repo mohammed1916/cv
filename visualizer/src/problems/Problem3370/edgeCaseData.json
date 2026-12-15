@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: n can be 1, and 1 already has every set bit",
       "inputExample": "{\"n\":1}",
       "description": "The candidate starts at 1, so an input of 1 needs no growth step.",
-      "testCriteria": "The answer is 1 with no loop iterations.",
+      "testCriteria": "The answer must be the starting value with no loop iterations.",
       "patterns": [
         "all-ones-growth"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the loop stops at the first candidate that is at least n, so n = 2^k must jump to 2^(k+1) - 1",
       "inputExample": "{\"n\":8}",
       "description": "Eight has a set bit at position three, so the first all-ones value that covers it is 15.",
-      "testCriteria": "The answer is the smallest all-ones value that is at least 8.",
+      "testCriteria": "The answer must be the smallest all-ones value at or above the threshold.",
       "patterns": [
         "all-ones-growth",
         "bit-length"

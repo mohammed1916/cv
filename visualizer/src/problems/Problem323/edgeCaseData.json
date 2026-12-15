@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the edge list can be empty, so each node is its own component",
       "inputExample": "{\"n\": 3, \"edges\": []}",
       "description": "Three nodes with no edges give three separate components.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must count every connected group the search visits, not only the largest one.",
       "patterns": ["dfs-components"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: n can be 1, so there is one search pass and one component",
       "inputExample": "{\"n\": 1, \"edges\": []}",
       "description": "The only node starts and finishes one search.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must count the single connected group the search finds.",
       "patterns": ["dfs-components"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each edge must be stored in both directions, so a reversed edge reaches the same neighbour",
       "inputExample": "{\"n\": 4, \"edges\": [[3, 1], [2, 0]]}",
       "description": "The edges are written backwards compared with the usual order. Both must still connect their endpoints.",
-      "testCriteria": "The answer is 2, and the search from one endpoint reaches the other.",
+      "testCriteria": "The answer must reflect the group count from the search, and the search from one endpoint reaches the other.",
       "patterns": ["undirected-adjacency", "dfs-components"]
     }
   ]

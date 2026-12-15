@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: values can be 0, so the increment count is 0 and the largest value has no doubling round",
       "inputExample": "{\"nums\":[0,0,0]}",
       "description": "Every element already matches the start, so the answer is zero and the doubling count must not go negative.",
-      "testCriteria": "The result is 0 and the doubling frame shows zero doublings.",
+      "testCriteria": "The result must be zero, and the doubling frame shows no doublings.",
       "patterns": ["bit-count", "doubling-rounds"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "A power of two has one set bit, so its increments are one and its doublings equal the exponent",
       "inputExample": "{\"nums\":[8]}",
       "description": "Eight is one increment on the target value and three doubling rounds. The trace should keep these two counts separate.",
-      "testCriteria": "The bit frame shows one set bit and the doubling frame shows three rounds.",
+      "testCriteria": "The bit frame shows a single set bit, and the doubling frame shows the rounds needed for that power of two.",
       "patterns": ["bit-count", "doubling-rounds"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "The doubling count depends on the largest bit length, and here the largest value has one bit",
       "inputExample": "{\"nums\":[1,1,1]}",
       "description": "Every value is one, so all work is individual increments and no global doubling is required.",
-      "testCriteria": "The result equals the increment total of three, with zero doublings.",
+      "testCriteria": "The result must equal the increment total alone, with no doublings.",
       "patterns": ["bit-count", "doubling-rounds"]
     },
     {

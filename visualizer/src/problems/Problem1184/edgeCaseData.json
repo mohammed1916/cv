@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the distance between a stop and itself is zero in either direction",
       "inputExample": "{\"distance\":[4,6,2],\"start\":1,\"destination\":1}",
       "description": "No arc needs to be walked, so the sum of the forward and backward gaps is zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "No arc needs walking, so the solver must return the zero distance for the trivial pair.",
       "patterns": ["circular-distance", "zero-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the trip may go either way, so swapping start and destination must give the same answer",
       "inputExample": "{\"distance\":[3,5,7,2],\"start\":3,\"destination\":0}",
       "description": "The solver orders the two stops before summing the forward gap, so a reversed pair must not change the result.",
-      "testCriteria": "The answer equals the answer for the same pair in the opposite order, which is 2.",
+      "testCriteria": "Swapping the two stops must not change the result, so the solver must order them before summing.",
       "patterns": ["circular-distance", "order-normalisation"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: take the smaller of the forward gap and the total minus the forward gap",
       "inputExample": "{\"distance\":[5,5,5,5],\"start\":0,\"destination\":2}",
       "description": "The two directions tie, so either arc gives the same shortest distance and the min comparison must still return it.",
-      "testCriteria": "The answer is 10.",
+      "testCriteria": "Both directions tie, so the min comparison must return that shared shortest distance.",
       "patterns": ["circular-distance", "min-of-two-arcs"]
     }
   ]

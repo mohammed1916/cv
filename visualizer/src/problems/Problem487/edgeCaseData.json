@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the flip is optional, so an array of ones keeps its full length",
       "inputExample": "{\"nums\":[1,1,1]}",
       "description": "The whole array is already a run of ones, and the flip is not needed.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "With no zeros, the window must be the full array length.",
       "patterns": ["sliding-window", "at-most-k-zeros"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: one flip can turn a single zero into a run of length one",
       "inputExample": "{\"nums\":[0,0,0]}",
       "description": "Only one zero may be flipped, so the longest run is one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "With only zeros, the window must stop at the one allowed flip.",
       "patterns": ["sliding-window", "at-most-k-zeros"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: when a second zero enters the window, the left edge must move until only one zero remains",
       "inputExample": "{\"nums\":[1,0,1,1,0,1]}",
       "description": "The window grows across both zeros, then must drop the left part so that at most one flip is used.",
-      "testCriteria": "The answer is the longest window with at most one zero, which the solver and the try-each-zero check both give as 4.",
+      "testCriteria": "The window must shrink past the second zero, and the result must match the try-each-zero check.",
       "patterns": ["sliding-window", "shrink-on-violation"]
     },
     {

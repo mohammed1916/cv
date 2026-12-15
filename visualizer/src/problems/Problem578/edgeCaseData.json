@@ -3,9 +3,17 @@
   "folder": "Problem578",
   "number": "578",
   "approaches": [
-    { "id": "main", "name": "Accepted ratio per question with exact fractions", "isMain": true }
+    {
+      "id": "main",
+      "name": "Accepted ratio per question with exact fractions",
+      "isMain": true
+    }
   ],
-  "tags": ["Ratio", "Zero division", "Tie break"],
+  "tags": [
+    "Ratio",
+    "Zero division",
+    "Tie break"
+  ],
   "cases": [
     {
       "id": "req-zero-submissions",
@@ -16,8 +24,10 @@
       "derivationTrace": "Requirement: a question can have zero submissions, so the rate must not divide by zero",
       "inputExample": "{\"questions\":[{\"id\":3,\"submissions\":0},{\"id\":8,\"submissions\":2}],\"answers\":[{\"question_id\":8,\"is_accepted\":1}]}",
       "description": "Question 3 has no submissions, so its rate is defined as zero. Question 8 has a real positive rate and should win.",
-      "testCriteria": "The answer is 8, and question 3 does not cause an error or win.",
-      "patterns": ["zero-denominator-guard"]
+      "testCriteria": "Zero submissions must not cause an error or count as a win for question 3, and the answer must still come from the other data.",
+      "patterns": [
+        "zero-denominator-guard"
+      ]
     },
     {
       "id": "req-tie-smaller-id",
@@ -28,8 +38,10 @@
       "derivationTrace": "Requirement: when two rates are equal, the tie must be settled by the id rule",
       "inputExample": "{\"questions\":[{\"id\":9,\"submissions\":4},{\"id\":2,\"submissions\":2}],\"answers\":[{\"question_id\":9,\"is_accepted\":1},{\"question_id\":9,\"is_accepted\":1},{\"question_id\":2,\"is_accepted\":1}]}",
       "description": "Question 9 has two accepted answers out of four, and question 2 has one out of two. Both rates are one half.",
-      "testCriteria": "The answer is 2, the smaller id among the tied questions.",
-      "patterns": ["tie-break-id"]
+      "testCriteria": "When questions tie, the smaller id must be chosen.",
+      "patterns": [
+        "tie-break-id"
+      ]
     },
     {
       "id": "strat-exact-compare",
@@ -40,8 +52,11 @@
       "derivationTrace": "Strategy: rates are compared as cross-multiplied fractions, not as rounded decimals",
       "inputExample": "{\"questions\":[{\"id\":11,\"submissions\":14},{\"id\":5,\"submissions\":7}],\"answers\":[{\"question_id\":11,\"is_accepted\":1},{\"question_id\":11,\"is_accepted\":1},{\"question_id\":11,\"is_accepted\":1},{\"question_id\":11,\"is_accepted\":1},{\"question_id\":5,\"is_accepted\":1},{\"question_id\":5,\"is_accepted\":1}]}",
       "description": "Question 11 has four accepted out of fourteen and question 5 has two out of seven. The two fractions are exactly equal, and the id rule then decides.",
-      "testCriteria": "The answer is 5, because the exact fractions are equal and 5 is smaller.",
-      "patterns": ["exact-fraction-compare", "cross-multiply"]
+      "testCriteria": "Exact fractions must be compared without rounding, and an equal pair must resolve to the smaller id.",
+      "patterns": [
+        "exact-fraction-compare",
+        "cross-multiply"
+      ]
     }
   ]
 }

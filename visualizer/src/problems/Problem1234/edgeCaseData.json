@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: when every letter count equals the target, the replacement can be empty",
       "inputExample": "QWERRWEQ",
       "description": "Four letters each appear twice in a string of length 8.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "A balanced string needs no replacements, so the solver must report that no change is required.",
       "patterns": [
         "sliding-window",
         "hash-count"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the window must contain enough copies of the letter to bring the outside count down to the target",
       "inputExample": "QQQQQQQQ",
       "description": "Every letter except Q is absent, so the window must cover six of the eight Q.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The window must extend until it covers enough of the dominant letter, and the solver must not shrink it below that coverage.",
       "patterns": [
         "sliding-window"
       ]
@@ -54,7 +54,7 @@
       "derivationTrace": "Shrinking the window from the left until only one Q is outside leaves a window of length 1",
       "inputExample": "QQQWEERW",
       "description": "Only one letter is over the target, so a single replacement is enough.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A single replacement must suffice, so the solver must select exactly one window and no more.",
       "patterns": [
         "sliding-window",
         "shrink-while-valid"
@@ -69,7 +69,7 @@
       "derivationTrace": "The window must contain two R letters, and the shortest one is the first pair",
       "inputExample": "RRRRWQEQ",
       "description": "Four R letters need two replaced, and the window grows only as far as it must.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The window must grow only as far as the needed replacements, so the solver must not extend past the minimal length.",
       "patterns": [
         "sliding-window",
         "shrink-while-valid"

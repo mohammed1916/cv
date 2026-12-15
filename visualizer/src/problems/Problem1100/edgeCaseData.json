@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a window of length k needs k characters, so no window exists here",
       "inputExample": "{\"text\":\"abc\",\"k\":5}",
       "description": "The text has only three letters, so no length-5 window can be formed.",
-      "testCriteria": "Solver returns 0.",
+      "testCriteria": "The solver must return the zero count when the window length exceeds the string length.",
       "patterns": [
         "sliding-window",
         "no-window"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: the window must keep letter counts, so the window that starts on the repeated a is rejected",
       "inputExample": "{\"text\":\"aabcd\",\"k\":3}",
       "description": "Only windows with three distinct letters count, and the first one repeats a.",
-      "testCriteria": "Solver returns 2, for \"abc\" and \"bcd\".",
+      "testCriteria": "The solver must count only windows whose letters are all distinct, so a repeated letter inside a window disqualifies it.",
       "patterns": [
         "sliding-window",
         "letter-counts"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: a length-one window has no repeat, so every position counts",
       "inputExample": "{\"text\":\"aa\",\"k\":1}",
       "description": "Each single letter is a valid window, even though the letter repeats across windows.",
-      "testCriteria": "Solver returns 2.",
+      "testCriteria": "The solver must count each distinct-letter window separately when the window length is one.",
       "patterns": [
         "sliding-window",
         "boundary"

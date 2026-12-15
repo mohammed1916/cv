@@ -25,7 +25,7 @@
       "derivationTrace": "Constraint: the list may hold one integer",
       "inputExample": "[7]",
       "description": "The smallest list has no split point, so the root is the only value.",
-      "testCriteria": "The tree has one node whose value is 7 and no children.",
+      "testCriteria": "The tree must have one node with no children, holding the only input value.",
       "patterns": [
         "base-case",
         "divide-and-conquer"
@@ -40,7 +40,7 @@
       "derivationTrace": "Constraint: length can be even, so the midpoint rule must be fixed",
       "inputExample": "[2,5,8,11]",
       "description": "With an even count, the root must come from one chosen middle; the choice must still keep the tree height-balanced.",
-      "testCriteria": "The root is the floor midpoint (index 1, value 5) and the output is height-balanced.",
+      "testCriteria": "The root must be the floor midpoint of the range, and the output must be height-balanced.",
       "patterns": [
         "floor-midpoint",
         "balanced-split"

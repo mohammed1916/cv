@@ -24,7 +24,9 @@
       "inputExample": "[\"ab\",\"pqrs\"]",
       "description": "Once the first word runs out, the second word's tail is appended.",
       "testCriteria": "The result must keep the longer suffix in order.",
-      "patterns": "index-interleave"
+      "patterns": [
+        "index-interleave"
+      ]
     },
     {
       "id": "req-second-shorter",
@@ -36,7 +38,9 @@
       "inputExample": "[\"abcd\",\"pq\"]",
       "description": "The tail from the first word is kept.",
       "testCriteria": "The result must keep the first word's tail.",
-      "patterns": "index-interleave"
+      "patterns": [
+        "index-interleave"
+      ]
     },
     {
       "id": "strat-equal",
@@ -48,7 +52,9 @@
       "inputExample": "[\"abc\",\"xyz\"]",
       "description": "Every step takes one letter from each word.",
       "testCriteria": "The visual must show the shared index advancing.",
-      "patterns": "index-interleave"
+      "patterns": [
+        "index-interleave"
+      ]
     }
   ]
 }

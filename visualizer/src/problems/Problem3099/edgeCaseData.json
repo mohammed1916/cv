@@ -54,7 +54,7 @@
       "derivationTrace": "Approach: sum digits, then test x mod sum",
       "inputExample": "{\"x\":20}",
       "description": "A zero digit contributes zero to the sum, but the sum must still be non-zero to divide.",
-      "testCriteria": "The digit sum is 2 and 20 is divisible by it.",
+      "testCriteria": "The digit sum must be computed from every digit, including zeros, and used as the divisor.",
       "patterns": [
         "digit-sum"
       ]
@@ -68,7 +68,7 @@
       "derivationTrace": "Requirement: x can be as large as 100",
       "inputExample": "{\"x\":100}",
       "description": "The top of the allowed range has a digit sum of 1, which tests the carry from the digits.",
-      "testCriteria": "The answer is 1 for this Harshad case.",
+      "testCriteria": "The answer must reflect that this value is a Harshad number, not a non-Harshad one.",
       "patterns": [
         "digit-sum",
         "boundary-length"

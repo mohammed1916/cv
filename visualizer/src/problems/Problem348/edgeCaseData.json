@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the board must be at least two by two, so a line needs two marks",
       "inputExample": "{\"n\":2,\"moves\":[[0,0,1],[1,1,1]]}",
       "description": "Two marks on the main diagonal complete a line on a two by two board.",
-      "testCriteria": "The solver returns 0 after the first move and 1 after the second.",
+      "testCriteria": "The result stays unchanged until a move actually completes a line, and only then reports the win.",
       "patterns": ["signed-counters", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a win may run along the anti-diagonal as well as the main diagonal",
       "inputExample": "{\"n\":3,\"moves\":[[0,2,1],[1,1,2],[2,0,1]]}",
       "description": "Player one's three marks sit where row plus column is constant.",
-      "testCriteria": "The solver returns 1 on the third move.",
+      "testCriteria": "The result changes to a win only on the move that completes the anti-diagonal.",
       "patterns": ["signed-counters", "anti-diagonal-check"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the counter uses +1 for player one and -1 for player two, so a mixed line does not reach plus or minus n",
       "inputExample": "{\"n\":3,\"moves\":[[1,0,1],[1,1,2],[1,2,1]]}",
       "description": "The row has two marks from player one and one from player two, so no player completes it.",
-      "testCriteria": "The solver returns 0 for every move, and the row counter never reaches three.",
+      "testCriteria": "The result stays at no win for every move, and the row counter never reaches the win threshold.",
       "patterns": ["signed-counters", "mixed-line"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the row counter for player one reaches plus n on the winning move, which is checked in O(1)",
       "inputExample": "{\"n\":3,\"moves\":[[1,1,1],[0,0,2],[1,0,1],[2,2,2],[1,2,1]]}",
       "description": "Player one fills an entire row, and the win is detected on that fifth move without scanning the board.",
-      "testCriteria": "The solver returns 0 for the first four moves and 1 on the fifth.",
+      "testCriteria": "The result stays unchanged for the early moves and changes only on the move that completes the row.",
       "patterns": ["signed-counters", "row-count"]
     }
   ]

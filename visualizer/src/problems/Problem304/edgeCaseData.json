@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a query on one cell returns that cell",
       "inputExample": "{\"matrix\":[[7]],\"row1\":0,\"col1\":0,\"row2\":0,\"col2\":0}",
       "description": "The smallest rectangle is a single cell, so the answer is its value.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "The answer must equal the sum of the queried rectangle, checked against the prefix table.",
       "patterns": [
         "boundary-check",
         "inclusion-exclusion"

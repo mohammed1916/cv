@@ -3,9 +3,18 @@
   "folder": "Problem150",
   "number": "150",
   "approaches": [
-    { "id": "main", "name": "Stack evaluation", "isMain": true }
+    {
+      "id": "main",
+      "name": "Stack evaluation",
+      "isMain": true
+    }
   ],
-  "tags": ["Single", "Division", "Order", "Chain"],
+  "tags": [
+    "Single",
+    "Division",
+    "Order",
+    "Chain"
+  ],
   "cases": [
     {
       "id": "req-single-token",
@@ -16,8 +25,10 @@
       "derivationTrace": "Requirement: the expression can be a single operand with no operators",
       "inputExample": "[\"7\"]",
       "description": "With no operator the stack keeps one value, and that value is the answer.",
-      "testCriteria": "The answer is 7.",
-      "patterns": ["stack-eval"]
+      "testCriteria": "The result must be the lone input value, since there is no operator to apply.",
+      "patterns": [
+        "stack-eval"
+      ]
     },
     {
       "id": "req-truncating-division",
@@ -28,8 +39,11 @@
       "derivationTrace": "Requirement: integer division between operands, with negative operands allowed",
       "inputExample": "[\"-7\",\"2\",\"/\"]",
       "description": "Negative quotients must round toward zero, not toward negative infinity.",
-      "testCriteria": "The answer is -3, not -4.",
-      "patterns": ["stack-eval", "integer-division"]
+      "testCriteria": "The result must reflect truncation toward zero for negative quotients, not rounding toward negative infinity.",
+      "patterns": [
+        "stack-eval",
+        "integer-division"
+      ]
     },
     {
       "id": "str-operand-order",
@@ -40,8 +54,11 @@
       "derivationTrace": "Strategy: the right operand is popped first, so the solver must apply the left one to the right",
       "inputExample": "[\"3\",\"8\",\"-\"]",
       "description": "The first value pushed is the left operand. Reversing the pair turns the result from -5 into 5.",
-      "testCriteria": "The solver must compute 3 - 8, which is -5.",
-      "patterns": ["stack-eval", "operand-order"]
+      "testCriteria": "The solver must compute the subtraction with the left operand first, not reversed.",
+      "patterns": [
+        "stack-eval",
+        "operand-order"
+      ]
     },
     {
       "id": "str-nested-chain",
@@ -52,8 +69,11 @@
       "derivationTrace": "Strategy: a pushed result must be popped as an operand by a later operator",
       "inputExample": "[\"4\",\"13\",\"5\",\"/\",\"+\"]",
       "description": "The division produces a value that the final addition must reuse from the top of the stack.",
-      "testCriteria": "The solver must compute 13 / 5 first, then add 4, for an answer of 6.",
-      "patterns": ["stack-eval", "nested-result"]
+      "testCriteria": "The solver must compute the division first, then add the remaining value from the top of the stack.",
+      "patterns": [
+        "stack-eval",
+        "nested-result"
+      ]
     }
   ]
 }

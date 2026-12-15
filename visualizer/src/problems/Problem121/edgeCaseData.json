@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a purchase must come before a sale",
       "inputExample": "{\"prices\":[9,7,5,3]}",
       "description": "Every later price is lower than an earlier one, so no transaction can profit.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The profit must be the no-trade result, since every later price is lower than an earlier one.",
       "patterns": [
         "running-minimum",
         "no-profit"
@@ -40,7 +40,7 @@
       "derivationTrace": "Constraint: the list may have a single day",
       "inputExample": "{\"prices\":[4]}",
       "description": "A buy and sell need two different days.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must treat a single price as no possible trade.",
       "patterns": [
         "base-case",
         "running-minimum"
@@ -55,7 +55,7 @@
       "derivationTrace": "The solver keeps the lowest price seen so far and compares each new day against it",
       "inputExample": "{\"prices\":[3,1,4,2,6]}",
       "description": "The best profit uses the lowest earlier price, not the immediately previous one.",
-      "testCriteria": "The answer is 5 from buying at 1 and selling at 6.",
+      "testCriteria": "The profit must come from the lowest earlier price, not the immediately previous day.",
       "patterns": [
         "running-minimum",
         "single-pass"

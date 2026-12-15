@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the clock is 24 hours and circular",
       "inputExample": "[\"23:59\",\"00:00\"]",
       "description": "The two times are one minute apart when the day wraps around.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "Times on opposite sides of midnight must be compared across the wrap, not as plain minutes.",
       "patterns": [
         "circular-gap",
         "sort-minutes"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: time points can repeat",
       "inputExample": "[\"01:00\",\"01:00\"]",
       "description": "Equal times have a zero difference, which is the smallest possible answer.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "Duplicate times must give the smallest possible gap, not a gap from a later pair.",
       "patterns": [
         "sort-minutes"
       ]
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: sort the minute values, then compare neighbours and the wrap gap",
       "inputExample": "[\"12:00\",\"00:30\",\"23:50\",\"06:00\"]",
       "description": "The input order is arbitrary, so the minutes must be sorted before adjacent gaps are read.",
-      "testCriteria": "The answer is 40: the wrap gap from 23:50 through midnight to 00:30.",
+      "testCriteria": "The times must be sorted before the adjacent gaps and the wrap gap are checked.",
       "patterns": [
         "sort-minutes",
         "circular-gap"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: the difference is the smaller of the two circular gaps",
       "inputExample": "[\"00:00\",\"12:00\"]",
       "description": "The two times are opposite on the clock, so both gaps are equal.",
-      "testCriteria": "The answer is 720.",
+      "testCriteria": "Times spread across the day must be measured across the full day length, not truncated.",
       "patterns": [
         "circular-gap"
       ]

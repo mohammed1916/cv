@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: XOR of equal values is zero, so an even-length run of one value must give zero",
       "inputExample": "{\"arr\":[6,6,6,6],\"queries\":[[0,3],[1,2]]}",
       "description": "Runs of one repeated value make the cancellation visible, and a shorter inner range checks that the answer is not always zero.",
-      "testCriteria": "The full range gives zero because four equal values cancel. The inner range of two equal values also gives zero.",
+      "testCriteria": "The full range must cancel to the neutral result because its values pair off. The inner range of equal values must cancel too.",
       "patterns": ["prefix-xor", "xor-cancellation"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: l can be 0 and r can be the last index, so the prefix lookup at the far end must be valid",
       "inputExample": "{\"arr\":[2,7,7,1],\"queries\":[[1,3],[0,0]]}",
       "description": "Querying from the first index to the last exercises the largest prefix position, while a single-index query checks the other end.",
-      "testCriteria": "Range 1 to 3 gives 7 XOR 7 XOR 1, which is 1. Range 0 to 0 gives 2.",
+      "testCriteria": "Range 1 to 3 must reduce its XOR of values 7, 7 and 1 to the single leftover value. Range 0 to 0 must return its only value.",
       "patterns": ["prefix-xor", "full-range-query"]
     },
     {

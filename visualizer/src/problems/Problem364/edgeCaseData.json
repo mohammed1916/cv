@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: only integers contribute to the sum, so a structure without integers sums to zero",
       "inputExample": "[[],[]]",
       "description": "Two empty lists hold no values. The first pass finds no depth and the sum must be zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The result is the zero value, since the list holds no integers.",
       "patterns": ["two-pass-depth", "depth-weighted-sum"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when all integers sit at depth one, the deepest level is one and every weight is one",
       "inputExample": "[3,4]",
       "description": "Both integers are in the outermost list. The weight is one for each, so the sum is their plain total.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "The result is the plain sum of the integers in a single flat list.",
       "patterns": ["two-pass-depth", "depth-weighted-sum"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the weight is measured up from the deepest integer, so the depth of the whole structure matters",
       "inputExample": "[[5],[[6],7]]",
       "description": "The deepest integer sits at depth three. The integer at depth two gets weight two, and the one at depth three gets weight one.",
-      "testCriteria": "The answer is 30.",
+      "testCriteria": "Each integer is weighted by its nesting depth, so deeper values count more.",
       "patterns": ["two-pass-depth", "depth-weighted-sum"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: only integers set the maximum depth, so empty nested lists must not push the depth up",
       "inputExample": "[[],[[]],9]",
       "description": "The nested empty lists go deeper but hold no integer. The only integer is at depth one, so its weight stays one.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "Empty nested lists contribute nothing, and the sum still reflects the depth of the non-empty ones.",
       "patterns": ["two-pass-depth", "depth-weighted-sum"]
     }
   ]

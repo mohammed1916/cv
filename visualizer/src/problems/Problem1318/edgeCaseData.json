@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: when a OR b equals c, no flip is needed",
       "inputExample": "{\"a\":7,\"b\":7,\"c\":7}",
       "description": "All three values match at every bit, so the bit-by-bit count must stay at zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the zero-cost case, where no flips are needed.",
       "patterns": ["bit-by-bit", "no-change"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: if c has 0 at a bit, a and b must both be 0 there, so two ones cost two flips",
       "inputExample": "{\"a\":1,\"b\":1,\"c\":0}",
       "description": "The lowest bit has a one in both a and b, so both must be flipped to make the OR 0.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer must count the flips needed at positions where the two numbers differ in a way that needs two flips.",
       "patterns": ["bit-by-bit", "both-ones"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: each bit position is independent, so the flips at each position add up",
       "inputExample": "{\"a\":4,\"b\":1,\"c\":2}",
       "description": "Three positions each need a different kind of change, so the count must add the separate costs.",
-      "testCriteria": "The answer is 3: one flip at bit 0, one at bit 1, and one at bit 2.",
+      "testCriteria": "The answer must count one flip for each position where the bits differ, across several positions.",
       "patterns": ["bit-by-bit", "position-independent"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the scan covers all positions where any value has a set bit, so the high bits must also be checked",
       "inputExample": "{\"a\":8,\"b\":3,\"c\":3}",
       "description": "The one set bit in a at position three is far from the other values, which tests that the scan does not stop early.",
-      "testCriteria": "The answer is 1, from the flip of the high bit in a.",
+      "testCriteria": "The answer must count the single flip at the high bit in a, the only position that differs.",
       "patterns": ["bit-by-bit", "scan-all-positions"]
     }
   ]

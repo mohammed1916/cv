@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the node count can be 0, so the result must be an empty list",
       "inputExample": "[]",
       "description": "With no nodes there is no row. The solver returns an empty list without entering the loop.",
-      "testCriteria": "The result is an empty list and the trace reaches done with no row.",
+      "testCriteria": "An empty tree must give an empty result, and the trace must end with no row.",
       "patterns": [
         "bfs-row-max"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: the smallest tree has one node",
       "inputExample": "[-4]",
       "description": "One row holds one value, which is its own maximum even when negative.",
-      "testCriteria": "The result has one entry equal to the root value.",
+      "testCriteria": "A single-node tree must give one entry equal to its root value.",
       "patterns": [
         "bfs-row-max"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the row maximum starts from the first node value, not from zero",
       "inputExample": "[-5,-3,-7]",
       "description": "The second row holds -3 and -7. A maximum that starts at 0 would wrongly report 0 or a value outside the row.",
-      "testCriteria": "The result lists one value per row, matching the value that algorithm.js gives for this input. The row maximum for the second row is -3.",
+      "testCriteria": "Each row contributes one entry, and negative values must be compared correctly against the solver output.",
       "patterns": [
         "bfs-row-max",
         "running-maximum"

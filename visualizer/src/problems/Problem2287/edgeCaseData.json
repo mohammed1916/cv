@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the target can use a letter that s lacks",
       "inputExample": "{\"s\":\"abc\",\"target\":\"z\"}",
       "description": "The available count for z is zero, so no copy can be made.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "A letter missing from the source must make the answer the empty count.",
       "patterns": [
         "letter-count",
         "ratio-minimum"
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: s can contain exactly the letters of target",
       "inputExample": "{\"s\":\"ab\",\"target\":\"ba\"}",
       "description": "Every letter is available exactly once.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "When the source covers the target exactly, the answer must match the copies that can be formed from it.",
       "patterns": [
         "letter-count"
       ]
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: target can be longer than s",
       "inputExample": "{\"s\":\"aa\",\"target\":\"aaa\"}",
       "description": "Not enough letters exist for a single copy of the target.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "A target longer than the source can supply must be limited by its scarcest letter.",
       "patterns": [
         "letter-count"
       ]

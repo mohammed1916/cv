@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n is at least 1, so the count must work for the smallest board",
       "inputExample": "1",
       "description": "A single queen on a single square is one valid placement.",
-      "testCriteria": "The count is 1.",
+      "testCriteria": "The count must be the number of placements that pass the attack checks, with no double counting.",
       "patterns": ["backtracking", "attack-sets"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: some board sizes have no valid placement, and the count must then be zero",
       "inputExample": "2",
       "description": "Two queens on a two-by-two board always attack each other, so the search must count nothing.",
-      "testCriteria": "The count is 0.",
+      "testCriteria": "The count must reflect that the queens attack each other, so no placement is counted.",
       "patterns": ["backtracking", "attack-sets"]
     },
     {

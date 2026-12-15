@@ -3,9 +3,18 @@
   "folder": "Problem190",
   "number": "190",
   "approaches": [
-    { "id": "main", "name": "Shift and append", "isMain": true }
+    {
+      "id": "main",
+      "name": "Shift and append",
+      "isMain": true
+    }
   ],
-  "tags": ["Zero", "All Ones", "Top Bit", "Low Bit"],
+  "tags": [
+    "Zero",
+    "All Ones",
+    "Top Bit",
+    "Low Bit"
+  ],
   "cases": [
     {
       "id": "req-zero",
@@ -16,8 +25,11 @@
       "derivationTrace": "Requirement: n can be 0, where every one of the 32 positions is a zero bit",
       "inputExample": "0",
       "description": "Zero has no set bits to move, so the result must also be zero after all 32 steps.",
-      "testCriteria": "The trace runs 32 iterations with no bit appended, and the result is 0.",
-      "patterns": ["bit-shift-accumulate", "zero-value"]
+      "testCriteria": "The result must stay at its starting value, since no bit is appended across all steps.",
+      "patterns": [
+        "bit-shift-accumulate",
+        "zero-value"
+      ]
     },
     {
       "id": "req-max",
@@ -28,8 +40,11 @@
       "derivationTrace": "Requirement: n can be 4294967295, the largest 32-bit unsigned value",
       "inputExample": "4294967295",
       "description": "Every bit is set, so reversing the order of the bits gives the same pattern. This checks the 32-bit range without sign problems.",
-      "testCriteria": "The result equals the input, and the trace never shows a value above 2^32 - 1.",
-      "patterns": ["bit-shift-accumulate", "unsigned-range"]
+      "testCriteria": "The result must equal the input, and the trace must never exceed the 32-bit unsigned range.",
+      "patterns": [
+        "bit-shift-accumulate",
+        "unsigned-range"
+      ]
     },
     {
       "id": "strat-top-bit",
@@ -40,8 +55,11 @@
       "derivationTrace": "Strategy: the lowest bit of n is appended first, so the highest bit of n ends as the lowest bit of the result",
       "inputExample": "2147483648",
       "description": "Only bit 31 is set. The shift-and-append loop must carry it to the far end of the result, which is bit 0.",
-      "testCriteria": "The result is 1, and the trace shows exactly one append that happens on the last iteration.",
-      "patterns": ["bit-shift-accumulate", "bit-order"]
+      "testCriteria": "The result must end with the single bit moved to the far end, appended on the last iteration.",
+      "patterns": [
+        "bit-shift-accumulate",
+        "bit-order"
+      ]
     },
     {
       "id": "strat-low-bit",
@@ -52,8 +70,12 @@
       "derivationTrace": "Strategy: the first append puts the lowest bit at the front of the result after 31 further shifts",
       "inputExample": "1",
       "description": "Only bit 0 is set. It must be shifted to bit 31 of the answer, which is the boundary of the 32-bit result.",
-      "testCriteria": "The result is 2147483648, and the trace shows the single set bit reaching the top position.",
-      "patterns": ["bit-shift-accumulate", "bit-order", "boundary-index"]
+      "testCriteria": "The result must place the single set bit at the top position of the 32-bit answer.",
+      "patterns": [
+        "bit-shift-accumulate",
+        "bit-order",
+        "boundary-index"
+      ]
     }
   ]
 }

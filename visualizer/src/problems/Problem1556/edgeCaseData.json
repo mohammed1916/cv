@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 0, and the digit string is then one character with no group to split",
       "inputExample": "0",
       "description": "The loop adds one digit and never reaches a group boundary with more digits to its left, so no dot is added.",
-      "testCriteria": "The output is 0 with no separator.",
+      "testCriteria": "The output must be the bare zero with no separator.",
       "patterns": ["digit-grouping", "edge-zero"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "The dot is added when the count reaches a multiple of three and more digits remain on the left",
       "inputExample": "123456",
       "description": "Six digits form two full groups. A dot goes between them, and the leftmost group does not start with a dot.",
-      "testCriteria": "The output is 123.456, and the check at count 3 adds a dot only once.",
+      "testCriteria": "The output must be the grouped number with exactly the expected dots, and the check at count 3 adds a dot only once.",
       "patterns": ["digit-grouping", "right-to-left-scan"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "The i greater than zero check stops a dot in front of the first digit",
       "inputExample": "4096",
       "description": "The leftmost digit group has one digit here, so the dot belongs after it only, never before it.",
-      "testCriteria": "The output is 4.096 and no frame adds a dot at the front.",
+      "testCriteria": "The output must be the grouped number, and no frame adds a dot at the front.",
       "patterns": ["digit-grouping", "boundary-check"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: n can reach 2147483647, which has ten digits and so three group boundaries",
       "inputExample": "1000000000",
       "description": "Ten digits produce three separators. This checks that the counter keeps running correctly past the first few groups.",
-      "testCriteria": "The output has three dots, and each group after the first has exactly three digits.",
+      "testCriteria": "The output must have one dot per group boundary, and each group after the first has exactly three digits.",
       "patterns": ["digit-grouping", "upper-bound"]
     }
   ]

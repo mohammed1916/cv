@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the output starts at index 0, which must be zero",
       "inputExample": "0",
       "description": "The only value is zero, so the answer is a single zero.",
-      "testCriteria": "The solver returns [0].",
+      "testCriteria": "The solver returns only the single starting entry.",
       "patterns": ["base-case", "dp-shift-reuse"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: powers of two are the boundaries where a new leading bit first appears",
       "inputExample": "8",
       "description": "The count jumps to one at each power of two, which is where a new leading bit appears.",
-      "testCriteria": "The solver's entry for 8 is 1.",
+      "testCriteria": "The solver's entry for the power-of-two index holds the one-bit count.",
       "patterns": ["dp-shift-reuse", "bit-boundary"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the recurrence must hold at the largest value the view accepts",
       "inputExample": "20",
       "description": "The largest visual input checks that every entry still reuses an earlier one.",
-      "testCriteria": "The solver returns 21 entries and the last entry is correct.",
+      "testCriteria": "The solver returns the full table of entries, and the last entry is correct.",
       "patterns": ["dp-shift-reuse"]
     },
     {

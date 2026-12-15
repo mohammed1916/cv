@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: counts start at zero before any insert",
       "inputExample": "{\"operations\":[[\"countWordsEqualTo\",\"apple\"],[\"countWordsStartingWith\",\"a\"]]}",
       "description": "Both queries run before any insertion.",
-      "testCriteria": "Both counts are 0.",
+      "testCriteria": "With no matching item, both counts must stay at their starting value.",
       "patterns": [
         "trie-counts"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "Requirement: after the final erase the path is still valid for a new insert",
       "inputExample": "{\"operations\":[[\"insert\",\"cat\"],[\"erase\",\"cat\"],[\"insert\",\"cat\"],[\"countWordsEqualTo\",\"cat\"]]}",
       "description": "The path is kept in the trie after the count drops to zero.",
-      "testCriteria": "The exact count is 1 again.",
+      "testCriteria": "The exact count must not carry over from the earlier match when the same word appears again.",
       "patterns": [
         "trie-counts"
       ]

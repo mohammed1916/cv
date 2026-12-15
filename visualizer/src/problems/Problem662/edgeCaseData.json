@@ -3,18 +3,9 @@
   "folder": "Problem662",
   "number": "662",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Heap-style positions per level",
-      "isMain": true
-    }
+    { "id": "main", "name": "Heap-style positions per level", "isMain": true }
   ],
-  "tags": [
-    "Tree",
-    "Breadth-First Search",
-    "Level Width",
-    "Indexing"
-  ],
+  "tags": ["Tree", "Breadth-First Search", "Level Width", "Indexing"],
   "cases": [
     {
       "id": "req-single-root",
@@ -25,10 +16,8 @@
       "derivationTrace": "Requirement: a single node is one level of width one",
       "inputExample": "[1]",
       "description": "There is one level, so its width is one.",
-      "testCriteria": "The answer is 1.",
-      "patterns": [
-        "level-width"
-      ]
+      "testCriteria": "The answer must be the width of the only level, counting that single node.",
+      "patterns": ["level-width"]
     },
     {
       "id": "req-missing-inside",
@@ -40,10 +29,7 @@
       "inputExample": "[1, 2, 3, 4, null, null, 5]",
       "description": "The deepest level has nodes at its outer ends with gaps between them that still count.",
       "testCriteria": "The answer counts the gap width, so it is larger than the number of real nodes on that level.",
-      "patterns": [
-        "level-width",
-        "position-gap"
-      ]
+      "patterns": ["level-width", "position-gap"]
     },
     {
       "id": "strat-shift-positions",
@@ -55,10 +41,7 @@
       "inputExample": "[1, 3, 2, 5, null, null, 9, 6]",
       "description": "Large deep trees would overflow if positions were not shifted.",
       "testCriteria": "The solver must produce the same width as an unshifted count, per algorithm.js.",
-      "patterns": [
-        "heap-indexing",
-        "level-width"
-      ]
+      "patterns": ["heap-indexing", "level-width"]
     }
   ]
 }

@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: every run has length one when no step rises",
       "inputExample": "{\"nums\":[9,8,7]}",
       "description": "No neighbour rises, so the best run is a single element.",
-      "testCriteria": "The answer is the largest single value.",
+      "testCriteria": "The answer must be the largest single value, since the sequence never grows.",
       "patterns": [
         "running-sum",
         "run-reset"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: only a strictly greater value extends the run",
       "inputExample": "{\"nums\":[5,5,6]}",
       "description": "The equal pair must not join, so the run restarts at the second five.",
-      "testCriteria": "The answer is 11.",
+      "testCriteria": "The answer must equal the sum for the equal-value case, keeping both tied values.",
       "patterns": [
         "running-sum",
         "run-reset"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: a fully ascending array is one run",
       "inputExample": "{\"nums\":[1,2,3,4]}",
       "description": "Every step extends the run, so the total is the sum of all values.",
-      "testCriteria": "The answer is 10.",
+      "testCriteria": "The answer must equal the total when every element is taken.",
       "patterns": [
         "running-sum"
       ]

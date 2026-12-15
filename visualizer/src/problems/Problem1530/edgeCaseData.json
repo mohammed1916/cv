@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a pair needs two different leaves",
       "inputExample": "{\"tree\":[5],\"distance\":2}",
       "description": "A tree with one leaf has no two leaves to pair.",
-      "testCriteria": "The answer is 0 and the visual should show one leaf with nothing to pair against.",
+      "testCriteria": "The answer must be the no-pair result, and the visual should show one leaf with nothing to pair against.",
       "patterns": [
         "leaf-count"
       ]
@@ -68,7 +68,7 @@
       "derivationTrace": "Strategy: the smallest possible pair distance is two",
       "inputExample": "{\"tree\":[1,2,3],\"distance\":1}",
       "description": "Sibling leaves are two edges apart, so a limit of one forbids every pair.",
-      "testCriteria": "The answer should be 0 and the depth sums should start from two edges.",
+      "testCriteria": "The answer must be the no-pair result, and the depth sums should start from two edges.",
       "patterns": [
         "pairs-by-depth-sum"
       ]

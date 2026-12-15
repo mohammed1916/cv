@@ -18,7 +18,7 @@
       "derivationTrace": "Requirement: the two elements must come from different positions, even when they hold the same value",
       "inputExample": "[3,3]",
       "description": "Both values are equal, so the answer is the product of two copies of two, and not a case of using one value twice.",
-      "testCriteria": "The output is 4.",
+      "testCriteria": "Equal largest values must both be counted, producing the product of their reduced values.",
       "patterns": ["two-largest", "distinct-positions"]
     },
     {
@@ -30,7 +30,7 @@
       "derivationTrace": "Requirement: each value is reduced by one before multiplying, so a value of one contributes zero",
       "inputExample": "[1,1]",
       "description": "Both reduced values are zero, so the product is zero.",
-      "testCriteria": "The output is 0.",
+      "testCriteria": "When every element is the same minimal value, the solver must return the baseline result for that pair.",
       "patterns": ["two-largest", "boundary-value"]
     },
     {
@@ -42,7 +42,7 @@
       "derivationTrace": "Requirement: the two largest values may appear anywhere in the array",
       "inputExample": "[2,9,5,1]",
       "description": "The best pair uses the nine and the five, which are not the first two values.",
-      "testCriteria": "The output is 32, from the reduced values of eight and four.",
+      "testCriteria": "The solver must find the largest values wherever they sit, not only the first two, and use their reduced values.",
       "patterns": ["two-largest"]
     },
     {
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: the pair scan compares positions, so two equal maxima at different indexes are a valid pair",
       "inputExample": "[7,2,7]",
       "description": "The largest value appears twice. A running-maximum update that only replaces on a strictly larger value must still keep the second copy as the runner-up.",
-      "testCriteria": "The output is 36, from two reduced values of six.",
+      "testCriteria": "A repeated maximum must be paired with itself as the two largest values, not with a smaller element.",
       "patterns": ["two-largest", "repeated-maximum"]
     }
   ]

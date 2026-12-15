@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a single element is already equal to itself",
       "inputExample": "{\"nums\":[7]}",
       "description": "There is nothing to copy.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect no waiting time for a single position.",
       "patterns": [
         "single-element-base"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: gaps between occurrences wrap from the last index to the first",
       "inputExample": "{\"nums\":[1,2,3,1]}",
       "description": "The two 1s are adjacent only across the end of the array, so the wrap gap must be counted.",
-      "testCriteria": "The answer is 1 second, not the answer from a linear gap.",
+      "testCriteria": "The answer must use the wrap-around gap, not the linear gap.",
       "patterns": [
         "circular-gap",
         "positions-by-value"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: each value occupies every other position, so its worst gap is 2 steps",
       "inputExample": "{\"nums\":[1,2,1,2]}",
       "description": "Each value has two positions separated by two steps. Half the worst gap gives the seconds.",
-      "testCriteria": "The answer is 1 second.",
+      "testCriteria": "The answer must reflect the single step needed between the two distinct values.",
       "patterns": [
         "circular-gap",
         "positions-by-value"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: every position may hold the same value",
       "inputExample": "{\"nums\":[6,6,6,6]}",
       "description": "No change is needed.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the no-time case because all values already match.",
       "patterns": [
         "circular-gap"
       ]

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the divisor count must be exactly four, and the square root is a divisor only for perfect squares",
       "inputExample": "{\"nums\":[4,9,16,36]}",
       "description": "Perfect squares have an odd number of divisors, so none of them qualify. The square root must not be counted twice when the loop stops at it.",
-      "testCriteria": "The answer is 0 because no value qualifies.",
+      "testCriteria": "The answer must be the empty sum, because no value qualifies.",
       "patterns": ["divisor-enumeration", "square-root-bound"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: four divisors can come from p cubed as well as from p times q",
       "inputExample": "{\"nums\":[27,125,8]}",
       "description": "Each value here is a prime cubed, so the four divisors are 1, p, p squared and p cubed. A solver that only looks for two distinct primes misses them.",
-      "testCriteria": "The sum is 211: 40 for 27, 156 for 125 and 15 for 8.",
+      "testCriteria": "The sum must add the divisor totals for each qualifying prime cube, with each qualifying value contributing its own divisor total.",
       "patterns": ["divisor-enumeration", "prime-power"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the search can stop as soon as a fifth divisor appears, since the value cannot qualify",
       "inputExample": "{\"nums\":[30,6,10]}",
       "description": "30 has eight divisors, so it must be skipped even though its early divisors look promising. The other two values qualify and their divisor sums are added.",
-      "testCriteria": "The answer is 30: 12 for 6 and 18 for 10.",
+      "testCriteria": "The answer must reflect the early stop, where a number with more than four divisors is rejected without counting its later divisors.",
       "patterns": ["divisor-enumeration", "early-stop"]
     }
   ]

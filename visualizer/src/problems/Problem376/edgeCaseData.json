@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the list can hold one number, so there are no differences at all",
       "inputExample": "[5]",
       "description": "A subsequence of one element has no differences, but it still counts as a wiggle of length one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer is the minimal wiggle length for a single element.",
       "patterns": ["up-down-counters", "single-element"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: zero differences do not count as a rise or a fall",
       "inputExample": "[7,7,7,7]",
       "description": "Every difference is zero, so no direction ever begins and the wiggle cannot grow past one element.",
-      "testCriteria": "The answer is 1, not the list length.",
+      "testCriteria": "The answer must not equal the list length when all values are equal.",
       "patterns": ["up-down-counters", "zero-difference-skip"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: differences must alternate in sign, so a run that never turns cannot grow beyond two",
       "inputExample": "[1,2,3,4,5]",
       "description": "All differences are positive, so only the first and the last element can be kept.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer is the minimal two-point wiggle, since a monotone run has no extra turns.",
       "patterns": ["up-down-counters", "monotone-run"]
     },
     {

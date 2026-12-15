@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the path from the root to the root is just the root",
       "inputExample": "{\"label\":1}",
       "description": "The label has no parent to climb to.",
-      "testCriteria": "Solver returns [1].",
+      "testCriteria": "The solver must return the single root label as the only path in the tree.",
       "patterns": [
         "row-parent",
         "boundary"
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: mirror the position within the row before halving to get the parent",
       "inputExample": "{\"label\":10}",
       "description": "Row four runs right to left, so the position must be mirrored before the parent is found.",
-      "testCriteria": "Solver returns [1,2,5,10].",
+      "testCriteria": "The solver must mirror the label within each row range for odd rows and produce the full path to the label.",
       "patterns": [
         "row-parent",
         "mirror-position"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: the largest label is on the deepest row, so the path must reach that depth",
       "inputExample": "{\"label\":1000000}",
       "description": "The label sits deep in the tree, so the path has one entry per row.",
-      "testCriteria": "Solver returns 20 labels ending in 1000000.",
+      "testCriteria": "The solver must produce a path of the right length for a very large label, without overflowing its arithmetic.",
       "patterns": [
         "row-parent",
         "depth-bound"

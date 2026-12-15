@@ -3,9 +3,18 @@
   "folder": "Problem563",
   "number": "563",
   "approaches": [
-    { "id": "main", "name": "Post-order DFS returning subtree sums", "isMain": true }
+    {
+      "id": "main",
+      "name": "Post-order DFS returning subtree sums",
+      "isMain": true
+    }
   ],
-  "tags": ["Single node", "Negative values", "Leaf children", "Unbalanced"],
+  "tags": [
+    "Single node",
+    "Negative values",
+    "Leaf children",
+    "Unbalanced"
+  ],
   "cases": [
     {
       "id": "req-single",
@@ -16,8 +25,11 @@
       "derivationTrace": "Requirement: a node with two empty children has a tilt of zero",
       "inputExample": "[1]",
       "description": "Both child subtrees are empty, so their sums are equal and the total stays at zero.",
-      "testCriteria": "The result is 0.",
-      "patterns": ["post-order-dfs", "base-case"]
+      "testCriteria": "A single node with no children must produce no tilt at all.",
+      "patterns": [
+        "post-order-dfs",
+        "base-case"
+      ]
     },
     {
       "id": "req-negative",
@@ -28,8 +40,11 @@
       "derivationTrace": "Requirement: the tilt is an absolute difference, so the sign of a subtree sum must not reduce it",
       "inputExample": "[-2,-3,4]",
       "description": "The left subtree sum is negative and the right is positive, so a signed subtraction would give the wrong magnitude.",
-      "testCriteria": "The result is the absolute difference of the two child sums, not their signed difference.",
-      "patterns": ["post-order-dfs", "absolute-difference"]
+      "testCriteria": "The tilt must use the absolute difference of the child sums, not the signed difference.",
+      "patterns": [
+        "post-order-dfs",
+        "absolute-difference"
+      ]
     },
     {
       "id": "req-missing-child",
@@ -40,8 +55,11 @@
       "derivationTrace": "Requirement: a missing child contributes sum 0 to its parent's tilt",
       "inputExample": "[4,null,9]",
       "description": "The root has only a right child, so its tilt is the full value of that child.",
-      "testCriteria": "The tilt uses zero for the missing left side, so the result is the right child's sum.",
-      "patterns": ["post-order-dfs", "base-case"]
+      "testCriteria": "A missing child must count as an empty sum on that side, so only the present side contributes.",
+      "patterns": [
+        "post-order-dfs",
+        "base-case"
+      ]
     },
     {
       "id": "strat-main-unbalanced",
@@ -53,7 +71,10 @@
       "inputExample": "[1,2,3,4,null,null,5]",
       "description": "The two sides of the root have different shapes, so each node's tilt uses sums returned from below.",
       "testCriteria": "Each node's tilt must use the child subtree sums returned by the recursion, and the total must add every node's tilt.",
-      "patterns": ["post-order-dfs", "subtree-sum"]
+      "patterns": [
+        "post-order-dfs",
+        "subtree-sum"
+      ]
     }
   ]
 }

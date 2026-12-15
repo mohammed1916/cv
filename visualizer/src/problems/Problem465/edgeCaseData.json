@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the transaction list can be empty, so every balance is zero",
       "inputExample": "[]",
       "description": "With no transactions, nobody owes anything.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "An empty input must return the base value with no groups formed.",
       "patterns": ["net-balance", "settle-backtrack"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: only net balances matter, so two equal transfers in opposite directions need no settlement",
       "inputExample": "[[0,1,10],[1,0,10]]",
       "description": "Each person's net balance is zero after both transactions.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "A pair that cancels out must leave nothing behind, so the base value is returned.",
       "patterns": ["net-balance", "settle-backtrack"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: an intermediate person's net balance can be zero, so one transfer can replace two",
       "inputExample": "[[0,1,5],[1,2,5]]",
       "description": "Person 1 owes and is owed the same amount, so person 0 can pay person 2 directly.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A chain of dependent steps must count as one continuous group, not split.",
       "patterns": ["net-balance", "settle-backtrack"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the backtrack must not join unrelated groups, since two groups with zero total each need their own settlement",
       "inputExample": "[[0,1,10],[2,3,10]]",
       "description": "Persons 0 and 2 each owe, and persons 1 and 3 each receive. No single transfer can settle both pairs.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "Two separate groups must be counted individually, not merged into one total.",
       "patterns": ["net-balance", "settle-backtrack"]
     }
   ]

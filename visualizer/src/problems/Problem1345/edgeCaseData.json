@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the array may hold one value, and the start index is then also the last index",
       "inputExample": "{\"arr\":[4]}",
       "description": "The walk begins on the last index, so no step is needed.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be zero jumps, since the single index is already the last.",
       "patterns": ["boundary-size", "bfs-start-equals-goal"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: each index can jump to any index holding the same value, so the value buckets must add those edges to the search",
       "inputExample": "{\"arr\":[3,1,9,3,2,7]}",
       "description": "Index zero and index three hold the same value, so the jump skips the middle values on the way to the last index.",
-      "testCriteria": "The result is 3, which uses the equal-value jump once and then two adjacent steps.",
+      "testCriteria": "The result must use the equal-value jump once and then the adjacent steps, with no extra jumps.",
       "patterns": ["bfs-shortest-path", "value-bucket-edges"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: once a value bucket has been used, it is cleared so that the search does not revisit the same group again",
       "inputExample": "{\"arr\":[2,2,2,2,1]}",
       "description": "Four equal values form a large bucket, and clearing it after the first use keeps the search from cycling among them.",
-      "testCriteria": "The result is 2: one jump into the bucket, then one step to the last index.",
+      "testCriteria": "The result must use one jump into the bucket of equal values, then a single step to the last index.",
       "patterns": ["bfs-shortest-path", "value-bucket-clear"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: values can be negative, and equal negative values must form a bucket just like positive ones",
       "inputExample": "{\"arr\":[-1,-1,4,-1,8]}",
       "description": "The first index and the fourth index share a negative value, so one jump reaches the middle of the array.",
-      "testCriteria": "The result is 2: the equal-value jump to index three, then one adjacent step to the last index.",
+      "testCriteria": "The result must use the equal-value jump to reach the bucket, then one adjacent step to the last index, with negative values handled correctly.",
       "patterns": ["value-bucket-edges", "negative-keys"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Requirement: when every value is distinct, the only moves are one step left or right",
       "inputExample": "{\"arr\":[100,-7,33,50,8]}",
       "description": "Every value is different, so the search must walk one index at a time.",
-      "testCriteria": "The result is 4, the distance across four adjacent positions.",
+      "testCriteria": "The result must count the steps across the adjacent positions, with no jump shortcut available.",
       "patterns": ["bfs-shortest-path", "adjacent-moves"]
     }
   ]

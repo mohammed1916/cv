@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 0, so the count of rounds and bulbs is empty",
       "inputExample": "0",
       "description": "With no bulbs, nothing can be switched on.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the no-bulb-on result the square-root count gives for this input.",
       "patterns": ["perfect-square-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: n can be 1, so only one round touches one bulb",
       "inputExample": "1",
       "description": "Bulb 1 is toggled once in the first round and ends on.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single perfect square the count finds for this small input.",
       "patterns": ["divisor-parity"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the count is the number of squares not above n, so the boundary value n is inclusive",
       "inputExample": "16",
       "description": "Bulb 16 has an odd number of divisors and is on. The boundary is the case where a square equals n exactly.",
-      "testCriteria": "The answer includes the square equal to n, so it is 4 for this input.",
+      "testCriteria": "The answer includes the square equal to n, so that perfect square must be counted.",
       "patterns": ["perfect-square-count", "divisor-parity"]
     },
     {

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the input may be zero, which needs no operations at all",
       "inputExample": "0",
       "description": "The loop condition is false immediately, so no step is taken.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be zero steps, since the input is already zero.",
       "patterns": ["boundary-size", "loop-guard"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: one is odd, so the only operation is a single subtraction",
       "inputExample": "1",
       "description": "The number is odd, so one subtraction reaches zero.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be one step, a single subtraction from one.",
       "patterns": ["boundary-size", "odd-step"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: a power of two is halved at every step, so the count equals its exponent",
       "inputExample": "64",
       "description": "Every step before the last halves an even number, and only the final move from one to zero uses subtraction.",
-      "testCriteria": "The result is 7: six halvings from 64 down to 1, plus one subtraction from 1 to 0.",
+      "testCriteria": "The result must count the halvings from the top power of two down to one, plus the final subtraction.",
       "patterns": ["halving-chain", "bit-length"]
     },
     {

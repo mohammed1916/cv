@@ -24,7 +24,9 @@
       "inputExample": "\"aaa\"",
       "description": "Ends match but deletion must leave at least one character.",
       "testCriteria": "The remaining length must be at least one.",
-      "patterns": "two-pointers-ends"
+      "patterns": [
+        "two-pointers-ends"
+      ]
     },
     {
       "id": "strat-mismatch",
@@ -36,7 +38,9 @@
       "inputExample": "\"cabbac\"",
       "description": "Matching runs on both ends are removed until a mismatch.",
       "testCriteria": "The visual must show the pointers stopping at the first mismatch.",
-      "patterns": "two-pointers-ends"
+      "patterns": [
+        "two-pointers-ends"
+      ]
     },
     {
       "id": "strat-run",
@@ -48,7 +52,9 @@
       "inputExample": "\"aabbbaa\"",
       "description": "A run of the same letter on both ends disappears completely.",
       "testCriteria": "Each side must lose its full run in one step.",
-      "patterns": "run-removal"
+      "patterns": [
+        "run-removal"
+      ]
     }
   ]
 }

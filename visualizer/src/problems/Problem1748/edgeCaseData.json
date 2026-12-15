@@ -24,7 +24,9 @@
       "inputExample": "[7]",
       "description": "The only value occurs exactly once.",
       "testCriteria": "The total must equal that single value.",
-      "patterns": "frequency-count"
+      "patterns": [
+        "frequency-count"
+      ]
     },
     {
       "id": "req-repeat",
@@ -36,7 +38,9 @@
       "inputExample": "[1,1,2,2]",
       "description": "Every value repeats so no value qualifies.",
       "testCriteria": "The total must be zero.",
-      "patterns": "frequency-count"
+      "patterns": [
+        "frequency-count"
+      ]
     },
     {
       "id": "strat-late-repeat",
@@ -48,7 +52,9 @@
       "inputExample": "[5,3,5]",
       "description": "The value 3 is unique, but 5 appears twice; the visual must not add 5 at its first appearance.",
       "testCriteria": "The sum must reflect final counts only.",
-      "patterns": "frequency-count"
+      "patterns": [
+        "frequency-count"
+      ]
     }
   ]
 }

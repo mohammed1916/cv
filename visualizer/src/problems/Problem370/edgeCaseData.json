@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: start and end can both be the last index, so the end mark lands in the spare cell",
       "inputExample": "{\"length\":1,\"updates\":[[0,0,5]]}",
       "description": "The only index is both the start and the end of the update, so the end mark goes one past the array.",
-      "testCriteria": "The single result equals the increment, and the spare end cell is never read as a result.",
+      "testCriteria": "The single result equals the increment applied to it, and the spare end cell is never read as a result.",
       "patterns": ["difference-array", "boundary-marks"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the update list may be empty, so the array keeps its initial zeros",
       "inputExample": "{\"length\":4,\"updates\":[]}",
       "description": "No marks are written, so the running sum never leaves zero.",
-      "testCriteria": "The result is a list of the requested length with every value zero.",
+      "testCriteria": "The result has the requested length with every value at the zero starting value.",
       "patterns": ["difference-array"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each update adds to diff cells with +=, so a later mark on the same cell must add rather than replace",
       "inputExample": "{\"length\":3,\"updates\":[[0,1,4],[2,2,-4]]}",
       "description": "The end mark of the first update and the start mark of the second both fall on index 2. Their effects must combine.",
-      "testCriteria": "The two marks at index 2 add together, so the first two values are 4 and the last is 0.",
+      "testCriteria": "Marks at the same index stack additively, and the value after the final index cancels back to the starting value.",
       "patterns": ["difference-array", "mark-accumulation"]
     }
   ]

@@ -24,7 +24,9 @@
       "inputExample": "[\"ab\",\"abc\"]",
       "description": "The longer remainder decides the next character.",
       "testCriteria": "The merge must take from the longer remainder.",
-      "patterns": "suffix-compare"
+      "patterns": [
+        "suffix-compare"
+      ]
     },
     {
       "id": "strat-greater-suffix",
@@ -36,7 +38,9 @@
       "inputExample": "[\"cabc\",\"cbb\"]",
       "description": "The first letters tie, so later differing letters decide.",
       "testCriteria": "The visual must show the comparison that picks each character.",
-      "patterns": "suffix-compare"
+      "patterns": [
+        "suffix-compare"
+      ]
     },
     {
       "id": "req-equal",
@@ -48,7 +52,9 @@
       "inputExample": "[\"aa\",\"aa\"]",
       "description": "Both inputs must be consumed fully.",
       "testCriteria": "The output length must equal the sum of input lengths.",
-      "patterns": "suffix-compare"
+      "patterns": [
+        "suffix-compare"
+      ]
     }
   ]
 }

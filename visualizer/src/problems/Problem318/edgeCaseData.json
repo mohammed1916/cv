@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: no two words may be disjoint, so the answer falls back to zero",
       "inputExample": "{\"words\": [\"ab\", \"bc\", \"ca\"]}",
       "description": "Each pair shares one letter, so no product is available.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must report that no disjoint pair exists, not a product from overlapping words.",
       "patterns": ["pairwise-disjoint-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: words can repeat a letter, and the mask stores the letter set rather than a count",
       "inputExample": "{\"words\": [\"aaaa\", \"bb\"]}",
       "description": "The words share no letter, and the length counts the repeats, not the distinct letters.",
-      "testCriteria": "The answer is 8, the product of the full word lengths.",
+      "testCriteria": "The answer must be the product of the two full word lengths, with no shared letters between them.",
       "patterns": ["bitmask-letter-set"]
     },
     {

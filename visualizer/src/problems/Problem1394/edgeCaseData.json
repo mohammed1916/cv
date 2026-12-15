@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: when no value qualifies, the answer is -1",
       "inputExample": "{\"arr\":[2,4,4,4]}",
       "description": "The value 2 appears once and 4 appears three times, so neither matches its count.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The solver must return the no-match sentinel when no value is lucky, not a frequency.",
       "patterns": ["frequency-map", "count-equals-value"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a value of 1 is lucky when it occurs exactly once",
       "inputExample": "{\"arr\":[7,1,6]}",
       "description": "The only qualifying value is 1, reached because its count is 1. The other values appear once but are not 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The solver must return the one lucky value, not a count or the input length.",
       "patterns": ["frequency-map", "count-equals-value"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: after counting, keep the largest key whose count matches it",
       "inputExample": "{\"arr\":[3,3,3,2,2,5]}",
       "description": "Both 3 (three copies) and 2 (two copies) are lucky. Taking the first match in input order would return the wrong one.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The solver must pick the largest lucky value, not the first one it encounters.",
       "patterns": ["frequency-map", "largest-qualifier"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: counts are never negative, so a negative key cannot equal its count",
       "inputExample": "{\"arr\":[-2,-2,4]}",
       "description": "The value -2 appears twice, but a count is never negative, so it does not qualify.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The solver must return the sentinel used for no lucky value, not a frequency or index.",
       "patterns": ["frequency-map", "count-equals-value"]
     }
   ]

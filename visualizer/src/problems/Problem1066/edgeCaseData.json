@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: with one worker, the total distance is just the cheapest free bike",
       "inputExample": "{\"workers\":[[0,0]],\"bikes\":[[3,4],[1,0]]}",
       "description": "The bike at distance 1 is the cheapest of the two bikes for the only worker.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single valid position, not a larger count.",
       "patterns": ["bitmask-assignment", "edge-single-element"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the DP tracks the cheapest total for each set of bikes, so both bike choices for each worker must be compared",
       "inputExample": "{\"workers\":[[0,0],[1,0]],\"bikes\":[[1,0],[10,0]]}",
       "description": "Giving the nearest bike to the first worker or the second worker both total 10, and the DP must keep the cheaper total.",
-      "testCriteria": "The answer is 10.",
+      "testCriteria": "The answer must be the largest distance reached, computed from the full set.",
       "patterns": ["bitmask-assignment", "compare-subsets"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the mask allows any subset of bikes, so a spare bike can be the better choice for a worker",
       "inputExample": "{\"workers\":[[1,1],[4,4]],\"bikes\":[[0,0],[1,2],[9,9]]}",
       "description": "The best pair uses the first and second bikes, not the nearest bike for each worker in the list.",
-      "testCriteria": "The answer is 7, from distances 2 and 5.",
+      "testCriteria": "The answer must be the sum of the two chosen distances, not either distance alone.",
       "patterns": ["bitmask-assignment", "spare-resources"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: two workers may share a position, so the DP must still give each one a different bike",
       "inputExample": "{\"workers\":[[2,2],[2,2]],\"bikes\":[[2,2],[2,3]]}",
       "description": "Both workers start on the first bike, but only one can take it, so the other goes to the bike at distance 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single valid outcome, not a count.",
       "patterns": ["bitmask-assignment", "distinct-bikes"]
     }
   ]

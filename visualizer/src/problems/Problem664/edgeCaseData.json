@@ -3,17 +3,9 @@
   "folder": "Problem664",
   "number": "664",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Interval DP with merged turns",
-      "isMain": true
-    }
+    { "id": "main", "name": "Interval DP with merged turns", "isMain": true }
   ],
-  "tags": [
-    "Dynamic Programming",
-    "String",
-    "Interval"
-  ],
+  "tags": ["Dynamic Programming", "String", "Interval"],
   "cases": [
     {
       "id": "req-single-letter",
@@ -24,10 +16,8 @@
       "derivationTrace": "Requirement: a one-letter target needs one turn",
       "inputExample": "\"a\"",
       "description": "The printer writes the only letter in one turn.",
-      "testCriteria": "The answer is 1.",
-      "patterns": [
-        "interval-dp"
-      ]
+      "testCriteria": "The answer must count only the single required letter, with no extra cost.",
+      "patterns": ["interval-dp"]
     },
     {
       "id": "req-repeated-letters",
@@ -38,11 +28,8 @@
       "derivationTrace": "Requirement: a run of equal letters is printed in one turn",
       "inputExample": "\"aaaa\"",
       "description": "Every letter can join the first turn.",
-      "testCriteria": "The answer is 1.",
-      "patterns": [
-        "interval-dp",
-        "run-merge"
-      ]
+      "testCriteria": "Repeated copies of a letter must not add to the count.",
+      "patterns": ["interval-dp", "run-merge"]
     },
     {
       "id": "strat-merge-match",
@@ -54,10 +41,7 @@
       "inputExample": "\"aba\"",
       "description": "The second a can be printed in the same turn as the first, with b written over it.",
       "testCriteria": "The solver must merge the match and give the cheaper total from algorithm.js.",
-      "patterns": [
-        "interval-dp",
-        "match-merge"
-      ]
+      "patterns": ["interval-dp", "match-merge"]
     }
   ]
 }

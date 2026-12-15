@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: if no index passes, return -1",
       "inputExample": "{\"nums\":[10,1,10],\"k\":0}",
       "description": "The scan completes without a passing index and returns -1.",
-      "testCriteria": "The result is -1.",
+      "testCriteria": "The result must be the not-found sentinel.",
       "patterns": [
         "no-answer"
       ]

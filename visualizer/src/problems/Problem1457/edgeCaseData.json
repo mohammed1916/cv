@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the root is a leaf when the tree has one node, so its path is checked on its own",
       "inputExample": "{\"values\":[5]}",
       "description": "The only root-to-leaf path has one digit, which always has at most one odd count.",
-      "testCriteria": "The output is 1.",
+      "testCriteria": "A single-node tree must be checked as one root-to-leaf path.",
       "patterns": ["tree-path-walk", "parity-mask"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a path ends at a leaf, which has no children; an absent child must not be treated as a leaf",
       "inputExample": "{\"values\":[2,null,2]}",
       "description": "The root has only a right child. The path from the root to that child is the only path, and it contains the digit two twice.",
-      "testCriteria": "The output is 1, and the solver does not count the missing left side as a path.",
+      "testCriteria": "A node with a missing child must not be counted as a path; only real leaves count.",
       "patterns": ["tree-path-walk", "null-child"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: a path can be rearranged into a palindrome only when at most one digit appears an odd number of times",
       "inputExample": "{\"values\":[1,2,3]}",
       "description": "Each root-to-leaf path has two different single digits, so both digits have odd counts and neither path qualifies.",
-      "testCriteria": "The output is 0.",
+      "testCriteria": "When no path can be rearranged into a palindrome, the solver must report no qualifying paths.",
       "patterns": ["parity-mask"]
     },
     {

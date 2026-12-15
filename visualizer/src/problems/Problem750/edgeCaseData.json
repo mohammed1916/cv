@@ -17,26 +17,28 @@
   "cases": [
     {
       "id": "req-single-row",
+      "title": "One row cannot form any rectangle",
       "origin": "requirements",
       "approach": null,
       "tag": "Empty",
       "derivationTrace": "Requirement: a rectangle needs two distinct rows, so one row gives nothing",
       "inputExample": "[[1,1,1,1]]",
       "description": "A grid with only one row cannot hold any rectangle.",
-      "testCriteria": "The answer is 0 because no pair of rows exists.",
+      "testCriteria": "The answer must be the empty count, because no pair of rows exists.",
       "patterns": [
         "row-pairs"
       ]
     },
     {
       "id": "req-all-zero",
+      "title": "All zeros give a zero count",
       "origin": "requirements",
       "approach": null,
       "tag": "Empty",
       "derivationTrace": "Requirement: corners must be ones, so a zero grid has no rectangles",
       "inputExample": "[[0,0],[0,0]]",
       "description": "No cell holds a one, so the count must be zero.",
-      "testCriteria": "The result is 0 with no rectangle counted.",
+      "testCriteria": "The result must be the empty count, with no rectangle counted.",
       "patterns": [
         "row-pairs",
         "counting"
@@ -44,13 +46,14 @@
     },
     {
       "id": "str-main-one-shared",
+      "title": "Pair sharing one column contributes nothing",
       "origin": "strategy",
       "approach": "main",
       "tag": "Shared",
       "derivationTrace": "Strategy: a row pair with one shared column adds nothing, because two columns are needed",
       "inputExample": "[[1,1],[1,0]]",
       "description": "Two rows share only one column with a one; the pair must contribute zero.",
-      "testCriteria": "The row pair adds 0 and the total stays 0.",
+      "testCriteria": "The row pair adds nothing, so the running total must not change.",
       "patterns": [
         "row-pairs",
         "pair-counting"
@@ -58,13 +61,14 @@
     },
     {
       "id": "str-main-full-share",
+      "title": "Pair sharing every column counts fully",
       "origin": "strategy",
       "approach": "main",
       "tag": "Shared",
       "derivationTrace": "Strategy: k shared columns give k choose 2 rectangles per row pair",
       "inputExample": "[[1,1,1],[1,1,1],[1,1,1]]",
       "description": "Every row pair shares all three columns, so each pair contributes three rectangles.",
-      "testCriteria": "The total equals three row pairs times three column pairs.",
+      "testCriteria": "The total must equal the row pair count times the column pair count for the fully shared grid.",
       "patterns": [
         "row-pairs",
         "pair-counting"

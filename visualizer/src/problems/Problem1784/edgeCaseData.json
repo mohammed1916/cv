@@ -24,7 +24,8 @@
       "derivationTrace": "Only one position starts a block of ones, so the start count stays at one.",
       "inputExample": "{\"s\":\"11000\"}",
       "description": "The result is true.",
-      "testCriteria": [
+      "testCriteria": "The answer is true because only one block of ones starts.",
+      "patterns": [
         "segment-count",
         "start-detection"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "A second block start appears after a zero, so the start count reaches two.",
       "inputExample": "{\"s\":\"10101\"}",
       "description": "The result is false.",
-      "testCriteria": [
+      "testCriteria": "The answer is false once a second block start appears after a zero.",
+      "patterns": [
         "segment-count",
         "start-detection"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "A lone one is the smallest valid segment and starts exactly one block.",
       "inputExample": "{\"s\":\"1\"}",
       "description": "The result is true.",
-      "testCriteria": [
+      "testCriteria": "A lone one is accepted as one block.",
+      "patterns": [
         "segment-count",
         "boundary"
       ]

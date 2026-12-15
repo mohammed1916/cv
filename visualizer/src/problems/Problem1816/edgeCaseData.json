@@ -24,7 +24,8 @@
       "derivationTrace": "Only the first word should remain, with no trailing space.",
       "inputExample": "{\"s\":\"lamp desk chair\",\"k\":1}",
       "description": "The returned text is exactly the first word.",
-      "testCriteria": [
+      "testCriteria": "The result is exactly the first word with no trailing space.",
+      "patterns": [
         "string-split",
         "prefix-words"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "When k equals the word count, the whole sentence is returned unchanged.",
       "inputExample": "{\"s\":\"river bend stone\",\"k\":3}",
       "description": "The returned text equals the input sentence.",
-      "testCriteria": [
+      "testCriteria": "The whole sentence is returned unchanged when k equals the word count.",
+      "patterns": [
         "string-split",
         "prefix-words"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "The only word is also the last word, so the boundary handling must not add or drop characters.",
       "inputExample": "{\"s\":\"quartz\",\"k\":1}",
       "description": "The returned text is the single word.",
-      "testCriteria": [
+      "testCriteria": "The single word is returned unchanged with no added or dropped characters.",
+      "patterns": [
         "string-split",
         "boundary"
       ]

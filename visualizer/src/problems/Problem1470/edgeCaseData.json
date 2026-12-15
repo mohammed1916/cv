@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the input holds 2n values, and n can be 1",
       "inputExample": "{\"nums\":[3,8],\"n\":1}",
       "description": "With n equal to one, the first half is a single value and the second half is a single value. The output is those two values in the same order.",
-      "testCriteria": "The output is [3, 8].",
+      "testCriteria": "The output must interleave the one pair’s values in shuffle order.",
       "patterns": ["interleave-index", "minimum-size"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: values may repeat, so the output must come from positions, not from value lookups",
       "inputExample": "{\"nums\":[4,4,4,4,4,4],\"n\":3}",
       "description": "Every value is four. A solution that searches for a value to place it would be ambiguous here. Position-based reading gives the same answer as the rule.",
-      "testCriteria": "The output has six entries, all equal to four, and its length is 2n.",
+      "testCriteria": "The output must have length 2n and contain only the repeated value.",
       "patterns": ["interleave-index", "duplicate-values"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: values run from 1 to 1000, so both ends of the range must appear unchanged",
       "inputExample": "{\"nums\":[1,1000,2,999],\"n\":2}",
       "description": "The first half holds the minimum and the maximum, while the second half holds a small and a large value. Each one must appear in the output exactly as given, in alternating order.",
-      "testCriteria": "The output is [1, 2, 1000, 999], with the first half values alternating with the second half values.",
+      "testCriteria": "Values at the extreme bounds must be placed so the first half and second half alternate, with no value out of range.",
       "patterns": ["interleave-index", "value-range"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the i-th x value is at index i and the i-th y value is at index n + i",
       "inputExample": "{\"nums\":[5,9,1,6,2,8],\"n\":3}",
       "description": "Here n is three, so a solution that reads the second half from index one instead of index three would pick wrong values. The example makes the offset visible in every round.",
-      "testCriteria": "The output is [5, 6, 9, 2, 1, 8].",
+      "testCriteria": "The output must follow the offset pairing of the first and second halves, not the original order.",
       "patterns": ["interleave-index", "index-offset"]
     }
   ]

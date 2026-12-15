@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: pop returns -1 when no value is stored anywhere",
       "inputExample": "{\"capacity\":2,\"operations\":[\"pop\",\"push\",\"pop\",\"pop\"],\"arguments\":[[],[4],[],[]]}",
       "description": "A pop before any push and a pop after the only value is gone both must report the empty case.",
-      "testCriteria": "The answers are -1, 4, and -1 for the three pops.",
+      "testCriteria": "Each pop from an empty stack must return the empty sentinel, while non-empty pops return the top value.",
       "patterns": ["empty-state", "sentinel-result"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: each stack holds at most capacity values, so with capacity one every push needs a new stack",
       "inputExample": "{\"capacity\":1,\"operations\":[\"push\",\"push\",\"push\",\"popAtStack\",\"pop\"],\"arguments\":[[1],[2],[3],[0],[]]}",
       "description": "Every push fills its stack, so the index heap must hand out a fresh index each time.",
-      "testCriteria": "popAtStack on index 0 returns 1, and the subsequent pop returns 3.",
+      "testCriteria": "popAtStack on the first stack must return its top value, and the later pop must return the next value down.",
       "patterns": ["capacity-limit", "heap-lowest-index"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the min-heap of open stacks may hold outdated indices, which must be skipped when they are no longer open",
       "inputExample": "{\"capacity\":2,\"operations\":[\"push\",\"push\",\"push\",\"popAtStack\",\"push\",\"pop\"],\"arguments\":[[1],[2],[3],[0],[4],[]]}",
       "description": "After popAtStack takes a value out of a full lower stack, that stack has room again, so a later push must go back to it rather than to the top stack.",
-      "testCriteria": "popAtStack on index 0 returns 2, the push of 4 goes to stack 0, and the final pop returns 3 from the top stack.",
+      "testCriteria": "popAtStack on the first stack must return the current top, and a later push must go to the lowest-index stack with space.",
       "patterns": ["heap-lowest-index", "lazy-deletion", "stack-reuse"]
     }
   ]

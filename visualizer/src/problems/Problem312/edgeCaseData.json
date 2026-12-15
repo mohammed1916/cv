@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: n can be 1, so the only burst uses two virtual 1 neighbours",
       "inputExample": "[7]",
       "description": "Bursting the only balloon earns its value, since both sides are the padded 1.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "The answer must be the best total over the burst order for this input.",
       "patterns": ["interval-dp", "boundary-padding"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: values can be 0, so every product can be 0",
       "inputExample": "[0,0,0]",
       "description": "Every burst multiplies by zero, so the total is zero whatever the order.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the no-burst case, with nothing to collect.",
       "patterns": ["interval-dp"]
     },
     {

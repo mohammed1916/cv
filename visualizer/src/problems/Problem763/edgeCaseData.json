@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-single-letter",
+      "title": "Single character is its own part",
       "origin": "requirements",
       "approach": null,
       "tag": "Single letter",
@@ -31,6 +32,7 @@
     },
     {
       "id": "req-repeat-run",
+      "title": "Repeated letter stays in one segment",
       "origin": "requirements",
       "approach": null,
       "tag": "Repeat",
@@ -44,6 +46,7 @@
     },
     {
       "id": "str-main-distinct",
+      "title": "Distinct letters cut at own positions",
       "origin": "strategy",
       "approach": "main",
       "tag": "Distinct",
@@ -57,6 +60,7 @@
     },
     {
       "id": "str-main-extension",
+      "title": "Reaching letter extends the window",
       "origin": "strategy",
       "approach": "main",
       "tag": "Extension",

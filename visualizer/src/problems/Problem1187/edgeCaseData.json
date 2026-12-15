@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: when no value from the second array can keep the sequence increasing, the answer is -1",
       "inputExample": "{\"arr1\":[5,5,5],\"arr2\":[1,2]}",
       "description": "The first array has equal values that no replacement can make increasing with the available choices.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "When no replacement can make the array increasing, the solver must return the impossible sentinel.",
       "patterns": ["dp-state", "impossible-result"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the minimum replacement count is zero when the input already satisfies the rule",
       "inputExample": "{\"arr1\":[1,3,7],\"arr2\":[9]}",
       "description": "The sequence is already increasing, so the DP should keep the zero-cost path.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The sequence is already increasing, so the solver must keep the zero-cost path and report no replacements.",
       "patterns": ["dp-state", "zero-cost-path"]
     },
     {

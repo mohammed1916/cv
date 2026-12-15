@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the sum over no elements is zero",
       "inputExample": "[]",
       "description": "There are no integers, so the weighted sum is zero.",
-      "testCriteria": "The solver returns 0.",
+      "testCriteria": "The solver returns the empty-sum result for an empty input.",
       "patterns": ["base-case", "depth-accumulate"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a list can contain no integers at any depth",
       "inputExample": "[[]]",
       "description": "The nested list is entered but holds nothing, so its depth never multiplies a value.",
-      "testCriteria": "The solver returns 0.",
+      "testCriteria": "The solver returns the zero-sum result for an all-zero input.",
       "patterns": ["depth-accumulate", "empty-container"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: integers may be negative, so a deeper negative value lowers the sum more",
       "inputExample": "[-1,[2,[-3]]]",
       "description": "Each integer contributes its value times its depth, so the signs must be kept through the recursion.",
-      "testCriteria": "The solver returns -1 times 1, plus 2 times 2, plus -3 times 3, which is -6.",
+      "testCriteria": "The solver returns the weighted sum of the values by their positions, with signs kept.",
       "patterns": ["depth-accumulate", "signed-values"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: entering a list adds one to the depth carried into it",
       "inputExample": "[1,[2,[3,[4]]]]",
       "description": "The same kind of value gets a larger weight at each deeper level.",
-      "testCriteria": "The solver returns 1 times 1, plus 2 times 2, plus 3 times 3, plus 4 times 4, which is 30.",
+      "testCriteria": "The solver returns the weighted sum of the squares of the positions, with every term included.",
       "patterns": ["depth-accumulate", "recursive-dfs"]
     }
   ]

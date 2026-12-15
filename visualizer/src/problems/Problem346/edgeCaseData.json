@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the window holds only the latest value, so each average equals that value",
       "inputExample": "{\"size\":1,\"stream\":[4,8]}",
       "description": "Each new value evicts the previous one immediately.",
-      "testCriteria": "The solver returns 4 and then 8.",
+      "testCriteria": "The solver returns each average as the window slides, starting from the first element.",
       "patterns": ["fixed-window-sum", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: before the window fills, the divisor is the count of values actually stored",
       "inputExample": "{\"size\":3,\"stream\":[2]}",
       "description": "Only one value has arrived, so dividing by the full size would understate the average.",
-      "testCriteria": "The solver returns 2, not 2 divided by 3.",
+      "testCriteria": "The solver returns the true average, not the value from the wrong divisor.",
       "patterns": ["fixed-window-sum", "divisor-by-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: the stream may contain negative finite numbers, so the sum can fall",
       "inputExample": "{\"size\":2,\"stream\":[-5,5,-1]}",
       "description": "The running sum moves up and down, and the average must follow it.",
-      "testCriteria": "The solver returns -5, then 0, then 2 (the average of 5 and -1).",
+      "testCriteria": "The solver returns each running average in turn, including the negative inputs.",
       "patterns": ["fixed-window-sum", "signed-values"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the running sum subtracts the evicted value, so the window always holds only the last size values",
       "inputExample": "{\"size\":2,\"stream\":[6,2,8,4,1]}",
       "description": "Each new value pushes out the oldest one, so the average must use only the latest two.",
-      "testCriteria": "The solver returns 6, 4, 5, 6, 2.5, and the trace shows an eviction on every step after the second.",
+      "testCriteria": "The solver returns each average in order, and the trace shows an eviction on every step after the second.",
       "patterns": ["fixed-window-sum", "eviction"]
     }
   ]

@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: with one house the first and last house are the same house",
       "inputExample": "[5]",
       "description": "The only house can be robbed, so the answer is its value.",
-      "testCriteria": "The output is 5, not 0. The pass that skips the first house must not hide the single house.",
+      "testCriteria": "The output must be the single house's value, not an empty result. The pass that skips the first house must not hide that house.",
       "patterns": [
         "circular-reduction",
         "edge-length-one"

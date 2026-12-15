@@ -25,7 +25,9 @@
       "inputExample": "{\"Products\":[]}",
       "description": "An empty table must produce an empty result.",
       "testCriteria": "The result must contain no rows.",
-      "patterns": "sql-filter"
+      "patterns": [
+        "sql-filter"
+      ]
     },
     {
       "id": "req-both",
@@ -37,7 +39,9 @@
       "inputExample": "{\"Products\":[{\"product_id\":1,\"low_fats\":\"Y\",\"recyclable\":\"N\"},{\"product_id\":2,\"low_fats\":\"Y\",\"recyclable\":\"Y\"}]}",
       "description": "Only products with both flags set should remain.",
       "testCriteria": "The result must contain product 2 only.",
-      "patterns": "sql-filter"
+      "patterns": [
+        "sql-filter"
+      ]
     },
     {
       "id": "strat-all",
@@ -49,7 +53,9 @@
       "inputExample": "{\"Products\":[{\"product_id\":5,\"low_fats\":\"Y\",\"recyclable\":\"Y\"},{\"product_id\":6,\"low_fats\":\"Y\",\"recyclable\":\"Y\"}]}",
       "description": "All rows pass the filter and the projection keeps only the ID.",
       "testCriteria": "The result must include every row with only the ID column.",
-      "patterns": "sql-projection"
+      "patterns": [
+        "sql-projection"
+      ]
     }
   ]
 }

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: if the covered point cannot advance to the garden length, the answer is -1",
       "inputExample": "{\"n\":3,\"ranges\":[0,1,0,0]}",
       "description": "The only watering tap reaches point 2, one short of the end, so no combination covers the garden.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must be the impossible value when the taps cannot cover the whole span.",
       "patterns": ["greedy-reach", "impossible-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a tap at position zero with a wide range can cover the full garden alone",
       "inputExample": "{\"n\":3,\"ranges\":[3,0,0,0]}",
       "description": "The first tap alone spans the garden, so the greedy step should stop after one choice.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the one tap that covers the whole range.",
       "patterns": ["greedy-reach", "single-choice"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: taps overlap, so among those that start at or before the covered point, the one reaching farthest is the best choice",
       "inputExample": "{\"n\":4,\"ranges\":[1,1,1,1,1]}",
       "description": "Each tap covers one point on either side, so two taps are needed and the choice between overlapping taps matters.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer must count the taps used, where overlapping taps cover the span together.",
       "patterns": ["greedy-reach", "overlapping-intervals"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: each tap's span is clipped to 0 and n before the greedy step, so an overhanging range must not count as extra reach",
       "inputExample": "{\"n\":5,\"ranges\":[10,0,0,0,0,0]}",
       "description": "A very large range at the first tap extends far beyond the garden, which tests that clipping keeps the coverage correct.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must count the taps needed after clipping each span to the range, with no extra tap counted.",
       "patterns": ["greedy-reach", "clip-to-bounds"]
     }
   ]

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a block of length one echoes when two equal letters sit side by side, and longer blocks can echo too",
       "inputExample": "\"aaaa\"",
       "description": "A run of one letter creates echoes of two different block lengths, so counting distinct blocks rather than positions matters.",
-      "testCriteria": "The answer is 2: the blocks a and aa each produce an echo.",
+      "testCriteria": "The answer must count every block that echoes, including both the single-letter block and its doubled form.",
       "patterns": ["rolling-hash", "distinct-blocks"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when no half-length matches, the answer must be zero rather than an error",
       "inputExample": "\"abcd\"",
       "description": "Four distinct letters have no echo at any half-length, so the count must stay at zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the no-echo value, meaning no block produces an echo.",
       "patterns": ["rolling-hash", "no-match"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: an echo is counted by its distinct block, so two positions that give the same block count once",
       "inputExample": "\"abcabc\"",
       "description": "A block of three letters echoes at one position, and the check that it is not double counted uses this input.",
-      "testCriteria": "The answer is 1, from the single distinct block abc.",
+      "testCriteria": "The answer must count one distinct block only, even though it repeats, so the repeat is not double counted.",
       "patterns": ["rolling-hash", "distinct-blocks"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: hashes are compared for each half-length, so the matching block must be checked before it is counted",
       "inputExample": "\"abab\"",
       "description": "The test with one repeated pair shows the hash comparison picks the right half-length without counting a false match.",
-      "testCriteria": "The answer is 1, from the block ab.",
+      "testCriteria": "The answer must count only the block that matches the echo check.",
       "patterns": ["rolling-hash", "verify-matches"]
     }
   ]

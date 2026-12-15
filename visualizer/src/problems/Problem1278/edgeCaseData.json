@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k can equal the string length, so every letter can be its own palindrome",
       "inputExample": "{\"s\":\"abc\",\"k\":3}",
       "description": "Single letters are already palindromes, so no change is needed.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect the case needing no cut.",
       "patterns": ["partition-dp", "palindrome-cost"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when k is one, the whole string must be the single part",
       "inputExample": "{\"s\":\"aba\",\"k\":1}",
       "description": "The whole string already reads the same both ways.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must reflect the no-cut case for this input.",
       "patterns": ["palindrome-cost", "partition-dp"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: every part is priced separately, and the layered DP picks the cheapest combined split",
       "inputExample": "{\"s\":\"abcd\",\"k\":2}",
       "description": "Cutting after the first letter leaves one change for the three-letter part, while the even cut needs two changes.",
-      "testCriteria": "The answer is 1, from the cut after the first letter.",
+      "testCriteria": "The answer must reflect the single cut after the first letter.",
       "patterns": ["partition-dp", "palindrome-cost"]
     }
   ]

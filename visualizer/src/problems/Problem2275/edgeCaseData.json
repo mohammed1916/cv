@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the candidate list can have one number",
       "inputExample": "{\"candidates\":[7]}",
       "description": "A single nonzero number has a nonzero AND with itself.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The single candidate must be the only combination counted.",
       "patterns": [
         "bit-count"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: bitwise AND of several values can be zero",
       "inputExample": "{\"candidates\":[16,8,4]}",
       "description": "No bit is shared by two numbers, so the best group has one element.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "A power-of-two candidate must be counted on its own bit position.",
       "patterns": [
         "bit-count",
         "bitmask-shared-bit"

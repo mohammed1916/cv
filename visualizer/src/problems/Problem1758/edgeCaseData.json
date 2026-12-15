@@ -24,7 +24,9 @@
       "inputExample": "\"0\"",
       "description": "Zero flips are needed for a length-one string.",
       "testCriteria": "The result must be zero.",
-      "patterns": "alternating-targets"
+      "patterns": [
+        "alternating-targets"
+      ]
     },
     {
       "id": "strat-tie",
@@ -36,7 +38,9 @@
       "inputExample": "\"0101\"",
       "description": "Both start letters produce mismatch counts that sum to the length.",
       "testCriteria": "The visual must show both counts and the minimum.",
-      "patterns": "alternating-targets"
+      "patterns": [
+        "alternating-targets"
+      ]
     },
     {
       "id": "strat-already",
@@ -48,7 +52,9 @@
       "inputExample": "\"1010\"",
       "description": "One target matches every position exactly.",
       "testCriteria": "The result must be zero.",
-      "patterns": "alternating-targets"
+      "patterns": [
+        "alternating-targets"
+      ]
     }
   ]
 }

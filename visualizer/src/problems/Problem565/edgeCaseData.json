@@ -3,10 +3,23 @@
   "folder": "Problem565",
   "number": "565",
   "approaches": [
-    { "id": "main", "name": "Walk each cycle with visited flags", "isMain": true },
-    { "id": "walk-count", "name": "Walk and count without flags", "isMain": false }
+    {
+      "id": "main",
+      "name": "Walk each cycle with visited flags",
+      "isMain": true
+    },
+    {
+      "id": "walk-count",
+      "name": "Walk and count without flags",
+      "isMain": false
+    }
   ],
-  "tags": ["Fixed point", "Several cycles", "Single cycle", "Visited skip"],
+  "tags": [
+    "Fixed point",
+    "Several cycles",
+    "Single cycle",
+    "Visited skip"
+  ],
   "cases": [
     {
       "id": "req-fixed",
@@ -17,8 +30,11 @@
       "derivationTrace": "Requirement: a permutation can map an index to itself, which is a cycle of one",
       "inputExample": "[0]",
       "description": "The only index points to itself, so the walk closes after one step.",
-      "testCriteria": "The result is 1, so the walk must count the start index once.",
-      "patterns": ["visited-cycle", "base-case"]
+      "testCriteria": "The walk must count the start index once.",
+      "patterns": [
+        "visited-cycle",
+        "base-case"
+      ]
     },
     {
       "id": "req-two-cycles",
@@ -29,8 +45,11 @@
       "derivationTrace": "Requirement: a permutation splits into disjoint cycles, and the answer is the largest one",
       "inputExample": "[1,0,3,2]",
       "description": "Two separate pairs of indices form two cycles of equal length, so the answer does not come from combining them.",
-      "testCriteria": "The result is the length of one cycle, not the total of both.",
-      "patterns": ["visited-cycle", "cycle-decomposition"]
+      "testCriteria": "With two cycles, the answer must be the length of one cycle, not the sum of both.",
+      "patterns": [
+        "visited-cycle",
+        "cycle-decomposition"
+      ]
     },
     {
       "id": "req-single-cycle",
@@ -41,8 +60,11 @@
       "derivationTrace": "Requirement: the permutation can be one cycle through all indices",
       "inputExample": "[1,2,0]",
       "description": "Following the pointers from any index visits all of them before returning.",
-      "testCriteria": "The result equals the array length, and the walk must not stop early.",
-      "patterns": ["visited-cycle", "cycle-decomposition"]
+      "testCriteria": "A single cycle covering the whole array must not be cut short by the walk.",
+      "patterns": [
+        "visited-cycle",
+        "cycle-decomposition"
+      ]
     },
     {
       "id": "strat-main-skip",
@@ -54,7 +76,10 @@
       "inputExample": "[5,4,0,3,1,6,2]",
       "description": "Several cycles of different lengths share the array, and some starting indices belong to a cycle already walked.",
       "testCriteria": "The solver must skip indices that a previous walk marked, and the longest cycle must come from a full walk.",
-      "patterns": ["visited-cycle", "visited-skip"]
+      "patterns": [
+        "visited-cycle",
+        "visited-skip"
+      ]
     },
     {
       "id": "strat-alt-repeat",
@@ -66,7 +91,10 @@
       "inputExample": "[1,2,3,4,5,0]",
       "description": "A single long cycle makes the flagless approach repeat the same walk from every starting index.",
       "testCriteria": "The walk-count approach must still return the cycle length, and its extra work on one long cycle must be visible in the trace.",
-      "patterns": ["visited-cycle", "repeat-walk-cost"]
+      "patterns": [
+        "visited-cycle",
+        "repeat-walk-cost"
+      ]
     }
   ]
 }

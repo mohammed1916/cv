@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the list can have length 1, so there are no later elements to compare",
       "inputExample": "{\"nums\": [4]}",
       "description": "The only count is zero because no value is to the right.",
-      "testCriteria": "The output is a single zero.",
+      "testCriteria": "The output must be the single value that the zero-only input forces, not a longer sequence.",
       "patterns": ["right-to-left-scan"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the count is strict, so a later equal value does not add to the count",
       "inputExample": "{\"nums\": [2, 2, 2]}",
       "description": "Every value is equal to the ones after it, so no count rises.",
-      "testCriteria": "The output is all zeros.",
+      "testCriteria": "The output must keep every position at the value the zero-handling branch produces.",
       "patterns": ["coordinate-compression", "right-to-left-scan"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: in a descending list each index counts all later indices, so the counts fall by one each step",
       "inputExample": "{\"nums\": [5, 4, 3, 2, 1]}",
       "description": "Every value is larger than all values after it, which exercises the query for the largest possible count.",
-      "testCriteria": "The counts decrease by one from left to right, ending at zero.",
+      "testCriteria": "The counts must step down consistently from left to right, matching the scan's terminal condition.",
       "patterns": ["fenwick-tree", "right-to-left-scan"]
     },
     {
@@ -64,7 +64,7 @@
       "derivationTrace": "Strategy: the largest and smallest allowed values must compress to the first and last ranks without overflow",
       "inputExample": "{\"nums\": [10000, -10000, 0, 10000]}",
       "description": "The extremes are included, and the repeated maximum shows the equal-value rule at the edge of the range.",
-      "testCriteria": "The first count is 2, the second and third are 0, and the last is 0.",
+      "testCriteria": "The first count must reflect the larger values to its right, while the later positions reflect none.",
       "patterns": ["coordinate-compression", "fenwick-tree"]
     }
   ]

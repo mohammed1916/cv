@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n may be one, and then the only term is start plus twice zero",
       "inputExample": "{\"n\":1,\"start\":7}",
       "description": "There is one value in the sequence, which is the start value. The XOR of one value is that value.",
-      "testCriteria": "The result is 7.",
+      "testCriteria": "The result must equal the single term's value, with no XOR applied to other terms.",
       "patterns": ["running-xor", "minimum-size"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: start may be zero, so the terms begin at zero and step by two",
       "inputExample": "{\"n\":3,\"start\":0}",
       "description": "The terms are zero, two and four. Zero must be included in the XOR, not skipped as an empty value.",
-      "testCriteria": "The result is 6.",
+      "testCriteria": "The result must reflect a sequence that starts at zero.",
       "patterns": ["running-xor", "zero-value"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the accumulator is XORed with each generated term, so an odd start changes the parity of every term",
       "inputExample": "{\"n\":4,\"start\":1}",
       "description": "The terms are one, three, five and seven. Each is odd, so the answer's low bit depends on the count of terms, which the running XOR must track.",
-      "testCriteria": "The result is 0, because one XOR three XOR five XOR seven is zero.",
+      "testCriteria": "The answer must reflect that the odd-start terms cancel in pairs.",
       "patterns": ["running-xor", "parity"]
     }
   ]

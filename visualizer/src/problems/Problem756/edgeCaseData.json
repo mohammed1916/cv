@@ -18,6 +18,7 @@
   "cases": [
     {
       "id": "req-single-block",
+      "title": "One block cannot build a pyramid",
       "origin": "requirements",
       "approach": null,
       "tag": "Single block",
@@ -31,6 +32,7 @@
     },
     {
       "id": "req-no-rule",
+      "title": "Missing permitted top blocks the pyramid",
       "origin": "requirements",
       "approach": null,
       "tag": "No rule",
@@ -44,6 +46,7 @@
     },
     {
       "id": "str-main-memo-dead-row",
+      "title": "Memoise rows that never complete",
       "origin": "strategy",
       "approach": "main",
       "tag": "Memo",
@@ -58,6 +61,7 @@
     },
     {
       "id": "str-main-branch-choice",
+      "title": "Two tops lead to different rows",
       "origin": "strategy",
       "approach": "main",
       "tag": "Branch",

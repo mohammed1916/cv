@@ -24,7 +24,8 @@
       "derivationTrace": "The filter removes every point, so the search must return the sentinel for no answer.",
       "inputExample": "{\"x\":1,\"y\":1,\"points\":[[2,3],[4,0]]}",
       "description": "The result is -1.",
-      "testCriteria": [
+      "testCriteria": "The sentinel -1 is returned when no point shares a coordinate.",
+      "patterns": [
         "filter-then-min"
       ]
     },
@@ -37,7 +38,8 @@
       "derivationTrace": "Several candidates share the same distance, so only a strictly smaller distance should replace the best.",
       "inputExample": "{\"x\":5,\"y\":5,\"points\":[[5,8],[8,5],[5,2]]}",
       "description": "The returned index is the first candidate in input order.",
-      "testCriteria": [
+      "testCriteria": "The earliest index wins when candidates tie on distance.",
+      "patterns": [
         "filter-then-min",
         "tie-break"
       ]
@@ -51,7 +53,8 @@
       "derivationTrace": "A listed point equal to the reference shares both coordinates at zero distance and should be selectable.",
       "inputExample": "{\"x\":2,\"y\":2,\"points\":[[2,2],[2,9]]}",
       "description": "The reference point at its own index is returned.",
-      "testCriteria": [
+      "testCriteria": "The reference point itself is selectable at zero distance.",
+      "patterns": [
         "filter-then-min",
         "zero-distance"
       ]

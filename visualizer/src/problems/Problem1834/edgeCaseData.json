@@ -26,7 +26,7 @@
       "derivationTrace": "Requirement: the first arrival can be after time 0",
       "inputExample": "[[7,2]]",
       "description": "No task is ready at the start, so the CPU idles until the single task arrives.",
-      "testCriteria": "The processing order is [0] and the trace shows the idle jump to time 7.",
+      "testCriteria": "The processing order must contain only the one task, and the trace shows the idle jump to that task's arrival time.",
       "patterns": [
         "idle-jump",
         "single-task"
@@ -41,7 +41,7 @@
       "derivationTrace": "Requirement: tasks can share both arrival and duration",
       "inputExample": "[[0,3],[0,3],[0,3]]",
       "description": "All three tasks are ready together with the same duration, so the index decides.",
-      "testCriteria": "The order is 0, 1, 2 with no reordering.",
+      "testCriteria": "Equal durations must keep the tasks in their original index order with no reordering.",
       "patterns": [
         "index-tiebreak",
         "ready-set"

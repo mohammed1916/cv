@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: an interval is removed when another interval contains it on both ends",
       "inputExample": "[[1,4],[2,3]]",
       "description": "The interval two to three lies inside one to four, so only the outer interval is counted.",
-      "testCriteria": "The count is 1.",
+      "testCriteria": "The count must match the single interval covered.",
       "patterns": ["interval-containment", "sort-by-start"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: containment uses inclusive ends, but two intervals that merely meet at one point do not cover each other",
       "inputExample": "[[0,4],[4,6]]",
       "description": "The intervals meet at four, but neither contains the other.",
-      "testCriteria": "The count is 2.",
+      "testCriteria": "The count must match the two intervals covered.",
       "patterns": ["interval-containment", "shared-endpoint"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: sorting by start and then by descending end lets the sweep see the longer interval before the shorter one",
       "inputExample": "[[3,5],[3,9],[1,2]]",
       "description": "Two intervals start at three, and the longer one must be seen first so the shorter one is recognised as covered.",
-      "testCriteria": "The count is 2, from intervals one to two and three to nine.",
+      "testCriteria": "The count must equal the number of intervals counted from the ranges, one to two and three to nine.",
       "patterns": ["interval-containment", "sort-by-start"]
     }
   ]

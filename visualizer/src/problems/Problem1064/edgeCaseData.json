@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the answer is -1 when no index has a matching value",
       "inputExample": "[-3,-1,1,5,8]",
       "description": "Value minus index is never zero here, so the search must report -1.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must be the sentinel for impossible, meaning no valid path exists.",
       "patterns": ["binary-search-monotone", "no-match"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the array may hold one value, and index 0 is a valid index",
       "inputExample": "[0]",
       "description": "The only value equals its index, so the search range starts and ends on it.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the zero-cost case, meaning no operations are needed.",
       "patterns": ["binary-search-monotone", "edge-single-element"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: when a fixed point is found, the search must continue left to find an earlier one",
       "inputExample": "[-1,1,2,5,6,10]",
       "description": "Indices 1 and 2 both hold their own index. The search keeps the left half to return the earlier one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the single operation that solves the case.",
       "patterns": ["binary-search-monotone", "leftmost-match"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the comparison between value and index works for negative values, so the search must not assume values are nonnegative",
       "inputExample": "[-4,-2,1,3,5]",
       "description": "Index 3 holds 3, and every earlier value is negative and lower than its index.",
-      "testCriteria": "The answer is 3.",
+      "testCriteria": "The answer must be the minimal number of operations needed to reach the target, not the number of candidates.",
       "patterns": ["binary-search-monotone", "negative-values"]
     }
   ]

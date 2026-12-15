@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the strings may already be anagrams, which needs no changes",
       "inputExample": "{\"s\":\"abc\",\"t\":\"abc\"}",
       "description": "Every letter count matches, so no shortfall appears.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The result must be the zero-change case, since the two strings already match.",
       "patterns": ["letter-count", "boundary-size"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: length one is allowed, and the only possible change is one replacement",
       "inputExample": "{\"s\":\"a\",\"t\":\"b\"}",
       "description": "The single letter in t is missing from s, so one replacement is needed.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the single-change case, since one letter differs.",
       "patterns": ["letter-count", "boundary-size"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: only missing letters need replacing, so the count of surplus letters in s must not be added to the answer",
       "inputExample": "{\"s\":\"aaaa\",\"t\":\"bbbb\"}",
       "description": "Every letter of s is surplus for t, and t needs four b letters that s does not have.",
-      "testCriteria": "The result is 4, the number of missing b letters, and the surplus a letters contribute nothing.",
+      "testCriteria": "The result must count only the missing letters, and the surplus letters contribute nothing.",
       "patterns": ["letter-count", "shortfall-sum"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: letters present in both strings cancel out, and only the net shortfall of each letter counts",
       "inputExample": "{\"s\":\"xyzxy\",\"t\":\"yyxzz\"}",
       "description": "Some letters match exactly, while one letter is short in s and another is in surplus.",
-      "testCriteria": "The result is 1, because one z must be produced from a surplus letter.",
+      "testCriteria": "The result must count the z that must be produced from a surplus letter, with no extra count.",
       "patterns": ["letter-count", "net-difference"]
     }
   ]

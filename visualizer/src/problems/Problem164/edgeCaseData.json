@@ -3,9 +3,18 @@
   "folder": "Problem164",
   "number": "164",
   "approaches": [
-    { "id": "main", "name": "Bucket sort by value range", "isMain": true }
+    {
+      "id": "main",
+      "name": "Bucket sort by value range",
+      "isMain": true
+    }
   ],
-  "tags": ["Small", "Equal", "Range", "Bucket Gap"],
+  "tags": [
+    "Small",
+    "Equal",
+    "Range",
+    "Bucket Gap"
+  ],
   "cases": [
     {
       "id": "req-fewer-than-two",
@@ -16,8 +25,10 @@
       "derivationTrace": "Requirement: the answer is 0 when there are fewer than two values",
       "inputExample": "[7]",
       "description": "There are no two neighbours after sorting, so the function must return zero without building buckets.",
-      "testCriteria": "The answer is 0.",
-      "patterns": ["bucket-min-max"]
+      "testCriteria": "The function must return the no-gap result without building buckets, since there are no neighbour pairs.",
+      "patterns": [
+        "bucket-min-max"
+      ]
     },
     {
       "id": "req-all-equal",
@@ -28,8 +39,10 @@
       "derivationTrace": "Requirement: the range is zero, so the bucket width must not become zero",
       "inputExample": "[4,4,4]",
       "description": "The bucket width is computed from the range, and a zero range must still produce a valid width of at least one.",
-      "testCriteria": "The answer is 0 and no division by zero occurs.",
-      "patterns": ["bucket-min-max"]
+      "testCriteria": "The solver must avoid division by zero, with the bucket width kept valid for a zero range.",
+      "patterns": [
+        "bucket-min-max"
+      ]
     },
     {
       "id": "req-large-span",
@@ -40,8 +53,11 @@
       "derivationTrace": "Requirement: values range from 0 up to 10^9, so the bucket index must stay in bounds at the top",
       "inputExample": "[0,1000000000]",
       "description": "Two values at the extremes give one gap equal to the full span, and the top value must land in the last bucket.",
-      "testCriteria": "The answer is 1000000000.",
-      "patterns": ["bucket-min-max", "bounds-index"]
+      "testCriteria": "The result must equal the full span between the extremes, and the top value must land in the last bucket.",
+      "patterns": [
+        "bucket-min-max",
+        "bounds-index"
+      ]
     },
     {
       "id": "str-gap-between-buckets",
@@ -53,7 +69,10 @@
       "inputExample": "[1,10,2,9,3]",
       "description": "Small values cluster at the start and the large value 10 leaves a jump that crosses several empty buckets.",
       "testCriteria": "The solver's answer equals the largest difference between neighbours after sorting, worked out by hand from the list.",
-      "patterns": ["bucket-min-max", "pigeonhole-gap"]
+      "patterns": [
+        "bucket-min-max",
+        "pigeonhole-gap"
+      ]
     }
   ]
 }

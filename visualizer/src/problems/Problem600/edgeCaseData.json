@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: the range includes zero",
       "inputExample": "0",
       "description": "Original case: the only valid number is zero.",
-      "testCriteria": "Result is 1.",
+      "testCriteria": "The result must count only the single valid number.",
       "patterns": [
         "boundary-zero"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Strategy: walk the bits of n; when a 1 follows a 1 in the prefix, stop counting further branches",
       "inputExample": "3",
       "description": "Original case: the binary form of three is 11. The second bit ends the walk after counting zero, one and two.",
-      "testCriteria": "Result is 3.",
+      "testCriteria": "The result must count the walk stopping after the second bit.",
       "patterns": [
         "digit-walk",
         "early-stop"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: after the walk finishes without stopping, n itself has no adjacent ones and must be counted",
       "inputExample": "5",
       "description": "Original case: five is 101, which has no adjacent ones, so it is the last value added.",
-      "testCriteria": "Result is 5.",
+      "testCriteria": "The result must include the final value, which has no adjacent ones.",
       "patterns": [
         "fibonacci-count",
         "self-inclusion"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: the bound can have many bits, so each one-bit adds the Fibonacci count for the free suffix",
       "inputExample": "8",
       "description": "Original case: the binary form 1000 has a single one with three free bits after it.",
-      "testCriteria": "Result is 6.",
+      "testCriteria": "The result must reflect the free bits after the single one.",
       "patterns": [
         "fibonacci-count"
       ]

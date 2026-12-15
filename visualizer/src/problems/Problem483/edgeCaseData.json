@@ -16,7 +16,7 @@
       "derivationTrace": "Visual rule: n is at least 3, so the smallest case is a three-valued number",
       "inputExample": "3",
       "description": "The number 3 is 11 in base 2, so the smallest good base is 2.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The smallest n must return the base value of the sequence.",
       "patterns": ["base-representation", "small-base"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: try the longest all-ones form first, since more digits force a smaller base",
       "inputExample": "13",
       "description": "Thirteen is 111 in base 3, which beats the two-digit form 11 in base 12.",
-      "testCriteria": "The answer is 3, not 12.",
+      "testCriteria": "The result must follow the digit-count rule, not the raw total of all values.",
       "patterns": ["base-representation", "binary-search-answer"]
     },
     {

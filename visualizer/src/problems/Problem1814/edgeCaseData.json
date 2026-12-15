@@ -24,7 +24,8 @@
       "derivationTrace": "Each value minus its reverse is zero, so every pair shares the same difference and all pairs count.",
       "inputExample": "{\"nums\":[121,6,44]}",
       "description": "The count equals the number of pairs, all of which share difference zero.",
-      "testCriteria": [
+      "testCriteria": "The count equals the pair total, since every difference is zero.",
+      "patterns": [
         "difference-count",
         "pair-counting"
       ]
@@ -38,7 +39,8 @@
       "derivationTrace": "Each difference is unique, so no pair can be formed.",
       "inputExample": "{\"nums\":[13,25,7]}",
       "description": "The count is zero.",
-      "testCriteria": [
+      "testCriteria": "The count is zero because every difference is unique.",
+      "patterns": [
         "difference-count",
         "pair-counting"
       ]
@@ -52,7 +54,8 @@
       "derivationTrace": "The reversed form of a value with trailing zeros drops those zeros, so the difference must use the shorter reversed number.",
       "inputExample": "{\"nums\":[10,1,100]}",
       "description": "The reversed value of ten is treated as one when computing its difference.",
-      "testCriteria": [
+      "testCriteria": "The reverse of a trailing-zero value is computed without its zeros, changing the difference.",
+      "patterns": [
         "difference-count",
         "reverse-digits"
       ]

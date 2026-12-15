@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the carry can pass through every digit, so the result gains a new leading digit",
       "inputExample": "[9, 9, 9]",
       "description": "Each 9 becomes 0 and passes the carry left, and nothing absorbs it, so a leading 1 must be added.",
-      "testCriteria": "The output has one more digit than the input, and its first digit is 1.",
+      "testCriteria": "The output must gain one digit, and its first digit must be the carry.",
       "patterns": ["carry-from-right", "trailing-nines"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the input can be the single digit 0, which has no leading-zero problem",
       "inputExample": "[0]",
       "description": "The only digit is below 9, so it absorbs the +1 and the scan stops at once.",
-      "testCriteria": "The output is [1].",
+      "testCriteria": "The output must be the one-element list holding the incremented digit.",
       "patterns": ["carry-from-right"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Scanning from the right, the first digit below 9 takes the +1, and every digit to its right becomes 0",
       "inputExample": "[1, 2, 9]",
       "description": "The trailing 9 turns to 0 and the carry stops at the 2, so the length must not change.",
-      "testCriteria": "The output has the same length as the input, with the 9 turned to 0 and the 2 turned to 3.",
+      "testCriteria": "The output keeps the input length, and the trailing 9 is cleared while the carry stops at the digit before it.",
       "patterns": ["carry-from-right", "trailing-nines"]
     },
     {

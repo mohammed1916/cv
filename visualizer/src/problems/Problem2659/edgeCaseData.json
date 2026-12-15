@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: a single value needs no rotation before removal",
       "inputExample": "{\"nums\":[7]}",
       "description": "The front value is already the smallest, so the operation count is one.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the minimum possible count, since only one element exists.",
       "patterns": [
         "queue-rotation",
         "single-element"

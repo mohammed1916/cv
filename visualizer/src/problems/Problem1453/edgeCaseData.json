@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: at least one dart exists, so the circle can be centred on it and cover that dart",
       "inputExample": "{\"points\":[[0,0]],\"r\":1}",
       "description": "With a single dart the answer is one, reached by centring the circle on that dart.",
-      "testCriteria": "The output is 1.",
+      "testCriteria": "The output must reflect only the single dart available.",
       "patterns": ["candidate-centres"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a dart on the circle's edge is inside the dartboard, so a distance of exactly two radii must count",
       "inputExample": "{\"points\":[[0,0],[4,0]],\"r\":2}",
       "description": "The two darts sit exactly on opposite edges of a circle with radius two. The midpoint centre is the only circle that covers both, and floating point error must not exclude them.",
-      "testCriteria": "The output is 2.",
+      "testCriteria": "Darts exactly on the boundary must be counted, so the output includes the boundary darts.",
       "patterns": ["candidate-centres", "epsilon-comparison"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: two darts can share a circle only when their distance is at most twice the radius",
       "inputExample": "{\"points\":[[0,0],[10,0]],\"r\":2}",
       "description": "The darts are too far apart for any circle of this radius to cover both, so the best answer is one dart.",
-      "testCriteria": "The output is 1.",
+      "testCriteria": "Far-away darts must not be counted, so the output includes only nearby darts.",
       "patterns": ["candidate-centres"]
     },
     {

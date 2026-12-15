@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: a single node has no neighbour to reverse, so its next pointer must stay null",
       "inputExample": "[21]",
       "description": "The first node's next must become null, which it already is. The reversed list is the same node.",
-      "testCriteria": "The result is [21] and the node's next pointer ends as null.",
+      "testCriteria": "The result is the single node unchanged, and its next pointer ends as null.",
       "patterns": ["pointer-reversal", "single-element"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: each node points back to the previous one, so the original head must end with a null next",
       "inputExample": "[6, -2]",
       "description": "After one step the old head points back to null. Forgetting to clear it creates a cycle with the new head.",
-      "testCriteria": "The result is -2 then 6, and the trace shows 6's next set to null.",
+      "testCriteria": "The result reverses the two nodes, and the trace shows the second node's next set to null.",
       "patterns": ["pointer-reversal", "tail-null"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the reversal must follow the links, so equal values in different nodes must stay distinct",
       "inputExample": "[1, -1, 1, -1, 9]",
       "description": "The values repeat and alternate in sign. A solution that searches by value would get confused, but pointer reversal only follows next links.",
-      "testCriteria": "The result is 9, -1, 1, -1, 1, and each node is visited exactly once.",
+      "testCriteria": "The result is the input sequence in reverse order, and each node is visited exactly once.",
       "patterns": ["pointer-reversal", "value-independent"]
     },
     {
@@ -65,7 +65,7 @@
       "derivationTrace": "Strategy: the recursive call reverses the rest first, so the base case is the last node",
       "inputExample": "[0, 0, 0, 5]",
       "description": "A run of equal values gives the recursion a clear depth of four. The base case must be the last node, and each return attaches the current node to the tail.",
-      "testCriteria": "The trace descends to the node 5, returns, and attaches each zero in turn, producing 5, 0, 0, 0.",
+      "testCriteria": "The trace descends to the last node, returns, and reattaches each node on the way back, so the final order is reversed.",
       "patterns": ["recursive-reversal", "base-case-last-node"]
     }
   ]

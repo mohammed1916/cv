@@ -18,39 +18,42 @@
   "cases": [
     {
       "id": "req-sorted-input",
+      "title": "Sorted input splits into singletons",
       "origin": "requirements",
       "approach": null,
       "tag": "Sorted",
       "derivationTrace": "Requirement: an already sorted array can split into single-element chunks",
       "inputExample": "[1,2,3]",
       "description": "Each prefix is already the smallest values, so every element is its own chunk.",
-      "testCriteria": "The result is 3.",
+      "testCriteria": "The result must count the stacks formed for this sorted input.",
       "patterns": [
         "monotonic-stack"
       ]
     },
     {
       "id": "req-single-chunk",
+      "title": "Reversed array forms one chunk",
       "origin": "requirements",
       "approach": null,
       "tag": "Single chunk",
       "derivationTrace": "Requirement: a fully reversed array must form one chunk",
       "inputExample": "[3,2,1]",
       "description": "Any split leaves a larger value before a smaller one.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must count a single chunk.",
       "patterns": [
         "monotonic-stack"
       ]
     },
     {
       "id": "str-main-duplicates",
+      "title": "Duplicate maxima stay together",
       "origin": "strategy",
       "approach": "main",
       "tag": "Duplicates",
       "derivationTrace": "Strategy: equal maxima on the stack must stay together rather than split",
       "inputExample": "[1,1,0]",
       "description": "The duplicates prevent a split that would separate a smaller value.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must count one chunk when duplicates are present.",
       "patterns": [
         "monotonic-stack",
         "duplicates"
@@ -58,6 +61,7 @@
     },
     {
       "id": "str-main-merge",
+      "title": "Late small value merges earlier chunks",
       "origin": "strategy",
       "approach": "main",
       "tag": "Merge",

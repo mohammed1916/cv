@@ -3,18 +3,9 @@
   "folder": "Problem681",
   "number": "681",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Digit enumeration",
-      "isMain": true
-    }
+    { "id": "main", "name": "Digit enumeration", "isMain": true }
   ],
-  "tags": [
-    "Wrap past midnight",
-    "Single digit set",
-    "Minutes first",
-    "Hour changes"
-  ],
+  "tags": ["Wrap past midnight", "Single digit set", "Minutes first", "Hour changes"],
   "cases": [
     {
       "id": "req-wrap",
@@ -26,10 +17,7 @@
       "inputExample": "\"23:57\"",
       "description": "Every arrangement of these digits that is later in the day would need an invalid minute, so the answer wraps.",
       "testCriteria": "The solver returns the earliest valid time from the same digits without an error.",
-      "patterns": [
-        "digit-enumeration",
-        "wrap-around"
-      ]
+      "patterns": ["digit-enumeration", "wrap-around"]
     },
     {
       "id": "req-same",
@@ -40,11 +28,8 @@
       "derivationTrace": "Requirement: digits can be reused, so a time built from one digit may be the answer again",
       "inputExample": "\"11:11\"",
       "description": "Only the digit 1 is available, so the only valid time is the same one, reached on the next day.",
-      "testCriteria": "The solver returns 11:11.",
-      "patterns": [
-        "digit-enumeration",
-        "wrap-around"
-      ]
+      "testCriteria": "The solver must return the same digits as the input time when they already form a valid time.",
+      "patterns": ["digit-enumeration", "wrap-around"]
     },
     {
       "id": "str-minute",
@@ -55,11 +40,8 @@
       "derivationTrace": "Strategy: the search tries minute changes first, so a close next minute is found without changing the hour",
       "inputExample": "\"19:34\"",
       "description": "The digit 9 can form the minute 39, which is the nearest later time.",
-      "testCriteria": "The solver returns 19:39.",
-      "patterns": [
-        "digit-enumeration",
-        "nearest-later"
-      ]
+      "testCriteria": "The solver must pick the best valid minutes first, then fill the hours with the remaining digits.",
+      "patterns": ["digit-enumeration", "nearest-later"]
     },
     {
       "id": "str-hour",
@@ -70,11 +52,8 @@
       "derivationTrace": "Strategy: when no minute works, the hour must advance to the next valid hour",
       "inputExample": "\"13:56\"",
       "description": "No minute after 56 is valid, so the search moves to a later hour.",
-      "testCriteria": "The solver returns a time in hour 15 or later from the same digits.",
-      "patterns": [
-        "digit-enumeration",
-        "nearest-later"
-      ]
+      "testCriteria": "The solver must pick the largest valid hour the digits can form, respecting the hour limit.",
+      "patterns": ["digit-enumeration", "nearest-later"]
     }
   ]
 }

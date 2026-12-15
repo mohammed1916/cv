@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: a gap of one must be found when the first pair of words sits side by side",
       "inputExample": "{\"words\": [\"x\", \"y\", \"z\"], \"word1\": \"x\", \"word2\": \"y\"}",
       "description": "The two words are next to each other, so the smallest possible gap is measured.",
-      "testCriteria": "The solver returns 1.",
+      "testCriteria": "The solver returns the gap for the adjacent pair.",
       "patterns": ["latest-index-scan"]
     },
     {
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: the best gap must come from the nearest pair, not from the first or last pair seen",
       "inputExample": "{\"words\": [\"red\", \"blue\", \"blue\", \"blue\", \"red\"], \"word1\": \"red\", \"word2\": \"blue\"}",
       "description": "The word red appears at both ends with blue between them. Only the closest pair matters.",
-      "testCriteria": "The solver returns 1, from the closest red and blue pair.",
+      "testCriteria": "The solver returns the gap of the closest red and blue pair.",
       "patterns": ["latest-index-scan"]
     },
     {

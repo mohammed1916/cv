@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: when values tie for the largest, popMax removes the most recent one",
       "inputExample": "[[\"push\",2],[\"push\",9],[\"push\",9],[\"popMax\",null],[\"peekMax\",null]]",
       "description": "Two 9s sit in the stack, and the later one must be the one removed by popMax.",
-      "testCriteria": "After popMax, peekMax still reports 9 because the earlier copy remains in the stack.",
+      "testCriteria": "After popMax, peekMax must still report the maximum value because an earlier copy remains in the stack.",
       "patterns": ["stack-backup", "tie-break-recent"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: top reads the newest value while peekMax reads the largest, so they must not be treated as the same",
       "inputExample": "[[\"push\",-3],[\"push\",5],[\"top\",null],[\"peekMax\",null],[\"pop\",null],[\"peekMax\",null]]",
       "description": "The newest value is the largest here, then a pop reveals that the maximum has changed to the older, smaller value.",
-      "testCriteria": "The first top and peekMax both return 5, and after pop the peekMax returns -3.",
+      "testCriteria": "Top and peekMax must agree on the first value, and after pop peekMax must reflect the next-largest remaining value.",
       "patterns": ["stack-backup", "tie-break-recent"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: the ordered backup must stay in step with the stack, so an emptied stack must accept a fresh push cleanly",
       "inputExample": "[[\"push\",6],[\"pop\",null],[\"push\",-1],[\"popMax\",null]]",
       "description": "The stack is emptied and then refilled with a negative value, which is the only value the stack holds for popMax.",
-      "testCriteria": "The pop returns 6, and popMax then returns -1, showing that the old value left no trace in the backup.",
+      "testCriteria": "The pop returns the value just pushed, and popMax then returns the empty sentinel, showing the old value left no trace in the backup.",
       "patterns": ["stack-backup", "ordered-backup"]
     }
   ]

@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the smallest allowed digit may still exceed n, so the count can be zero",
       "inputExample": "{\"digits\":[\"3\",\"5\"],\"n\":2}",
       "description": "Every number built from these digits is at least 3, so nothing is at most 2.",
-      "testCriteria": "The answer must be 0.",
+      "testCriteria": "The answer must be the empty count, meaning no valid numbers exist in this range.",
       "patterns": ["digit-counting", "bound-check"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: every number with fewer digits than n is automatically at most n, so count them by length first",
       "inputExample": "{\"digits\":[\"1\",\"4\",\"9\"],\"n\":100}",
       "description": "All one-digit and two-digit numbers from these digits are below 100. Three-digit numbers are not, since 100 needs a zero.",
-      "testCriteria": "The answer must be 12, which is 3 one-digit numbers plus 9 two-digit numbers.",
+      "testCriteria": "The answer must count the one-digit and two-digit numbers in range, not just one group.",
       "patterns": ["digit-counting", "shorter-lengths-by-power"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: while the prefix matches n, the next digit may only be smaller or equal, and equal must continue",
       "inputExample": "{\"digits\":[\"2\",\"5\"],\"n\":5}",
       "description": "n is one digit and its digit is in the set. Only digits strictly below 5 can be counted for a same-length number, and n itself is the last valid choice when it matches.",
-      "testCriteria": "The answer must be 2, the numbers 2 and 5, and it must match the prefix walk in algorithm.js.",
+      "testCriteria": "The answer must be the set of values that match the prefix walk, not a count of all prefixes.",
       "patterns": ["digit-prefix-walk", "same-length-count"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: n may reach one billion, so the length is ten digits and the power sums must not be enumerated",
       "inputExample": "{\"digits\":[\"1\",\"9\"],\"n\":1000000000}",
       "description": "The number of shorter candidates is large, so the answer must come from counting by length rather than listing numbers.",
-      "testCriteria": "The answer must match the formula result computed by algorithm.js and finish without enumerating candidates.",
+      "testCriteria": "The result must match the closed-form formula in algorithm.js and finish without enumerating candidates.",
       "patterns": ["digit-counting", "shorter-lengths-by-power"]
     }
   ]

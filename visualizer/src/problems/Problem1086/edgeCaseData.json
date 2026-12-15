@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: only the five highest scores count, so a sixth higher score pushes out the lowest of the five",
       "inputExample": "[[1,50],[1,60],[1,70],[1,80],[1,90],[1,95]]",
       "description": "Student 1 has six scores. The 50 is the one that should leave the kept set.",
-      "testCriteria": "The average is computed from 60, 70, 80, 90 and 95, which is 79 after flooring.",
+      "testCriteria": "The average must use the five updated scores and drop any fraction after flooring.",
       "patterns": ["heap-top-k", "replace-min"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: a score must be strictly larger than the heap minimum to replace it, so an equal score is not swapped in",
       "inputExample": "[[2,40],[2,41],[2,42],[2,43],[2,44],[2,40]]",
       "description": "The sixth score equals the smallest kept score, so the heap is unchanged.",
-      "testCriteria": "The kept five are 40 through 44 (one 40 from the first record), and the sixth 40 leaves the sum unchanged.",
+      "testCriteria": "The kept students must be the five smallest scores, and a tied sixth score must leave the sum unchanged.",
       "patterns": ["heap-top-k", "replace-min"]
     },
     {

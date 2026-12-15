@@ -25,7 +25,7 @@
       "derivationTrace": "Requirement: at least one element",
       "inputExample": "[5]",
       "description": "A single element is both a length-one increasing run and a decreasing run.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must be the trivial run length for one element.",
       "patterns": [
         "monotone-run"
       ]
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: strictly increasing or decreasing",
       "inputExample": "[3,3,3]",
       "description": "Equal neighbours break both strict runs, so every run resets to length one.",
-      "testCriteria": "The answer must be 1.",
+      "testCriteria": "The answer must be the trivial single-run length for a flat sequence.",
       "patterns": [
         "monotone-run",
         "strict-comparison"
@@ -69,7 +69,7 @@
       "derivationTrace": "Requirement: direction changes reset the other counter",
       "inputExample": "[9,2,8,1]",
       "description": "A zigzag makes every run short, testing that counters do not carry over.",
-      "testCriteria": "The answer is a small run length.",
+      "testCriteria": "The answer must be a short run length, not a long one.",
       "patterns": [
         "monotone-run"
       ]

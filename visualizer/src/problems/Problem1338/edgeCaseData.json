@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the array has an even length of at least two, so removing half means removing one entry of the pair",
       "inputExample": "[1,1]",
       "description": "Choosing the value removes both of its copies, which is the whole array and clearly at least half, so one value is enough.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the smallest possible count, since one value covers the required half.",
       "patterns": ["boundary-size", "greedy-choice"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: each chosen value removes all of its copies, so the greedy order is by count from largest to smallest",
       "inputExample": "[1,1,1,2,2,3]",
       "description": "Value one has three copies, which alone removes exactly half of the six entries.",
-      "testCriteria": "The result is 1, because choosing value one first already reaches the half mark.",
+      "testCriteria": "The result must be the smallest count, because choosing the most frequent value first already reaches the half mark.",
       "patterns": ["greedy-choice", "hash-map-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: when counts tie, every choice removes the same amount, so the loop must keep adding values until half is gone",
       "inputExample": "[1,2,3,4,5,6]",
       "description": "Each value appears once, so each pick removes one entry and several picks are needed to reach half.",
-      "testCriteria": "The result is 3, which is half of six distinct entries.",
+      "testCriteria": "The result must be half the count of distinct entries, since all have equal frequency.",
       "patterns": ["greedy-choice", "tie-counts"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: the array may contain only one distinct value, so one choice removes the whole array",
       "inputExample": "[7,7,7,7]",
       "description": "All entries are the same value, so choosing it once removes everything.",
-      "testCriteria": "The result is 1.",
+      "testCriteria": "The result must be the minimal count, since one repeated value covers the whole half.",
       "patterns": ["duplicate-values", "greedy-choice"]
     }
   ]

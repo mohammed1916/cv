@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: a query may name a variable that no equation mentions",
       "inputExample": "{\"equations\": [[\"x\", \"y\"]], \"values\": [2], \"queries\": [[\"x\", \"z\"], [\"w\", \"w\"]]}",
       "description": "Neither z nor w appears in the graph, so no ratio can be determined.",
-      "testCriteria": "Both queries return -1.",
+      "testCriteria": "Both queries must return the unknown sentinel.",
       "patterns": ["weighted-graph-dfs"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: each equation also adds the reverse edge with weight 1/v",
       "inputExample": "{\"equations\": [[\"p\", \"q\"]], \"values\": [4], \"queries\": [[\"q\", \"p\"]]}",
       "description": "The equation gives p/q = 4, so the query q/p must use the reverse edge.",
-      "testCriteria": "The answer is 0.25.",
+      "testCriteria": "The answer must be the reciprocal of the forward result, not the forward result itself.",
       "patterns": ["weighted-graph-dfs", "reciprocal-edge"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: a query may have the same numerator and denominator",
       "inputExample": "{\"equations\": [[\"m\", \"n\"]], \"values\": [5], \"queries\": [[\"m\", \"m\"]]}",
       "description": "A variable known to the graph divided by itself is 1 by definition.",
-      "testCriteria": "The answer is 1, not -1, because m is present in the graph.",
+      "testCriteria": "The answer must be the identity value, not the unknown sentinel, because m is present in the graph.",
       "patterns": ["weighted-graph-dfs"]
     }
   ]

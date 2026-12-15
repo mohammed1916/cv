@@ -3,18 +3,9 @@
   "folder": "Problem652",
   "number": "652",
   "approaches": [
-    {
-      "id": "main",
-      "name": "Post-order serialization counts",
-      "isMain": true
-    }
+    { "id": "main", "name": "Post-order serialization counts", "isMain": true }
   ],
-  "tags": [
-    "Tree",
-    "Hashing",
-    "Serialization",
-    "Duplicates"
-  ],
+  "tags": ["Tree", "Hashing", "Serialization", "Duplicates"],
   "cases": [
     {
       "id": "req-single-node",
@@ -25,10 +16,8 @@
       "derivationTrace": "Requirement: a tree with one node has no second copy of any subtree",
       "inputExample": "[4]",
       "description": "There is only one subtree, so nothing should be reported.",
-      "testCriteria": "The result is empty.",
-      "patterns": [
-        "no-duplicate"
-      ]
+      "testCriteria": "The solver must report no repeated subtree when the tree has a single node.",
+      "patterns": ["no-duplicate"]
     },
     {
       "id": "req-same-leaf",
@@ -39,11 +28,8 @@
       "derivationTrace": "Requirement: two identical leaves are two equal subtrees",
       "inputExample": "[1, 2, 2]",
       "description": "Both children are leaves with the same value, so the value is a duplicate root.",
-      "testCriteria": "The reported root value is 2 once, not once per leaf.",
-      "patterns": [
-        "hash-table",
-        "serialization-key"
-      ]
+      "testCriteria": "Each repeated root value is reported once, not once per matching leaf.",
+      "patterns": ["hash-table", "serialization-key"]
     },
     {
       "id": "strat-shape-not-value",
@@ -55,10 +41,7 @@
       "inputExample": "[3, 1, 3, null, 2]",
       "description": "Two nodes with the same value can have different children; only equal shapes count.",
       "testCriteria": "The solver must not report a root whose serialized key differs from the other copy.",
-      "patterns": [
-        "serialization-key",
-        "hash-table"
-      ]
+      "patterns": ["serialization-key", "hash-table"]
     }
   ]
 }

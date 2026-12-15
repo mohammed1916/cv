@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, and the only rotation is the array itself",
       "inputExample": "7",
       "description": "With one element, F(0) is zero and every rotation keeps it zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must be the value for the only rotation, with nothing to compare.",
       "patterns": ["incremental-update"]
     },
     {

@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the range is inclusive, so when low equals high the count is 1 or 0 depending on that number",
       "inputExample": "8, 8",
       "description": "The number 8 looks the same after a turn, so the range holds exactly one valid number.",
-      "testCriteria": "The solver returns 1.",
+      "testCriteria": "The solver returns the count of the single matching position.",
       "patterns": ["bounded-count"]
     },
     {

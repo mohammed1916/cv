@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: when no digit matches at all, the result has zero bulls and zero cows",
       "inputExample": "1234,5678",
       "description": "No digit appears in both strings, so both counts must be zero.",
-      "testCriteria": "The result is 0 bulls and 0 cows.",
+      "testCriteria": "The result must count no bulls and no cows.",
       "patterns": [
         "no-match",
         "digit-tally"
@@ -54,7 +54,7 @@
       "derivationTrace": "Strategy: a perfect guess is all bulls",
       "inputExample": "1807,1807",
       "description": "Every position matches, so the first pass counts all digits and the second pass has nothing to do.",
-      "testCriteria": "The result is 4 bulls and 0 cows, with no double counting.",
+      "testCriteria": "The result must count every exact match as a bull, with no double counting.",
       "patterns": [
         "two-pass-tally",
         "exact-match"

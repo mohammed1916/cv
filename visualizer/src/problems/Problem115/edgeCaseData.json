@@ -24,7 +24,7 @@
       "derivationTrace": "Constraint: both strings may have the same content",
       "inputExample": "{\"s\":\"abc\",\"t\":\"abc\"}",
       "description": "Only one subsequence of s equals t, so the count is 1.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The count must reflect that only one subsequence of s matches t, the single-match case.",
       "patterns": [
         "base-case",
         "dp-2d-table"
@@ -39,7 +39,7 @@
       "derivationTrace": "Constraint: t can be longer than s",
       "inputExample": "{\"s\":\"ab\",\"t\":\"abc\"}",
       "description": "No subsequence of s can spell a longer string.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must report no ways, since no subsequence of s can spell a longer string.",
       "patterns": [
         "impossible-state",
         "dp-2d-table"
@@ -54,7 +54,7 @@
       "derivationTrace": "dp[i][j] adds the skip transition and the match transition when characters are equal",
       "inputExample": "{\"s\":\"aaaa\",\"t\":\"aa\"}",
       "description": "Every pair of positions with equal letters is a separate way.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The count must include every pair of positions with equal letters as a separate way.",
       "patterns": [
         "dp-2d-table",
         "skip-or-match"

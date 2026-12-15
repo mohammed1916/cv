@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: a child may sit on the final node, so there is no saved next chain to reattach",
       "inputExample": "1->2->null with child [3->4->null] at 2",
       "description": "The child list is spliced after the last node, and the tail reconnects to nothing.",
-      "testCriteria": "The flattened order is 1, 2, 3, 4 with the forward and backward links matching.",
+      "testCriteria": "The flattened order must follow the child chain before the next sibling, with forward and backward links matching.",
       "patterns": [
         "flatten-list",
         "splice-child"
@@ -54,7 +54,7 @@
       "derivationTrace": "Requirement: child lists may themselves have child lists, so flattening must recurse",
       "inputExample": "1->2->3->null with child [4->5->null with child [6->null] at 5] at 2",
       "description": "Node 6 is two levels down and must be spliced before its parent level is finished.",
-      "testCriteria": "The flattened order is 1, 2, 4, 5, 6, 3 with links consistent in both directions.",
+      "testCriteria": "The flattened order must visit each child list before continuing the parent level, with links consistent in both directions.",
       "patterns": [
         "flatten-list",
         "recursive-splice"
@@ -69,7 +69,7 @@
       "derivationTrace": "Strategy: save the next node before splicing, then connect the child tail to it",
       "inputExample": "1->2->3->null with child [4->null] at 1",
       "description": "Without saving the next chain, nodes 2 and 3 would be lost after the child 4.",
-      "testCriteria": "The order is 1, 4, 2, 3: the saved chain 2, 3 follows the child tail.",
+      "testCriteria": "The order must place the saved chain after the child tail, with the saved nodes reattached in order.",
       "patterns": [
         "flatten-list",
         "splice-child"

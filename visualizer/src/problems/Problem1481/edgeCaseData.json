@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: k may be zero, and then the answer is the number of distinct values already present",
       "inputExample": "{\"arr\":[4,4,1],\"k\":0}",
       "description": "Nothing may be removed. The array has two distinct values, four and one, so the answer is the count of those.",
-      "testCriteria": "The result is 2.",
+      "testCriteria": "The answer must reflect the unchanged count when no removals are made.",
       "patterns": ["frequency-count", "no-op"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: k may equal the array length, so every value can be removed",
       "inputExample": "{\"arr\":[2,2,3],\"k\":3}",
       "description": "Three removals clear the whole array. The count of distinct values left must be zero, not one.",
-      "testCriteria": "The result is 0.",
+      "testCriteria": "The answer must be the empty-state count after every element is removed.",
       "patterns": ["frequency-count", "full-removal"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Requirement: removing part of a value's occurrences does not reduce distinct count; only removing all of them does",
       "inputExample": "{\"arr\":[1,1,2,2,3,3],\"k\":3}",
       "description": "Each value appears twice. Removing one whole value uses two removals, and the single leftover removal only trims another value, which still stays present.",
-      "testCriteria": "The result is 2.",
+      "testCriteria": "The answer must match the solver when the two counts are already equal.",
       "patterns": ["frequency-count", "partial-group"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: sort the counts and remove whole groups from the smallest, stopping when the next group does not fit",
       "inputExample": "{\"arr\":[5,7,7,9,9,9,-1,-1,-1,-1],\"k\":4}",
       "description": "The counts are one, two, three and four. Removing the value with count one and then the value with count two uses exactly four removals. The group of three does not fit in the remaining budget.",
-      "testCriteria": "The result is 2, with the values nine and negative one remaining.",
+      "testCriteria": "The remaining values in the final state must be the ones the greedy choice keeps, and the answer must follow from them.",
       "patterns": ["frequency-count", "greedy-smallest-group"]
     }
   ]

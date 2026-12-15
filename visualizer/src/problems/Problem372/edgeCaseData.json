@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the digit list can be just 0, which makes the exponent 0",
       "inputExample": "{\"base\":5,\"digits\":[0]}",
       "description": "Any nonzero base to the power 0 is 1, and the reduction must still produce 1 modulo 1337.",
-      "testCriteria": "The result is 1, not 0 and not the base.",
+      "testCriteria": "The result is the multiplicative identity, not zero and not the base.",
       "patterns": ["modular-power", "zero-exponent"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: the base can be large, so it must be reduced modulo 1337 before powering",
       "inputExample": "{\"base\":1337,\"digits\":[1,2]}",
       "description": "The base reduces to 0, and any positive power of 0 stays 0 modulo 1337.",
-      "testCriteria": "The result is 0 even though the base itself is not 0.",
+      "testCriteria": "The result is the zero residue even though the base itself is not zero.",
       "patterns": ["modular-power", "base-reduction"]
     },
     {

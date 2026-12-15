@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the length can be 1, and then the only letter is unique",
       "inputExample": "\"z\"",
       "description": "The count for the only letter is 1, so the scan returns index 0 immediately.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer is the starting index, since the single letter is unique.",
       "patterns": ["two-pass-count", "single-element"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when no letter appears exactly once, the answer is -1",
       "inputExample": "\"aabbcc\"",
       "description": "Each letter has count 2, so the scan finds nothing and must report the no-answer value.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer is the no-unique-letter sentinel.",
       "patterns": ["two-pass-count", "no-candidate"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the count pass completes before the scan, so a letter repeated later does not change an earlier unique letter's count",
       "inputExample": "\"xyxqz\"",
       "description": "The letter x repeats, but the unique y sits between the x values, so the scan must return the earlier unique position.",
-      "testCriteria": "The answer is the index of the y, even though x occurs again later.",
+      "testCriteria": "The answer is the index of the letter whose count is one, even though an earlier letter repeats later.",
       "patterns": ["two-pass-count", "count-before-scan"]
     }
   ]

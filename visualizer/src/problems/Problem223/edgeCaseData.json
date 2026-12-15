@@ -85,7 +85,7 @@
       "derivationTrace": "Strategy: a point-sized rectangle still uses the same formula",
       "inputExample": "1 1 1 1 0 0 2 2",
       "description": "The first rectangle has no area, so the total should equal the second rectangle's area.",
-      "testCriteria": "The result is 4, the area of the second rectangle, with no negative contribution.",
+      "testCriteria": "The result must equal the second rectangle's area alone, with no negative contribution.",
       "patterns": [
         "inclusion-exclusion",
         "edge-zero-area"

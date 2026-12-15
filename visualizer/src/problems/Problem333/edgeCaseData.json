@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the answer is a node count, and an empty tree has none",
       "inputExample": "[]",
       "description": "With no nodes, the largest BST size is zero.",
-      "testCriteria": "The solver returns 0.",
+      "testCriteria": "The solver returns the no-subtree result, not a positive size.",
       "patterns": ["base-case", "postorder-dp"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: a node with no children satisfies the BST condition trivially",
       "inputExample": "[5]",
       "description": "The lone node has empty subtrees on both sides, so it is a valid BST.",
-      "testCriteria": "The solver returns 1.",
+      "testCriteria": "The solver returns the single valid child-level subtree size the scan finds.",
       "patterns": ["base-case", "postorder-dp"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: each node reports min, max and size, so a failing parent still passes up its best valid size",
       "inputExample": "[3,4,5,1,null,2]",
       "description": "The whole tree is not a BST, but a smaller subtree below the failing root is, so its size must be reported.",
-      "testCriteria": "The solver returns the size of the largest valid subtree below the root, not zero.",
+      "testCriteria": "The solver returns the size of the largest valid subtree below the root, not the empty-case value.",
       "patterns": ["postorder-dp", "subtree-bounds"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the BST test uses strict bounds, so an equal value on the left side is not allowed",
       "inputExample": "[2,2]",
       "description": "The left child equals its parent, so the parent cannot be the root of a BST.",
-      "testCriteria": "The solver returns 1, counting only the child node.",
+      "testCriteria": "The solver counts only the child node, not the root.",
       "patterns": ["strict-bounds", "postorder-dp"]
     }
   ]

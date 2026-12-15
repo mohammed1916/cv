@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: the string may be just 1, which needs zero steps",
       "inputExample": "\"1\"",
       "description": "The value is already the target, so the step count is zero.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The solver must count no steps for the single-bit input, since no reduction is needed.",
       "patterns": ["binary-carry-scan", "base-case"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Strategy: the right-to-left scan carries 1 into the next bit whenever an odd step adds one",
       "inputExample": "\"1011\"",
       "description": "The value 11 is odd, so it becomes 12 and then halves through 6 and 3. The scan must count the carry-driven addition at the right end.",
-      "testCriteria": "The answer is 6.",
+      "testCriteria": "The solver must count each addition step caused by a carry chain, not only the halvings.",
       "patterns": ["binary-carry-scan", "carry-propagation"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: every one-bit in a run becomes a carry, so the final carry adds one more step",
       "inputExample": "\"1111\"",
       "description": "The value 15 is odd, so one step gives 16, which is a power of two that takes four halvings.",
-      "testCriteria": "The answer is 5.",
+      "testCriteria": "An all-ones input must take the extra addition step and then the halvings, not just the halvings.",
       "patterns": ["binary-carry-scan", "carry-propagation"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: a single one followed by zeros never triggers an add-one step",
       "inputExample": "\"10000\"",
       "description": "The value 16 halves four times with no odd step, so the scan should count only the halving operations.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "For a power of two, the solver must only halve, counting one step per halving with no addition.",
       "patterns": ["binary-carry-scan", "halving-only"]
     }
   ]

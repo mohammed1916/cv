@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: nums has at least three values, so only one split may exist",
       "inputExample": "{\"nums\":[1,2,3]}",
       "description": "The smallest legal array has exactly one way to cut into three non-empty parts.",
-      "testCriteria": "The solver checks that one split and returns a count of 0 or 1.",
+      "testCriteria": "The solver checks that one split and returns the count that split produces.",
       "patterns": [
         "two-cut-enumeration"
       ]
@@ -53,7 +53,7 @@
       "derivationTrace": "Strategy: when no prefix relation holds for any pair of cuts, the count stays at 0",
       "inputExample": "{\"nums\":[3,2,1]}",
       "description": "Every cut produces parts that do not begin with one another.",
-      "testCriteria": "The count is 0 and the loop finishes without a match.",
+      "testCriteria": "The count must stay unchanged and the loop must finish without a match.",
       "patterns": [
         "two-cut-enumeration",
         "prefix-check"

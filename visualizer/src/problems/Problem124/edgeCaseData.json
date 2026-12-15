@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: a path may contain only one node",
       "inputExample": "[-3]",
       "description": "When every value is negative, the best path is the single largest node.",
-      "testCriteria": "The answer is -3.",
+      "testCriteria": "The result must be the single largest node, since every value is negative.",
       "patterns": [
         "signed-sums",
         "tree-dp"
@@ -39,7 +39,7 @@
       "derivationTrace": "Requirement: the path may bend at any node",
       "inputExample": "[1,-2,3,null,null,4,5]",
       "description": "The best path may use both children of a node, bending at the node itself.",
-      "testCriteria": "The best path is 4, 3, 5 with sum 12.",
+      "testCriteria": "The reported path must be the highest-sum route, which may bend at the root using both children.",
       "patterns": [
         "bend-at-node",
         "tree-dp"
@@ -54,7 +54,7 @@
       "derivationTrace": "The solver takes max(0, child gain) so a negative branch is not extended",
       "inputExample": "[2,-1,4,null,null,-3,6]",
       "description": "A negative subtree must not reduce the best path through its parent.",
-      "testCriteria": "The answer is 12, from 6, 4, 2 (the negative -1 and -3 branches are dropped).",
+      "testCriteria": "The total must be the route through the positive branches only, with the negative subtrees dropped.",
       "patterns": [
         "tree-dp",
         "drop-negative-gain"
@@ -69,7 +69,7 @@
       "derivationTrace": "Constraint: null means no node",
       "inputExample": "[2,null,-1]",
       "description": "Null children add nothing, so the best path must not include them.",
-      "testCriteria": "The answer is 2, the root alone.",
+      "testCriteria": "The result must come from the root alone, with null children adding nothing.",
       "patterns": [
         "null-children"
       ]

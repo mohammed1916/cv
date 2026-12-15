@@ -16,7 +16,7 @@
       "derivationTrace": "Requirement: n can be 1, which leaves one group of size one",
       "inputExample": "{\"n\":1}",
       "description": "There is exactly one number, so one group exists and it is the largest.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The solver must count only the groups at the largest size, which here is a single group.",
       "patterns": ["digit-sum-groups", "frequency-count"]
     },
     {
@@ -28,7 +28,7 @@
       "derivationTrace": "Requirement: when all digit sums are distinct, every group is the largest",
       "inputExample": "{\"n\":9}",
       "description": "The numbers 1 to 9 each have a different digit sum, so there are nine groups of size one.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "All groups tie at the largest size, so the solver must count every one of them.",
       "patterns": ["digit-sum-groups", "frequency-count"]
     },
     {
@@ -40,7 +40,7 @@
       "derivationTrace": "Strategy: count the groups of each size and return the count of the top size only",
       "inputExample": "{\"n\":10}",
       "description": "The digit sum 1 holds 1 and 10, so that group has size two. The others have size one, so only one group is largest.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The solver must count only the largest bucket when it is the sole one of its size.",
       "patterns": ["digit-sum-groups", "largest-group-count"]
     },
     {
@@ -52,7 +52,7 @@
       "derivationTrace": "Strategy: the answer counts every group that reaches the maximum size, not just the first",
       "inputExample": "{\"n\":19}",
       "description": "Digit sums 1 through 9 each contain two numbers, while digit sum 10 contains one. Nine groups tie for the largest size.",
-      "testCriteria": "The answer is 9.",
+      "testCriteria": "The solver must add up every bucket that matches the largest size, not stop at the first one.",
       "patterns": ["digit-sum-groups", "largest-group-count"]
     }
   ]

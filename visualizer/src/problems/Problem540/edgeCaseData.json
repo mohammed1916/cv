@@ -24,7 +24,7 @@
       "derivationTrace": "Requirement: the array has at least one element",
       "inputExample": "[7]",
       "description": "A one-element array is already the answer.",
-      "testCriteria": "The answer is 7.",
+      "testCriteria": "A single-element input must return that element as the only valid choice.",
       "patterns": [
         "pair-binary-search"
       ]
@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: the single value may sit at either end",
       "inputExample": "[1,1,2]",
       "description": "The single value is the last element, so the search must reach the right boundary.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "When only the last index qualifies, the search must reach the end of the array.",
       "patterns": [
         "pair-binary-search"
       ]
@@ -52,7 +52,7 @@
       "derivationTrace": "Requirement: the single value may sit at either end",
       "inputExample": "[4,6,6]",
       "description": "The single value is first, so the search must still reach the left boundary.",
-      "testCriteria": "The answer is 4.",
+      "testCriteria": "When only the first index qualifies, the search must not move past it.",
       "patterns": [
         "pair-binary-search"
       ]
@@ -66,7 +66,7 @@
       "derivationTrace": "Strategy: in a valid array the first of each pair sits at an even index",
       "inputExample": "[1,1,2,3,3]",
       "description": "Rounding the middle down to an even index keeps the test aligned with the pairs.",
-      "testCriteria": "The answer is 2; at index 2 the neighbour differs, so the search keeps the answer at or left of index 2.",
+      "testCriteria": "At a pair boundary, the search must keep the answer at or left of that index, not move right.",
       "patterns": [
         "pair-binary-search",
         "even-index-alignment"

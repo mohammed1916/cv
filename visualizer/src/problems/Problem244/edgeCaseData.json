@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: advancing the smaller position is the only move that can reduce the gap, so the merge must follow that rule",
       "inputExample": "[[\"lamp\", \"desk\", \"lamp\", \"desk\", \"chair\", \"lamp\"], \"desk\", \"chair\"]",
       "description": "The position lists interleave, so the pointer for the earlier position must move to find a closer pair.",
-      "testCriteria": "The solver returns 1, which only the advancing rule reaches.",
+      "testCriteria": "The solver returns the smallest gap, which only the advancing rule reaches.",
       "patterns": ["two-pointer-merge"]
     },
     {

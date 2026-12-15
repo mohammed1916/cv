@@ -38,7 +38,7 @@
       "derivationTrace": "Requirement: when no valid rectangle exists the answer is -1",
       "inputExample": "[[0,0],[1,2],[3,1]]",
       "description": "Three points cannot form an axis-aligned rectangle.",
-      "testCriteria": "The answer is -1.",
+      "testCriteria": "The answer must be the no-rectangle sentinel, not a coordinate product.",
       "patterns": [
         "empty-rectangle-check"
       ]

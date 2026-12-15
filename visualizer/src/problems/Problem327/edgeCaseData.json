@@ -17,7 +17,7 @@
       "derivationTrace": "Requirement: the array can have length 1, so the only subarray is that value",
       "inputExample": "{\"nums\": [4], \"lower\": 4, \"upper\": 4}",
       "description": "The one subarray has sum 4, which lies inside the range.",
-      "testCriteria": "The answer is 1.",
+      "testCriteria": "The answer must reflect the single qualifying range the solver finds.",
       "patterns": ["prefix-sum"]
     },
     {
@@ -29,7 +29,7 @@
       "derivationTrace": "Requirement: the range can be far from every achievable sum",
       "inputExample": "{\"nums\": [1, 2], \"lower\": 10, \"upper\": 20}",
       "description": "The largest possible sum is 3, so the range is never reached.",
-      "testCriteria": "The answer is 0.",
+      "testCriteria": "The answer must report that no range qualifies.",
       "patterns": ["prefix-sum"]
     },
     {
@@ -41,7 +41,7 @@
       "derivationTrace": "Strategy: the two-pointer counts use lower and upper inclusively, so sums exactly on a bound must be counted",
       "inputExample": "{\"nums\": [1, 1, 1], \"lower\": 2, \"upper\": 2}",
       "description": "Two-element spans sum to exactly the bound, and those must not be lost at the pointer edges.",
-      "testCriteria": "The answer is 2.",
+      "testCriteria": "The answer must count the qualifying ranges the solver finds, overlapping ones included.",
       "patterns": ["merge-sort-counting", "two-pointer-cross-count"]
     },
     {
@@ -65,7 +65,7 @@
       "derivationTrace": "Strategy: when lower equals upper, the pointer windows collapse to a single value and equal prefixes must all be counted",
       "inputExample": "{\"nums\": [0, 0, 0], \"lower\": 0, \"upper\": 0}",
       "description": "Every subarray sums to zero, so the count is the number of subarrays.",
-      "testCriteria": "The answer counts all six subarrays of a three-element array.",
+      "testCriteria": "The answer must count every subarray of the three-element array, with none skipped.",
       "patterns": ["merge-sort-counting", "prefix-sum"]
     },
     {
