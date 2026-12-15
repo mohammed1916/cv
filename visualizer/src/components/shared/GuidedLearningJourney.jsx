@@ -15,14 +15,18 @@ import ApproachPanel from './ApproachPanel';
 
 // Line icons drawn in-house (24×24 grid, currentColor stroke), one per stage id.
 const STAGE_ICON_PATHS = {
-  problem: <><path d="M2 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z" /><path d="M22 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z" /></>,
+  problem: <><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></>,
   requirements: <><path d="M10 6h11M10 12h11M10 18h11" /><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17" /></>,
   intuition: <><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.4 1 2.3V16h6v-.2c0-.9.3-1.7 1-2.3A6 6 0 0 0 12 3z" /></>,
-  alternatives: <><circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" /><path d="M6 7v10M18 10c0 5-12 3-12 7" /></>,
+  alternatives: <><path d="M6 3v12" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M18 9a9 9 0 0 1-9 9" /></>,
   selection: <><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></>,
   implementation: <><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></>,
-  'edge-cases': '🧪',
+  'edge-cases': <><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2" /><path d="M8.5 2h7" /></>,
   walkthrough: <><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></>,
+  'template-similar': <><circle cx="5" cy="6" r="3" /><path d="M5 9v6" /><circle cx="19" cy="18" r="3" /><path d="M13 6h3a3 3 0 0 1 3 3v6" /><path d="M11 6l2-2-2-2" /></>,
+  'template-code': <><rect x="3" y="3" width="18" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  'template-state-flow': <><rect x="3" y="3" width="8" height="8" rx="2" /><path d="M7 11v4a2 2 0 0 0 2 2h4" /><rect x="13" y="13" width="8" height="8" rx="2" /></>,
+  'template-patterns': <><path d="M12 3a2 2 0 0 1 2 2v1h4a2 2 0 0 1 2 2v4h1a2 2 0 0 1 0 4h-1v4a2 2 0 0 1-2 2h-4v-1a2 2 0 0 0-4 0v1H6a2 2 0 0 1-2-2v-4H3a2 2 0 0 1 0-4h1V8a2 2 0 0 1 2-2h4V5a2 2 0 0 1 2-2z" /></>,
 };
 function SpeakerIcon({ on }) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
