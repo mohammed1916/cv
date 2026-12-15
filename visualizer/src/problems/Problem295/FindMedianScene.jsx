@@ -2,7 +2,7 @@
 // Step-by-step rebalancing draws each frame of the workspace run: the routed number, the heaps, the median and a trace.
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import TabSwitch from '../../components/shared/TabSwitch'
-import HeapTreeView from '../../components/shared/HeapTreeView'
+import HeapView from '../../components/shared/HeapView'
 import IntuitionLab from './IntuitionLab'
 
 const PHASE_TONE = {
@@ -119,14 +119,14 @@ function Rebalancing({ run, step }) {
         <h4>Lower half: small (max-heap)</h4>
         <div ref={smallRef}>
           {step.small.length === 0 ? <span className="p295-empty">empty</span>
-            : <HeapTreeView values={step.small} markFor={index => (index === 0 ? 'htv-node--best' : '')} />}
+            : <HeapView items={step.small} order="max" title="small" />}
         </div>
       </section>
       <section aria-label="Upper half, min-heap">
         <h4>Upper half: large (min-heap)</h4>
         <div ref={largeRef}>
           {step.large.length === 0 ? <span className="p295-empty">empty</span>
-            : <HeapTreeView values={step.large} markFor={index => (index === 0 ? 'htv-node--best' : '')} />}
+            : <HeapView items={step.large} order="min" title="large" />}
         </div>
       </section>
     </div>

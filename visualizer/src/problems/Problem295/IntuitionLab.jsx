@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import TabSwitch from '../../components/shared/TabSwitch'
 import IndexedSequence from '../../components/shared/IndexedSequence'
-import HeapTreeView from '../../components/shared/HeapTreeView'
+import HeapView from '../../components/shared/HeapView'
 
 const LIMIT = 100000
 
@@ -89,11 +89,11 @@ function readMedian(parts) {
   return { text: `A top is an outer value, so the tops cannot give the median. The true median is ${truth}.`, value: truth, ok: false }
 }
 
-function HeapPanel({ title, values, ok, boundaryNote }) {
+function HeapPanel({ title, values, order, ok, boundaryNote }) {
   return <section className="p295-lab-heap" aria-label={title}>
     <h4>{title}</h4>
     {values.length === 0 ? <span className="p295-empty">empty</span>
-      : <HeapTreeView values={values} markFor={index => (index === 0 ? (ok ? 'htv-node--best' : 'htv-node--current') : '')} />}
+      : <HeapView items={values} order={order} title={title} compare={ok ? [] : [0]} />}
     <p className="p295-note">{values.length === 0 ? 'No values in this half.' : ok ? 'The top is the boundary value.' : boundaryNote}</p>
   </section>
 }
@@ -144,9 +144,9 @@ export default function IntuitionLab({ stream }) {
       roleAt={index => (index < parts.lowerCount ? 'lower' : 'upper')} />
 
     <div className="p295-two-heaps">
-      <HeapPanel title={`Lower half: ${lowerType}-heap`} values={lowerView} ok={lowerOk}
+      <HeapPanel title={`Lower half: ${lowerType}-heap`} values={lowerView} order={lowerType} ok={lowerOk}
         boundaryNote="The top is an outer value: the lower boundary is the largest lower number." />
-      <HeapPanel title={`Upper half: ${upperType}-heap`} values={upperView} ok={upperOk}
+      <HeapPanel title={`Upper half: ${upperType}-heap`} values={upperView} order={upperType} ok={upperOk}
         boundaryNote="The top is an outer value: the upper boundary is the smallest upper number." />
     </div>
 
