@@ -5,56 +5,91 @@
   "approaches": [
     {
       "id": "main",
-      "name": "Latest login per customer, then idle-day check",
+      "name": "Latest event, history aggregates, then the four rules",
       "isMain": true
     }
   ],
   "tags": [
-    "Exact threshold",
-    "Same date",
-    "Single login"
+    "Exact 50 percent",
+    "Sixty days",
+    "Same-day tie",
+    "Cancel",
+    "No downgrade"
   ],
   "cases": [
     {
-      "id": "req-threshold",
-      "title": "Idle days exactly at the threshold",
+      "id": "req-half-peak",
+      "title": "Exactly half the peak is not enough",
       "origin": "requirements",
-      "approach": null,
-      "tag": "Exact threshold",
-      "derivationTrace": "Requirement: the statement's threshold comparison applies to the idle count at the boundary",
-      "inputExample": "{\"logins\":[[1,\"2026-01-01\"]],\"as_of\":\"2026-03-02\"}",
-      "description": "The boundary should be handled exactly as the statement's comparison says.",
-      "testCriteria": "The row is included or excluded consistently with the comparison.",
+      "approach": "main",
+      "tag": "Exact 50 percent",
+      "derivationTrace": "Requirement: the amount test is strictly less than 50 percent of the historical maximum",
+      "inputExample": "{\"subscription_events\":[{\"event_id\":1,\"user_id\":2,\"event_date\":\"2026-01-05\",\"event_type\":\"start\",\"plan_name\":\"premium\",\"monthly_amount\":60},{\"event_id\":2,\"user_id\":2,\"event_date\":\"2026-03-10\",\"event_type\":\"downgrade\",\"plan_name\":\"standard\",\"monthly_amount\":30}]}",
+      "description": "The current amount is exactly half the peak, so the strict comparison must exclude the user.",
+      "testCriteria": "The user does not appear in the output, and the amount check is shown as failed.",
       "patterns": [
-        "boundary"
+        "boundary",
+        "strict-comparison"
       ]
     },
     {
-      "id": "req-same-day",
-      "title": "Login on the as-of date",
+      "id": "req-sixty-days",
+      "title": "Exactly sixty days is included",
       "origin": "requirements",
-      "approach": null,
-      "tag": "Same date",
-      "derivationTrace": "Requirement: a login on the as-of date has zero idle days",
-      "inputExample": "{\"logins\":[[2,\"2026-03-02\"]],\"as_of\":\"2026-03-02\"}",
-      "description": "Idle days should be zero for that customer.",
-      "testCriteria": "The idle count shown is zero.",
+      "approach": "main",
+      "tag": "Sixty days",
+      "derivationTrace": "Requirement: the duration DATEDIFF from first to last event must be at least 60",
+      "inputExample": "{\"subscription_events\":[{\"event_id\":1,\"user_id\":4,\"event_date\":\"2026-01-01\",\"event_type\":\"start\",\"plan_name\":\"standard\",\"monthly_amount\":40},{\"event_id\":2,\"user_id\":4,\"event_date\":\"2026-03-02\",\"event_type\":\"downgrade\",\"plan_name\":\"basic\",\"monthly_amount\":19}]}",
+      "description": "The duration is exactly sixty calendar days, which sits on the inclusive side of the rule.",
+      "testCriteria": "The user appears in the output with days as subscriber equal to 60.",
       "patterns": [
+        "boundary",
         "date-diff"
       ]
     },
     {
-      "id": "st-latest",
-      "title": "Only the latest login counts",
+      "id": "st-same-day",
+      "title": "Same-day events use the higher event_id",
       "origin": "strategy",
       "approach": "main",
-      "tag": "Single login",
-      "derivationTrace": "Strategy: grouping keeps the most recent login per customer",
-      "inputExample": "{\"logins\":[[3,\"2026-01-05\"],[3,\"2026-02-20\"]],\"as_of\":\"2026-03-01\"}",
-      "description": "The idle count should come from the newest login only.",
-      "testCriteria": "The idle count matches the difference from the newest date.",
+      "tag": "Same-day tie",
+      "derivationTrace": "Strategy: the latest event is ordered by event_date descending, then event_id descending",
+      "inputExample": "{\"subscription_events\":[{\"event_id\":12,\"user_id\":6,\"event_date\":\"2026-01-01\",\"event_type\":\"start\",\"plan_name\":\"premium\",\"monthly_amount\":80},{\"event_id\":13,\"user_id\":6,\"event_date\":\"2026-03-05\",\"event_type\":\"upgrade\",\"plan_name\":\"premium\",\"monthly_amount\":80},{\"event_id\":14,\"user_id\":6,\"event_date\":\"2026-03-05\",\"event_type\":\"downgrade\",\"plan_name\":\"basic\",\"monthly_amount\":18}]}",
+      "description": "Two events share the last date, and the higher event_id decides which plan and amount are current.",
+      "testCriteria": "The current plan and amount come from the higher event_id row, so the amount test uses that row.",
       "patterns": [
-        "group-max"
+        "latest-row",
+        "tie-break"
+      ]
+    },
+    {
+      "id": "req-cancel-latest",
+      "title": "A cancel as the latest event removes the user",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "Cancel",
+      "derivationTrace": "Requirement: the latest event must not be a cancel, even when an earlier downgrade exists",
+      "inputExample": "{\"subscription_events\":[{\"event_id\":15,\"user_id\":7,\"event_date\":\"2026-01-01\",\"event_type\":\"start\",\"plan_name\":\"premium\",\"monthly_amount\":80},{\"event_id\":16,\"user_id\":7,\"event_date\":\"2026-03-05\",\"event_type\":\"downgrade\",\"plan_name\":\"basic\",\"monthly_amount\":18},{\"event_id\":17,\"user_id\":7,\"event_date\":\"2026-03-05\",\"event_type\":\"cancel\",\"plan_name\":null,\"monthly_amount\":0}]}",
+      "description": "The user otherwise passes the history rules, but the same-day cancel is the latest event.",
+      "testCriteria": "The user does not appear in the output.",
+      "patterns": [
+        "latest-row",
+        "filter-rule"
+      ]
+    },
+    {
+      "id": "req-no-downgrade",
+      "title": "No downgrade in history excludes the user",
+      "origin": "requirements",
+      "approach": "main",
+      "tag": "No downgrade",
+      "derivationTrace": "Requirement: at least one downgrade must exist anywhere in the history",
+      "inputExample": "{\"subscription_events\":[{\"event_id\":18,\"user_id\":8,\"event_date\":\"2026-01-01\",\"event_type\":\"start\",\"plan_name\":\"premium\",\"monthly_amount\":80},{\"event_id\":19,\"user_id\":8,\"event_date\":\"2026-02-01\",\"event_type\":\"cancel\",\"plan_name\":null,\"monthly_amount\":0},{\"event_id\":20,\"user_id\":8,\"event_date\":\"2026-03-05\",\"event_type\":\"start\",\"plan_name\":\"basic\",\"monthly_amount\":18}]}",
+      "description": "A lower amount comes from a new start after a cancel, not from a downgrade, so only the downgrade rule should fail.",
+      "testCriteria": "The user does not appear in the output, and the downgrade check is the reason shown.",
+      "patterns": [
+        "exists-flag",
+        "filter-rule"
       ]
     }
   ]
