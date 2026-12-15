@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MinimumApplesView from './MinimumApplesView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2473',
@@ -36,11 +37,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <MinimumApplesView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumCostToBuyApples() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <MinimumApplesView run={run} step={step} />}
+      edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message} The return trip uses the road cost multiplied by k, so a city d roads away costs apple + (k + 1) * d in total.</p>}
     />
   )

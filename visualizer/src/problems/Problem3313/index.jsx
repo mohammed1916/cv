@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TreeMarkView from "./TreeMarkView";
-import { code, python, parseInput, buildTrace } from "./algorithm.js";
+import { code, python, parseInput, buildTrace } from './algorithm.js'
 
 const definition = {
   number: "3313",
@@ -33,11 +34,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <TreeMarkView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindTheLastMarkedNodesInTree() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <TreeMarkView run={run} step={step} />}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Answer: [${run.result.join(", ")}].` : ""}

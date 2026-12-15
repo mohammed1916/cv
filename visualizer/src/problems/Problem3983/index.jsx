@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap, alternatives } from './algorithm'
 import { template } from './templates'
@@ -30,9 +31,7 @@ const definition = {
   ],
 }
 
-export default function SubsequenceAfterOneReplacement() {
-  return <>
-  <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i ?? -1} />
     <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={step.phase === 'suffix' ? step.target : -1}
       roleAt={i => {
@@ -40,7 +39,19 @@ export default function SubsequenceAfterOneReplacement() {
         if (step.phase === 'try' || step.phase === 'prefix') return step.target >= 0 && i <= step.target ? 'prefix' : ''
         return ''
       }} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SubsequenceAfterOneReplacement() {
+  return <>
+  <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The suffix pass matches s from the right and records where each suffix can start in t.</p>
     <p>The main loop keeps the greedy prefix end in target_index. A replaced letter at i works when at least one position of t lies strictly between that prefix end and suffix[i + 1].</p>
   </>} />

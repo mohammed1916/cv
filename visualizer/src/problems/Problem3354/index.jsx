@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,12 +31,23 @@ const definition = {
   ],
 }
 
-export default function MakeArrayZero() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label={`Array during trial (start ${step.start}, direction ${step.dir > 0 ? 'right' : step.dir < 0 ? 'left' : '-'})`}
       length={step.arr.length} valueAt={i => step.arr[i]} active={step.pos} roleAt={i => (i === step.start ? 'start' : '')} />
     <output aria-label="Valid count">{`Valid choices so far: ${step.count}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MakeArrayZero() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A trial starts at a zero and bounces between nonzero cells, lowering each one it hits. The choice is valid when every cell has been lowered to zero.</p>
   </>} />

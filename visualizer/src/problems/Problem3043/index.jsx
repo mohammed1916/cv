@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function LongestCommonPrefixLength() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Stored prefixes" length={step.prefixes.length} valueAt={i => step.prefixes[i]} />
     <output aria-label="Current number">{step.current === null ? 'Building the prefix set' : `Number ${step.current}: ${step.found === undefined ? 'stored as prefixes' : `longest shared prefix ${step.found}`}. Best ${step.best}.`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestCommonPrefixLength() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every decimal prefix of an arr1 number goes into one set, so a prefix shared by several numbers is stored once.</p>
     <p>For an arr2 number, the longest prefix that is stored gives the best match, so checking from longest to shortest stops early.</p>
   </>} />

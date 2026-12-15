@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,11 +29,24 @@ const definition = {
   ],
 }
 
-export default function MaximumGroupsIncreasingLength() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <AnswerRangeBar title="Group count search" min={run.domain[0]} max={run.domain[1]} low={step.lo} high={step.hi} probe={step.mid} verdict={step.verdict} />
     <IndexedSequence label="Usage limits" length={run.input.usageLimits.length} valueAt={i => run.input.usageLimits[i]} />
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumGroupsIncreasingLength() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Groups must have strictly increasing sizes, so the cheapest plan uses sizes 1, 2, up to k, and a number can join each group at most once.</p>
     <p>Checking the demands from the largest group down against the capacities of the numbers decides whether k groups can be filled, and fewer groups are always possible when more are.</p>
   </>} />

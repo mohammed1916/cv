@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function KSumOfArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Absolute values, sorted" length={run.input.nums.length} valueAt={i => Math.abs(run.input.nums[i]).toString()} />
     <output aria-label="Subset sum">{`Subset sum at rank ${step.rank}: ${step.sum}. Positive total: ${step.total}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function KSumOfArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every subsequence sum is the positive total minus the sum of some subset of absolute values, so the k-th largest sum is the positive total minus the k-th smallest subset sum.</p>
     <p>Subset sums can be listed in increasing order: each popped subset is extended by the next value or by shifting its last value one step to the right.</p>
   </>} />

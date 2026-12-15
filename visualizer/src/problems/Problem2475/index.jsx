@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Array" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => (run.input[i] === step.value ? 'middle' : '')} />
+  <output aria-label="Triplet split">{step.value === null ? `Entries in the array: ${run.input.length}` : `Value ${step.value}: ${step.before} before, ${step.group} copies, ${step.after} after`}</output>
+  <output aria-label="Triplets so far">{`Triplets so far: ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function UnequalTriplets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Array" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => (run.input[i] === step.value ? 'middle' : '')} />
-    <output aria-label="Triplet split">{step.value === null ? `Entries in the array: ${run.input.length}` : `Value ${step.value}: ${step.before} before, ${step.group} copies, ${step.after} after`}</output>
-    <output aria-label="Triplets so far">{`Triplets so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A triplet with three different values uses three different groups, so each one can be counted once by its middle group.</p>
     <p>For a middle group, every entry before it pairs with every entry after it, and any one of the group&apos;s own copies can be the middle entry.</p>
   </>} />

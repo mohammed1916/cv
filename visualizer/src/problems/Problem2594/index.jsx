@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function MinimumRepairTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Mechanic ranks" length={run.input.ranks.length} valueAt={i => run.input.ranks[i]} active={-1}
       roleAt={() => ''} />
     <output aria-label="Search">{step.mid === null ? `Time range ${step.low} to ${step.high}` : `Time range ${step.low} to ${step.high}, probe ${step.mid} minutes repairs ${step.repaired} of ${run.input.cars} cars`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumRepairTime() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>More time never repairs fewer cars, so the smallest time that reaches the target is found by binary search on the time.</p>
   </>} />

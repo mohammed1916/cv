@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function PowerOfKSubarraysI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.right}
       roleAt={index => (step.right >= 0 && step.left <= index && index <= step.right ? 'window' : '')} />
     <output aria-label="Powers">{`Window check: ${step.run === null ? 'done' : step.run ? 'run holds' : 'run breaks'}. Powers so far: [${step.results.join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PowerOfKSubarraysI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A window has power equal to its maximum only when it is a run of consecutive integers in increasing order; otherwise the power is -1.</p>
     <p>For such a window the maximum is simply its last value, so checking each neighbouring pair is enough.</p>
   </>} />

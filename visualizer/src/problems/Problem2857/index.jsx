@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,8 @@ const definition = {
   ],
 }
 
-export default function PairsAtDistanceK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
     const { points } = run.input
     return <>
       <IndexedSequence label="Points" length={points.length} valueAt={i => `${points[i][0]},${points[i][1]}`} active={step.index}
@@ -38,7 +39,18 @@ export default function PairsAtDistanceK() {
       <FrequencyCountTable title="Seen points" entries={step.seen} active={step.key} emptyText="No points recorded yet." />
       <output aria-label="Pairs so far">{`Pairs so far: ${step.total}${step.added ? ` (+${step.added} for this point)` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PairsAtDistanceK() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Since XOR undoes itself, a partner for the current point is found at (x XOR a, y XOR b) for each split a + b = k.</p>
     <p>Looking up partners before recording the current point counts each unordered pair once.</p>
   </>} />

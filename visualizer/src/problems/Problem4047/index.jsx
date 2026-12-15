@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import XorStateView from "./XorStateView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "4047",
@@ -27,11 +28,26 @@ const definition = {
   ],
 };
 
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <XorStateView run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem4047Visualizer() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <XorStateView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message} Replacing a value by its XOR with a different value changes the total XOR to the XOR with the value that was kept, so the search tracks the array itself.</p>}
     />
   );

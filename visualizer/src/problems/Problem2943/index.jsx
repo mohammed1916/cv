@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,27 @@ const definition = {
   ],
 }
 
-export default function MaximizeSquareHole() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Horizontal bars" length={run.input.h_bars.length} valueAt={index => run.input.h_bars[index]} active={-1} />
     <IndexedSequence label="Vertical bars" length={run.input.v_bars.length} valueAt={index => run.input.v_bars[index]} active={-1} />
     <output aria-label="Runs">{`Longest horizontal run: ${step.hRun}, vertical run: ${step.vRun}${step.side === null ? '' : `, side ${step.side}`}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MaximizeSquareHole() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Removing k consecutive horizontal bars opens a gap of k+1 rows, and the same holds for columns.</p>
     <p>A square needs both dimensions, so the side is one more than the shorter of the two longest runs.</p>
   </>} />

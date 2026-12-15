@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function MaximumBitwiseXorAfterRearrangement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s (fixed)" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i}
       roleAt={i => (i < step.chosen.length ? 'done' : '')} />
     <IndexedSequence label="t digits used" length={step.chosen.length} valueAt={i => step.chosen[i]} active={step.chosen.length - 1} />
     <output aria-label="Counts">{`Ones left in t: ${step.ones} · zeros left: ${step.zeros} · result so far: ${step.result.join('')}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumBitwiseXorAfterRearrangement() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The leftmost bit matters most, so each position is decided from left to right and makes that bit a one whenever a suitable digit remains.</p>
     <p>Every choice keeps the counts of ones and zeros of t consistent, so the greedy choice never blocks a later position.</p>
   </>} />

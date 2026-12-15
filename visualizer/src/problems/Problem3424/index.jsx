@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function MinimumCostIdenticalArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.arr.length} valueAt={i => (step.a ?? run.input.arr)[i]} active={step.at} roleAt={() => ''} />
     <IndexedSequence label="brr" length={run.input.brr.length} valueAt={i => (step.b ?? run.input.brr)[i]} active={step.at} roleAt={() => ''} />
     <output aria-label="Cost so far">{`Split cost k = ${run.input.k} · ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostIdenticalArrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A single split-and-rearrange operation can realize any permutation of arr, because singletons may be reordered freely.</p>
     <p>Adjusting an element costs its distance to the target, and sorted pairing minimizes the total distance over all permutations, so one split plus sorted pairing is the best rearranged route.</p>
   </>} />

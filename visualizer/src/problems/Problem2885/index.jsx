@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RenameColumnsView from './RenameColumnsView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -23,8 +24,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <RenameColumnsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function RenameColumns() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RenameColumnsView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Renaming changes what a column is called, never what it holds. No row moves and no value is copied into a different slot.</p>
     <p>A mapping keyed by the old name is safer than listing four new names in order: if the table arrives with its columns shuffled, every label still lands on the right data. Try the shuffled example to see it.</p>
   </>} />

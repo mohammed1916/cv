@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GridClassView from './GridClassView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,9 +28,20 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <GridClassView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function NumberOfWaysToReachDestinationInTheGrid() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <GridClassView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Only four numbers are tracked. Each cell of a class has the same number of moves into every other class, so the grid never needs to be stored cell by cell.</p>

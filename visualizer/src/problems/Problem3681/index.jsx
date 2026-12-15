@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,24 @@ const definition = {
   ],
 }
 
-export default function MaximumXorSubsequences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} valueAt={i => run.input[i]} active={run.input.indexOf(step.value)} />
     <output aria-label="Best">{step.best === null ? `Inserting ${step.value}` : `Best value in the span: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The XOR of any subsequence is a combination of the values over GF(2), so all subsequence XORs form a linear space.</p>
     <p>Two subsequences can produce any pair of space elements, and their XOR is again in the space. The largest pair XOR is therefore the largest element of the space.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumXorSubsequences() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

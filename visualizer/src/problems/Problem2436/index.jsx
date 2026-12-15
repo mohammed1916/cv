@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SegmentView from './SegmentView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <SegmentView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumSubarraysGcd() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SegmentView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Greedy from the left is optimal here: if a subarray has gcd above one, every shorter piece inside it does too, so making each piece as long as possible never costs an extra cut.</p>
   </>} />

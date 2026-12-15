@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TankView from './TankView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -31,10 +32,20 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <TankView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTotalCost() {
   return <>
-    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
-      renderVisual={({ run, step }) => <TankView run={run} step={step} />}
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <>
         <p>{step.message}</p>
         <p>Refills are bought only when a demand cannot be met, and the n-th refill costs n, so buying late never costs more.</p>

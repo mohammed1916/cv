@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function BeautifulSubsets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     for (const index of step.picked) roles[index] = 'picked'
     return <>
@@ -38,7 +38,18 @@ export default function BeautifulSubsets() {
         roleAt={index => (roles[index] ? 'picked' : step.blocked && index === step.index ? 'blocked' : '')} />
       <output aria-label="Chosen numbers">{`Chosen: ${step.picked.map(i => run.input.nums[i]).join(', ') || '(none)'} · count ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BeautifulSubsets() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subset is beautiful when no two chosen numbers differ by exactly k, so each number is either included or skipped.</p>
     <p>Counting with a map of chosen values makes the conflict check constant time for each candidate.</p>
   </>} />

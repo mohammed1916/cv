@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MaxOperationsSameScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.length} valueAt={index => run.input[index]} active={step.index}
       roleAt={index => (index < step.used ? 'removed' : '')} />
     <output aria-label="Operations">{`Operations so far: ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxOperationsSameScore() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every operation must have the same score, so the score is fixed by the first two numbers.</p>
     <p>Taking pairs from the front is forced, so the count stops at the first pair with a different sum.</p>
   </>} />

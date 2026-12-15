@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const mixed = '{"EmployeeShifts":[{"shift_id":1,"employee_id":7,"start_time":0,"end_time":60},{"shift_id":2,"employee_id":7,"start_time":30,"end_time":90},{"shift_id":3,"employee_id":7,"start_time":90,"end_time":120},{"shift_id":4,"employee_id":9,"start_time":0,"end_time":10},{"shift_id":5,"employee_id":9,"start_time":5,"end_time":15},{"shift_id":6,"employee_id":9,"start_time":10,"end_time":20}]}'
@@ -33,8 +35,8 @@ function RowsTable({ columns, rows, caption }) {
   </table>
 }
 
-export default function FindOverlappingShifts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IntervalView title="Shifts per employee (the pair being compared is highlighted)"
       intervals={run.input.EmployeeShifts.map(shift => ({
         start: shift.start_time, end: shift.end_time, group: `Employee ${shift.employee_id}`,
@@ -43,7 +45,22 @@ export default function FindOverlappingShifts() {
       note="Each bar is one shift in minutes. Half-open ranges: a shift that ends exactly when another starts does not overlap it." />
     <RowsTable caption="Overlap counts so far" columns={['employee_id', 'overlapping_shifts']} rows={step.rows} />
     <output aria-label="Result">{`${run.result.length} employee row${run.result.length === 1 ? '' : 's'} in the final result`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function FindOverlappingShifts() {
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each pair of shifts is checked once, using the shift_id order so a pair is never counted twice.</p>
     <p>Two half-open minute ranges overlap when each starts before the other ends. Shifts that only touch at 5 minutes do not overlap.</p>
   </>} />

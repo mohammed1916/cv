@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import TreeLevelView from "./TreeLevelView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 
@@ -35,11 +36,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <TreeLevelView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function LevelWithMinimumSumVisualizer() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <TreeLevelView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (
         <p>
           Level sums are compared one level at a time with a strict less-than test, so a tie keeps the earlier level. The answer for this tree is level {run.result}.

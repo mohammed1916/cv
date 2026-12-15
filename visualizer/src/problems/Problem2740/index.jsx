@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,28 @@ const definition = {
   ],
 }
 
-export default function FindValueOfPartition() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const pair = step.i >= 1 ? [step.i - 1, step.i] : []
     return <>
       <IndexedSequence label="Sorted numbers" length={run.sorted.length} valueAt={i => run.sorted[i]} active={step.i}
         roleAt={i => (pair.includes(i) ? 'pair' : '')} />
       <output aria-label="Best gap">{`Best gap so far: ${step.best ?? 'none yet'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindValueOfPartition() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The split that minimises max(nums1) - min(nums2) puts a boundary between two neighbouring sorted values.</p>
     <p>So checking every neighbouring pair after sorting is enough.</p>
   </>} />

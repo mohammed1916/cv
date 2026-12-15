@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
-export default function ChooseKElementsWithMaximumSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums1" length={run.input.nums1.length} valueAt={i => run.input.nums1[i]} active={step.at}
       roleAt={i => (run.input.nums1[i] === step.group ? 'group' : '')} />
     <IndexedSequence label="answer" length={run.input.nums1.length} valueAt={i => step.answer[i]} active={step.at} />
     <output aria-label="Pool of nums2 values">{`pool = [${step.best.join(', ')}], k = ${run.input.k}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ChooseKElementsWithMaximumSum() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two indices can only affect each other when their nums1 values differ. Sorting the distinct nums1 values lets the sweep see exactly the strictly smaller values before each group.</p>
     <p>The pool keeps only the k largest nums2 values seen so far, so its sum is the best choice for every index in the next group.</p>
   </>} />

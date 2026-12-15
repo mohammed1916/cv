@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function DesignTodoList() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     {step.tasks === null
       ? <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
       : <>
@@ -38,7 +38,18 @@ export default function DesignTodoList() {
         <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
       </>}
     {step.result !== null && <output aria-label="Result">{`Result: ${JSON.stringify(step.result)}`}</output>}
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignTodoList() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each user owns a separate list of tasks. Completing a task only flags it, so the listing skips flagged tasks rather than removing them.</p>
     <p>Listings put the earliest due date first and break ties by the lower id; a tag query first narrows the same list to tasks carrying that tag.</p>
   </>} />

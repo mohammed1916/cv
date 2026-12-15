@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import WindowModeView from './WindowModeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '3672',
@@ -27,10 +28,18 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <WindowModeView run={run} step={step} />
+
+const renderReasoning = ({ step }) => <p>{step.message}</p>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem3672Visualizer() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <WindowModeView run={run} step={step} />}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function TransferRequests() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Net balance per building (in minus out)" length={run.input.n} valueAt={i => step.balance[i]}
       active={-1} roleAt={i => (step.balance[i] === 0 ? 'balanced' : '')} />
     <output aria-label="Search state">{`Request ${step.at === run.input.requests.length ? 'end' : step.at}, granted so far ${step.taken}, best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TransferRequests() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each granted request moves one unit out of its source and into its target. A set of requests is achievable when every building ends with zero net change.</p>
     <p>The search decides for each request whether to grant it, tries both choices, and keeps the largest achievable count.</p>
   </>} />

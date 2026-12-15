@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,8 +32,7 @@ const definition = {
   ],
 }
 
-export default function KItemsWithMaximumSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { numOnes, numZeros, numNegOnes } = run.input
     const bag = [...Array(numOnes).fill(1), ...Array(numZeros).fill(0), ...Array(numNegOnes).fill(-1)]
     const onesEnd = numOnes
@@ -49,7 +49,18 @@ export default function KItemsWithMaximumSum() {
       <IndexedSequence label="bag" length={bag.length} valueAt={i => bag[i]} active={-1} roleAt={roleAt} />
       <output aria-label="Bag state">{`k = ${run.input.k}; +1 taken ${takenOnes}, 0 taken ${takenZeros}, -1 taken ${takenNegatives}; total ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KItemsWithMaximumSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Spend the budget greedily in value order: first the +1 items, then the zeros, and only if the budget still exceeds both, the -1 items.</p>
     <p>Each group is taken with a single min(), so the answer is computed in constant time.</p>
   </>} />

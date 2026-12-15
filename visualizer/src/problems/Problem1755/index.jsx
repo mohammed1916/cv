@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function ClosestSubsequenceSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Left sums (sorted)" length={step.lsums.length} valueAt={i => step.lsums[i]}
       active={step.a} roleAt={i => (i === step.a ? 'current' : '')} />
     <IndexedSequence label="Right sums (sorted): binary search for goal minus the current left sum" length={step.rsums.length} valueAt={i => step.rsums[i]}
@@ -42,7 +42,18 @@ export default function ClosestSubsequenceSum() {
         return i === step.candidate ? 'probe' : ''
       }} />
     <output aria-label="Best">{`Goal ${run.input.goal}. Best difference: ${step.best ?? 'not yet'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ClosestSubsequenceSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every subsequence is a left choice plus a right choice, so the sums of each half are enough. Sorting the right sums lets a binary search find the one closest to goal minus each left sum.</p>
     <p>The answer is the smallest difference between the goal and any combined sum.</p>
   </>} />

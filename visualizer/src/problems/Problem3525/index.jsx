@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ProductTreeView from './ProductTreeView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -25,8 +26,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <ProductTreeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindXValueOfArrayII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ProductTreeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Removing a prefix and then a suffix leaves a subarray from start to some end, so each query counts end positions by the remainder of that product. Only remainders matter, and k is at most 5, so a node needs just a few counters.</p>
     <p>A node stores the product of its range and how many of its prefixes reach each remainder. When two ranges join, the left prefixes are unchanged, while a right prefix gets multiplied by the whole left product. That is the shift shown in the table.</p>
     <p>A query combines the O(log n) nodes covering start onward, left to right, using the same shift with the product so far as the multiplier. An update only rebuilds the path from one leaf to the root.</p>

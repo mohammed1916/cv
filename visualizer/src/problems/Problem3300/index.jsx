@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function DigitSumMinimum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Digit sums" length={run.input.nums.length} active={step.index}
       valueAt={index => `${run.sums[index]}`}
       roleAt={index => (index < step.index ? 'seen' : '')} />
     <output aria-label="Best so far">{`Best so far: ${step.best ?? 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DigitSumMinimum() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each number is replaced by the sum of its digits, and the replacement is the only value that matters.</p>
     <p>The answer is the minimum over all replacements, so one pass that keeps the smallest value is enough.</p>
   </>} />

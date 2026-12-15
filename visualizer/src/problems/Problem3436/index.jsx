@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
 const cell = { border: '1px solid currentColor', padding: '4px 8px', textAlign: 'left' }
@@ -31,12 +32,22 @@ const definition = {
   ],
 }
 
-export default function Problem3436() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     {Object.entries(run.input).map(([name, rows]) => <section key={name}><h3>{name} (input)</h3><Grid rows={rows} /></section>)}
     <section><h3>Current rows</h3><Grid rows={step.rows} /></section>
     <output aria-label="Result rows">{`Result: ${run.result.length} row${run.result.length === 1 ? '' : 's'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3436() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each email is judged on its own. The local part must begin with a letter, and only letters, digits, underscores, dots and hyphens may follow.</p>
     <p>The domain test is exact, so another domain or different capitalization fails.</p>
   </>} />

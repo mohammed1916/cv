@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumDivisionOperationsToMakeArrayNonDecreasing() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <div aria-label="Array values" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '12px 0' }}>
       {run.input.nums.map((v, i) => {
         const active = i === step.index
@@ -49,7 +49,18 @@ export default function MinimumDivisionOperationsToMakeArrayNonDecreasing() {
       </> : <span>{step.message}</span>}
     </div>
     <output aria-label="Step message" style={{ color: 'var(--text)' }}>{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDivisionOperationsToMakeArrayNonDecreasing() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Dividing by the greatest proper divisor always lands on the smallest prime factor, so a value can only walk down a fixed chain of smaller values.</p>
     <p>Scanning from the right and lowering each value just enough to fit its right neighbour keeps the most room for the values on its left.</p>
   </>} />

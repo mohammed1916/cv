@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumOneBitOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const bits = x => x.toString(2).padStart(10, '0').split('')
     const row = (label, value, highlight = -1) => <tr key={label}>
       <th scope="row" style={{ textAlign: 'left', color: 'var(--text)', paddingRight: 12 }}>{label}</th>
@@ -48,7 +48,18 @@ export default function MinimumOneBitOperations() {
       </table>
       <p style={{ color: 'var(--text)' }}>{step.bit < 0 ? 'No bit position is active yet.' : `Bit position ${step.bit} (the highlighted column) is where the current value is read.`}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOneBitOperations() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The answer is the XOR of n and all of its right shifts. Each operation changes one bit in a fixed order, so the minimum count is the inverse Gray code of n.</p>
     <p>The loop folds each shifted value into the result, which reproduces that XOR bit by bit from the top.</p>
   </>} />

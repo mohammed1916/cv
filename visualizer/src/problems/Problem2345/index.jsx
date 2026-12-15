@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MountainView from './MountainView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <MountainView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindingVisibleMountains() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MountainView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A mountain is covered when another ground interval contains its interval, so the peak sits under that slope or on its boundary. Two identical peaks cover each other, so neither counts.</p>
   </>} />

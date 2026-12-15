@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function ConcatPalindrome() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={index => run.input.s[index]} active={-1} />
     <IndexedSequence label="t" length={run.input.t.length} valueAt={index => run.input.t[index]} active={-1} />
     <output aria-label="Best so far">{`Piece of s: "${step.piece}", best length so far ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConcatPalindrome() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The palindrome is one substring of s followed by one substring of t, so every pair of pieces is a candidate.</p>
     <p>Each candidate is checked from both ends at once, and the longest one that reads the same both ways is the answer.</p>
   </>} />

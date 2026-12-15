@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function SumAndReverse() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Candidates tried" length={step.checked} valueAt={index => index} active={step.x} />
     <output aria-label="Candidate">{`Candidates checked: ${step.checked}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumAndReverse() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A number x plus its reverse is at most num, so the search only needs candidates from 0 up to num.</p>
     <p>Reversing a number takes its digits from the last one up, the same way as the mirror distance problem.</p>
   </>} />

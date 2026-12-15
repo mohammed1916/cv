@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function MinMaxSumSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="Array" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.end}
         roleAt={i => (step.start >= 0 && i >= step.start && i <= step.end ? 'window' : '')} />
       <output aria-label="Running total">{`Running total: ${step.total}`}</output>
     </>
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinMaxSumSubarrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Growing each subarray from its start keeps its minimum and maximum up to date with one comparison each.</p>
   </>} />

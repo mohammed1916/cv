@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,24 @@ const definition = {
   ],
 }
 
-export default function ComputeAlternatingSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} valueAt={index => run.input[index]} active={step.index}
       roleAt={index => (index % 2 === 0 ? 'added' : 'subtracted')} />
     <output aria-label="Total">{`Total so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Even indices are added and odd indices are subtracted, so one pass with the index parity gives the answer.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ComputeAlternatingSum() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

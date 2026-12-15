@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function DesignSpreadsheet() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table className="algorithm-sheet" aria-label="Spreadsheet cells">
       <thead><tr><th scope="col" aria-label="Row"> </th>{COLUMNS.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead>
       <tbody>{Array.from({ length: run.input.rows }, (_, r) => r + 1).map(row => <tr key={row}>
@@ -43,7 +43,18 @@ export default function DesignSpreadsheet() {
     </table>
     <OperationLog title="Operation timeline" ops={run.input.ops.reduce((acc, op, i) => { acc.push({ name: op[0], args: op.slice(1).join(' '), returned: op[0] === 'get' ? run.result[acc.filter(o => o.name === 'get').length] : undefined }); return acc }, [])} current={step.op} through={step.op} />
     <output aria-label="Formula results">{step.results.length ? `results: ${step.results.join(', ')}` : 'no formula results yet'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignSpreadsheet() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The sheet keeps only the cells that were set. Reading a cell that is not stored gives zero, so a reset simply removes the entry.</p>
     <p>A formula reads each operand once at the moment of the call and adds them, which is why later changes do not alter earlier results.</p>
   </>} />

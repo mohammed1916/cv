@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function MaximumSumThreeDivisibleByThree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run }) => (
+const renderVisualStep = ({ run }) => (
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={-1}
       roleAt={i => `remainder ${run.input.nums[i] % 3}`} />
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumSumThreeDivisibleByThree() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A triple sums to a multiple of 3 only when its remainders are all equal or are 0, 1 and 2, so only those candidates need checking.</p>
   </>} />

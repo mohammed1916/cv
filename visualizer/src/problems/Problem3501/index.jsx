@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function MaximizeActiveSectionWithTradeII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]}
       active={step.block ? step.block[0] : step.window ? step.window[0] : -1}
       roleAt={i => {
@@ -39,7 +39,18 @@ export default function MaximizeActiveSectionWithTradeII() {
         return ''
       }} />
     <output aria-label="Query answers">{`answers so far: ${step.answers.length ? step.answers.join(', ') : 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeActiveSectionWithTradeII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A trade converts one block of ones that has zeros on both sides into zeros, and then fills the longest zero run with ones.</p>
     <p>The augmented ones at both ends stop blocks at the boundary from counting as surrounded, and they never add to the count.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>

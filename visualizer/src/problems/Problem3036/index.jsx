@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function MatchingSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const signs = []
     for (let i = 0; i + 1 < run.input.nums.length; i++) signs.push(Math.sign(run.input.nums[i + 1] - run.input.nums[i]))
     return <>
@@ -38,7 +38,18 @@ export default function MatchingSubarrays() {
         roleAt={i => (i === step.index && step.phase === 'match' ? 'match' : '')} />
       <output aria-label="KMP state">{`Pattern matched so far: ${step.k} of ${run.input.pattern.length}; matches: ${step.matches}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MatchingSubarrays() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subarray matches exactly when its adjacent comparisons equal the pattern, so the problem becomes finding the pattern among the signs.</p>
     <p>KMP reuses the failure table to keep scanning without going back, which also counts overlapping matches.</p>
   </>} />

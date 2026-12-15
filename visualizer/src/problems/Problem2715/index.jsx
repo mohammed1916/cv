@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function TimeoutCancellation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     // One axis from 0 to the later of delay and cancel. The timer bar fills to its end; the decisive event is marked.
     const { delay, cancelAt } = run.input
     const span = Math.max(delay, cancelAt ?? 0, 1)
@@ -41,5 +41,17 @@ export default function TimeoutCancellation() {
       <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)', fontSize: 13 }}><span>0 ms</span><span>delay {delay} ms{cancelAt !== null ? `, cancel ${cancelAt} ms` : ', no cancel'}</span></div>
       <p style={{ margin: 0, color: 'var(--text)' }}>Status: <code>{step.status}</code>{marked !== undefined ? ` at ${marked} ms` : ''}. Result: <code>{step.phase === 'done' || step.phase === 'fire' || step.phase === 'cancel' ? run.result : 'pending'}</code></p>
     </section>
-  }} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function TimeoutCancellation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

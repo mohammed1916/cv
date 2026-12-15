@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,12 +26,22 @@ const definition = {
   ],
 }
 
-export default function CompleteDayPairsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Hours" length={run.input.length} valueAt={i => run.input[i]} active={step.index} roleAt={i => (i < step.index ? 'seen' : '')} />
     <output aria-label="Remainders seen">{`Remainders seen (remainder: count): ${Object.entries(step.seen).map(([r, c]) => `${r}: ${c}`).join(', ') || 'none'}`}</output>
     <output aria-label="Complete-day pairs">{`Complete-day pairs so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CompleteDayPairsI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the remainder of each hour modulo 24 matters, since adding 24 does not change whether a sum is a multiple of 24.</p>
     <p>For each hour, the earlier hours that complete it are exactly those whose remainder is 24 minus this remainder, taken modulo 24.</p>
   </>} />

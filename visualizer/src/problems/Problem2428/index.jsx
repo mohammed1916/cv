@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function MaxHourglassSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const center = step.at ? { row: step.at[0] + 1, col: step.at[1] + 1 } : null
     return <>
       <MatrixGrid label="Grid" matrix={run.input.grid} highlightedCells={step.cells.map(([row, col]) => ({ row, col }))} activeCell={center} />
       <output aria-label="Hourglass sum">{`Current sum: ${step.sum}${step.best !== null ? `, best: ${step.best}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxHourglassSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An hourglass is a 3 by 3 block without its two middle-row corners. Summing all nine cells and subtracting those two corners gives the same total.</p>
     <p>Checking each top-left position once covers every hourglass that fits in the grid.</p>
   </>} />

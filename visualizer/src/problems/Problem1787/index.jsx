@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function ZeroXorSegments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => `class ${i % run.input.k}`} />
     <table aria-label="Cheapest cost for each xor">
       <thead><tr><th>xor</th>{step.best.map((_, x) => <th key={x}>{x}</th>)}</tr></thead>
       <tbody><tr><th>cost</th>{step.best.map((cost, x) => <td key={x}>{cost === Infinity ? '-' : cost}</td>)}</tr></tbody>
     </table>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ZeroXorSegments() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every window of length k has the same xor as the window before it when the value leaving equals the value entering, so each index class modulo k must hold a single value.</p>
     <p>Each class picks one replacement value; the table tracks the cheapest total cost for every xor so far, and the answer is the cost of xor 0.</p>
   </>} />

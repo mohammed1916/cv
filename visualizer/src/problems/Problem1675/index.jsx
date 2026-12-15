@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MinimizeDeviation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Values now" length={step.values.length} valueAt={i => step.values[i]} active={step.picked} />
     <output aria-label="Best deviation">{`Best deviation so far: ${Number.isFinite(step.best) ? step.best : 'none yet'}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeDeviation() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A value that is odd cannot be halved, so the start doubles it. Every value then only moves down, and the largest one is the only one whose halving can reduce the spread.</p>
     <p>The loop stops at the first odd largest value, because nothing can lower it further.</p>
   </>} />

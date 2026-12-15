@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GroupRunView from './GroupRunView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -26,11 +27,22 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <GroupRunView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimizingArrayAfterReplacingPairs() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <GroupRunView run={run} step={step} />}
+      renderVisual={renderStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Final length: ${run.result}.` : ''}

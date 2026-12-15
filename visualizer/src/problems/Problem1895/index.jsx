@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function LargestMagicSquare() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const highlighted = []
     if (step.top >= 0) for (let r = step.top; r < step.top + step.side; r++) for (let c = step.left; c < step.left + step.side; c++) highlighted.push({ row: r, col: c })
     return <>
@@ -37,7 +37,18 @@ export default function LargestMagicSquare() {
       <IndexedSequence label="Line sums of the window (rows, columns, diagonals)" length={step.sums.length} active={-1} valueAt={i => step.sums[i]} roleAt={() => (step.ok === false ? 'differs' : '')} />
       <output aria-label="Size">{`Side under test: ${step.side || '-'}`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestMagicSquare() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A square is magic when all of its row sums, column sums and both diagonal sums are equal. The first square found at the largest size is the answer.</p>
   </>} />

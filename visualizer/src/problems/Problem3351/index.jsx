@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function SumOfGoodSubsequences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} valueAt={index => run.input[index]} active={step.index < run.input.length ? step.index : -1}
       roleAt={index => (index < step.index ? 'seen' : '')} />
     <output aria-label="Total">{step.index >= 0 && step.index < run.input.length ? `Element ${step.value} adds ${step.weight} to the total ${step.total}` : `Total: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumOfGoodSubsequences() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A good subsequence has neighbours that differ by exactly one, so a value x can only follow a value x minus one or x plus one.</p>
     <p>For each value, the table keeps how many good subsequences end there and their total sum. Each new element adds its own subsequence and extends the two neighbouring values.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
@@ -33,11 +34,7 @@ const definition = {
   ],
 };
 
-export default function MaximizeConsecutiveVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <div className="algorithm-visual">
           <IndexedSequence
             label="sorted nums"
@@ -47,7 +44,21 @@ export default function MaximizeConsecutiveVisualizer() {
           />
           <p>best: {JSON.stringify(step.best)} &nbsp; ans: {step.ans}</p>
         </div>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeConsecutiveVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   );

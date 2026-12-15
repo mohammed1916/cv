@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,24 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="value" length={run.input.value.length} valueAt={i => `${run.input.value[i]} / limit ${run.input.limit[i]}`}
+    active={step.index >= 0 ? step.index : -1}
+    roleAt={i => step.dead.includes(i) ? 'inactive' : step.activeSet.includes(i) ? 'active' : ''} />
+  <output aria-label="Running total">{`total ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumTotalFromOptimalActivationOrder() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="value" length={run.input.value.length} valueAt={i => `${run.input.value[i]} / limit ${run.input.limit[i]}`}
-      active={step.index >= 0 ? step.index : -1}
-      roleAt={i => step.dead.includes(i) ? 'inactive' : step.activeSet.includes(i) ? 'active' : ''} />
-    <output aria-label="Running total">{`total ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Once the active count reaches an element's limit, that element can never be activated, so only the largest count seen so far matters for the future.</p>
     <p>Memoizing on (activated set, largest count) reuses every equivalent state across the search.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>

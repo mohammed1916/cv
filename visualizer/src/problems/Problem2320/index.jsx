@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function PlaceHouses() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Arrangements on one side, by plot count" length={step.ways.length} valueAt={index => step.ways[index]} active={step.i} />
     <output aria-label="Step">{step.message}</output>
     {step.phase === 'done' && <output aria-label="Answer">Answer: {run.result}</output>}
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function PlaceHouses() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Houses can sit on plots that are not next to each other, so a side with i plots has a Fibonacci-style count.</p>
     <p>Both sides of the street are independent, so the total is the single-side count squared.</p>
   </>} />

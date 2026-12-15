@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function AddedIntegerI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const sorted1 = [...run.input.nums1].sort((a, b) => a - b)
     const sorted2 = [...run.input.nums2].sort((a, b) => a - b)
     const x = step.x
@@ -41,7 +41,18 @@ export default function AddedIntegerI() {
       <output aria-label="Minimums">{`min(nums1) = ${step.min1}, min(nums2) = ${step.min2}`}</output>
       <output aria-label="Added integer">{x === null ? 'x not yet known' : `x = ${x}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AddedIntegerI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>If adding x to every value of nums1 gives nums2 as a multiset, the smallest value of nums1 plus x must be the smallest value of nums2. Once sorted, the two columns line up one row at a time.</p>
   </>} />
 }

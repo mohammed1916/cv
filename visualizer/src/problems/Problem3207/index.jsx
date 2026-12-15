@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MaximumPointsAfterEnemyBattles() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="sorted energies" length={run.input.enemies.length} valueAt={i => [...run.input.enemies].sort((a, b) => a - b)[i]}
       active={step.low ?? -1} roleAt={i => (i === step.low ? 'cheapest' : i === step.high && step.high !== step.low ? 'largest' : '')} />
     <output aria-label="Energy and points">{`points = ${step.points ?? 0}, energy = ${step.energy ?? run.input.energy}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumPointsAfterEnemyBattles() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Points are gained by paying the cheapest unmarked enemy. Marking an enemy is the only way to gain energy, and it requires at least one point first.</p>
     <p>So the loop spends energy on points whenever it can, and marks from the top of the sorted list only when stuck.</p>
   </>} />

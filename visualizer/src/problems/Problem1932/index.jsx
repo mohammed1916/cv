@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -31,10 +32,7 @@ function toDiagram(node) {
   return { id: node.value, children: [node.left, node.right].filter(Boolean).map(toDiagram) }
 }
 
-export default function Problem1932Visualizer() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
       <div aria-label="Trees in the pool" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         {step.pool.length === 0 && step.merged === null && <em>No trees left in the pool.</em>}
         {step.pool.map((t, i) => <RootedTreeDiagram key={i} root={toDiagram(t)}
@@ -43,7 +41,20 @@ export default function Problem1932Visualizer() {
       {step.merged && <RootedTreeDiagram root={toDiagram(step.merged)} roles={{}} title="Merged tree so far" />}
       {step.attached.length > 0 && <p>Attached so far: {step.attached.map(a => `leaf ${a.leaf} ← tree ${a.root}`).join(', ')}</p>}
       {step.result !== undefined && <output aria-label="Result">Result: {step.result ? step.result.join(', ') : 'null'}</output>}
-    </>}
+    </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1932Visualizer() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
+    definition={definition}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>A tree joins another only by taking the place of one of its leaves. The finished tree is a valid search tree only when its in-order values strictly increase.</p>

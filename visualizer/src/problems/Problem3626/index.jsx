@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, SAMPLE_TEXT } from './algorithm'
 
 function StageRail({ phases, active }) {
@@ -46,12 +47,23 @@ function Rows({ columns = [], rows = [] }) {
   </table>
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <StageRail phases={definition.phases} active={step.phase} />
+  <Rows columns={step.columns} rows={step.rows} />
+  <output aria-label="Step">{step.message}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindStoresWithInventoryImbalance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <StageRail phases={definition.phases} active={step.phase} />
-    <Rows columns={step.columns} rows={step.rows} />
-    <output aria-label="Step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each store is compared with its own average price, so cheap and expensive products are judged within one shop.</p>
     <p>Products priced exactly at the average are left out of both totals.</p>
   </>} />

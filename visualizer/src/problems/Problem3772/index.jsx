@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function MaximumSubgraphScoreInATree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <IndexedSequence label="Node flags" length={run.input.n} valueAt={i => (run.input.good[i] ? 'good' : 'bad')}
       active={step.root} roleAt={i => (step.answers[i] !== undefined ? `score ${step.answers[i]}` : '')} />
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumSubgraphScoreInATree() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each child contributes its best subtree score only when that score is positive, because a negative subtree can always be left out.</p>
   </>} />

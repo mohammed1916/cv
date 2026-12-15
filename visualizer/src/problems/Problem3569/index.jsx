@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,22 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Array" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.query ? step.query[0] : -1} />
+  <output aria-label="Best split">{step.query ? `Best split at ${step.split} gives ${step.best} distinct primes` : 'Choose a query'}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function DistinctPrimesAfterSplit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Array" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.query ? step.query[0] : -1} />
-    <output aria-label="Best split">{step.query ? `Best split at ${step.split} gives ${step.best} distinct primes` : 'Choose a query'}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A split counts distinct primes on each side separately, so repeated primes on one side count once.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function SenderWithLargestWordCount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Senders" length={run.input.senders.length} valueAt={i => run.input.senders[i]} active={step.index} roleAt={i => (i < step.index ? 'counted' : '')} />
     <output aria-label="Word totals">{`Totals: ${Object.entries(step.totals).map(([name, n]) => `${name} ${n}`).join(', ') || 'none yet'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SenderWithLargestWordCount() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each sender&apos;s total is the sum of the word counts of their messages, so messages are only added, never compared.</p>
     <p>When two totals tie, the problem asks for the name that sorts last, so the comparison breaks ties by name.</p>
   </>} />

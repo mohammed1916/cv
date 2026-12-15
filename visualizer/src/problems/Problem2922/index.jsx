@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, sql } from './algorithm'
 import { meta } from './meta'
 import SqlStageBoard from './SqlStageBoard'
+import edgeCaseData from './edgeCaseData.json'
 
 const stagesFor = run => {
   const brandOf = new Map(run.input.items.map(r => [r.item_id, r.item_brand]))
@@ -43,8 +44,8 @@ const definition = {
   ],
 }
 
-export default function Problem2922() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <SqlStageBoard title="Query stages" stages={stagesFor(run)} active={run.frames.indexOf(step) === run.frames.length - 1 ? 2 : step.order === null ? 0 : 1} />
     <table aria-label="Seller brand table">
       <thead><tr><th>seller_id</th><th>brands seen</th><th>verdict</th></tr></thead>
@@ -58,7 +59,18 @@ export default function Problem2922() {
       </tbody>
     </table>
     <output aria-label="Current order">{step.order === null ? `${run.input.orders.length} orders in the table` : `Order ${step.order}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2922() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Joining each order to its item gives the brand sold on that order. Grouping by seller collects a set of distinct brands per seller.</p>
     <p>A seller is kept when its set has at least two brands. The SQL form is a join, a GROUP BY on the seller and a HAVING test on COUNT(DISTINCT brand).</p>
     <pre>{sql}</pre>

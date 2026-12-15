@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FloodRouteView from './FloodRouteView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,9 +25,22 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <FloodRouteView run={run} step={step} />
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2814Visualizer() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <FloodRouteView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={({ run, step }) => <>
       <p>Water spreads first each minute, then the traveler steps. A cell is usable to leave at minute m only if its flood time is greater than m.</p>
       <p>{run ? `Result: ${run.result}.` : ''}</p>

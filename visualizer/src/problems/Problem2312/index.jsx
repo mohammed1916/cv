@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function SellingPiecesOfWood() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <DPTable title="Best value (rows: height, columns: width)" values={step.table}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
     <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Board ${run.input.m} by ${run.input.n}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function SellingPiecesOfWood() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Pieces cannot be rotated, and each cut runs from one edge of the board to the other, so every board splits into two smaller boards.</p>
     <p>A board is worth either its best single piece or the best sum of two smaller boards from one cut.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,12 +31,22 @@ const definition = {
   ],
 }
 
-export default function QueryKthSmallestTrimmedNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.at} roleAt={i => (step.order.length && step.order[0] === i ? 'first' : '')} />
     <output aria-label="Trimmed order">{step.trim === null ? `answers so far: [${(step.result || []).join(', ')}]` : `trim ${step.trim}, k ${step.k}, order [${step.order.join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function QueryKthSmallestTrimmedNumber() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A trimmed number is the last trim digits of the original string. Equal-length digit strings compare the same way their numeric values do.</p>
     <p>Sorting by the pair (trimmed value, index) breaks ties by original position, so the kth entry is the kth smallest in that order.</p>
   </>} />

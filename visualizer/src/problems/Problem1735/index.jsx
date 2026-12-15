@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function ProductArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Queries" length={run.input.queries.length}
       valueAt={i => `[${run.input.queries[i][0]}, ${run.input.queries[i][1]}]`}
       active={step.query ?? -1}
@@ -36,7 +36,18 @@ export default function ProductArrays() {
       rowLabels={step.table.map((_, i) => i)} columnLabels={step.table[0].map((_, j) => j)}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ProductArrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An array with product k has positive entries, so each prime p with exponent e must be split across the n positions. That split is stars and bars: C(e + n - 1, n - 1).</p>
     <p>Different primes never interact, so the answer multiplies their counts.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import EvenEndingsView from "./EvenEndingsView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2495",
@@ -27,11 +28,22 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <EvenEndingsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function NumberSubarraysEvenProduct() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <EvenEndingsView run={run} step={step} />}
+      edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           A subarray product is even exactly when the subarray contains an even value. Scanning left to right, each index ends the subarrays that start at or before the most recent even value.

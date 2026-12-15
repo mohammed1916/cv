@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
 const cell = { border: '1px solid currentColor', padding: '4px 8px', textAlign: 'left' }
@@ -31,12 +32,22 @@ const definition = {
   ],
 }
 
-export default function Problem3465() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     {Object.entries(run.input).map(([name, rows]) => <section key={name}><h3>{name} (input)</h3><Grid rows={rows} /></section>)}
     <section><h3>Kept so far</h3><Grid rows={step.rows} /></section>
     <output aria-label="Result">{`Products returned: ${run.result.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3465() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A description qualifies only when the serial stands alone: the characters just before SN and just after the two letters must not be letters or digits.</p>
     <p>Each product is scanned once, and the kept rows are returned in product_id order.</p>
   </>} />

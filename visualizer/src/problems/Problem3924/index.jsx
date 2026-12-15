@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3924,
   phases: [
     { id: 'start', label: 'Candidates', description: 'List the thresholds: zero and every edge weight.' },
     { id: 'try', label: 'Try threshold', description: 'Count the fewest heavy edges to each node for this threshold.' },
@@ -27,12 +30,26 @@ const definition = {
   ],
 }
 
-export default function MinimumThresholdPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Fewest heavy edges to each node" length={run.input.n} valueAt={j => (step.dist[j] === null ? '-' : step.dist[j])} active={run.input.target} roleAt={j => (j === run.input.source ? 'source' : '')} />
     <output aria-label="Threshold">{`Candidates: ${step.candidates.join(', ')}. Current threshold: ${step.t ?? '-'}. Allowed heavy edges: ${run.input.k}.`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumThresholdPath() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The answer is always one of the edge weights or zero, so only those thresholds need to be tried, smallest first.</p>
     <p>For a fixed threshold, the number of heavy edges on a path is a 0-1 cost, so a 0-1 search gives the fewest heavy edges to every node.</p>
   </>} />

@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '3665',
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function TwistedMirrorPathCount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <table className="algorithm-grid" aria-label="Mirror grid with path counts">
       <tbody>{run.input.grid.map((row, i) => <tr key={i}>{row.map((cell, j) => {
         const onPath = step.path.some(([r, c]) => r === i && c === j)
@@ -43,8 +43,21 @@ export default function TwistedMirrorPathCount() {
     <output aria-label="Move check">{step.dir
       ? `${step.dir === 'R' ? 'Right' : 'Down'} from (${step.at[0]}, ${step.at[1]}): ${step.message}`
       : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Only right and down moves are allowed, so each cell is final once every cell above and to the left has been processed.</p>
     <p>A move that meets a mirror is one move: the robot is turned and keeps stepping until it reaches an empty cell or leaves the grid. Each move adds its ways to the cell where it lands.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function TwistedMirrorPathCount() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

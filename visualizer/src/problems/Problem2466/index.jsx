@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Ways by length" length={run.input.high + 1} valueAt={i => step.ways[i]}
+    active={step.length} roleAt={i => (i >= run.input.low && i <= run.input.high ? 'counted' : '')} />
+  <output aria-label="Total">{step.phase === 'done' ? `Answer: ${run.result}` : `Length ${step.length} of ${run.input.high}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountGoodStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Ways by length" length={run.input.high + 1} valueAt={i => step.ways[i]}
-      active={step.length} roleAt={i => (i >= run.input.low && i <= run.input.high ? 'counted' : '')} />
-    <output aria-label="Total">{step.phase === 'done' ? `Answer: ${run.result}` : `Length ${step.length} of ${run.input.high}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every good string is built by appending a block of zero zeros or a block of one ones, so each length is the sum of two shorter lengths.</p>
     <p>The answer adds up the counts for every length from low to high.</p>
   </>} />

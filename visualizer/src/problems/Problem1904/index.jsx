@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function FullRounds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Quarter-hour round starts" length={96} valueAt={index => clock(index)} roleAt={index => (run.slots.includes(index) ? 'completed' : '')} active={step.slot ?? -1} />
     <output aria-label="Rounds">{`Full rounds so far: ${step.slots.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FullRounds() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A round starts on a quarter hour and lasts fifteen minutes. The first round you can finish starts at the first quarter hour at or after login.</p>
     <p>Logout after midnight is handled by adding a day to the logout time, then counting each round that ends before logout.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -27,16 +28,26 @@ const definition = {
   ],
 }
 
-export default function Problem2330Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
         <IndexedSequence label="letters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.l}
           roleAt={i => (i === step.l ? 'l' : i === step.r ? 'r' : step.l >= 0 && (i < step.l || i > step.r) ? 'done' : step.match === false && (i === step.l || i === step.r) ? 'mismatch' : '')} />
         <output aria-label="Mismatches">{`mismatches ${step.mismatches} of ${Math.floor(run.input.s.length / 2)} pairs checked`}</output>
         <p role="status">{step.message}</p>
-      </>}
+      </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2330Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={() => <>
         <p>A palindrome matches each letter with its mirror. Walk l and r inward from both ends, comparing one pair at a time.</p>
         <p>Each mismatched pair needs one change, and one change can fix only one pair. Two changes are enough exactly when there are at most two mismatched pairs.</p>

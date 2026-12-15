@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,11 +26,22 @@ const definition = {
   ],
 }
 
-export default function GetSizeOfDataFrame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Size as [rows, columns]" length={step.out.length} valueAt={i => step.out[i]} active={step.at}
       roleAt={i => (i === 0 ? 'rows' : 'columns')} />
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GetSizeOfDataFrame() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The shape is a pair: the first number counts rows, the second counts columns.</p>
   </>} />

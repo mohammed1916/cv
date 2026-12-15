@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3897,
   phases: [
     { id: 'segments', label: 'Segments', description: 'Build each run of ones and zeros.' },
     { id: 'place', label: 'Place', description: 'Append segments in the chosen order.' },
@@ -41,8 +43,7 @@ function SegmentTable({ segments, order, placed, current }) {
   </table>
 }
 
-export default function MaximumValueOfConcatenatedBinarySegments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const { frames } = buildTrace(run.input)
     const finalOrder = frames.at(-1).order
     const segments = run.input.nums1.map((o, i) => ({ index: i, ones: o, zeros: run.input.nums0[i], len: o + run.input.nums0[i], val: ((1n << BigInt(o)) - 1n) << BigInt(run.input.nums0[i]) }))
@@ -57,7 +58,22 @@ export default function MaximumValueOfConcatenatedBinarySegments() {
       </section>
       <output aria-label="Concatenated value">{`Value so far ${step.total.toString(2) || '0'} (binary). ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumValueOfConcatenatedBinarySegments() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Placing a segment shifts everything before it left by the segment length, so a segment with a high value per bit is best placed earlier.</p>
     <p>Two adjacent segments are ordered by comparing their values scaled by each other's lengths, which gives a fixed sort order.</p>
   </>} />

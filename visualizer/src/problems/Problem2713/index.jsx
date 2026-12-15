@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import * as model from './algorithm'
 
 const definition = {
@@ -32,8 +33,7 @@ const cellStyle = (active, filled) => ({
   background: filled ? 'var(--primary-glow)' : 'var(--surface)', color: 'var(--text)',
 })
 
-export default function MaxIncreasingCells() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const mat = run.input
     const m = mat.length, n = mat[0].length
     const table = step.table ?? []
@@ -57,7 +57,18 @@ export default function MaxIncreasingCells() {
       </div>
       <p style={{ margin: 0, color: 'var(--text)' }}>{step.message}</p>
     </section>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => model.buildTrace(model.parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxIncreasingCells() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path may jump to any cell in the same row or column, so the best smaller value in each row and each column is all a cell needs.</p>
     <p>Cells with the same value cannot follow each other, so a whole group of equal values is finished before the row and column bests are raised.</p>
   </>} />

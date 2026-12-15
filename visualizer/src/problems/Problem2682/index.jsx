@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,24 @@ const definition = {
   ],
 }
 
-export default function CircularGameLosers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Receipts per friend (friend number in brackets is 0-based)" length={run.input.n}
       valueAt={i => step.received[i]} active={step.holder} indexOffset={0}
       roleAt={i => (step.received[i] === 0 ? 'no ball' : '')} />
     <output aria-label="Turn">{`Turn ${step.turn}, holder friend ${step.holder + 1}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CircularGameLosers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Pass number t moves the ball t times k steps. The first friend to receive it twice ends the game, and everyone else is a loser.</p>
     <p>Holding the counts in one array makes the stop condition a single check.</p>
   </>} />

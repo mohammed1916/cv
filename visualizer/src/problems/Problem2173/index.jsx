@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 import { meta } from './meta'
 import StreakRunView from './StreakRunView'
@@ -31,12 +32,22 @@ function RowTable({ rows, label }) {
   </table>
 }
 
-export default function LongestWinningStreak() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <StreakRunView run={run} step={step} phases={phases} />
     <h3>Working table</h3>
     <RowTable rows={step.rows} label={`${meta.title} working table`} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestWinningStreak() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>This walkthrough uses invented sample matches.</p>
     <p>Only the player’s own matches count, so a day with no match is skipped rather than breaking the run.</p>
     <p>A win adds one to the current streak; a draw or loss resets it to zero. The longest value seen is kept for each player.</p>

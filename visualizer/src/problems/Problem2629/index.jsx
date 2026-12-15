@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import ComposeView from './ComposeView'
 
@@ -27,9 +28,20 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => <ComposeView view={step.view} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FunctionComposition() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <ComposeView view={step.view} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>The composed function is f(g(h(x))): the rightmost function sees the input first and each function feeds its result to the one on its left.</p>
       <p>With no functions the composition is the identity, so the input comes straight back.</p>

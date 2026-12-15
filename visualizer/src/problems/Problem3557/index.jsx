@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,22 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Word" length={run.input.word.length} valueAt={i => run.input.word[i]} active={step.at ?? -1} />
+  <output aria-label="Best">{`Best count so far: ${step.best}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function NonIntersectingSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Word" length={run.input.word.length} valueAt={i => run.input.word[i]} active={step.at ?? -1} />
-    <output aria-label="Best">{`Best count so far: ${step.best}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A substring that starts and ends with the same letter can end at the current position, so the prefix count only needs the best earlier prefix.</p>
   </>} />

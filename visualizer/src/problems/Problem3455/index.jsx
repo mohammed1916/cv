@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function ShortestMatchingSubstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.start}
       roleAt={i => (step.middle >= 0 && i === step.middle ? 'middle' : step.start >= 0 && i >= step.start && i < step.end ? 'span' : '')} />
     <output aria-label="Pattern parts">{`Pattern p = ${run.input.p}, best: ${step.best ?? 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ShortestMatchingSubstring() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The pattern is a prefix, a middle and a suffix separated by two stars, so each part can be placed greedily.</p>
     <p>For a fixed start, taking the earliest middle and then the earliest suffix gives the shortest possible end.</p>
   </>} />

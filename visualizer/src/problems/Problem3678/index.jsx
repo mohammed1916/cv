@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,13 +27,25 @@ const definition = {
   ],
 }
 
-export default function SmallestAbsentAboveAverage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={-1}
       roleAt={i => (step.candidate !== null && run.input.nums[i] === step.candidate ? 'match' : '')} />
     <output aria-label="Candidate check">{step.candidate === null ? 'Computing the average' : `candidate ${step.candidate} ${step.taken ? 'is present' : 'is absent'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The average splits the number line. Any integer above it is a candidate, and the smallest candidate missing from the list is the answer.</p>
     <p>Starting at the first integer above the average and stepping upward means no smaller valid integer is skipped.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestAbsentAboveAverage() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

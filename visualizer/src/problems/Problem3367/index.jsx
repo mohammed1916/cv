@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MaximizeSumOfWeights() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     if (step.current !== null) roles[step.current] = 'focus'
     return <>
@@ -36,7 +36,19 @@ export default function MaximizeSumOfWeights() {
         ? `Node ${step.current}: free ${step.free[step.current]}, linked ${step.linked[step.current]}`
         : `Best total so far: ${step.free[0] ?? 'pending'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeSumOfWeights() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For each node, track two totals: the best subtree weight when the edge to its parent is removed, and when it is kept. Keeping the parent edge leaves one fewer slot for child edges.</p>
     <p>At each node, the child edges worth keeping are the largest positive gains, taken up to the slot limit.</p>
   </>} />

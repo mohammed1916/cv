@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -52,8 +53,7 @@ function relatedList(pairs) {
   return [...map.entries()].sort((a, b) => a[0] - b[0])
 }
 
-export default function ReconstructTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const tree = treeFrom(step.links)
     const roles = {}
     for (const id of step.universal ?? []) roles[id] = 'focus'
@@ -76,7 +76,18 @@ export default function ReconstructTree() {
       </div>
       <output aria-label="Current group" style={{ display: 'block', marginTop: 10 }}>{`Group: ${step.group?.join(', ') || 'none'}. ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ReconstructTree() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>In a rooted tree, a value related to every other value must lie on the path from the root, so those values form a chain at the top.</p>
     <p>Removing that chain leaves groups that are unrelated to one another, and each group is solved the same way. Two or more values in one chain means the chain could be ordered two ways.</p>
   </>} />

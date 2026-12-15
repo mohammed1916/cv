@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import TreeDiagram from "../../components/shared/TreeDiagram";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -56,11 +57,7 @@ function layout(edges) {
   return positions;
 }
 
-export default function Problem3372Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const edges = run.input.edges1;
         const positions = layout(edges);
         const nodes = [...positions.keys()].map(id => ({ id, val: id }));
@@ -81,7 +78,23 @@ export default function Problem3372Visualizer() {
               labelForNode={node => (step.tree === "second" && node.id === step.current ? `bridge ${step.bridge}` : "")} />
           </>
         );
-      }}
+      }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3372Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

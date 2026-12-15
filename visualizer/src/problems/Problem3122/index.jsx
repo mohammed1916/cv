@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function SatisfyConditions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <RecurrenceGrid
         rowLabels={Array.from({ length: 10 }, (_, c) => `colour ${c}`)}
@@ -39,7 +40,18 @@ export default function SatisfyConditions() {
         roleAt={(r, c) => (c === step.column ? 'current' : step.history[c] ? 'filled' : '')} />
       <output aria-label="Column costs">{step.column < 0 ? 'Before the first column' : `Column ${step.column}: ${step.previous.join(', ')}`}</output>
     </>
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SatisfyConditions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each column takes one colour, and the cost is the number of cells that must change to that colour; neighbouring columns cannot share a colour.</p>
   </>} />

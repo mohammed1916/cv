@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -48,8 +49,7 @@ function Plot({ points, path, current }) {
   </svg>
 }
 
-export default function ServiceCentre() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const upto = run.frames.indexOf(step)
     const path = run.frames.slice(0, upto + 1).map(f => ({ x: f.x, y: f.y }))
     return <>
@@ -66,7 +66,18 @@ export default function ServiceCentre() {
       </table>
       <output aria-label="Candidate">{`Candidate (${step.x.toFixed(3)}, ${step.y.toFixed(3)}), total distance ${step.sum.toFixed(4)}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ServiceCentre() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The total distance is convex, so any local improvement points toward the single minimum, the geometric median.</p>
     <p>Weiszfeld's update moves to the average of the points weighted by inverse distance, which lowers the total at each step.</p>
   </>} />

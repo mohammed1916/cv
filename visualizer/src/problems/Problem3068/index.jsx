@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function MaxNodeValueSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Node values" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.index} roleAt={i => (step.gains[i] > 0 ? `flip gives +${step.gains[i]}` : `keep (${step.gains[i]})`)} />
     <output aria-label="Sum so far">{`Flips so far: ${step.count}, sum ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxNodeValueSum() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two flips on adjacent nodes cancel k in one place and apply it in another, so the set of flipped nodes must have even size.</p>
     <p>Flip every value that gains from the change. If that set has odd size, the smallest gain in absolute value is the cheapest correction.</p>
   </>} />

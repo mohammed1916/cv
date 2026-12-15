@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,13 +27,25 @@ const definition = {
   ],
 }
 
-export default function MinimumMovesToEqualArrayElementsIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
       roleAt={i => (i === step.at ? 'window' : '')} />
     <output aria-label="Climb check">{`target ${step.target}, total moves ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Only increases are allowed, so the final level must be at least the largest value. Reaching the largest value itself is the cheapest choice.</p>
     <p>Each value therefore costs exactly the difference from the largest, and the total is the sum of those differences.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumMovesToEqualArrayElementsIII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

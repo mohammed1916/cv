@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function LastRoomTwo() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const active = step.cell ? { row: step.cell[0], col: step.cell[1] } : null
     return <>
       <MatrixGrid matrix={run.input.move_time} label="Room opens at second" activeCell={active} cellWidth={44} cellHeight={40} />
       <DistanceMatrixView label="Earliest arrival so far (either parity)" matrix={step.matrix} activeCell={active} />
       <output aria-label="Time">{step.phase === 'done' ? `Answer: ${run.result}` : `Current time: ${step.time}, next move takes ${step.next}s`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LastRoomTwo() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The move cost depends on how many moves came before, so a room is reached in two states: one where the next move takes one second and one where it takes two. Each state is settled separately.</p>
   </>} />

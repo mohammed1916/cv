@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function ThresholdOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers in the heap (sorted)" length={step.values.length} valueAt={i => step.values[i]}
       roleAt={i => (step.pair.includes(step.values[i]) ? 'combining' : step.values[i] >= run.input.k ? 'done' : '')} />
     <output aria-label="Operations">{`Operations so far: ${step.ops}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ThresholdOperations() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The smallest number is the only one that can fall below the threshold, so each operation combines the two smallest.</p>
     <p>The result 2x + y is at least as large as both inputs, so the numbers left below the threshold keep shrinking until none remain.</p>
   </>} />

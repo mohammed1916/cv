@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DelayedCountView from './DelayedCountView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -28,8 +29,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <><IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => i === step.i ? 'i' : i === step.j ? 'j' : step.window && i >= step.window[0] && i <= step.window[1] ? 'window' : ''} /><DelayedCountView run={run} step={step} /></>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DelayedCountOfEqualElements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <><IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => i === step.i ? 'i' : i === step.j ? 'j' : step.window && i >= step.window[0] && i <= step.window[1] ? 'window' : ''} /><DelayedCountView run={run} step={step} /></>} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>The valid indices for position i form a suffix starting at i plus k plus one. As i moves left that suffix only grows, so one tally updated by a single addition per step is enough.</p>
     {run ? <p>Final answer: {run.result.join(', ')}.</p> : null}

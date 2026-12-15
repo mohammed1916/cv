@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +30,21 @@ const definition = {
   ],
 }
 
-export default function ApplyOperationsToMakeStringEmpty() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="String" length={run.input.length} valueAt={i => run.input[i]} active={step.index} roleAt={i => (i < step.index ? 'scanned' : '')} />
     <output aria-label="Kept so far">{`Kept so far: ${step.kept || '(nothing yet)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ApplyOperationsToMakeStringEmpty() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every round removes the first remaining copy of each letter, so a letter with count c is gone after c rounds.</p>
     <p>The round before the last one contains exactly the letters with the largest count, each at its last original position.</p>
   </>} />

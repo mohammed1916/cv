@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3878,
   phases: [
     { id: 'window', label: 'Windows', description: 'Extend the window to the right and update the OR.' },
     { id: 'done', label: 'Result', description: 'Report the number of good subarrays.' },
@@ -25,12 +27,26 @@ const definition = {
   ],
 }
 
-export default function CountGoodSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={-1}
       roleAt={i => (step.left < 0 ? '' : i === step.left && i === step.right ? 'l = r' : i === step.left ? 'l' : i === step.right ? 'r' : i > step.left && i < step.right ? 'window' : '')} />
     <output aria-label="Window status">{step.running === null ? `Count ${step.count}` : `Window [${step.left}..${step.right}] OR ${step.running}, count ${step.count}, ${step.good ? 'good' : 'not good'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountGoodSubarrays() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A subarray is good when its OR is one of its own elements. The OR only gains bits as the window grows, so every window is checked against its current OR.</p>
     <p>Each window is checked directly here, which keeps the logic easy to follow on small inputs.</p>
   </>} />

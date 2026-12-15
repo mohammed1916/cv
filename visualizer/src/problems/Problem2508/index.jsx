@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,11 +30,21 @@ const definition = {
   ],
 }
 
-export default function AddEdgesEvenDegrees() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <output aria-label="Odd-degree nodes">{`Odd nodes: ${step.odd && step.odd.length ? step.odd.join(', ') : 'none yet'}`}</output>
     <output aria-label="Candidate edges">{step.pair ? `Candidate: ${step.pair.join(' - ')}` : 'No candidate edge yet.'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AddEdgesEvenDegrees() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Adding an edge changes the parity of exactly two degrees, so only the odd-degree nodes need edges.</p>
     <p>With two odd nodes, either one direct edge or a helper node joined to both works. With four, the only useful choice is which two pairs to join.</p>
   </>} />

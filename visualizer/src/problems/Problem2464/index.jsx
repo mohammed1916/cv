@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import PrefixPieceView from "./PrefixPieceView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2464",
@@ -28,11 +29,22 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <PrefixPieceView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumSubarraysValidSplit() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <PrefixPieceView run={run} step={step} />}
+      edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           The table dp[k] holds the fewest valid pieces that cover the first k values. A piece is valid only when its two end values share a factor above one, so each new prefix tries every start point for its last piece.

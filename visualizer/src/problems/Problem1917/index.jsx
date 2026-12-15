@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
 
@@ -37,11 +38,21 @@ function CurrentTable({ table }) {
   </div>
 }
 
-export default function LeetcodifyFriendsRecommendations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <SqlStages code={code} activeLine={step.activeLine} />
     <CurrentTable table={step.table} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LeetcodifyFriendsRecommendations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only songs heard on the same day count. Two users share a day when they both listened to a song on that day.</p>
     <p>For each pair, count the distinct songs they share on each day. A pair qualifies with three or more on at least one day. Friends are removed, and each remaining pair is written in both directions.</p>
   </>} />

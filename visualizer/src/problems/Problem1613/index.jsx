@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 
 const INPUT_LABEL = "Object with a customers list"
@@ -55,12 +56,22 @@ function NumberStrip({ rows }) {
   </section>
 }
 
-export default function Problem1613() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
       <NumberStrip rows={step.rows} />
       <RowTable label="Working rows" rows={step.rows} />
       <RowTable label="Output" rows={step.output} />
-    </>}
+    </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1613() {
+  return <GuidedProblemWorkspace definition={definition}
+    renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={() => <>{REASONING.map(text => <p key={text}>{text}</p>)}</>} />
 }

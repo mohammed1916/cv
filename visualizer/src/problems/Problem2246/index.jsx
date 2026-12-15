@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,11 +26,21 @@ const definition = {
   ],
 }
 
-export default function LongestDifferentPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Letters by node" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.node ?? -1} roleAt={i => (step.chains[i] !== undefined ? `chain ${step.chains[i]}` : '')} />
     <output aria-label="Best path">{`Best path so far: ${step.best} nodes`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestDifferentPath() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path that turns at node v joins two downward chains. Each chain may only start with a child whose letter differs from v.</p>
     <p>Each node therefore reports one chain upward, and the best path through it uses its two longest usable chains.</p>
   </>} />

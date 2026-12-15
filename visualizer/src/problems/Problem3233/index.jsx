@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function NotSpecialNumbers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label={`Numbers ${run.input.l} to ${run.input.r}`} length={run.input.r - run.input.l + 1}
         valueAt={i => run.input.l + i} active={step.found.length ? step.found[step.found.length - 1] - run.input.l : -1}
         roleAt={i => (step.found.includes(run.input.l + i) ? 'special' : '')} />
       <output aria-label="Special count">{`Special so far: ${step.special}`}</output>
     </>
-  )} renderReasoning={() => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NotSpecialNumbers() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A number has exactly three divisors when it is the square of a prime: 1, the prime, and the square.</p>
     <p>So every prime p whose square falls in the range is special, and the answer is the interval length minus that count.</p>
   </>} />

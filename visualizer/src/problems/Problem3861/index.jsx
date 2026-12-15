@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3861,
   phases: [
     { id: 'setup', label: 'Start', description: 'No box is chosen yet.' },
     { id: 'skip', label: 'Skip', description: 'The box is too small for the item.' },
@@ -29,12 +32,26 @@ const definition = {
   ],
 }
 
-export default function MinimumCapacityBox() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="capacity" length={run.input.capacity.length} valueAt={i => run.input.capacity[i]} active={step.i ?? -1}
       roleAt={i => (i === step.best ? 'best' : run.input.capacity[i] < run.input.itemSize ? 'small' : '')} />
     <output aria-label="Best box">{step.best === -1 ? 'No box chosen yet' : `Best box: ${step.best} (capacity ${run.input.capacity[step.best]})`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCapacityBox() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only boxes with capacity at least the item size can be used, and among those the smallest capacity wastes the least room.</p>
     <p>Keeping the earliest box on ties is achieved by replacing the best only on a strictly smaller capacity.</p>
   </>} />

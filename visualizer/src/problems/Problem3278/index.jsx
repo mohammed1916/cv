@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import SkillFitView from './SkillFitView'
 
@@ -32,12 +33,22 @@ function RowsTable({ columns, rows, caption }) {
   </table>
 }
 
-export default function FindCandidatesForDataScientistPositionII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <SkillFitView step={step} />
     <RowsTable caption="Picks so far" columns={['project_id', 'candidate_id', 'score']} rows={step.rows} />
     <output aria-label="Result">{`${run.result.length} project row${run.result.length === 1 ? '' : 's'} in the final result`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindCandidatesForDataScientistPositionII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A candidate must have every skill of the project. Each matched skill adds 10 when proficiency is above importance and subtracts 5 when it is below.</p>
   </>} />

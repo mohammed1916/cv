@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function ContinuousSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { left } = step
     return <>
       <IndexedSequence label="nums (window marked)" length={run.input.length} active={step.right ?? -1}
@@ -37,7 +37,21 @@ export default function ContinuousSubarrays() {
       <p>{`Total continuous subarrays: ${step.total}`}</p>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ContinuousSubarrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The largest and smallest values of a window are the fronts of two monotonic deques, so the test costs O(1) per check.</p>
     <p>Every window ending at the current index that starts at or after left is continuous, which adds right minus left plus 1 subarrays.</p>
   </>} />

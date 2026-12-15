@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MaxValueOfEquation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const pts = run.input.points
     return <>
       <IndexedSequence label="Points (x, y) with deque marked" length={pts.length} active={step.j ?? -1}
@@ -35,7 +35,18 @@ export default function MaxValueOfEquation() {
       <output aria-label="Deque">{`Candidates (front first): [${step.queue.join(', ')}]`}</output>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxValueOfEquation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For a fixed j, the value y_i minus x_i is the part of the equation that depends on the earlier point i.</p>
     <p>Candidates with a smaller or equal value and a later index are never better, so the deque keeps them in decreasing order.</p>
   </>} />

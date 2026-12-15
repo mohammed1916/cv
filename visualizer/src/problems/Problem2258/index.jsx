@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function EscapeSpreadingFire() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid label="Grid" matrix={run.input.grid} activeCell={step.at && step.at[0] >= 0 ? { row: step.at[0], col: step.at[1] } : null} />
     {step.lo >= 0 && step.hi >= 0 && <AnswerRangeBar title="Safe wait search" min={0} max={run.input.grid.length * run.input.grid[0].length} low={step.lo} high={step.hi} probe={step.t >= 0 ? step.t : null} verdict={step.verdict ?? null} />}
     <output aria-label="Wait search">{step.t >= 0 ? `Testing wait ${step.t}; range [${step.lo}, ${step.hi}]` : step.lo >= 0 && step.hi >= 0 && step.phase === 'search' ? `Range [${step.lo}, ${step.hi}]` : 'Fire spreads from every fire cell.'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EscapeSpreadingFire() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each cell gets the minute the fire reaches it. The person must enter a cell strictly before the fire, except the safehouse, where arriving in the same minute is safe.</p>
     <p>If waiting t minutes works, waiting less also works, so the largest working wait is found by binary search.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function AwareOfSecret() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="People who learn the secret on each day (index 0 unused)" length={step.learned.length} valueAt={index => step.learned[index]} active={step.day} />
     <output aria-label="Step">{step.message}</output>
     {step.phase === 'done' && <output aria-label="Answer">Answer: {run.result}</output>}
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function AwareOfSecret() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A person who learns the secret on day d can share it from day d + delay until day d + forget - 1.</p>
     <p>Each day, the new learners are the sum over that window, so the table only needs the last forget days.</p>
   </>} />

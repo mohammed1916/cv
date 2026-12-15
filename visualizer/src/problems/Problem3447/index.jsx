@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -32,14 +33,24 @@ const definition = {
   ],
 }
 
-export default function AssignElementsToGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Groups" length={step.groups.length} valueAt={index => step.groups[index]} active={-1} />
     <IndexedSequence label="Best element index for each size" length={step.limit + 1}
       valueAt={index => (step.best[index] === null ? '–' : step.best[index])}
       active={step.multiple} roleAt={index => (step.best[index] !== null ? 'filled' : '')} />
     <p>{step.assigned ? `Assigned: ${JSON.stringify(step.assigned)}` : `Elements: ${run.input.elements.join(', ')}`}</p>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AssignElementsToGroups() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>An element can go to a group when its size is divisible by the element, so the smallest index for a size is the smallest index among its divisors.</p>
   </>} />

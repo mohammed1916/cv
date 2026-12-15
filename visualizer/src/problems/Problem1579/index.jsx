@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import EdgeTypesView from './EdgeTypesView'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function RemoveMaxEdges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <EdgeTypesView n={run.input.n} edges={run.input.edges} decisions={step.decisions} activeEdge={step.edge} />
     <p>Alice's groups: {step.groups[0]} · Bob's groups: {step.groups[1]} · each must reach 1 group at the end.</p>
     <table aria-label="Edges and decisions">
@@ -38,7 +38,18 @@ export default function RemoveMaxEdges() {
     </table>
     <output aria-label="Groups">{`Groups: Alice ${step.groups[0]}, Bob ${step.groups[1]}. Kept ${step.kept}.`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RemoveMaxEdges() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Shared edges (type 3) go first because they serve both people, so each one kept is worth as much as possible.</p>
     <p>A private edge is kept only when it joins two groups for its owner. Any edge that does not is redundant for that person.</p>
   </>} />

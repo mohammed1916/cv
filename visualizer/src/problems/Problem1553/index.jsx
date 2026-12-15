@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function EatNOranges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <output aria-label="Remaining oranges">{`Remaining: ${step.remaining}`}</output>
     <table aria-label="Memo table">
       <thead><tr><th>Remaining</th><th>Fewest days</th></tr></thead>
       <tbody>{step.memo.map(e => <tr key={e.remaining}><td>{e.remaining}</td><td>{e.days}</td></tr>)}</tbody>
     </table>
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EatNOranges() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>On each day you may eat one orange, half of the remaining oranges when that is even, or two thirds when the count divides by three.</p>
     <p>Eating one orange first makes a count even or divisible by three, which is why the recurrence adds the remainder before halving or dividing by three.</p>
   </>} />

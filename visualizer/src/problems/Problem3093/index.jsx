@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function LongestCommonSuffixQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Container words">
       <thead><tr><th>Index</th><th>Word</th></tr></thead>
       <tbody>{run.input.words_container.map((w, i) => <tr key={i}><td>{i}</td><td>{w}</td></tr>)}</tbody>
     </table>
     <output aria-label="Answers">{`${step.message} Answers so far: ${step.answers.join(', ') || 'none'}.`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestCommonSuffixQueries() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Reversing every word turns a common suffix into a common prefix, so a trie over reversed words finds the deepest shared path for a query.</p>
     <p>Each node keeps the shortest word through it, with the earliest index on a tie, so the deepest node gives the answer directly.</p>
   </>} />

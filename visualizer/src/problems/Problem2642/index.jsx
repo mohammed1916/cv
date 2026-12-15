@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
@@ -28,15 +29,26 @@ const definition = {
   ],
 }
 
-export default function GraphShortestPathCalculator() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i)),
       edges: step.edges, directed: true, dist: step.dist, active: step.node,
       title: 'Directed graph (edges added so far)',
     }).wgraph} />
     <IndexedSequence label="Answers so far" length={step.answers.length} active={step.answers.length - 1} valueAt={i => step.answers[i]} />
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function GraphShortestPathCalculator() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each query sees only the edges added before it, so every shortestPath call runs Dijkstra on the current graph rather than a cached result.</p>
   </>} />

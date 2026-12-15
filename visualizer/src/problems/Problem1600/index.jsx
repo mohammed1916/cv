@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function FamilyNode({ member, visit }) {
@@ -42,14 +43,24 @@ const definition = {
   ],
 }
 
-export default function ThroneInheritance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <ul aria-label="Family tree" style={{ paddingLeft: 0 }}>
       <FamilyNode member={step.family} visit={step.visit} />
     </ul>
     <p style={{ color: 'var(--text-muted)' }}>Children are listed in birth order, oldest first. Struck-through names are dead and are skipped in an order walk, but they keep their place in the tree.</p>
     <output aria-label="Latest order">{step.answer ? `Order: ${step.answer.join(', ')}` : `Last operation: ${step.op ? step.op.join(' ') : 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ThroneInheritance() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Children are stored in birth order, so a walk from the king that visits children in that order is the inheritance order.</p>
     <p>A death only marks a person as not alive. Their children still inherit, so the tree itself is never cut.</p>
   </>} />

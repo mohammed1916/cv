@@ -1,8 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,16 +29,28 @@ const definition = {
   ],
 }
 
-export default function EdgeReversals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i)),
       edges: run.input.edges, directed: true, dist: step.dist, settled: step.done, active: step.node,
       title: 'Directed graph (costs so far; the table lists every node)',
     }).wgraph} />
     <IndexedSequence label="Edges as given (u to v, weight)" length={run.input.edges.length} valueAt={i => `${run.input.edges[i][0]} to ${run.input.edges[i][1]} (${run.input.edges[i][2]})`} />
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const renderReasoning = ({ step }) => <>
     <p>{step.message}</p>
     <p>Reversing an edge u to v means travelling v to u at twice its weight. Adding that arc up front turns the problem into an ordinary shortest path.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function EdgeReversals() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

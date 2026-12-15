@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -34,18 +35,30 @@ const definition = {
   ],
 };
 
-export default function Problem3389Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
         <>
           <IndexedSequence label="Original count of each letter (index 0 is a)" length={26}
             valueAt={index => step.counts[index]} active={step.letter ?? -1}
             roleAt={index => (index === step.letter ? "current" : "")} />
           <p>Target frequency: {step.target ?? "none yet"} · Cost now: {step.cost ?? "-"} · Best: {step.best}</p>
         </>
-      )}
+      )
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3389Visualizer() {
+  return (
+    <GuidedProblemWorkspace
+      edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function CountDaysTogether() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { aa, la, ab, lb } = step.days
     return <>
       <table aria-label="Stays as day numbers">
@@ -46,7 +46,18 @@ export default function CountDaysTogether() {
       <output aria-label="Current step">{step.message}</output>
       {step.phase === 'done' && <output aria-label="Result">{`Shared days: ${run.result}`}</output>}
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountDaysTogether() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Converting each date to its day of the year turns the question into comparing two intervals of integers.</p>
     <p>The shared days run from the later arrival to the earlier departure, so the count is that difference plus one, or zero when it is negative.</p>
   </>} />

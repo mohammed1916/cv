@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases, sql, sample } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = 'Orders as a JSON list of {minute, order_count} rows, minute running 1..n with n a multiple of 6'
 const complexity = 'O(n) time and O(n / 6) extra space: one pass over the rows and one total per interval.'
@@ -20,8 +21,8 @@ const definition = { phases, parse: parseInput, build: buildTrace, code, python,
 
 const cell = { padding: '4px 8px', borderBottom: '1px solid var(--surface2)', color: 'var(--text)', textAlign: 'left' }
 
-export default function CalculateOrdersWithinEachInterval() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
     const rows = run.input
     const intervals = rows.length / 6
     return <>
@@ -48,5 +49,16 @@ export default function CalculateOrdersWithinEachInterval() {
       </table>
       <output aria-label="Interval step" style={{ color: 'var(--text)' }}>{step.message}</output>
     </>
-  }} renderReasoning={() => reasoning} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CalculateOrdersWithinEachInterval() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => reasoning} />
 }

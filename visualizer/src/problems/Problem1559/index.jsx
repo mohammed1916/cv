@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DisjointSetView from '../../components/shared/DisjointSetView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function DetectCyclesGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const cols = run.input.grid[0].length
     const names = run.input.grid.flatMap((row, r) => [...row].map((_, c) => `(${r},${c})`))
     const letters = run.input.grid.map(row => [...row])
@@ -39,7 +39,18 @@ export default function DetectCyclesGrid() {
       <DisjointSetView parent={step.parent} size={step.size} labels={names} />
       <output aria-label="Step result">{step.message}</output>
     </>
-  }} renderReasoning={() => (
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DetectCyclesGrid() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Two neighbouring cells that already belong to one set are linked by a second route of equal letters, and that route plus the new edge forms a cycle.</p>
       <p>Joining neighbours only when they hold the same letter keeps each set a connected region of one letter, so the first closing join decides the answer.</p>

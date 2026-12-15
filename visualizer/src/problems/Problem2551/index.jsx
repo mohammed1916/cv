@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function PutMarblesInBags() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const shown = step.sorted ?? step.pairs
     const need = run.input.k - 1
     return <>
@@ -37,7 +37,18 @@ export default function PutMarblesInBags() {
         roleAt={i => (step.sorted && i < need ? 'low' : step.sorted && i >= shown.length - need ? 'high' : '')} />
       <output aria-label="Score spread">{`Lowest score: ${step.low ?? 'not yet'}. Highest score: ${step.high ?? 'not yet'}.`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PutMarblesInBags() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A bag scores its first and last marble weights, so each cut between neighbours adds a fixed pair sum no matter which other cuts exist.</p>
     <p>The highest score takes the k minus 1 largest cut costs and the lowest takes the smallest, so the answer is their difference.</p>
   </>} />

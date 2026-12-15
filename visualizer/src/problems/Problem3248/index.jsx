@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function SnakeInMatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const matrix = Array.from({ length: run.input.n }, (_, r) => Array.from({ length: run.input.n }, (_, c) => r * run.input.n + c))
     return <>
       <MatrixGrid label="Cell indices" matrix={matrix} activeCell={step.row >= 0 ? { row: step.row, col: step.col } : null} cellWidth={44} cellHeight={40} />
       <output aria-label="Position">{`Row ${step.row}, column ${step.col}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SnakeInMatrix() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each command changes one coordinate by one. The snake never leaves the grid, so the final cell is always valid.</p>
     <p>Cell (row, column) has index row times n plus column.</p>
   </>} />

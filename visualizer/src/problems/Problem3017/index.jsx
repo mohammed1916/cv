@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,27 @@ const definition = {
   ],
 }
 
-export default function HousesAtDistanceII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="ans (distance k at index k minus one)" length={run.input.n} valueAt={i => step.ans[i]} active={step.dist ? step.dist - 1 : -1}
       roleAt={i => (step.dist && i === step.dist - 1 ? 'pair' : '')} />
     <output aria-label="Current pair">{step.i ? `houses ${step.i} and ${step.j} are ${step.dist} apart` : 'no pair yet'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function HousesAtDistanceII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The houses form a line, plus one extra cable between x and y. The shortest route between two houses is the smaller of walking along the line or using the cable in either direction.</p>
     <p>Each pair adds two ordered counts to the entry for its distance.</p>
   </>} />

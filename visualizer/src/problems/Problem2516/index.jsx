@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function TakeKOfEachCharacter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Characters" length={run.input.s.length} valueAt={index => run.input.s[index]} active={step.right}
       roleAt={index => (step.left <= index && index <= step.right ? 'removed' : 'kept')} />
     <output aria-label="Removed window">{`Removed middle: ${step.right < step.left ? 'empty' : `positions ${step.left}–${step.right}`}, longest ${step.longest}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TakeKOfEachCharacter() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Taking from the two ends is the same as keeping one contiguous middle block. Minimizing the minutes means maximizing the removed middle.</p>
     <p>The removed middle is valid while, for every letter, the removed part holds no more than total minus k of it.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function NumberOfAlternatingXorPartitions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <IndexedSequence label="Array" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.at > 0 ? step.at - 1 : -1} roleAt={i => (step.at > 0 && i < step.at ? 'prefix' : '')} />
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfAlternatingXorPartitions() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A block value is the XOR of two prefix values, so each cut is checked in constant time.</p>
   </>} />

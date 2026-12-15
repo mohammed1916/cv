@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,23 @@ const definition = {
   ],
 }
 
-export default function SpecialRoads() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Points (cost to reach from the start)" length={run.points.length} active={step.point}
       valueAt={i => (step.dist[i] === Infinity ? '∞' : step.dist[i])} roleAt={i => `(${run.points[i][0]}, ${run.points[i][1]})${step.settled[i] ? ' final' : ''}`} />
     <output aria-label="Cost">{`Current point cost: ${step.point >= 0 && step.dist[step.point] !== Infinity ? step.dist[step.point] : '-'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SpecialRoads() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A special road only helps when it is cheaper than walking between its ends, so the search treats each road as one extra edge alongside the Manhattan walks.</p>
   </>} />

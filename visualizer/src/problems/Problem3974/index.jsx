@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3974,
   phases: [
     { id: 'start', label: 'Sort', description: 'Order the values from largest to smallest.' },
     { id: 'step', label: 'Pair', description: 'The next largest value takes the next largest factor, or 1 once the multiplier runs out.' },
@@ -26,11 +28,25 @@ const definition = {
   ],
 }
 
-export default function MaximumTotalSumKSelected() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Input values" length={run.input.nums.length} valueAt={j => run.input.nums[j]} active={-1} />
     <output aria-label="Current step">{`Multiplier for this step: ${step.factor ?? '-'}. Total: ${step.total}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumTotalSumKSelected() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every chosen element is either added or multiplied by the current multiplier, so a larger value should meet a larger factor.</p>
     <p>The factors fall by one per step and are never below 1 when used, so the best plan takes the k largest values in sorted order.</p>
   </>} />

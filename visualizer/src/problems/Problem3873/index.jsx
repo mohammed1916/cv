@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3873,
   phases: [
     { id: 'setup', label: 'Coordinates', description: 'Each x and y value starts alone.' },
     { id: 'join', label: 'Join', description: 'Each point links its x value with its y value.' },
@@ -51,13 +53,27 @@ function Bipartite({ points, groups }) {
   </svg>
 }
 
-export default function MaximumPointsActivatedWithOneAddition() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <Bipartite points={run.input.points} groups={step.groups} />
     <ul aria-label="Activation groups">{step.groups.map((group, index) => <li key={index} data-role="window">
       <strong>Group {index + 1}</strong>: {group.map(([x, y]) => `(${x}, ${y})`).join(' ')}</li>)}</ul>
     <output aria-label="Best total">{step.best === null ? `Groups so far: ${step.groups.length}` : `Best activation count: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumPointsActivatedWithOneAddition() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two points on the same vertical or horizontal line pass activation along, so any chain of such links ends up in one cluster. In the picture, a point is an edge and a cluster is a connected set of edges.</p>
     <p>Adding a point at a chosen x and y links two groups, and the activated total is their sizes plus the new point, so the best choice uses the two largest groups.</p>
   </>} />

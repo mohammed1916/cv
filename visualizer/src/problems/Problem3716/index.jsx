@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { meta } from './meta'
+import edgeCaseData from './edgeCaseData.json'
 
 const ev = (event_id, user_id, event_date, event_type, plan_name, monthly_amount) => ({ event_id, user_id, event_date, event_type, plan_name, monthly_amount })
 const input = rows => JSON.stringify({ subscription_events: rows })
@@ -57,13 +58,25 @@ function StageRail({ phases, active }) {
   </ol>
 }
 
-export default function FindChurnRiskCustomers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <StageRail phases={phases} active={step.phase} />
     <CurrentTable table={step.table} />
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The latest event is the row with the largest event_date, and event_id breaks same-day ties. A cancel as the latest event removes the user at once.</p>
     <p>The historical peak, the first and last event dates, and the downgrade flag all use the whole history, not only the latest row or the downgrade rows.</p>
     <p>The amount test is written as twice the current amount being below the peak, which keeps the strict 50 percent boundary exact. The duration test is at least 60 days.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindChurnRiskCustomers() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

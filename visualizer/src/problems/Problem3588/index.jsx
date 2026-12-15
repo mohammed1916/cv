@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="points" length={run.input.coords.length} valueAt={i => `(${run.input.coords[i][0]}, ${run.input.coords[i][1]})`} roleAt={i => step.triple && step.triple.includes(i) ? 'triangle' : ''} />
+  <CoordinatePlane points={run.input.coords} />
+  <output aria-label="Best">{`Best twice-area: ${step.best}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumTriangleArea() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="points" length={run.input.coords.length} valueAt={i => `(${run.input.coords[i][0]}, ${run.input.coords[i][1]})`} roleAt={i => step.triple && step.triple.includes(i) ? 'triangle' : ''} />
-    <CoordinatePlane points={run.input.coords} />
-    <output aria-label="Best">{`Best twice-area: ${step.best}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Twice the area of a triangle is the base times the height, so a side on a grid line makes the height a single coordinate difference.</p>
   </>} />

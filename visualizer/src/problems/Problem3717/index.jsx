@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ElementChainView from './ElementChainView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -26,16 +27,24 @@ const definition = {
   ],
 }
 
-export default function Problem3717Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <ElementChainView run={run} step={step} />}
-      renderReasoning={({ run, step }) => (
+const renderVisual = ({ run, step }) => <ElementChainView run={run} step={step} />
+
+const renderReasoning = ({ run, step }) => (
         <p>
           {step ? step.message : ''} {run ? `Result: ${JSON.stringify(run.result)}.` : ''}
         </p>
-      )}
-    />
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3717Visualizer() {
+  return (
+    <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
   )
 }

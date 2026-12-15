@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MaskFilterView from './MaskFilterView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2883', phases, parse: parseInput, build: buildTrace, code, python,
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <MaskFilterView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DropMissingData() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MaskFilterView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only the name column decides. A boolean mask gives one True or False per row, and indexing the table with that mask keeps the True rows in their original order.</p>
     <p>Missing means null. An empty string is a real value, so its row stays. Surviving rows keep their index labels, which is why the result can show gaps such as 0, 2, 4.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,13 +28,25 @@ const definition = {
   ],
 }
 
-export default function MaximizeExpressionOfThreeElements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
       roleAt={i => (i === step.at ? 'c' : i === step.a ? 'a' : i === step.b ? 'b' : '')} />
     <output aria-label="Expression state">{`subtract index ${step.at >= 0 ? step.at : 'none'}, a + b = ${step.a >= 0 ? step.a : '-'} and ${step.b >= 0 ? step.b : '-'}, best = ${step.best ?? 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The subtracted value should be the smallest one you can afford, and the two added values should be the largest among the rest.</p>
     <p>Trying every index as the subtracted one and keeping the best score covers every valid triple.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeExpressionOfThreeElements() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

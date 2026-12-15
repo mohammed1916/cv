@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,24 @@ const definition = {
   ],
 }
 
-export default function DecrementalStringConcatenation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Words" length={run.input.words.length} valueAt={i => run.input.words[i]} active={step.index} roleAt={i => (i === step.index ? 'joining' : '')} />
     <output aria-label="Table entries">{`Entries: ${step.entries.map(e => `${e.first}..${e.last}=${e.length}`).join(', ') || 'none'}. Shortest ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DecrementalStringConcatenation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Joining two strings removes at most one letter, and only when the left string ends with the letter the right string starts with.</p>
     <p>Later joins depend only on the first letter, the last letter and the length, so the table keeps the shortest length for each pair of end letters.</p>
   </>} />

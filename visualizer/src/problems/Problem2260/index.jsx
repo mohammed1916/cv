@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
-export default function ConsecutiveCards() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Cards" length={run.input.cards.length} valueAt={i => run.input.cards[i]} active={step.index}
       roleAt={i => (step.runStart >= 0 && i >= step.runStart && i <= step.index ? 'run' : '')} />
     <HashMapView maps={step.maps} ops={step.ops} />
     <output aria-label="Best run">{`Best run: ${step.best === -1 ? 'none yet' : step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConsecutiveCards() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the latest copy of each value matters, because the nearest earlier copy always makes the shortest run ending here.</p>
     <p>Each card is read once, and each lookup is a single hash map step.</p>
   </>} />

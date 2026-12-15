@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function VowelConsonantSubstringsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Letters" length={run.input.word.length} valueAt={i => run.input.word[i]} active={Math.min(step.right, run.input.word.length - 1)}
       roleAt={i => (i >= step.left && i < step.right ? 'window' : '')} />
     <output aria-label="Window">{`Need ${step.need} consonants. Window ${step.left} to ${step.right - 1}. Running total ${step.total}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function VowelConsonantSubstringsII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Counting substrings with at least a threshold of consonants is a single sliding window, so exactly k is the difference of two such counts.</p>
   </>} />

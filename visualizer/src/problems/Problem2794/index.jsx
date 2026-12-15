@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,15 +29,28 @@ const definition = {
   ],
 }
 
-export default function CreateObjectFromTwoArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <RecordStateTable label="Pairs by position"
       columns={['position', 'key', 'value', 'status']}
       rows={run.input.keys.map((k, i) => ({ position: i, key: JSON.stringify(String(k)), value: JSON.stringify(run.input.values[i]), status: step.statuses[i] }))}
       activeRow={step.at} />
     <output aria-label="Object so far">{`{ ${step.entries.map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(', ')} }`}</output>
     <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CreateObjectFromTwoArrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each position pairs one key with one value. Keys are compared as strings, so 3 and "3" are the same key.</p>
     <p>The first position that uses a key decides its value; later positions with that key are skipped.</p>
   </>} />

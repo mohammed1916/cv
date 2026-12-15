@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,17 +27,28 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const { x, y, k } = run.input
+  const square = []
+  for (let r = x; r < x + k; r++) for (let c = y; c < y + k; c++) square.push({ row: r, col: c })
+  return <>
+    <MatrixGrid label="Grid after this step" matrix={step.grid} highlightedCells={square}
+      activeCell={step.top >= 0 ? { row: step.top, col: y } : null} />
+    <output aria-label="Swap status">{step.top >= 0 ? `Swapping rows ${step.top} and ${step.bottom}` : 'Shaded cells form the square'}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FlipSquareSubmatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const { x, y, k } = run.input
-    const square = []
-    for (let r = x; r < x + k; r++) for (let c = y; c < y + k; c++) square.push({ row: r, col: c })
-    return <>
-      <MatrixGrid label="Grid after this step" matrix={step.grid} highlightedCells={square}
-        activeCell={step.top >= 0 ? { row: step.top, col: y } : null} />
-      <output aria-label="Swap status">{step.top >= 0 ? `Swapping rows ${step.top} and ${step.bottom}` : 'Shaded cells form the square'}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Flipping a square vertically reverses the order of its rows. Swapping the outermost pair of rows and moving inward performs that reversal in place.</p>
     <p>Only the k columns inside the square move; cells outside it keep their values.</p>
   </>} />

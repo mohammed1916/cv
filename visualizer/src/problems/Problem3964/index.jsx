@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3964,
   phases: [
     { id: 'start', label: 'Existing light', description: 'Mark what the given bulbs already light.' },
     { id: 'place', label: 'Extra bulb', description: 'The leftmost dark position gets an extra bulb one step to its right.' },
@@ -26,11 +29,25 @@ const definition = {
   ],
 }
 
-export default function MinimumLights() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Lit positions" length={run.input.lights.length} valueAt={j => (step.lit[j] ? 'lit' : 'dark')} active={step.p} />
     <output aria-label="Extra bulbs">{`Extra bulbs so far: ${step.extra}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumLights() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The leftmost dark position can only be lit by a bulb at most one step to its right, and placing it there lights the most ground beyond.</p>
     <p>Each extra bulb covers three positions, so this greedy choice is optimal.</p>
   </>} />

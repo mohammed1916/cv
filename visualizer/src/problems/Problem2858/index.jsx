@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,8 @@ const definition = {
   ],
 }
 
-export default function MinimumEdgeReversals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
     const roles = {}
     if (step.current !== null) roles[step.current] = 'focus'
     return <>
@@ -39,7 +40,18 @@ export default function MinimumEdgeReversals() {
         valueAt={index => step.answer[index] ?? '-'} active={step.current ?? -1}
         roleAt={index => (step.answer[index] !== null ? 'set' : '')} />
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumEdgeReversals() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Rooting the tree at node 0 gives the count directly: every edge that points toward the root must be reversed.</p>
     <p>Moving the start across an edge flips that edge's direction, so the count changes by exactly one step, which avoids recounting the tree for each node.</p>
   </>} />

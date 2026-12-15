@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import Tree1902View from './Tree1902View'
 import './Tree1902View.css'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -34,11 +35,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <Tree1902View run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DepthOfBstVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <Tree1902View run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   )

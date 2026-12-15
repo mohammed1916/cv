@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import * as model from './algorithm'
 
 const definition = {
@@ -12,9 +13,7 @@ const definition = {
 
 const node = { padding: '6px 10px', borderRadius: 6, border: '1px solid var(--border)', background: 'var(--surface)', color: 'var(--text)', minWidth: 56, textAlign: 'center' }
 
-export default function ProblemVisual() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       // Each method returns the same calculator, so the chain is one running value passed left to right.
       const ops = run.input.ops
       const applied = step.phase === 'done' || step.phase === 'step' ? ops.length : 0
@@ -35,6 +34,21 @@ export default function ProblemVisual() {
         </p>
         <p style={{ margin: 0, color: 'var(--text-muted)' }}>Each method returns the calculator itself, so the next call starts from the value the last one left.</p>
       </section>
-    }}
+    }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ProblemVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>{model.WHY.map((text, index) => <p key={index}>{text}</p>)}</>} />
 }

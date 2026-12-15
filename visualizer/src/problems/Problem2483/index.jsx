@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="customers" length={run.input.customers.length} valueAt={index => run.input.customers[index]} active={step.index}
+    roleAt={index => index < step.hour ? 'open' : 'closed'} />
+  <output aria-label="Penalty">{`Closing hour ${step.hour}: penalty ${step.penalty}`}</output>
+  <output aria-label="Best hour">{`Best so far: hour ${step.bestHour} with penalty ${step.best}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumPenaltyForShop() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="customers" length={run.input.customers.length} valueAt={index => run.input.customers[index]} active={step.index}
-      roleAt={index => index < step.hour ? 'open' : 'closed'} />
-    <output aria-label="Penalty">{`Closing hour ${step.hour}: penalty ${step.penalty}`}</output>
-    <output aria-label="Best hour">{`Best so far: hour ${step.bestHour} with penalty ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A shop that closes at hour j is penalised for each Y after the closing and each N before it.</p>
     <p>Moving the closing hour past one customer changes the penalty by exactly one, so the whole sweep takes one pass.</p>
   </>} />

@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import SessionLanes from './SessionLanes'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = 'Object with a Sessions table'
 const complexity = 'O(s * u) for s sessions and u users in the teaching loop. The visualizer caps Sessions at 12 rows.'
@@ -36,10 +37,25 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function SqlStageVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <SessionLanes sessions={run.input.Sessions} firsts={step.phase === 'load' ? [] : (step.columns.includes('first_type') ? step.rows : [])} counted={step.columns.includes('sessions_count') ? step.rows : []} />
     <Rows columns={step.columns} rows={step.rows} />
     <output aria-label="Query output">{step.phase === 'done' ? `Output rows: ${run.result.length}` : step.message}</output>
-  </>} renderReasoning={() => <p>The query first finds each user's earliest session, keeps the users who began as viewers, and counts streamer sessions that start after that first session. Users with no later streaming are dropped. The final rows are sorted by count, then user id, both descending.</p>} />
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function SqlStageVisual() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <p>The query first finds each user's earliest session, keeps the users who began as viewers, and counts streamer sessions that start after that first session. Users with no later streaming are dropped. The final rows are sorted by count, then user id, both descending.</p>} />
 }

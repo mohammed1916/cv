@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import HiringBudgetView from './HiringBudgetView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -14,8 +15,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <HiringBudgetView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SeniorsAndJuniorsToJoinTheCompanyII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <HiringBudgetView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Seniors spend first, so the junior budget is whatever they leave behind. The two levels are therefore settled in that fixed order.</p>
     <p>Within a level salaries only rise, so the first one that does not fit rules out everyone after it. In SQL, that same stop is a running total per level compared with the budget.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LevelMedianView from './LevelMedianView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <LevelMedianView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MedianOfABinarySearchTreeLevel() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LevelMedianView run={run} step={step} />} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>For an even count the upper median is the larger middle value, which is the element at index floor(count / 2) after sorting.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

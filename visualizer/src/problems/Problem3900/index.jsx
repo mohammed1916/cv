@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3900,
   phases: [
     { id: 'totals', label: 'Totals', description: 'Count ones and zeros in the whole string.' },
     { id: 'window', label: 'Windows', description: 'Test each window for a one-swap fix.' },
@@ -27,12 +29,26 @@ const definition = {
   ],
 }
 
-export default function LongestBalancedSubstringAfterOneSwap() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={-1}
       roleAt={i => (step.l < 0 ? '' : i === step.l && i === step.r ? 'l = r' : i === step.l ? 'l' : i === step.r ? 'r' : i > step.l && i < step.r ? (step.fixable ? 'window' : 'excluded') : '')} />
     <output aria-label="Window status">{`Best ${step.best}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestBalancedSubstringAfterOneSwap() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A single swap changes the balance by at most two, so a window is fixable when it is already balanced, or it is two characters off and the matching character sits outside the window.</p>
     <p>The window count is then the answer, and the swap is only used when it is needed.</p>
   </>} />

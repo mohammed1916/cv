@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -42,8 +43,8 @@ function Rotations({ s, t }) {
   </table>
 }
 
-export default function StringTransformation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step, }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step, }) => {
     const rows = run.frames.filter(f => f.phase === 'start' || f.phase === 'step').filter(f => f.step <= step.step || step.phase === 'done')
     const n = run.input.s.length
     return <>
@@ -56,7 +57,18 @@ export default function StringTransformation() {
       </table>
       <p style={{ color: 'var(--text)', margin: 0 }}>{`Each operation: from t there are p - 1 moves that stay at t, and from elsewhere p moves reach t; every state has n - 1 moves in total (n = ${n}).`}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StringTransformation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each operation picks a suffix length from 1 to n minus 1, and the string after it is a rotation of s.</p>
     <p>From any state, the number of choices that land on t depends only on whether the state is t, so two counts are enough to track every sequence.</p>
   </>} />

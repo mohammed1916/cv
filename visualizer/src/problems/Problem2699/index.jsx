@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,13 +32,24 @@ const definition = {
   ],
 }
 
-export default function ModifyEdgeWeights() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Edges (a-b, weight; -1 means unknown)" length={step.edges.length} active={step.current}
       valueAt={i => `${step.edges[i][0]}-${step.edges[i][1]}: ${step.edges[i][2] >= 2000000000 ? 'huge' : step.edges[i][2]}`}
       roleAt={i => (run.input.edges[i][2] === -1 ? 'unknown' : 'fixed')} />
     <output aria-label="Distance">{`Distance from ${run.input.source} to ${run.input.destination}: ${step.d === Infinity ? '∞' : step.d} (target ${run.input.target})`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ModifyEdgeWeights() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each unknown edge is opened in turn. Once an edge is set to 1, the distance can only drop, so the first edge that brings the distance to the target or below can be raised to fill the gap exactly.</p>
   </>} />

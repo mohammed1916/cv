@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import PathParityView from "./PathParityView";
 import RecursiveCallTree from "../../components/shared/RecursiveCallTree";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
@@ -35,11 +36,7 @@ const definition = {
   ],
 };
 
-export default function Problem3437Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <PathParityView run={run} step={step} />
           <RecursiveCallTree
@@ -50,7 +47,21 @@ export default function Problem3437Visualizer() {
             emptyLabel="No placements yet."
           />
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3437Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.phase === "done"

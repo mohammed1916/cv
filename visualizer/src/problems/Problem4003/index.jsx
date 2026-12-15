@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -37,15 +38,30 @@ function PenaltyGrid({ run, current }) {
   </table>
 }
 
-export default function MinimumCostAlternatingPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
     <PenaltyGrid run={run} current={step.phase === 'done' || step.phase === 'settle' || step.phase === 'start' ? step : null} />
     {step.settledList && <section aria-label="Settled states">
       <h3>Settled states, cheapest first</h3>
       <ol>{step.settledList.map((s, k) => <li key={k}>cell ({s.i}, {s.j}), next action {s.parity}: cost {s.cost}</li>)}</ol>
     </section>}
     <output aria-label="Current state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostAlternatingPath() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each move alternates between the right and down directions on odd actions and the left and up directions on even ones.</p>
     <p>Dijkstra runs over the pair of cell and next-action parity, so a wrong-way move or a wait is just another edge with a cost. The settled list shows states in the order they become final.</p>
   </>} />

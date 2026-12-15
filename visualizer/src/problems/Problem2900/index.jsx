@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,13 +29,24 @@ const definition = {
   ],
 }
 
-export default function UnequalGroupsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="words" length={run.input.words.length} valueAt={i => `${run.input.words[i]} (g${run.input.groups[i]})`}
       active={step.index ?? -1} roleAt={i => (step.chain.includes(run.input.words[i]) && i <= step.index ? 'taken' : '')} />
     <p aria-label="Chain">{`Chain: ${step.chain.join(', ') || '(empty)'}`}</p>
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UnequalGroupsI() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only the group label matters here, so a greedy pass is enough: whenever the group changes, the word can be taken without losing any later choice.</p>
   </>} />
 }

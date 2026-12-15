@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TreeDiagram from "../../components/shared/TreeDiagram";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -53,11 +54,7 @@ function layout(edges) {
   return positions
 }
 
-export default function TimeTakenTreeVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const { edges } = run.input
         const n = edges.length + 1
         const positions = layout(edges)
@@ -72,7 +69,21 @@ export default function TimeTakenTreeVisualizer() {
             <p>{step.message}</p>
           </div>
         )
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TimeTakenTreeVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
+     
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

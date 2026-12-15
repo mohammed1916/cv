@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,14 +26,29 @@ const definition = {
   ],
 }
 
-export default function WeightedSumOfTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <table aria-label="Nodes">
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <table aria-label="Nodes">
     <thead><tr><th>Node</th><th>Parent</th><th>Depth</th><th>Value</th></tr></thead>
     <tbody>{run.input.parent.map((p, i) => <tr key={i} data-active={i === step.index ? 'true' : undefined}>
       <td>{i}</td><td>{p}</td><td>{step.depth[i] || '-'}</td><td>{run.input.nums[i]}</td>
     </tr>)}</tbody>
     <caption>{`Height ${step.height ?? 'not yet known'}, total ${step.total}`}</caption>
-  </table>} renderReasoning={() => <>
+  </table>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function WeightedSumOfTree() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A node at depth d carries its value times the number of levels from d down to the deepest level.</p>
     <p>Depths come from walking up to a node whose depth is already known.</p>
   </>} />

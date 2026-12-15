@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,11 +28,26 @@ const definition = {
   ],
 }
 
-export default function MaximumSquareAreaByRemovingFencesFromAField() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label='Candidate sides (largest first)' length={run.items.length} valueAt={i => String(run.items[i])} active={step.active} roleAt={i => step.roles?.[i] ?? ''} />
     <output aria-label="State">{Object.entries(step.state ?? {}).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(', ') : String(value)}`).join(' · ')}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MaximumSquareAreaByRemovingFencesFromAField() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A square is possible when one side length is a gap between two horizontal lines and also a gap between two vertical lines.</p>
     <p>Removing fences only deletes gaps, so using every fence gives the largest possible set of sides.</p>
   </>} />

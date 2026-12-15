@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,8 +24,7 @@ const definition = {
   ],
 }
 
-export default function FancyWorkspace() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const snap = step.snapshot
     const focus = snap.op === 'getIndex' && !snap.done && snap.arg < snap.values.length ? snap.arg : -1
     return <>
@@ -33,7 +33,18 @@ export default function FancyWorkspace() {
       <output aria-label="Lazy state">{`Multiplier ${snap.mul}, offset ${snap.add}, raw stored ${snap.stored.join(', ') || 'none'}`}</output>
       <output aria-label="Answers">{`Answers so far: [${snap.results.join(', ')}]`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FancyWorkspace() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>addAll and multAll only change one shared multiplier and offset, so each one is constant time. Stored values are kept so that their real value is raw times the multiplier plus the offset, which is why appends divide out the current transform first.</p>
   </>} />

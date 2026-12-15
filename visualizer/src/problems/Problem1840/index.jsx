@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function MaximumBuildingHeight() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Building limits (1 to n)" length={run.input.n} valueAt={index => (Number.isFinite(step.limit[index + 1]) ? step.limit[index + 1] : 'free')} active={step.building - 1} />
     <output aria-label="Best height">{`Best height so far: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumBuildingHeight() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each building's cap is tightened by its neighbours: a building cannot be more than one taller than a neighbour, so one pass from each side settles every cap.</p>
     <p>Between two capped buildings, the tallest possible building rises from one cap and falls to the other, which gives the peak (a + b + distance) divided by two.</p>
   </>} />

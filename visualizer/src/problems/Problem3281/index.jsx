@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function MaximizeScoreInRanges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <AnswerRangeBar title="Score search" min={run.domain[0]} max={run.domain[1]} low={step.lo} high={step.hi} probe={step.mid} verdict={step.verdict} />
     <IndexedSequence label="Placed numbers (sorted by range start)" length={step.positions.length || run.sorted.length} valueAt={i => (step.positions.length ? step.positions[i] : run.sorted[i])} roleAt={i => `range ${run.sorted[i]}..${run.sorted[i] + run.input.d}`} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeScoreInRanges() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each range has the same width d, so placing the numbers in order of their starts keeps the order of the chosen values.</p>
     <p>Placing each number as early as possible leaves the most room for the rest, so one greedy pass decides whether a score is achievable.</p>
   </>} />

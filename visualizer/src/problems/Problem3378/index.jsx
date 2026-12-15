@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,25 @@ const definition = {
   ],
 }
 
-export default function LcmComponents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers and their groups" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       roleAt={i => `group ${step.roots[i]}`} />
     <output aria-label="Groups">{`Groups so far: ${step.groups}`}</output>
     <p>{step.pair ? `Pair ${run.input.nums[step.pair[0]]} and ${run.input.nums[step.pair[1]]}: lcm ${step.lcm}.` : 'No pair checked in this step.'}</p>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LcmComponents() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two numbers are linked when their lcm is within the threshold. Linked numbers are connected, so the answer is the number of groups that union-find leaves.</p>
     <p>The lcm is computed as a times b divided by their gcd, which avoids the large intermediate product of a and b.</p>
   </>} />

@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import edgeCaseData from './edgeCaseData.json';
 import { defineWorkspaceAlgorithm, assertWorkspaceRun } from '../../components/shared/workspaceAlgorithm';
 import authoredExamples from '../../config/examples/contains-duplicate.js';
 import { phases, parseInput, buildTrace, code, python, pythonLineMap } from './algorithm';
@@ -23,7 +24,17 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <ContainsDuplicateScene run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ContainsDuplicateVisualizer() {
-  return <GuidedProblemWorkspace definition={definition} template={template}
-    renderVisual={({ run, step }) => <ContainsDuplicateScene run={run} step={step} />} />
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} template={template}
+    renderVisual={renderVisualStep} />
 }

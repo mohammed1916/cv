@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,13 +30,28 @@ const definition = {
   ],
 }
 
-export default function RoadDistances() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Distance from city 0 (-1 is unreached)" length={run.input.n} active={step.active}
       valueAt={index => (step.dist ? step.dist[index] : '')}
       roleAt={index => (step.road && (index === step.road[0] || index === step.road[1]) ? 'road' : '')} />
     <output aria-label="Answers so far">{`Road ${step.query >= 0 ? step.query + 1 : 0} added. Answers: [${step.answers.join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function RoadDistances() {
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Roads only point forward, so after each addition the shortest path from city 0 to the last city is found by breadth-first search.</p>
     <p>Each query is processed in order, and each answer uses every road added so far.</p>
   </>} />

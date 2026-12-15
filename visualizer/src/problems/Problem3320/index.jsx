@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -29,11 +30,7 @@ const definition = {
   ],
 }
 
-export default function WinningSequencesVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const rowLabels = ['F', 'W', 'E'].map(move => `Bob ${move}`);
         const columnLabels = Array.from({ length: 2 * step.offset + 1 }, (_, i) => String(i - step.offset));
         return (
@@ -46,7 +43,21 @@ export default function WinningSequencesVisualizer() {
             <output aria-label="Winning count">{step.phase === 'done' ? `Winning sequences: ${step.answer}` : 'Counting'}</output>
           </>
         );
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function WinningSequencesVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   )

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import edgeCaseData from "./edgeCaseData.json"
 import MinOperationsView from "./MinOperationsView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 
@@ -27,11 +28,22 @@ const definition = {
   ],
 };
 
+const renderVisual = ({ run, step }) => <MinOperationsView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2702Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <MinOperationsView run={run} step={step} />}
+      renderVisual={renderVisual}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Answer: ${run.result} operation${run.result === 1 ? "" : "s"}.` : ""}

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,13 +31,23 @@ const definition = {
   ],
 }
 
-export default function RevertWordII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="z (match length from each index)" length={run.input.word.length} valueAt={i => step.z[i]} active={step.i ?? (step.t ? step.t * run.input.k : -1)}
       roleAt={i => (i === step.l && step.r > step.l ? 'l' : i === step.r - 1 && step.r > step.l ? 'r' : i > step.l && i < step.r - 1 ? 'window' : i === step.i ? 'current' : '')} />
     <p>{`Z-window: l = ${step.l}, r = ${step.r} (the match covers [l, r))`}</p>
     <output aria-label="Second being tested">{step.t ? `t = ${step.t}, looking at z[${step.t * run.input.k}]` : `building z up to index ${step.i ?? 0}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RevertWordII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The Z-array records, for each position, how far the word matches its own beginning. After t seconds, the rest of the word equals the start exactly when the Z value at position t times k covers the rest.</p>
     <p>Building the Z-array once means each second is a single lookup instead of a string comparison.</p>
   </>} />

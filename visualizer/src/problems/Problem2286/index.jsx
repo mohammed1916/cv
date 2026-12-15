@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import SegtreeView from '../../components/shared/SegtreeView'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
-export default function BookingConcertTickets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     {step.phase === 'search' && <AnswerRangeBar title="Row search (binary search on the first row that has a long enough run)" min={0} max={run.input.n - 1} low={step.lo} high={step.hi} probe={step.probe} verdict={step.verdict} />}
     <MatrixGrid matrix={step.seats.map(row => row.map(t => (t ? 1 : 0)))} label="Seats (1 is booked)" />
     <SegtreeView {...step.seg} />
     <output aria-label="Result">{step.result === null ? 'No booking yet' : `Result: ${JSON.stringify(step.result)}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function BookingConcertTickets() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A gather request needs k seats in one row, so the tree of longest free runs per row answers "first row with a run of k" by a prefix search.</p>
     <p>A scatter request needs only a total, so the tree of free counts answers it, and seats are taken from the smallest rows first.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MinimumPositiveSumSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const [left, right] = step.window || [-1, -1]
     const prefix = run.prefix
     const roleFor = i => {
@@ -55,7 +55,19 @@ export default function MinimumPositiveSumSubarray() {
       </dl>
       <output aria-label="Step explanation">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumPositiveSumSubarray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Prefix sums turn each window into one subtraction: the window [left, right) sums to prefix[right] - prefix[left].</p>
     <p>A window counts only if its length is between l and r and its sum is positive. The smallest counted sum is kept; if none counts, the answer is -1.</p>
   </>} />

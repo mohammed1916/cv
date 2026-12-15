@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function TouristPoints() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <table aria-label="Best total per city and day">
         <thead>
@@ -46,7 +46,18 @@ export default function TouristPoints() {
       </table>
       <output aria-label="Best totals by city">{`Day: ${step.day < 0 ? 'before day 0' : step.day}, best by city: ${step.best.join(', ')}`}</output>
     </>
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TouristPoints() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>On each day the tourist either stays in the city or travels, so the best total for a city depends only on the best totals from the previous day.</p>
   </>} />

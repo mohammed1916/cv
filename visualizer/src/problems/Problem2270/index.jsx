@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,15 +27,25 @@ const definition = {
   ],
 }
 
-export default function SplitArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums } = run.input
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.index}
         roleAt={i => (step.index >= 0 && i <= step.index ? 'left' : 'right')} />
       <output aria-label="Split sums">{`Left ${step.left}, right ${step.right}, valid splits ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SplitArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The left side is a running prefix sum. The right side is the total minus that prefix, so no second pass over the array is needed.</p>
     <p>A split is valid when the left sum is at least the right sum. The last index cannot be a split point because the right side would be empty.</p>
   </>} />

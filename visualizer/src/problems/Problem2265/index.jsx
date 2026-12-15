@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function SubtreeAverage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     Object.entries(step.marks).forEach(([id, label]) => { roles[id] = label.startsWith('match') ? 'match' : 'visited' })
     if (step.node !== null) roles[step.node] = 'active'
@@ -35,7 +35,18 @@ export default function SubtreeAverage() {
       <BinaryTreeLane title="Tree" root={run.root} roles={roles} tags={step.marks} />
       <output aria-label="Count">{`Matching nodes: ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SubtreeAverage() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subtree's sum and size are built from its children, so the average of every subtree is known when its root is reached, without visiting any subtree twice.</p>
     <p>The average is rounded down, so the comparison uses integer division.</p>
   </>} />

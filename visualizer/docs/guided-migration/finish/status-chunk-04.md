@@ -1,0 +1,57 @@
+# Guided migration finish, chunk-04 (edge-only)
+
+folder | action taken | result
+---|---|---
+Problem1494 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1495 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1499 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1500 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1501 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1505 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1506 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1507 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1511 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1515 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1516 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1517 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1519 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1520 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1521 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1522 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1527 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1530 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1531 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1532 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1533 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1536 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1537 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1538 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1541 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1543 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1547 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1548 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1549 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1553 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1554 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1555 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1559 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1562 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1563 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1564 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1565 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1568 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1569 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1571 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1573 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1575 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1577 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1579 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1580 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1581 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1583 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1585 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1586 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1587 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1589 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1591 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done
+Problem1593 | edge-only: hoisted inline renderVisual to renderVisualStep; added edgeCaseData import + edgeCases prop | done

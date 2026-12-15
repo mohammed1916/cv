@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3943,
   phases: [
     { id: 'start', label: 'Start', description: 'Queries run in order on the starting arrays.' },
     { id: 'update', label: 'Range add', description: 'Add val to every nums2 entry in the range.' },
@@ -27,11 +29,25 @@ const definition = {
   ],
 }
 
-export default function NumberOfPairsAfterIncrement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <IndexedSequence label="nums2 (after updates so far)" length={step.nums2.length} valueAt={j => step.nums2[j]} active={-1} />
     <output aria-label="Answers so far">{`Answers: [${step.answers.join(', ')}]. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfPairsAfterIncrement() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Each type 2 query needs the count of nums2 values equal to tot minus each nums1 value, so a frequency table answers it with one lookup per nums1 entry.</p>
     <p>Type 1 queries change nums2 directly, which keeps the frequency table current for the next query.</p>
   </>} />

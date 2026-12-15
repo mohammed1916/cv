@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,12 +26,24 @@ const definition = {
   ],
 }
 
-export default function ComputeDecimalRepresentation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="components so far" length={step.parts.length} valueAt={i => step.parts[i]} active={-1} roleAt={() => ''} />
     <output aria-label="Current place">{step.place === null ? `n = ${run.input.n}, components ${step.parts.join(', ')}` : `place ${step.place}: digit ${step.digit}${step.part === null ? ' (skipped)' : `, component ${step.part}`}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Write n in base ten. Each nonzero digit already carries its place value, so digit times that place is one component.</p>
     <p>Reading from the ones place upward and then reversing gives the descending order the answer needs.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ComputeDecimalRepresentation() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

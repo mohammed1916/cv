@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,10 +26,20 @@ const definition = {
   ],
 }
 
-export default function WinningPlayerCoinGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
     <output aria-label="Coins remaining">{`75-coins left: ${step.x}, 10-coins left: ${step.y}, turns taken: ${step.turns}`}</output>
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function WinningPlayerCoinGame() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Every legal turn costs exactly one 75-coin and four 10-coins, so the number of turns depends only on the counts, and its parity decides the winner.</p>
   </>} />

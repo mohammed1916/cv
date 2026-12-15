@@ -1,7 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3945,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin with an empty score.' },
     { id: 'count', label: 'Count digit', description: 'Split off the last digit and count it.' },
@@ -25,11 +28,25 @@ const definition = {
   ],
 }
 
-export default function DigitFrequencyScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <output aria-label="Digit counts">{`Counts: ${step.counts.map(([d, f]) => `${d} x${f}`).join(', ') || 'none yet'}`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function DigitFrequencyScore() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Each digit d that appears f times adds d times f to the score.</p>
     <p>Repeating the copies of a digit one at a time gives the same total, which is why the score equals the digit sum.</p>
   </>} />

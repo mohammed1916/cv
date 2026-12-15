@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -31,12 +32,22 @@ const definition = {
   ],
 }
 
-export default function CountSubstringsDivisibleByLastDigit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Digits (active = end position)" length={step.digits.length} valueAt={index => step.digits[index]}
       active={step.r} roleAt={index => (step.counted[index] !== null && index <= step.r ? `+${step.counted[index]}` : '')} />
     <p>{step.count === null ? 'Choosing the next end position' : `Substrings ending here: ${step.count}`} · Total {step.total}</p>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountSubstringsDivisibleByLastDigit() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The divisibility test for each last digit depends only on a few summaries of the prefix, so each end position is counted without listing every substring.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import Problem1682View from "./Problem1682View";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <Problem1682View run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1682() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <Problem1682View run={run} step={step} />}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

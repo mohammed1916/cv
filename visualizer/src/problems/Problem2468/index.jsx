@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import AnswerRangeBar from "../../components/shared/AnswerRangeBar";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2468",
@@ -39,39 +40,50 @@ function verdictOf(step) {
   return null;
 }
 
+const renderVisualStep = ({ run, step }) => (
+  <>
+    <AnswerRangeBar
+      title="Part counts still to try"
+      min={1}
+      max={Math.max(1, run.input.message.length)}
+      low={Math.min(step.k || 1, run.input.message.length)}
+      high={Math.max(1, run.input.message.length)}
+      probe={step.k > 0 ? step.k : null}
+      verdict={verdictOf(step)}
+    />
+    <dl className="algorithm-readout" aria-label="Capacity for this part count">
+      <div><dt>Parts k</dt><dd>{step.k}</dd></div>
+      <div><dt>Room per part before index digits</dt><dd>{step.base}</dd></div>
+      <div><dt>Digit total of 1..k</dt><dd>{step.digitTotal ?? "-"}</dd></div>
+    </dl>
+    <IndexedSequence
+      label="message (characters placed so far)"
+      length={run.input.message.length}
+      active={step.pos ?? -1}
+      valueAt={index => (run.input.message[index] === " " ? "_" : run.input.message[index])}
+      roleAt={index => (index < (step.pos ?? 0) ? "placed" : "")}
+    />
+    <ol aria-label="Parts built so far">
+      {step.parts.map((part, index) => <li key={index}><code>{part}</code></li>)}
+    </ol>
+    <p>{step.message}</p>
+  </>
+)
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SplitMessageVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => (
-        <>
-          <AnswerRangeBar
-            title="Part counts still to try"
-            min={1}
-            max={Math.max(1, run.input.message.length)}
-            low={Math.min(step.k || 1, run.input.message.length)}
-            high={Math.max(1, run.input.message.length)}
-            probe={step.k > 0 ? step.k : null}
-            verdict={verdictOf(step)}
-          />
-          <dl className="algorithm-readout" aria-label="Capacity for this part count">
-            <div><dt>Parts k</dt><dd>{step.k}</dd></div>
-            <div><dt>Room per part before index digits</dt><dd>{step.base}</dd></div>
-            <div><dt>Digit total of 1..k</dt><dd>{step.digitTotal ?? "-"}</dd></div>
-          </dl>
-          <IndexedSequence
-            label="message (characters placed so far)"
-            length={run.input.message.length}
-            active={step.pos ?? -1}
-            valueAt={index => (run.input.message[index] === " " ? "_" : run.input.message[index])}
-            roleAt={index => (index < (step.pos ?? 0) ? "placed" : "")}
-          />
-          <ol aria-label="Parts built so far">
-            {step.parts.map((part, index) => <li key={index}><code>{part}</code></li>)}
-          </ol>
-          <p>{step.message}</p>
-        </>
-      )}
+      edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

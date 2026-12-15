@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,11 +29,22 @@ const definition = {
   ],
 }
 
-export default function HappyStudents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="students with value v" length={step.count.length} valueAt={i => step.count[i]} active={step.k >= 0 ? step.k : -1} />
     <output aria-label="Group check">{`group size k = ${step.k >= 0 ? step.k : 'none'}, below k = ${step.less}, ways = ${step.ways}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function HappyStudents() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>If k students are selected, a selected student is happy only when its value is below k, and an unselected one only when its value is above k. So the selected set is forced: every student with a value below k.</p>
     <p>A size k works exactly when that forced set has k students and no student has the value k. Each valid k is one distinct way.</p>
   </>} />

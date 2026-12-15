@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function NumberOfPrefixConnectedGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Words in input order" length={run.input.words.length} active={step.at}
       valueAt={index => run.input.words[index]}
       roleAt={index => run.input.words[index].length < run.input.k ? 'too short' : run.input.words[index].slice(0, run.input.k) === step.key ? `prefix ${step.key}` : ''} />
@@ -37,7 +37,18 @@ export default function NumberOfPrefixConnectedGroups() {
         <td>{key}</td><td>{count}{count >= 2 ? ' (group)' : ''}</td></tr>)}</tbody>
     </table>
     <output aria-label="Current word">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfPrefixConnectedGroups() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sharing the same first k letters is an equivalence: if a and b match, and b and c match, then a and c match.</p>
     <p>So each bucket is one connected group, and only buckets with two or more words count.</p>
   </>} />

@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import RecurrenceGrid from "../../components/shared/RecurrenceGrid";
 import IndexedSequence from "../../components/shared/IndexedSequence";
+import { template } from "./templates";
+import edgeCaseData from "./edgeCaseData.json";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
 const definition = {
@@ -36,10 +38,8 @@ const definition = {
 
 const cellText = value => Array.isArray(value) ? `{${value.join(", ")}}` : value === null || value === undefined ? "–" : String(value);
 
-export default function Problem3287() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
       <IndexedSequence label="nums: first half and second half" length={run.input.nums.length}
         active={step.phase === "combine" ? step.column : -1}
         valueAt={index => run.input.nums[index]}
@@ -49,6 +49,25 @@ export default function Problem3287() {
       row={step.row} column={step.column} label="DP table"
       valueAt={(r, c) => cellText(step.table[r][c])}
       roleAt={(r, c) => r === step.row && c === step.column ? "current" : step.table[r][c] !== null ? "filled" : ""} />
-    </>}
+    </>;
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true; } catch { return false; }
+});
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === "requirements"),
+  strategy: usableCases.filter(item => item.origin === "strategy"),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined;
+
+export default function Problem3287() {
+  return <GuidedProblemWorkspace
+    template={template}
+    edgeCases={edgeCases}
+    definition={definition}
+    renderVisual={renderStep}
     renderReasoning={({ step }) => <p>{step.message}</p>} />;
 }

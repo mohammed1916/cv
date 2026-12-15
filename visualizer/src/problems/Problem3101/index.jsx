@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecurrenceGrid from "../../components/shared/RecurrenceGrid";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
@@ -36,16 +37,26 @@ const definition = {
 
 const cellText = value => Array.isArray(value) ? `{${value.join(", ")}}` : value === null || value === undefined ? "–" : String(value);
 
-export default function Problem3101() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
       <IndexedSequence label="nums (l and r bound the current alternating run)" length={run.input.nums.length} active={step.right} valueAt={i => run.input.nums[i]} roleAt={i => i === step.left ? "l" : i === step.right ? "r" : i > step.left && i < step.right ? "window" : ""} />
       <RecurrenceGrid
       rowLabels={run.rowLabels} columnLabels={run.columnLabels}
       row={step.row} column={step.column} label="DP table"
       valueAt={(r, c) => cellText(step.table[r][c])}
       roleAt={(r, c) => r === step.row && c === step.column ? "current" : step.table[r][c] !== null ? "filled" : ""} />
-    </>}
+    </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3101() {
+  return <GuidedProblemWorkspace
+    definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
+   
     renderReasoning={({ step }) => <p>{step.message}</p>} />;
 }

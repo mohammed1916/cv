@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function RemovingStars() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i}
       roleAt={i => (step.pairs.some(([a, b]) => a === i || b === i) ? 'removed' : i < step.i ? 'seen' : '')} />
     <IndexedSequence label="Stack of letter positions" length={step.stack.length} valueAt={i => step.stack[i].ch} indexOffset={0}
       active={step.stack.length - 1} roleAt={i => `at ${step.stack[i].p}`} />
     <output aria-label="Pairs">{step.pairs.length ? `Removed pairs (letter, star): ${step.pairs.map(([a, b]) => `${run.input.s[a]}@${a} with *@${b}`).join('; ')}` : 'No pairs removed yet.'}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function RemovingStars() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A star always deletes the closest letter that is still present to its left, which is exactly the top of a stack.</p>
     <p>Each star pairs with the most recent surviving letter, so the stack keeps the letters that no star has claimed.</p>
   </>} />

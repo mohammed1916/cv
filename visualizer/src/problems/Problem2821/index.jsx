@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function DelayPromiseResolution() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <section aria-label="Clock timeline">
       <h3>Clock</h3>
       <div style={{ position: 'relative', height: 28, borderRadius: 6, background: 'var(--surface2)', border: '1px solid var(--border, var(--surface2))' }}>
@@ -36,7 +36,21 @@ export default function DelayPromiseResolution() {
       <p style={{ color: 'var(--text)' }}>{`Promise: ${step.state}`}</p>
     </section>
     <output aria-label="Delivered value">{step.state === 'resolved' ? `Delivered ${JSON.stringify(step.out[0])}` : 'Not delivered yet'}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DelayPromiseResolution() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The wrapper does not change the value. It only moves the moment the value is delivered.</p>
   </>} />

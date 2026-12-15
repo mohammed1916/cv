@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
 
@@ -20,10 +21,20 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <View run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1724Visualizer() {
-  return <AlgorithmWorkspace
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
     definition={definition}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>Two nodes are joined by a path with all edges below a limit exactly when their path in the minimum spanning forest has a largest edge below that limit.</p>
       <p>The forest is built once when the object is created; each query only reads one path.</p>

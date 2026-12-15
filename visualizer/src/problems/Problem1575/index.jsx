@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function CountAllPossibleRoutes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { locations, start, finish } = run.input
     return <>
       <IndexedSequence label="Locations" length={locations.length} valueAt={i => locations[i]} active={step.city ?? -1}
@@ -40,7 +40,18 @@ export default function CountAllPossibleRoutes() {
       </table>
       <output aria-label="Current call">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountAllPossibleRoutes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A route may pass through the finish and keep going, so every visit to the finish counts once.</p>
     <p>The number of routes from a city with some fuel does not depend on how the city was reached, so each (city, fuel) pair is computed once.</p>
   </>} />

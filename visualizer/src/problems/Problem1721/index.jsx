@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from "../../components/shared/LinkedListLane";
 import { code, python, pythonLineMap, parseInput, buildTrace } from "./algorithm";
 
@@ -34,11 +35,7 @@ const definition = {
   ],
 };
 
-export default function SwappingNodesVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const values = step.values;
         const nodes = values.map((value, id) => ({ id, value }));
         const pointers = [
@@ -49,7 +46,21 @@ export default function SwappingNodesVisualizer() {
         const roles = step.phase === "swap" || step.phase === "done" ? {} : { [step.tail]: "active" };
         if (step.second !== null && step.phase !== "done") roles[step.second] = "match";
         return <LinkedListLane title={`Linked list (k = ${run.input.k})`} nodes={nodes} pointers={pointers} roles={roles} />;
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SwappingNodesVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{`Values at this step: [${step.values.join(", ")}]`}</p>}
     />
   );

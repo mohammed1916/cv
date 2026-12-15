@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
-export default function StrictlyPalindromicNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label={`Digits of ${run.input.n} in base ${step.base ?? '-'} (least significant first)`} length={step.digits.length}
       valueAt={i => step.digits[i]} active={step.mismatch >= 0 ? step.mismatch : -1}
       roleAt={i => (step.mismatch >= 0 && (i === step.mismatch || i === step.digits.length - 1 - step.mismatch) ? 'compare' : '')} />
     <output aria-label="Current base">{`base ${step.base ?? '-'}, ${step.result === null ? 'checking' : step.result ? 'strictly palindromic' : 'not strictly palindromic'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StrictlyPalindromicNumber() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>n written in base n minus 2 is “12”, so the test can never pass for every base. The loop still shows the first base that breaks the pattern.</p>
     <p>Each base is tested by converting n to digits and comparing the outer pairs, moving inward.</p>
   </>} />

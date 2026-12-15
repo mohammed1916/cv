@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,10 +29,20 @@ const definition = {
   ],
 }
 
-export default function LastRemainingIntegerAfterDeletions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
     <IndexedSequence label="Remaining values" length={step.values.length} valueAt={i => step.values[i]} active={-1} />
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LastRemainingIntegerAfterDeletions() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each round keeps about half the values, so the simulation takes O(log n) rounds.</p>
   </>} />

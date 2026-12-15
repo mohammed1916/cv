@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import DebounceView from './DebounceView'
 
@@ -28,9 +29,20 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => <DebounceView view={step.view} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Debounce() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <DebounceView view={step.view} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>Each call cancels the pending run and starts a new wait. Only a call followed by a quiet gap of at least the wait time actually runs.</p>
     </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function LongestIdealSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Best chain ending in each letter" length={26} valueAt={i => step.best[i]}
       active={step.letter} indexOffset={0}
       roleAt={i => (step.window && i >= step.window[0] && i <= step.window[1] ? 'window' : '')} />
     <output aria-label="Letters">{step.position < 0 ? `Letters of ${run.input.s}` : step.position >= run.input.s.length ? `Answer: ${run.result}` : `Letter ${step.position + 1} of ${run.input.s.length}: ${run.input.s[step.position]}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function LongestIdealSubsequence() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two adjacent letters in an ideal subsequence are at most k apart in the alphabet.</p>
     <p>The best chain ending in a letter only depends on the best chains ending in letters within k of it, so each step reads one window.</p>
   </>} />

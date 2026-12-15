@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CoverageRowView from './CoverageRowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3952,
   phases: [
     { id: 'start', label: 'Start', description: 'No slot is covered before index 0.' },
     { id: 'index', label: 'Index', description: 'Decide where the token here stays or moves left.' },
@@ -26,8 +28,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <CoverageRowView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumTotalValueOfCoveredIndices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CoverageRowView run={run} step={step} />} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>
       Each index can be claimed by the token there or by the token one step right, and a claimed index adds its value once. Two running totals keep whether the current slot is taken. {run ? `Best total: ${run.result}.` : ''} {step.message}
     </p>

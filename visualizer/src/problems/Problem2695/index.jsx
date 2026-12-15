@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code } from './algorithm'
 
 const definition = {
@@ -30,11 +31,22 @@ const definition = {
   ],
 }
 
-export default function ArrayWrapper() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <output aria-label="Conversion result" style={{ display: 'block', fontSize: 22, fontWeight: 700 }}>{step.shown ?? 'Two wrappers, not yet converted.'}</output>
     <p>Each wrapper converts on demand, so the same stored array can serve as a sum or as text.</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ArrayWrapper() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>JavaScript calls a conversion hook when an object meets an arithmetic or string operator. The class supplies the hook; the stored array never changes.</p>
   </>} />
 }

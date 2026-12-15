@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import KillOrderView from './KillOrderView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <KillOrderView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTimeToKillAllMonsters() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <KillOrderView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The growth rate depends only on how many monsters are already dead, not which ones, so a subset of killed monsters fully describes the state.</p>
   </>} />

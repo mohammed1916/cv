@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function PathGraph({ run, step }) {
@@ -35,12 +36,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <PathGraph run={run} step={step} />
+  <output aria-label="Label">{`Labels: ${run.input.label}`}</output>
+  <output aria-label="Search">{`States: ${step.states}. Best so far: ${step.best}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function LongestPalindromicPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <PathGraph run={run} step={step} />
-    <output aria-label="Label">{`Labels: ${run.input.label}`}</output>
-    <output aria-label="Search">{`States: ${step.states}. Best so far: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A palindrome is grown from its centre outward. Each step adds one node at each end, so the two ends must carry the same letter.</p>
     <p>A bitmask records the nodes already on the path, so no node is reused and the result is a simple path.</p>
   </>} />

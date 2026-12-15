@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Amount at each node" length={run.input.amount.length} valueAt={i => run.input.amount[i]} roleAt={i => (i === step.node ? 'Alice' : (run.bobTime[i] !== Infinity ? `Bob at ${run.bobTime[i]}` : ''))} active={step.node} />
+  <output aria-label="Best">{`Best total so far: ${step.best ?? '—'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MostProfitablePath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Amount at each node" length={run.input.amount.length} valueAt={i => run.input.amount[i]} roleAt={i => (i === step.node ? 'Alice' : (run.bobTime[i] !== Infinity ? `Bob at ${run.bobTime[i]}` : ''))} active={step.node} />
-    <output aria-label="Best">{`Best total so far: ${step.best ?? '—'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Bob's arrival time at a node on his path is his distance from his start, and nodes off that path are never reached by him.</p>
     <p>Alice's arrival time is her depth, so each node pays the full amount, half, or nothing depending on who arrives first.</p>
   </>} />

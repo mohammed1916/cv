@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const n = run.input.roads.length + 1
+  return <>
+    <GraphTraversalView title="Road tree (capital is 0)" n={n} edges={run.input.roads} current={step.node}
+      tags={step.tags} />
+    <output aria-label="Fuel">{`Fuel so far: ${step.total}${step.people === null ? '' : `, people at city ${step.node}: ${step.people}`}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumFuelToCapital() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const n = run.input.roads.length + 1
-    return <>
-      <GraphTraversalView title="Road tree (capital is 0)" n={n} edges={run.input.roads} current={step.node}
-        tags={step.tags} />
-      <output aria-label="Fuel">{`Fuel so far: ${step.total}${step.people === null ? '' : `, people at city ${step.node}: ${step.people}`}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every car that drives toward the capital uses one unit of fuel per road, so each road costs the number of cars that cross it.</p>
     <p>A subtree of people can share cars, so the cars on a road are the ceiling of the subtree's people divided by the seats.</p>
   </>} />

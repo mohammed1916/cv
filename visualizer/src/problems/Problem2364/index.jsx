@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function CountBadPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.nums.length} active={step.index}
       valueAt={index => run.nums[index]}
       roleAt={index => (index < step.index ? `key ${run.nums[index] - index}` : '')} />
     <output aria-label="Key">{step.key === null ? 'key: none' : `key nums[${step.index}] - ${step.index} = ${step.key}`}</output>
     <output aria-label="Status">{`Good pairs so far: ${step.good}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function CountBadPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair (i, j) is good exactly when nums[i] - i equals nums[j] - j, so good pairs are the pairs that share a key.</p>
     <p>Counting keys as the scan goes gives each index's good pairs in one lookup. The answer is all pairs minus the good ones.</p>
   </>} />

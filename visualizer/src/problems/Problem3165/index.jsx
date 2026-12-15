@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function MaximumSumNonAdjacent() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Array after the query" length={step.values.length} valueAt={i => step.values[i]} active={step.index}
       roleAt={i => (i === step.index && step.phase === 'query' ? 'updated' : '')} />
     <output aria-label="Scan state">{step.phase === 'element'
       ? `Skipped ${step.skipped}, taken ${step.taken === null ? 'none' : step.taken}, total ${step.total}`
       : `Total ${step.total} of ${run.input.queries.length} queries`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumSumNonAdjacent() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two running values describe each prefix: the best sum where the last value is skipped, and the best sum where it is taken.</p>
     <p>Taking a value is only allowed right after a skipped one, so no two chosen values are adjacent. The empty choice is allowed, which is why the answer is never negative.</p>
   </>} />

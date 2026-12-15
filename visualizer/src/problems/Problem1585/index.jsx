@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
-export default function TransformableString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s (digits)" length={run.s.length} active={step.active}
       valueAt={index => run.s[index]}
       roleAt={index => (step.consumed.includes(index) ? 'used' : '')} />
     <output aria-label="Target progress">{`t position ${Math.min(step.index + 1, run.t.length)} of ${run.t.length}: ${run.t}`}</output>
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TransformableString() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting a substring only moves smaller digits to the left. Each digit of t must therefore come from the earliest unused copy of that digit in s.</p>
     <p>That copy can be used only if no smaller digit still unused sits before it, because such a digit can never move past it.</p>
   </>} />

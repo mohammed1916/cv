@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function NumberOfSeniorCitizens() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     // One row per record: the age slice is read from positions 11 and 12, and the senior check runs on that number.
     const rows = run.input.details.map((detail, index) => {
       const age = Number(detail.slice(11, 13))
@@ -40,5 +40,17 @@ export default function NumberOfSeniorCitizens() {
       <RecordStateTable label="Records" columns={['record', 'detail', 'age', 'senior']} rows={rows} activeRow={step.index ?? -1} />
       <p style={{ margin: 0, color: 'var(--text)' }}>Seniors counted so far: <code>{step.count}</code></p>
     </section>
-  }} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfSeniorCitizens() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

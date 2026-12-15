@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
-export default function ParityTransform() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Input values" length={run.input.length} valueAt={i => run.input[i]}
       active={step.index} roleAt={i => (run.input[i] % 2 === 0 ? 'even' : 'odd')} />
     <IndexedSequence label="Replaced values" length={step.values.length || 1}
       valueAt={i => (step.values.length ? step.values[i] : '')} active={-1} />
     <output aria-label="Parity state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ParityTransform() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the parity of each value matters, so the values can be replaced by 0 for even and 1 for odd.</p>
     <p>Sorting the 0s and 1s puts every even before every odd, which is the required order.</p>
   </>} />

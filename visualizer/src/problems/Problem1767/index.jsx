@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -57,8 +58,7 @@ function SlotGrid({ tasks, executed, current, missing }) {
   </div>
 }
 
-export default function MissingSubtasksVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const current = step.phase === 'slots' ? step.rows[step.rows.length - 1] : null;
     const shownTasks = run.input.Tasks;
     const missing = step.phase === 'done' ? step.rows : null;
@@ -67,5 +67,16 @@ export default function MissingSubtasksVisual() {
       <output aria-label="Query output" style={{ display: 'block', margin: '10px 0' }}>{step.phase === 'done' ? `Output rows: ${run.result.length}` : step.message}</output>
       {step.phase === 'done' ? <Rows columns={step.columns} rows={step.rows} /> : <Rows columns={['task_id', 'subtask_id', 'executed']} rows={step.phase === 'slots' ? step.rows : []} />}
     </>
-  }} renderReasoning={() => <p>The recursive part writes every numbered subtask of each task. The left join then keeps only the numbers that never appear in the execution log.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MissingSubtasksVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The recursive part writes every numbered subtask of each task. The left join then keeps only the numbers that never appear in the execution log.</p>} />
 }

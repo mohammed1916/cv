@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,12 +30,23 @@ const definition = {
   ],
 }
 
-export default function LongestEqualSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.to}
       roleAt={i => (i >= step.from && i <= step.to ? 'window' : (step.value !== null && run.input.nums[i] === step.value ? 'match' : ''))} />
     <output aria-label="Window">{`Value ${step.value ?? 'none'}, window ${step.from} to ${step.to}, best ${step.best}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestEqualSubarray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Within one value, the window from its left position to its right position needs one deletion for every element that is not that value.</p>
   </>} />

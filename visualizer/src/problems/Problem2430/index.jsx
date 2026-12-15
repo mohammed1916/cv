@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -38,8 +39,7 @@ function StringBlocks({ s, step }) {
   </div>
 }
 
-export default function MaximumDeletions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <StringBlocks s={run.s} step={step} />
       <p className="algorithm-readout">
@@ -51,7 +51,18 @@ export default function MaximumDeletions() {
         roleAt={i => (step.len > 0 && i === step.index + step.len ? 'read' : i === step.index ? 'writing' : '')} />
       <output aria-label="Best counts">{`Best counts from each position: ${step.dp.join(', ')}`}</output>
     </>
-  )} renderReasoning={() => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumDeletions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each operation removes a prefix, so the best count from a position depends only on the position after the removed prefix.</p>
     <p>Filling the table from the end lets each position reuse the answers for later positions.</p>
   </>} />

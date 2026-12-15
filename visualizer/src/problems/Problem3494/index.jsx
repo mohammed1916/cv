@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function FindTheMinimumAmountOfTimeToBrewPotions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Potion start time" length={run.input.mana.length} valueAt={i => step.start[i] ?? '—'}
       active={step.potion >= 0 ? step.potion : 0} roleAt={i => (i < step.start.length ? 'started' : '')} />
     <output aria-label="Brewing state">{step.result !== null ? `Total time ${step.result}` : `Potion ${Math.max(0, step.potion)}, wizard ${step.wizard >= 0 ? step.wizard : '-'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindTheMinimumAmountOfTimeToBrewPotions() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each wizard handles one potion at a time, and a potion moves on immediately. So potion j can begin only late enough that, for every wizard, the previous potion has already left that wizard.</p>
     <p>The prefix sums turn each wizard’s workload into a cumulative boundary, so every check is a single expression rather than a simulation.</p>
   </>} />

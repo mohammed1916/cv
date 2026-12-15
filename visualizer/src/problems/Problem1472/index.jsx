@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -31,12 +32,22 @@ const definition = {
   ],
 }
 
-export default function DesignBrowserHistory() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LinkedListLane
+const renderVisualStep = ({ run, step }) => <LinkedListLane
     title="Browser history" note={`current page index ${step.cur}`}
     nodes={step.history.map((url, index) => ({ id: `p${index}`, value: url }))}
     pointers={[{ label: 'current', id: `p${step.cur}` }]}
-    roles={{ [`p${step.cur}`]: 'active' }} />}
+    roles={{ [`p${step.cur}`]: 'active' }} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignBrowserHistory() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       {step.results.length > 0 && <p>Outputs so far: {step.results.map(value => value === null ? 'null' : `"${value}"`).join(', ')}</p>}

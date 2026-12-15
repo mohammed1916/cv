@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,8 @@ const definition = {
   ],
 }
 
-export default function MaximumKDivisibleComponents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
     const roles = {}
     step.cuts.forEach(id => { roles[id] = 'best' })
     if (step.current !== null) roles[step.current] = 'focus'
@@ -41,7 +42,18 @@ export default function MaximumKDivisibleComponents() {
         roleAt={index => (step.cuts.includes(index) ? 'cut' : '')} />
       <output aria-label="Components">{`Components so far: ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumKDivisibleComponents() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each component must sum to a multiple of k. Processing children first lets every subtree decide locally whether its total can be cut away.</p>
     <p>A subtree whose total is divisible by k is cut off, so it contributes nothing to its parent; otherwise its total is carried upward.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -20,17 +21,28 @@ const definition = {
   ],
 }
 
-export default function ImmutabilityHelper() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
       <ul aria-label="Copied objects" style={{ listStyle: 'none', padding: 0 }}>
         {step.copies.length === 0 && <li>No copies yet.</li>}
         {step.copies.map((name, i) => <li key={i}>{`new copy: ${name}`}</li>)}
       </ul>
       <p>{`Original object: ${JSON.stringify(run.input.obj)}`}</p>
       <p>{`Current result: ${JSON.stringify(step.phase === 'start' ? run.input.obj : run.result)}`}</p>
-    </>}
+    </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ImmutabilityHelper() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
+    definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message} Only the objects on the path to each change are copied; the rest of the structure is shared.</p>}
   />
 }

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -45,11 +46,8 @@ function RotatedRow({ nums, shifts }) {
   </table>;
 }
 
-export default function MinimumRightShifts() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => (
         <>
           <IndexedSequence
             label="nums"
@@ -64,7 +62,21 @@ export default function MinimumRightShifts() {
             <RotatedRow nums={run.input.nums} shifts={step.result} />
           </>}
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumRightShifts() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

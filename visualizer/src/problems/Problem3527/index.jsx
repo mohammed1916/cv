@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DailyCountView from './DailyCountView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,8 +25,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <DailyCountView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindTheMostCommonResponse() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DailyCountView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The seen set is reset each day, so the count of an answer is really the number of days it appeared on, however many times it was repeated.</p>
     <p>Once the table is full, a single scan finds the winner. Comparing the count first and the word second means a tie always resolves to the alphabetically earliest answer, whatever order the table happens to be in.</p>
   </>} />

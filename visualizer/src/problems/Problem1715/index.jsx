@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import { meta } from './meta'
 
@@ -40,8 +41,7 @@ const definition = {
   ],
 }
 
-export default function CountApplesAndOranges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { Chests } = run.input
     const joined = step.phase === 'join' ? step.rows[step.rows.length - 1] : null
     const referenced = joined ? joined.chest_id : null
@@ -54,7 +54,18 @@ export default function CountApplesAndOranges() {
       </div>
       {referenced === null && joined && <p style={{ color: 'var(--text-muted, var(--text))' }}>This box has no chest, so the left join keeps its own counts only.</p>}
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountApplesAndOranges() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A left join keeps every box, even one without a chest. A chest that several boxes refer to is counted once for each box that refers to it.</p>
   </>} />
 }

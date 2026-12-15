@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function LongestPalindromeAfterOps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <MatrixGrid label="Best length per interval (rows start, columns end) at the full budget"
       matrix={step.table} activeCell={step.i >= 0 ? { row: step.i, col: step.j } : null} cellWidth={44} cellHeight={40} />
     <output aria-label="Current interval">{step.i >= 0 ? `Interval ${step.i} to ${step.j}` : 'No interval yet'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestPalindromeAfterOps() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome is built from pairs of characters placed around a center. Each pair costs the cyclic distance between its letters, so the table tracks the remaining budget.</p>
     <p>An interval either drops one end or pairs its two ends and recurses inside with the leftover budget.</p>
   </>} />

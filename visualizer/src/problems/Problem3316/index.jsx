@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function MaximumRemovals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Source characters (targets marked)" length={run.input.source.length}
       valueAt={i => run.input.source[i]} active={step.index}
       roleAt={i => (run.input.targetIndices.includes(i) ? 'target' : '')} />
     <output aria-label="Best table">{`Fewest kept targets for each pattern prefix: ${step.best.map(v => (v === Infinity ? '-' : v)).join(', ')}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumRemovals() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Every target the pattern does not need can be deleted, so the answer is the target count minus the fewest targets the match must keep.</p>
     <p>best[j] tracks that minimum for each pattern prefix while reading the source left to right. Scanning the pattern backwards stops one source character from being used twice.</p>
   </>} />

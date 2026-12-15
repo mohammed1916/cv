@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BitGridView from './BitGridView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -22,8 +23,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <BitGridView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimizeXor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BitGridView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>x must have as many set bits as num2. Setting the high bits that num1 already has removes the largest differences first.</p>
       <p>Any remaining bits go to the lowest free positions, which cost the least in XOR.</p>

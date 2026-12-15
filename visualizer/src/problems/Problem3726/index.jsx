@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,27 @@ const definition = {
   ],
 }
 
-export default function RemoveZerosInDecimalRepresentation() {
-  const digitsOf = run => String(run.input.n).split('')
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const digitsOf = run => String(run.input.n).split('')
+
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="digits of n" length={digitsOf(run).length} valueAt={i => digitsOf(run)[i]} active={step.at}
       roleAt={i => (step.kept !== undefined && i === step.at && step.ok === false ? 'dropped' : '')} />
     <output aria-label="Kept digits">{`kept = ${step.kept || '(empty)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Each digit is either a zero, which is dropped, or a nonzero digit, which is appended in order.</p>
     <p>Reading the kept digits back as an integer removes any leading zeros automatically.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RemoveZerosInDecimalRepresentation() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

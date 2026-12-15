@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DispatchView from './DispatchView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -24,8 +25,23 @@ const definition = {
   ],
 }
 
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <DispatchView run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumPossibleMaximumWaitingTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DispatchView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each car has two choices, so listing every plan could take 2ⁿ steps. Many plans look identical to the cars still to come, though. Those cars only care about fuel left in each dispenser and how long each stays busy, counted from the moment the current car became allowed.</p>
     <p>So process one car at a time and keep each distinct state once, with the smallest longest wait that reaches it. A plan with a longer wait to the same state can never finish better, because the future is the same.</p>
     <p>Serving the most cars comes first, and the layers handle that without extra work. A layer exists only if some plan served that many cars, so the last non-empty layer holds exactly the plans that serve the most. Its smallest value is the answer.</p>

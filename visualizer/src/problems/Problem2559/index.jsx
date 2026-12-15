@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function VowelStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { words } = run.input
     const [l, r] = step.query || [-1, -1]
     return <>
@@ -36,7 +36,18 @@ export default function VowelStrings() {
         roleAt={i => (step.query && i >= l && i <= r ? 'in range' : '')} />
       <output aria-label="Answers so far">{`Answers: ${step.answers.join(', ') || '(none yet)'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function VowelStrings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A word counts when its first and last letters are both vowels. Prefix counts turn each range into the difference of two stored totals.</p>
     <p>Each range answer is prefix[r + 1] minus prefix[l], so the words are scanned only once.</p>
   </>} />

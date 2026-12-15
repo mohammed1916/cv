@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import Problem3930View from './Problem3930View'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3930,
   phases: [
     { id: 'start', label: 'Setup', description: 'Sort the starting elements.' },
     { id: 'insert', label: 'Insert', description: 'Place the new value in sorted order.' },
@@ -28,8 +30,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <Problem3930View run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem3930Visualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <Problem3930View run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Duplicates count separately, so the k-th largest is read by position in the sorted list, not by distinct value.</p>
   </>} />

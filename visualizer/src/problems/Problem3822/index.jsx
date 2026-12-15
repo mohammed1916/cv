@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -44,8 +45,7 @@ function PriceLadder({ active, focus }) {
   </table>
 }
 
-export default function DesignOrderManagementSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const current = step.at >= 0 ? run.input.ops[step.at] : null
     const focus = current && current[0] === 'getOrdersAtPrice' ? current[2] : null
     const ops = run.input.ops.map((op, i) => ({ name: op[0], args: op.slice(1), returned: step.results[i] ?? undefined }))
@@ -54,7 +54,18 @@ export default function DesignOrderManagementSystem() {
       <OperationLog title="Operations" ops={ops} current={step.at} through={step.at >= 0 ? step.at : ops.length - 1} />
       <output aria-label="Current operation">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignOrderManagementSystem() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every order keeps its side, price and an active flag. Cancelling flips the flag rather than deleting the record, so the id stays reserved.</p>
     <p>The ladder groups active orders by price. A price query only counts orders whose flag is still active and whose side and price match.</p>
   </>} />

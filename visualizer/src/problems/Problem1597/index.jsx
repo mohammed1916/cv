@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ExpressionTreeView from './ExpressionTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -37,10 +38,20 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <ExpressionTreeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function BuildExpressionTree() {
-  return <AlgorithmWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
-    renderVisual={({ run, step }) => <ExpressionTreeView run={run} step={step} />}
+    renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Operators wait on their stack until a weaker or equal operator arrives, so higher-precedence work is grouped into subtrees first.</p>

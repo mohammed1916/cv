@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, routeIndices } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3906,
   phases: [
     { id: 'route', label: 'Route', description: 'Show the 4 by 4 grid and the route.' },
     { id: 'digit', label: 'Digit DP', description: 'Advance one digit position at a time.' },
@@ -39,12 +41,26 @@ function Grid({ digits, chain }) {
   </table>
 }
 
-export default function CountGoodIntegersOnAGridPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <Grid digits={run.input.r.padStart(16, '0').split('')} chain={routeIndices(run.input.directions)} />
     <p>Route: start at cell 0, then apply {run.input.directions.split('').join(' ')}. Digits on the route must not decrease.</p>
     <output aria-label="Count status">{step.count !== null && step.count !== undefined ? `Good integers: ${step.count}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountGoodIntegersOnAGridPath() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The seven route cells are visited in increasing index order, so the rule is that their digits never decrease along the route.</p>
     <p>A digit DP counts 16-digit strings up to a bound, remembering whether the prefix is still tight and the last route digit.</p>
   </>} />

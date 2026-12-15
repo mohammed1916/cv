@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function MonotoneSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} valueAt={i => run.input[i]} active={step.index}
       roleAt={i => (i === step.index && step.index > 0 ? (run.input[i] > run.input[i - 1] ? 'rise' : run.input[i] < run.input[i - 1] ? 'fall' : 'flat') : '')} />
     <p aria-label="Runs">{`Increasing run: ${step.up}; decreasing run: ${step.down}; best: ${step.best}`}</p>
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MonotoneSubarray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the latest pair matters: a rise extends the increasing run and resets the decreasing one, a fall does the reverse, and an equal pair resets both.</p>
   </>} />
 }

@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3892,
   phases: [
     { id: 'candidate', label: 'Candidates', description: 'Try one set of non-adjacent peaks.' },
     { id: 'done', label: 'Result', description: 'Report the cheapest set.' },
@@ -38,12 +40,26 @@ function Ring({ nums, peaks, best }) {
   </svg>
 }
 
-export default function MinimumOperationsToAchieveAtLeastKPeaks() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <Ring nums={run.input.nums} peaks={step.set ?? []} best={step.phase === 'done' ? (step.set ?? []) : []} />
     <p>Target: at least {run.input.k} peaks. Index labels are inside the circle; values are below them.</p>
     <output aria-label="Best cost so far">{step.best === null || step.best === undefined ? step.message : `Best cost ${step.best}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsToAchieveAtLeastKPeaks() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two neighbours on the circle cannot both be strict peaks, so the peaks form a set of spaced positions around the ring.</p>
     <p>A chosen peak only needs to beat its larger neighbour, and raising other positions never helps it, so each set's cost is a plain sum.</p>
   </>} />

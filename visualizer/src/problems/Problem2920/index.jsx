@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,11 +30,22 @@ const definition = {
   ],
 }
 
-export default function CoinHalving() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Coins" length={run.input.n} valueAt={index => run.input.coins[index]} active={step.node} roleAt={index => (index === step.node ? step.phase : '')} />
     <output aria-label="Halvings above node">{step.node >= 0 ? `Node ${step.node}: ${step.halvings} halvings above it, subtree best ${step.total}` : `Total ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CoinHalving() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Choosing the second way for a node halves its own coins and every coin count below it, so the tree DP tracks how many halvings sit above each node.</p>
     <p>Coin counts reach zero after about log2(max coins) halvings, so the state space stays small.</p>
   </>} />

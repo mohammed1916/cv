@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,13 +28,24 @@ const definition = {
   ],
 }
 
-export default function CountInterestingSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.index}
       roleAt={index => run.input.nums[index] % run.input.modulo === run.input.k ? 'counts' : ''} />
     <output aria-label="Prefix residues">{`Prefix residue ${step.cur}, interesting so far: ${step.count}`}</output>
     <output aria-label="Residue table">{`Residue counts: ${step.freq.join(', ')}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountInterestingSubarrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only the count of matching elements modulo the modulus matters, so prefixes can be tracked by residue.</p>
     <p>A subarray is interesting exactly when two prefix residues differ by k, so each step looks up how many earlier prefixes give the needed residue.</p>
   </>} />

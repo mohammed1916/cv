@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  {(() => { const words = run.input.caption.trim().split(/\s+/).filter(Boolean); return <IndexedSequence label="Words of the caption" length={words.length}
+    valueAt={index => words[index]} active={step.index} roleAt={index => index < step.index ? 'read' : ''} /> })()}
+  <output aria-label="Tag so far">{`Tag so far: #${step.tag || ''}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function GenerateTagForVideoCaption() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    {(() => { const words = run.input.caption.trim().split(/\s+/).filter(Boolean); return <IndexedSequence label="Words of the caption" length={words.length}
-      valueAt={index => words[index]} active={step.index} roleAt={index => index < step.index ? 'read' : ''} /> })()}
-    <output aria-label="Tag so far">{`Tag so far: #${step.tag || ''}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The first word stays lowercase, and every later word starts with a capital letter. The hashtag is cut to 100 characters.</p>
   </>} />

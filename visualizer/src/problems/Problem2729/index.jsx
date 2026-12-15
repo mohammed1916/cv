@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -27,8 +28,7 @@ const definition = {
 
 const DIGITS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
-export default function FascinatingNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     // The joined text is shown in three blocks: n, then 2n, then 3n. Below it, each digit 1 to 9 is ticked when present once.
     const n = run.input.n
     const parts = [String(n), String(2 * n), String(3 * n)]
@@ -45,5 +45,19 @@ export default function FascinatingNumber() {
       </div>
       <p style={{ margin: 0, color: 'var(--text)' }}>{step.message}</p>
     </section>
-  }} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FascinatingNumber() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

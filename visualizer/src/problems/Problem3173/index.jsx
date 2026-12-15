@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import AdjacentOrView from "./AdjacentOrView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 
@@ -33,11 +34,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <AdjacentOrView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function BitwiseOrAdjacentVisualizer() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <AdjacentOrView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (
         <p>
           Each answer entry only looks at one neighbouring pair, so every position is computed once. For this input the answer is [{run.result.join(", ")}].

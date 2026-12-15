@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageBoard from './SqlStageBoard'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = 'Object with a Scores table (student_id, student_name, assignment1, assignment2, assignment3)'
 const complexity = 'One pass over the score rows: O(n) time. The visualizer caps the table at 20 rows.'
@@ -40,11 +41,26 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function ClassPerformanceVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <SqlStageBoard title="Query stages" stages={stagesOf(run)} active={run.frames.indexOf(step)} />
     <output aria-label="Query output">{step.phase === 'done' ? `Difference: ${run.result[0].difference_in_score}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function ClassPerformanceVisual() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each student’s total is the sum of the three assignment columns in that row.</p>
     <p>The answer is the highest total minus the lowest total, so one pass for the totals and one comparison pass are enough.</p>
   </>} />

@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -44,14 +45,29 @@ function GridPanel({ title, rows, mode, index, note }) {
   </figure>
 }
 
-export default function CyclicallyShiftGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
     <GridPanel title="After row shifts" rows={step.rows} mode={step.phase === 'row' ? 'row' : 'none'} index={step.index}
       note={step.phase === 'row' ? `Row ${step.index} (highlighted) moves left by its shift.` : 'Rows are final; each row has been rotated left.'} />
     {step.phase === 'column' && <GridPanel title="After column shifts" rows={step.grid} mode="column" index={step.index}
       note={`Column ${step.index} (highlighted) moves up, reading the rotated rows.`} />}
     <p style={{ color: 'var(--text)', width: '100%' }}>{step.message}</p>
-  </div>} renderReasoning={() => <>
+  </div>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CyclicallyShiftGrid() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The row shifts run first and change each row in place. The column shifts then read from the rotated rows, so their order matters.</p>
     <p>A left shift by s takes the element at index j + s, and an upward shift takes the element at row i + s.</p>
   </>} />

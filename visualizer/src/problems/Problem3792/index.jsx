@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BlockProductView from './BlockProductView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <BlockProductView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SumOfIncreasingProductBlocks() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BlockProductView run={run} step={step} />} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Products are reduced modulo 1000000007 after every multiplication, so the running values stay small.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

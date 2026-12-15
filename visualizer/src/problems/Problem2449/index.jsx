@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Values of nums (left) against target (right)" length={run.input.nums.length} valueAt={i => `${run.input.nums[i]} → ${run.input.target[i]}`} active={-1} roleAt={() => ''} />
+  <output aria-label="Running difference">{step.pair ? `Pair ${step.pair[0]} with ${step.pair[1]}. Total difference ${step.total}` : `Total difference ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumOperationsSimilar() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Values of nums (left) against target (right)" length={run.input.nums.length} valueAt={i => `${run.input.nums[i]} → ${run.input.target[i]}`} active={-1} roleAt={() => ''} />
-    <output aria-label="Running difference">{step.pair ? `Pair ${step.pair[0]} with ${step.pair[1]}. Total difference ${step.total}` : `Total difference ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each operation adds 2 to one entry and subtracts 2 from another, so odd values stay odd and even values stay even.</p>
     <p>Matching sorted values within each parity class minimizes the total difference, and each operation can reduce that total by at most four.</p>
   </>} />

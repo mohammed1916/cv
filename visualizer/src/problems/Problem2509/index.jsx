@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { treeFromLevelOrder } from '../../components/shared/treeLayout.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function CycleLengthQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const values = Array.from({ length: run.count }, (_, i) => i + 1)
     const tree = treeFromLevelOrder(values)
     const roles = {}
@@ -42,7 +42,18 @@ export default function CycleLengthQueries() {
       <BinaryTreeLane title="Perfect binary tree (labels)" root={tree} roles={roles} />
       <output aria-label="Step">{`Current nodes: ${step.nodes.join(', ') || '—'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CycleLengthQueries() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Labels follow heap order, so the parent of v is floor(v / 2), and the larger label is always deeper or equal.</p>
     <p>Halving the larger label until both match finds the path length between them without building the tree.</p>
   </>} />

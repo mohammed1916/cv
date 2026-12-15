@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MaxRangeView from './MaxRangeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -24,9 +25,20 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <MaxRangeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2832Visualizer() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <MaxRangeView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderStep}
     renderReasoning={({ run, step }) => <>
       <p>An index is the maximum of every range that stops just before the nearest strictly greater value on each side. Equal values do not stop the range.</p>
       <p>{run ? `Lengths: ${run.result.join(', ')}.` : ''}</p>

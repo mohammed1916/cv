@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -37,22 +38,32 @@ function timeline(step) {
   return interval ? <IntervalView {...interval} /> : null
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const [s1, e1, s2, e2] = step.minutes
+  return <>
+    {timeline(step)}
+    <table aria-label="Events in minutes">
+      <thead><tr><th>Event</th><th>Start</th><th>End</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>{clock(s1)} ({s1})</td><td>{clock(e1)} ({e1})</td></tr>
+        <tr><td>2</td><td>{clock(s2)} ({s2})</td><td>{clock(e2)} ({e2})</td></tr>
+      </tbody>
+    </table>
+    <output aria-label="Current step">{step.message}</output>
+    {run.result !== null && step.phase === 'done' && <output aria-label="Result">{String(run.result)}</output>}
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function EventConflict() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const [s1, e1, s2, e2] = step.minutes
-    return <>
-      {timeline(step)}
-      <table aria-label="Events in minutes">
-        <thead><tr><th>Event</th><th>Start</th><th>End</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>{clock(s1)} ({s1})</td><td>{clock(e1)} ({e1})</td></tr>
-          <tr><td>2</td><td>{clock(s2)} ({s2})</td><td>{clock(e2)} ({e2})</td></tr>
-        </tbody>
-      </table>
-      <output aria-label="Current step">{step.message}</output>
-      {run.result !== null && step.phase === 'done' && <output aria-label="Result">{String(run.result)}</output>}
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Both events include their endpoints. They share a minute exactly when each one starts no later than the other one ends.</p>
   </>} />
 }

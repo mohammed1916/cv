@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function EqualizeCosts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers, sorted" length={run.prefix ? run.prefix.length - 1 : 0} valueAt={i => run.result.length ? [...run.input.nums].sort((a, b) => a - b)[i] : ''} active={step.below ?? -1} />
     <output aria-label="Cost">{`Query ${step.query ?? '-'}: ${step.cost ?? '-'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EqualizeCosts() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For a target value, numbers below it must rise and numbers above it must fall, and each side's cost is a count times a value minus a sum.</p>
     <p>Prefix sums give each side's sum in constant time once the split point is found.</p>
   </>} />

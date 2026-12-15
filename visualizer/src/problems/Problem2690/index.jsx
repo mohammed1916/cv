@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ProxyCallView from './ProxyCallView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -13,8 +14,19 @@ const definition = {
   url: `https://leetcode.com/problems/${meta.slug}/`,
 }
 
+const renderVisual = ({ step }) => <ProxyCallView step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function InfiniteMethodObject() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <ProxyCallView step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>There are endlessly many possible names, so no object can declare them all ahead of time. The answer has to be produced at the moment a name is read.</p>
     <p>A Proxy get trap runs on every property read and receives the name. It returns a closure, because the caller immediately adds parentheses, and the closure remembers the name to return.</p>
     <pre><code>{`function createInfiniteObject() {

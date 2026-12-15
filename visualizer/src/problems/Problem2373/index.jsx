@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function LargestLocalValues() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const window = []
     if (step.top >= 0) for (let a = step.top; a < step.top + 3; a++) for (let b = step.left; b < step.left + 3; b++) window.push({ row: a, col: b })
     return <>
@@ -35,7 +35,18 @@ export default function LargestLocalValues() {
       <MatrixGrid label="Input grid" matrix={run.input.grid} highlightedCells={window} activeCell={step.top >= 0 ? { row: step.top + 1, col: step.left + 1 } : null} />
       <MatrixGrid label="Largest local values" matrix={step.answer} tone="accent" showRowLabels={false} />
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function LargestLocalValues() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each answer entry is the maximum of the 3 by 3 block whose top-left corner is at the same position, so the answer is one row and one column smaller than the grid.</p>
     <p>The highlighted center cell marks the middle of the current window.</p>
   </>} />

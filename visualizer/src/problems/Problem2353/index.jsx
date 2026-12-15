@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import CuisineHeapsView from './CuisineHeapsView'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function FoodRatingSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <CuisineHeapsView heaps={step.heaps} top={step.top} cuisine={step.cuisine} />
     <table aria-label="Current ratings">
       <thead><tr><th scope="col">Food</th><th scope="col">Rating</th></tr></thead>
@@ -35,7 +35,18 @@ export default function FoodRatingSystem() {
     </table>
     <output aria-label="Answer">{step.answer === null ? 'No query answered in this step.' : `Answer: ${step.answer}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function FoodRatingSystem() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Changing a rating does not remove the old heap entry; the entry is skipped later when its rating no longer matches the food.</p>
     <p>Ties on rating go to the lexicographically smaller name, which the heap order gives directly.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function MinimumInitialEnergy() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Tasks [actual, minimum]" length={run.input.tasks.length} valueAt={index => `[${run.input.tasks[index].join(', ')}]`} active={step.task} />
     <output aria-label="Energy">{`Spent so far: ${step.spent}; best initial energy: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumInitialEnergy() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A task with a large slack needs a lot of energy to start, but leaves little to spend, so tasks with the largest slack go first.</p>
     <p>Before each task, the energy must cover everything spent earlier plus that task's minimum. The largest of those totals is the answer.</p>
   </>} />

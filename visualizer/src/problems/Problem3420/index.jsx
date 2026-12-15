@@ -1,6 +1,7 @@
 
 import { useMemo, useState } from 'react';
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace';
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace';
+import edgeCaseData from './edgeCaseData.json';
 import CountNonDecreasingVisual from './CountNonDecreasingVisual';
 import {
   parseInput,
@@ -124,6 +125,18 @@ function createDefinition(approach) {
   };
 }
 
+const renderVisualStep = ({ run, step }) => (
+  <CountNonDecreasingVisual run={run} step={step} />
+);
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 function Reasoning({ approach }) {
   if (approach === 'optimized') {
     return (
@@ -216,12 +229,11 @@ export default function CountNonDecreasingSubarrays() {
         </button>
       </div>
 
-      <AlgorithmWorkspace
+      <GuidedProblemWorkspace
         key={approach}
         definition={definition}
-        renderVisual={({ run, step }) => (
-          <CountNonDecreasingVisual run={run} step={step} />
-        )}
+        edgeCases={edgeCases}
+        renderVisual={renderVisualStep}
         renderReasoning={() => (
           <Reasoning approach={approach} />
         )}

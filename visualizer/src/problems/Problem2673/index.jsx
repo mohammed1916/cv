@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,8 +34,7 @@ function heapTree(n, cost) {
   return make(1)
 }
 
-export default function EqualPathCosts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const roles = {}
     if (step.node !== null) roles[step.node] = 'active'
     if (step.left) roles[step.left] = 'visited'
@@ -45,7 +45,19 @@ export default function EqualPathCosts() {
       <BinaryTreeLane title="Heap-numbered tree (value is node cost)" root={heapTree(run.input.n, run.input.cost)} roles={roles} tags={tags} />
       <output aria-label="Increments">{`Increments so far: ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function EqualPathCosts() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Paths from a node down to its leaves share everything below it, so the subtrees beneath a node can be balanced independently.</p>
     <p>Raising the cheaper child to the costlier one is forced, and it never hurts the paths above, so the greedy total is minimal.</p>
   </>} />

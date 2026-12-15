@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function RepeatingIntegers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const m = run.input.quantity.length
     return <>
       <IndexedSequence label="Customer values (nums)" length={run.input.nums.length} valueAt={i => run.input.nums[i]} />
@@ -37,7 +37,18 @@ export default function RepeatingIntegers() {
         columnLabels={step.table[0].map((_, mask) => mask.toString(2).padStart(m, '0'))} />
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RepeatingIntegers() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Values are processed one at a time, because each distinct value can serve each customer at most once.</p>
     <p>A value with count c can serve a set of customers exactly when their total demand is at most c, so the table records which served sets are achievable.</p>
   </>} />

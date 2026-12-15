@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,24 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Earliest arrival per node" length={run.input.n} active={step.node}
+    valueAt={i => (step.best[i] === Infinity ? '∞' : step.best[i])} roleAt={i => (step.done[i] ? 'final' : '')} />
+  <IndexedSequence label="Edges (u to v, open from start to end)" length={run.input.edges.length} active={step.edge}
+    valueAt={i => `${run.input.edges[i][0]} to ${run.input.edges[i][1]}: ${run.input.edges[i][2]}-${run.input.edges[i][3]}`} />
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function TimeWindowPaths() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Earliest arrival per node" length={run.input.n} active={step.node}
-      valueAt={i => (step.best[i] === Infinity ? '∞' : step.best[i])} roleAt={i => (step.done[i] ? 'final' : '')} />
-    <IndexedSequence label="Edges (u to v, open from start to end)" length={run.input.edges.length} active={step.edge}
-      valueAt={i => `${run.input.edges[i][0]} to ${run.input.edges[i][1]}: ${run.input.edges[i][2]}-${run.input.edges[i][3]}`} />
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Arriving earlier never hurts, because you may wait at any node. So the first time a node is settled is its true earliest arrival, and a Dijkstra search over arrival times is exact.</p>
   </>} />

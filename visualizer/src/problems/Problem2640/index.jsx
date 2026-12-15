@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,13 +26,24 @@ const definition = {
   ],
 }
 
-export default function ScoreOfAllPrefixes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.index}
       roleAt={index => index <= step.index ? 'in prefix' : ''} />
     <output aria-label="Running maximum">{`Running maximum ${step.runningMax}${step.conver === null ? '' : `, converted value ${step.conver}`}`}</output>
     <output aria-label="Prefix scores">{`Prefix scores: ${step.answer.length ? step.answer.join(', ') : '(none yet)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ScoreOfAllPrefixes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The converted value of each element depends only on the running maximum, which can be updated as the scan moves right.</p>
     <p>Each prefix score is the previous score plus one converted value, so every answer is ready as soon as its element is reached.</p>
   </>} />

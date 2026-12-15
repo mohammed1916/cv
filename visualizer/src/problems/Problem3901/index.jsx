@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3901,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin with no queries answered.' },
     { id: 'update', label: 'Update', description: 'Apply the query to the array.' },
@@ -28,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function GoodSubsequenceQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderTrace = ({ step }) => {
     const roles = {}
     if (step.index !== undefined) roles[step.index] = 'updated'
     return <>
@@ -37,7 +39,22 @@ export default function GoodSubsequenceQueries() {
       <output aria-label="Gcd table">{step.best.length ? `Smallest subset size per gcd: ${step.best.map(([g, s]) => `${g}:${s}`).join(', ')}` : 'No table yet.'}</output>
       <output aria-label="Count">{`Queries that succeed so far: ${step.count}. ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function GoodSubsequenceQueries() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only multiples of p can take part in a subset whose gcd is p, so other values are skipped.</p>
     <p>For each gcd value, keeping the smallest subset size is enough, because a smaller subset is always allowed when size is the only other condition.</p>
   </>} />

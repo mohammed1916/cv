@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function RewardTopKStudents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Score by student" length={run.input.report.length} valueAt={i => step.scores[i] ?? '-'}
       active={step.index} roleAt={i => `id ${run.input.student_id[i]}`} />
     <output aria-label="Heap">{`Heap (worst on top): ${step.heap.map(item => `${item.id}:${item.score}`).join(', ') || 'empty'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RewardTopKStudents() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A min-heap of size k keeps the k best students seen so far. Its top is the weakest survivor, so a newcomer only needs to beat that one student.</p>
     <p>Ties in score go to the smaller id, so the heap compares the id in reverse on equal scores.</p>
   </>} />

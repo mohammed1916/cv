@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,11 +34,21 @@ const definition = {
   ],
 }
 
-export default function MaximumPrimeDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => (isPrime(run.input[i]) ? 'prime' : '')} active={step.index} />
     <output aria-label="Primes">{`First prime at ${step.first ?? '—'}, last prime at ${step.last ?? '—'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumPrimeDifference() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The widest pair of primes always uses the first prime from the left and the last prime from the right.</p>
     <p>Any other pair of primes lies inside that span, so it cannot be wider.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,11 +28,22 @@ const definition = {
   ],
 }
 
-export default function MinimumTimeToBreakLocksI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <output aria-label="Subset state">{`broken mask ${step.mask.toString(2).padStart(4, '0')}, factor ${step.k ?? '-'}, lock ${step.lock >= 0 ? step.lock : '-'}`}</output>
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumTimeToBreakLocksI() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After breaking a set of locks, the energy gain per minute is fixed by how many were broken, not by their order. That makes the set itself a complete state.</p>
     <p>Each state keeps the least time found for it, and every lock not yet in the set is a possible next lock.</p>
   </>} />

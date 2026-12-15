@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
 
 const show = v => (Number.isFinite(v) ? v : '-')
 
-export default function MaxScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Best score for each set of rows (bit r = row r used)" length={step.best.length}
       valueAt={i => show(step.best[i])} active={-1} roleAt={i => (i ? '' : 'empty set')} />
     <output aria-label="Value">{`Current value: ${step.value ?? '-'}; best overall: ${show(step.total)}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxScore() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each selected cell uses a row and a value, and no value may repeat, so processing values one at a time keeps each value to at most one cell.</p>
     <p>A bitmask records which rows are already used, which is the only state a later value needs.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,24 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Numbers in input order" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
+    roleAt={i => (step.visited.includes(i) ? 'visited' : '')} />
+  <output aria-label="Target order">{`Target: ${step.target.join(', ')}`}</output>
+  <output aria-label="Swaps so far">{`Swaps so far: ${step.swaps}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumSwapsByDigitSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Numbers in input order" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
-      roleAt={i => (step.visited.includes(i) ? 'visited' : '')} />
-    <output aria-label="Target order">{`Target: ${step.target.join(', ')}`}</output>
-    <output aria-label="Swaps so far">{`Swaps so far: ${step.swaps}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each number has a fixed target position in the digit-sum order, which turns the problem into a permutation.</p>
     <p>A permutation made of cycles needs exactly one swap fewer than the cycle length for each cycle.</p>
   </>} />

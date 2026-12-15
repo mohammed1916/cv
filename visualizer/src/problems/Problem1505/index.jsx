@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumIntegerAfterSwaps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Digits" length={step.digits.length} valueAt={i => step.digits[i]} active={step.index}
       roleAt={i => {
         if (step.reach === undefined) return i < step.index ? 'fixed' : ''
@@ -38,7 +38,18 @@ export default function MinimumIntegerAfterSwaps() {
       }} />
     {step.reach !== undefined && <p>Window of digits within reach: positions {step.index} to {step.reach}. Smallest digit found: {step.digits[step.index]} from position {step.best}.</p>}
     <output aria-label="Swaps left">{`Swaps left: ${step.left}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumIntegerAfterSwaps() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The smallest digit reachable within the remaining budget is brought to the front, then the same idea applies to the next position.</p>
     <p>Taking the earliest copy of a tied digit keeps the cost as low as possible, which leaves the most budget for later positions.</p>
   </>} />

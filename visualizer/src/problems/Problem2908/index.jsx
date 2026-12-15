@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2908",
@@ -35,11 +36,8 @@ const definition = {
   ],
 };
 
-export default function Problem2908Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
         const peaks = run.frames.filter((f) => f.phase === "right" && f.j !== null && f.j <= (step.j ?? -1));
         return (
           <>
@@ -67,7 +65,21 @@ export default function Problem2908Visualizer() {
             </output>
           </>
         );
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2908Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   );

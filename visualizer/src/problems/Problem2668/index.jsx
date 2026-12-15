@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -66,9 +67,7 @@ function Table({ columns, rows, empty }) {
   </div>
 }
 
-export default function Problem2668() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <section aria-label="Table state">
+const renderVisual = ({ run, step }) => <section aria-label="Table state">
       <h3>Working table</h3>
       <p>{step?.message}</p>
       <Table columns={step?.columns ?? []} rows={step?.rows ?? []} empty="No rows at this step." />
@@ -76,7 +75,20 @@ export default function Problem2668() {
       {step?.phase === 'done'
         ? <Table columns={step.columns} rows={run.result} empty="No salary records to report." />
         : <p>The result is written at the final step.</p>}
-    </section>}
+    </section>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2668() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>Repeated rows for one employee are raises, so the largest salary is the latest one. The model keeps the row that carries each employee top salary.</p>

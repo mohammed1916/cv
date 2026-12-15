@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import edgeCaseData from "./edgeCaseData.json"
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -31,18 +32,29 @@ const definition = {
   ],
 };
 
-export default function MaximumSumExactlyKVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence label="nums" length={run.input.nums.length} valueAt={(i) => run.input.nums[i]} />
           <output aria-label="Current maximum">best = {step.best}</output>
           <output aria-label="Score">score = {step.score}</output>
           <p>Operation {step.step} of {run.input.k}</p>
         </>
-      )}
+      )
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumSumExactlyKVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

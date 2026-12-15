@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumPartitionScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const n = run.input.nums.length
     // The last block being priced holds nums[cut] through nums[end - 1]; l and r mark its ends.
     const priced = index => step.layer > 0 && step.cut >= 0 && index >= step.cut && index < step.end
@@ -46,7 +46,18 @@ export default function MinimumPartitionScore() {
       <output aria-label="Current cell">{step.message}</output>
       {step.split && <p aria-label="Blocks chosen">Blocks: {step.split.map(b => `[${b.join(', ')}]`).join(' ')}</p>}
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumPartitionScore() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A block with sum s costs s(s+1)/2, and prefix sums give any block sum at once.</p>
     <p>Each row only depends on the row before it, so the table is filled one block count at a time and the last cell holds the answer.</p>
     <p>On a cell, l and r mark the last block being priced; the cut is the column that the best previous row ends at.</p>

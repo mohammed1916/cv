@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import CommonRunView from "./CommonRunView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 
@@ -35,11 +36,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <CommonRunView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function EqualizeByEndsVisualizer() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <CommonRunView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           The strings only shrink from their ends, so they can only meet on a shared contiguous piece. The table finds the longest such piece: {step.best} for {run.input.s} and {run.input.t}, giving {run.result} operations.

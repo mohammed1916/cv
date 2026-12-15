@@ -1,7 +1,8 @@
 import { Fragment } from "react";
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2836",
@@ -52,11 +53,8 @@ function JumpTable({ levels }) {
   </table>
 }
 
-export default function Problem2836Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ step }) => (
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => (
         <>
           <GraphTraversalView
             title="Ball passing graph"
@@ -72,7 +70,21 @@ export default function Problem2836Visualizer() {
           />
           {step.levels.nxt.length > 0 && <JumpTable levels={step.levels} />}
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2836Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.detail}</p>}
     />
   );

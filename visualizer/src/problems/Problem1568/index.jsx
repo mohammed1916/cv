@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function DisconnectIsland() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const cuts = new Set(step.cuts)
     const current = step.cell ? `${step.cell[0]},${step.cell[1]}` : null
     return <>
@@ -43,7 +43,18 @@ export default function DisconnectIsland() {
       </table>
       <output aria-label="Cut cells" style={{ display: 'block', marginTop: 12, color: 'var(--text)' }}>{`Cut cells found: ${step.cuts.length}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DisconnectIsland() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A cell whose removal splits the island is a cut point. A DFS tree finds them: a child that cannot reach above its parent makes the parent a cut point.</p>
     <p>If the island has no cut point and more than one cell, two removals always work, so the answer is 2.</p>
   </>} />

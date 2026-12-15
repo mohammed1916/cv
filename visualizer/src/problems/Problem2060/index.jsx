@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import EncodingPointerView from './EncodingPointerView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,11 +31,21 @@ const definition = {
   ],
 }
 
-export default function CheckOriginalString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <EncodingPointerView s1={run.input.s1} s2={run.input.s2} i={step.i ?? 0} j={step.j ?? 0} d={step.d ?? 0} />
     <output aria-label="Pending difference">{`pending difference d = ${step.d ?? 0}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CheckOriginalString() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each digit run means that many unknown characters. A positive pending difference is wildcards in s1 that s2 must still cover, and a negative one is the reverse.</p>
     <p>Visited (position, position, difference) states are remembered, so the search never repeats one.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FenwickView from '../../components/shared/FenwickView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function PeaksInArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="nums (peaks marked)" length={step.arr.length} active={step.query ? step.query[1] : -1}
       valueAt={i => step.arr[i]} roleAt={i => (step.flags[i] ? 'peak' : '')} />
     <FenwickView title="Peak marks by position" tree={step.tree} ops={step.ops} />
     <output aria-label="Answers">{`Answers: [${step.answers.join(', ')}]`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PeaksInArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A peak can only change when its value or a neighbour's value changes, so an update re-checks three positions.</p>
     <p>A range count is the sum of peak marks strictly between the bounds, which a Fenwick tree answers as a prefix difference.</p>
   </>} />

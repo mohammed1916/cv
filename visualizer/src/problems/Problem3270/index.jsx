@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function FindTheKeyOfTheNumbers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Padded digits by position" className="algorithm-digit-table">
       <tbody>{step.digits.map((row, r) => <tr key={r}>{[...row].map((ch, c) => <td key={c} style={{ padding: '2px 8px', color: 'var(--text)', background: c === step.position ? 'var(--primary)' : 'transparent', border: '1px solid var(--text-muted)' }}>{ch}</td>)}</tr>)}</tbody>
     </table>
     <IndexedSequence label="key digits" length={4} valueAt={i => (i < step.key.length ? step.key[i] : '·')} active={step.position} />
     <output aria-label="Key so far">{`padded: ${step.digits.join(' | ')}, key: ${step.key || 'empty'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindTheKeyOfTheNumbers() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each number is padded to four digits so that the positions line up.</p>
     <p>At each position the smallest digit among the three numbers is the digit of the key there.</p>
   </>} />

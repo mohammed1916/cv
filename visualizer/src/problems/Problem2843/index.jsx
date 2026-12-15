@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2843",
@@ -55,11 +56,8 @@ function HalvesTable({ x }) {
   </table>;
 }
 
-export default function Problem2843Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ step, run }) => (
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step, run }) => (
         <>
           <IndexedSequence
             label="numbers in range"
@@ -71,7 +69,21 @@ export default function Problem2843Visualizer() {
           />
           <HalvesTable x={step.active >= 0 ? step.values[step.active] : undefined} />
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2843Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.detail}</p>}
     />
   );

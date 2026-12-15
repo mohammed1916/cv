@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,13 +27,28 @@ const definition = {
   ],
 }
 
-export default function MatrixSimilarity() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <MatrixGrid label="Original matrix" matrix={run.input.mat} activeCell={step.row >= 0 ? { row: step.row, col: 0 } : null}
       highlightedCells={step.row >= 0 ? run.input.mat[step.row].map((_, col) => ({ row: step.row, col })) : []} />
     {step.shifted && <MatrixGrid label="Shifted row" matrix={[step.shifted]} tone="accent" showRowLabels={false} />}
     <output aria-label="Row status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MatrixSimilarity() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Rotating a row by k positions returns it to the start exactly when the values repeat with that period. Even rows move right and odd rows move left, so the matrix is similar only when every row matches its own rotation.</p>
     <p>Only k modulo the row length matters, since a full turn changes nothing.</p>
   </>} />

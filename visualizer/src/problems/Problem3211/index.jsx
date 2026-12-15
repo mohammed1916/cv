@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function NoAdjacentZeros() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <p aria-label="Current prefix">Prefix: <code>{step.prefix === '' ? '(empty)' : step.prefix}</code></p>
     <ul aria-label="Answers found so far">{step.answer.map(text => <li key={text}><code>{text}</code></li>)}</ul>
     <output aria-label="Step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NoAdjacentZeros() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Build the string left to right. The only forbidden move is a zero right after another zero.</p>
     <p>Trying 0 before 1 at each position produces the answers in sorted order.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -33,8 +34,7 @@ const definition = {
   ],
 }
 
-export default function MaximumManhattanDistanceAfterKChanges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Moves" length={step.moves.length} valueAt={index => step.moves[index]}
       active={Math.max(0, step.steps - 1)}
       roleAt={index => {
@@ -62,7 +62,18 @@ export default function MaximumManhattanDistanceAfterKChanges() {
     </svg>
     <p>Corner: {step.corner ? `${step.corner[0]}${step.corner[1]}` : 'none yet'} · Helpful {step.helpful} · Hurting {step.harmful} · Best {step.best}</p>
     <p>Input: {run.input.s} with k = {run.input.k}</p>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumManhattanDistanceAfterKChanges() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each change can turn one hurting move into a helpful one, which moves the reachable point two steps farther from the origin in that corner's direction.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -38,8 +39,7 @@ const EXPONENTS = (() => {
   return out
 })()
 
-export default function ProductsOfBigArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="big_nums exponents (entry i is 2 to the power shown)" length={EXPONENTS.length}
       valueAt={i => EXPONENTS[i]} active={step.query >= 0 ? run.input.queries[step.query][0] : -1}
       roleAt={i => { if (step.query < 0) return ''; const [from, to] = run.input.queries[step.query]; return i === from ? 'l' : i === to ? 'r' : i > from && i < to ? 'in range' : '' }} />
@@ -54,7 +54,18 @@ export default function ProductsOfBigArray() {
         <td>{step.query === i && step.value !== null ? step.value : '-'}</td>
       </tr>))}</tbody>
   </table>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ProductsOfBigArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each element of the big array is a power of two, so a range product is 2 raised to the sum of the exponents in that range.</p>
     <p>Consecutive powerful arrays appear in blocks of known size, so the exponent sum up to any index comes from a closed formula plus one partial block.</p>
   </>} />

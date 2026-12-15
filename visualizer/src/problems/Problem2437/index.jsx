@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,11 +31,21 @@ const definition = {
   ],
 }
 
-export default function ValidClockTimes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Hours 00 to 23" length={24} valueAt={index => pad(index)} roleAt={index => (step.hours.includes(index) ? 'fits' : '')} active={-1} />
     <output aria-label="Counts">{`Hours: ${step.hours.length}. Minutes: ${step.minutes.length}.`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ValidClockTimes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each ? can take any value that fits its place, and the hour and minute parts are chosen independently.</p>
     <p>The number of valid times is the number of hours that fit times the number of minutes that fit.</p>
   </>} />

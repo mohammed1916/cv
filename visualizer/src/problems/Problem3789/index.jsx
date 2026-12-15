@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import CostCandidateView from './CostCandidateView'
 
@@ -32,9 +33,19 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ step }) => <CostCandidateView step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumCostToAcquireRequiredItems() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <CostCandidateView step={step} />}
+  return <GuidedProblemWorkspace definition={definition}
+    edgeCases={edgeCases} renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>Each combined unit covers one unit of both requirements. Buying b combined units leaves max(0, need1 minus b) and max(0, need2 minus b) single units to buy.</p>
       <p>The total cost is piecewise linear in b with breakpoints only at 0, need1 and need2. Its slope rises at each breakpoint, so the function is convex and its minimum sits at a breakpoint.</p>

@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -33,11 +34,8 @@ const definition = {
   ],
 };
 
-export default function MinimumMovesSpreadStones() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => (
         <>
           <div role="img" aria-label="3 by 3 grid of stones" style={{ display: "grid", gridTemplateColumns: "repeat(3, 64px)", gap: 6, width: "max-content" }}>
             {Array.from({ length: 9 }, (_, i) => {
@@ -57,7 +55,21 @@ export default function MinimumMovesSpreadStones() {
           </ol>
           <output aria-label="Cell colours" style={{ color: "var(--text)" }}>{`Stones per cell after moves so far, read row by row: ${step.cells.join(" ")}`}</output>
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumMovesSpreadStones() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => (
         <>
           <p>{step.message}</p>

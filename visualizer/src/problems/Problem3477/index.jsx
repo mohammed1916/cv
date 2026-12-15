@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
-export default function FruitBaskets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Fruits (quantity)" length={run.input.fruits.length} active={step.fruit}
       valueAt={index => run.input.fruits[index]} roleAt={index => (index < step.fruit ? 'done' : '')} />
     <IndexedSequence label="Baskets (capacity)" length={run.input.baskets.length} active={step.basket}
       valueAt={index => run.input.baskets[index]} roleAt={index => (step.used[index] ? 'used' : '')} />
     <output aria-label="Unplaced fruits">{`Unplaced so far: ${step.unplaced}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FruitBaskets() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each fruit takes the leftmost basket that is unused and large enough, so a basket is never shared.</p>
     <p>Only fruits that find no basket are counted, and the count is the answer.</p>
   </>} />

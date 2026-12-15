@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,15 +31,26 @@ const definition = {
 
 const isPrimeIndex = i => { if (i < 2) return false; for (let d = 2; d * d <= i; d++) if (i % d === 0) return false; return true }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const nums = run.input
+  const roleAt = i => (isPrimeIndex(i) ? 'prime' : '')
+  return <>
+    <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.index} roleAt={roleAt} />
+    <output aria-label="Sums">{`A (prime indices): ${step.sumA}. B (other indices): ${step.sumB}.`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SplitByPrimeIndices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const nums = run.input
-    const roleAt = i => (isPrimeIndex(i) ? 'prime' : '')
-    return <>
-      <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.index} roleAt={roleAt} />
-      <output aria-label="Sums">{`A (prime indices): ${step.sumA}. B (other indices): ${step.sumB}.`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The index decides the group, not the value. Index 0 and index 1 are not prime, so they go to B.</p>
     <p>The answer is the absolute difference of the two sums, computed in one pass.</p>
   </>} />

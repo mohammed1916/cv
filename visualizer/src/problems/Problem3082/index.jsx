@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function SumOfPowerSubsequences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <DPTable title="Sets by sum (rows) and size (columns)" values={step.table} />
     <output aria-label="Result">{step.item === null ? `Sets built from ${run.input.nums.length} values` : `Added ${step.item}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumOfPowerSubsequences() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subsequence has power equal to the number of its own subsequences that sum to k. Counting those pairs from the other side gives each k-sum set T a weight of 2 to the power of the values outside T.</p>
     <p>The table counts the sets by sum and size, so the weight of each size is one multiplication.</p>
   </>} />

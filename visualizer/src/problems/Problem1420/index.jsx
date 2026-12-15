@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function BuildArrayMaximumComparisons() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <DPTable title={`Arrays of length ${step.length} by largest value (rows) and cost (columns)`} values={step.table}
       activeCell={step.row >= 0 ? { row: step.row, column: step.column } : null} />
     <output aria-label="Result">{step.total === null ? `Working with n = ${run.input.n}, m = ${run.input.m}, k = ${run.input.k}` : `Answer: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BuildArrayMaximumComparisons() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The search cost counts how often the running maximum grows. Tracking the largest value and the cost so far is enough to decide the next step.</p>
     <p>Appending a value no larger than the current maximum keeps the cost, which gives the factor j. Appending a larger value raises the cost by one.</p>
   </>} />

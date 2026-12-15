@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,10 +26,25 @@ const definition = {
   ],
 }
 
-export default function CountDistinctWaysTwoStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => <>
     <output aria-label="Ways so far">{`Ways after this character: ${step.ways}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountDistinctWaysTwoStrings() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A way is decided by which word supplies each target character and at which index, and within one word the indices must rise.</p>
     <p>Only the next free index in each word matters for the future, so the table keyed by those two positions counts every way exactly once.</p>
   </>} />

@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MexCutView from './MexCutView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3948,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin at the first index with an empty answer.' },
     { id: 'suffix', label: 'Target', description: 'Find the largest mex the remaining values can give.' },
@@ -29,8 +31,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <MexCutView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function LexicographicallyMaximumMexArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MexCutView run={run} step={step} />} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>
       The first segment should have the largest mex the whole remaining suffix can reach, and the shortest such segment leaves the most values for later cuts. {run ? `The answer has ${run.result.length} value${run.result.length === 1 ? '' : 's'}.` : ''}
     </p>

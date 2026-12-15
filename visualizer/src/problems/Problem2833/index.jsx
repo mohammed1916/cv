@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2833",
@@ -51,11 +52,8 @@ function NumberLine({ moves, fixed, furthest, reached }) {
   </div>
 }
 
-export default function Problem2833Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
         const moves = run.input.moves;
         const left = moves.split("").filter(c => c === "L").length;
         const right = moves.split("").filter(c => c === "R").length;
@@ -73,7 +71,21 @@ export default function Problem2833Visualizer() {
           <NumberLine moves={moves} fixed={fixed} furthest={step.phase === "result" ? furthest : null} reached={reached} />
           <output aria-label="Counts" style={{ color: "var(--text)" }}>{`L: ${left}, R: ${right}, free: ${free}, fixed point: ${fixed}`}</output>
         </>;
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2833Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.detail}</p>}
     />
   );

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import FlipTreeView from './FlipTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,9 +32,19 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <FlipTreeView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function MinimumFlipsInBinaryTree() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <FlipTreeView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Each node keeps two costs: the flips needed to make it false and to make it true. Operators combine their children's pairs, and NOT swaps them.</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,12 +26,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Values (index in brackets)" length={run.input.length} valueAt={i => run.input[i]}
+    active={step.index} roleAt={i => (step.phase === 'done' && i === step.index ? 'match' : '')} />
+  <output aria-label="Digit sum state">{`${step.message}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function DigitSumIndex() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Values (index in brackets)" length={run.input.length} valueAt={i => run.input[i]}
-      active={step.index} roleAt={i => (step.phase === 'done' && i === step.index ? 'match' : '')} />
-    <output aria-label="Digit sum state">{`${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The digit sum of each value is compared with its own index, and the scan stops at the first match.</p>
     <p>Because the scan goes in index order, the first match is automatically the smallest index.</p>
   </>} />

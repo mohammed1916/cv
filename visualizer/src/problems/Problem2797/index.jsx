@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,15 +30,28 @@ const definition = {
   ],
 }
 
-export default function PartialFunctionWithPlaceholders() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Bound arguments" length={run.input.bound.length} valueAt={i => JSON.stringify(run.input.bound[i])} active={step.filled}
       roleAt={i => (run.input.bound[i] === '_' ? (i === step.filled ? 'filled now' : 'placeholder') : 'fixed')} />
     <IndexedSequence label="Call arguments" length={run.input.call.length} valueAt={i => JSON.stringify(run.input.call[i])} active={step.i < run.input.call.length ? step.i : -1}
       roleAt={i => (i < step.i ? 'used' : '')} />
     <output aria-label="Final argument list">{`fn receives [${step.out.map(v => JSON.stringify(v)).join(', ')}]`}</output>
     <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function PartialFunctionWithPlaceholders() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each placeholder "_" in the bound list is replaced by the next call argument, in order. Call arguments left over are appended after the bound list.</p>
     <p>Every call builds a new list, so the bound list is not changed and later calls start fresh.</p>
   </>} />

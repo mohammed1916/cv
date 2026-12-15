@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,21 +27,32 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const tags = {}
+  run.input.present.forEach((price, id) => { tags[id] = `${price}/${run.input.future[id]}` })
+  return <>
+    <GraphTraversalView title="Hierarchy (tag: present/future price)" n={run.input.n} edges={run.edges} directed
+      current={step.node} done={step.done} tags={tags} />
+    <table aria-label="Best profit per employee at the full budget">
+      <thead><tr><th>Employee</th><th>Boss did not buy</th><th>Boss bought</th></tr></thead>
+      <tbody>{Object.entries(step.table).map(([id, row]) => (
+        <tr key={id}><td>{Number(id) + 1}</td><td>{row.noBoss}</td><td>{row.bossBought}</td></tr>
+      ))}</tbody>
+    </table>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumProfitWithDiscounts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const tags = {}
-    run.input.present.forEach((price, id) => { tags[id] = `${price}/${run.input.future[id]}` })
-    return <>
-      <GraphTraversalView title="Hierarchy (tag: present/future price)" n={run.input.n} edges={run.edges} directed
-        current={step.node} done={step.done} tags={tags} />
-      <table aria-label="Best profit per employee at the full budget">
-        <thead><tr><th>Employee</th><th>Boss did not buy</th><th>Boss bought</th></tr></thead>
-        <tbody>{Object.entries(step.table).map(([id, row]) => (
-          <tr key={id}><td>{Number(id) + 1}</td><td>{row.noBoss}</td><td>{row.bossBought}</td></tr>
-        ))}</tbody>
-      </table>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>An employee's stock is cheaper when the direct boss buys, so every employee needs two answers: one for each choice the boss can make.</p>
     <p>Children are merged into each choice with a budget knapsack, and the two tables for each employee are then built from the merged results.</p>
   </>} />

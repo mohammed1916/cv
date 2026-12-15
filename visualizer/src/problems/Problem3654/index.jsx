@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,17 +27,29 @@ const definition = {
   ],
 }
 
-export default function MinimumSumAfterDivisibleSumDeletions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.index >= 0 ? step.index : -1}
       roleAt={i => step.removed && step.removed[i] ? 'deleted' : ''} />
     <output aria-label="Deletion state">{step.result !== undefined
       ? `remaining sum ${step.result}`
       : `residue ${step.residue ?? 0}, removed so far ${step.removedSum}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A deleted stretch sums to a multiple of k exactly when its two bounding prefix sums share a residue mod k.</p>
     <p>For each residue, the code keeps the best value of (removed total up to a start) minus that prefix sum, so every new element is handled in constant time.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumSumAfterDivisibleSumDeletions() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

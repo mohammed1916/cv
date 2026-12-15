@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,13 +26,25 @@ const definition = {
   ],
 }
 
-export default function MinimumDiscardsBalanceInventory() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="arrivals by day" length={run.input.arrivals.length} valueAt={i => run.input.arrivals[i]} active={step.at}
       roleAt={i => (i === step.start && step.at >= 0 ? 'l' : (i === step.at ? (step.keep === false ? 'discarded' : 'r') : (step.kept.includes(i) ? 'kept' : (step.at >= 0 && i > step.start && i < step.at ? 'window' : ''))))} />
     <output aria-label="Discard count">{`discards so far: ${step.discards}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Each arrival is only checked against the window that ends on its own day. Earlier days already satisfy their windows, so the new arrival is the only one that can break a limit.</p>
     <p>A discard happens exactly when keeping the arrival would push its type above m inside the window of the last w days.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDiscardsBalanceInventory() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

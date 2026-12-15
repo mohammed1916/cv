@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BitCounterView from './BitCounterView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <BitCounterView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function OnceTwice() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BitCounterView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Treat each bit position as a small counter that runs 0, 1, 2, 0. Values seen three times add a multiple of 3 to every column, so they erase themselves. Only the two special values leave anything behind.</p>
     <p>A column can still mislead. If both special values have a 1 there, the counts are 1 and 2, the total is 3 and the column reads 0. So one pass only reveals where the two values differ, not the values themselves.</p>
     <p>That is enough. Pick one differing bit and split the array by it. Equal values stay together, so each group keeps its triples and exactly one special value. Nothing can cancel inside a group: the once value appears in that group's ones mask and the twice value in its twos mask.</p>

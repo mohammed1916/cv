@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MaxRectangleIPointConstraints() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const points = run.input.map(([x, y]) => {
       const isCorner = step.pair && step.pair.some(([a, b]) => a === x && b === y)
       const isBlocker = step.blocked && step.blocked[0] === x && step.blocked[1] === y
@@ -44,7 +44,19 @@ export default function MaxRectangleIPointConstraints() {
       <CoordinatePlane title="Points and candidate rectangle" points={points} rects={rects} />
       <output aria-label="Best area">{`Best area so far: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxRectangleIPointConstraints() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An empty rectangle is fixed by two opposite corners. Its other two corners must be points, and no other point may sit on or inside its border.</p>
     <p>Checking every pair of points as opposite corners covers every candidate rectangle exactly once.</p>
   </>} />

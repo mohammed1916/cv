@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function MaxTotalRewardI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const size = Math.max(1, Math.max(...step.reach) + 1)
     const row = Array.from({ length: size }, (_, t) => step.reach.includes(t))
     return <>
@@ -35,7 +35,18 @@ export default function MaxTotalRewardI() {
       <output aria-label="Largest total">{`Largest reachable total: ${Math.max(...step.reach)}`}</output>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxTotalRewardI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A reward can be taken only when the running total is below it, so rewards are taken in increasing order.</p>
     <p>Each reward is taken at most once, so the reachable totals behave like a 0/1 knapsack over sums.</p>
   </>} />

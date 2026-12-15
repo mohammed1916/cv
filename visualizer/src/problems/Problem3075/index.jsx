@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function MaximizeHappiness() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const ranked = [...run.input.happiness].sort((a, b) => b - a)
     return <>
       <IndexedSequence label="Children ranked by happiness (value shown is the current happiness)" length={ranked.length} valueAt={i => step.values[i]} active={step.index} roleAt={i => (i < step.turn ? 'picked' : 'waiting')} />
       <output aria-label="Total happiness">{`Total so far: ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeHappiness() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After each pick, every child not yet picked loses one point, never below zero. The child picked on turn t has therefore lost t points.</p>
     <p>Picking in descending order of happiness, each turn gives the largest remaining value minus its turn index.</p>
   </>} />

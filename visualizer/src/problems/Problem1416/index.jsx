@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function RestoreTheArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Ways to split each prefix" length={step.ways.length} valueAt={i => step.ways[i]} active={step.end}
       roleAt={i => (step.start >= 0 && i >= step.start && i < step.end ? 'window' : '')} />
     <RecordStateTable label="Prefixes and ways to split them" columns={['prefix end', 'prefix', 'ways']}
       activeRow={step.end}
       rows={step.ways.map((w, i) => ({ 'prefix end': i, prefix: run.input.s.slice(0, i) || '(empty)', ways: w }))} />
     <output aria-label="Piece">{step.start >= 0 ? `Piece ${run.input.s.slice(step.start, step.end)}` : `Digits ${run.input.s}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RestoreTheArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every number in the split must be between 1 and k and cannot start with a zero, so each cut is checked against the piece before it.</p>
     <p>The ways to split a prefix add up over every valid last piece, which is why a single table over prefix length is enough.</p>
   </>} />

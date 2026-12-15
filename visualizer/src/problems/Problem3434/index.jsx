@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function MaximumFrequencyAfterSubarrayOperation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       roleAt={i => (step.at < 0 ? '' : i === step.at ? 'l' : i === step.end ? 'r' : i > step.at && i < step.end ? 'window' : '')} />
     <output aria-label="Frequency check">{`value ${step.value ?? '-'} lands on ${run.input.k}; block ${step.at >= 0 ? `${step.at}..${step.end}` : 'none'}; frequency ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumFrequencyAfterSubarrayOperation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only one shift is allowed, so every element in the chosen block moves by the same amount. A value v in the block lands on k exactly when the shift is k minus v.</p>
     <p>Copies of v inside the block gain a match, while copies of k inside the block are pushed away. The best block maximises that difference.</p>
   </>} />

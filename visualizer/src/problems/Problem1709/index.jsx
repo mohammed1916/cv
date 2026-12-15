@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import { meta } from './meta'
 
@@ -74,14 +75,24 @@ const definition = {
   ],
 }
 
-export default function BiggestWindowBetweenVisits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p>{step.message}</p>
     <Timeline visits={run.input.UserVisits} windows={step.phase === 'done' ? run.input.UserVisits : step.phase === 'window' ? step.rows : []} />
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 12 }}>
       <TableView caption="Current rows" columns={step.columns} rows={step.rows} />
     </div>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BiggestWindowBetweenVisits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting each user's visits by date makes every window a difference between a visit and the next one, so the last visit is measured to the fixed end date.</p>
     <p>The biggest window for a user is the largest of their measured windows.</p>
   </>} />

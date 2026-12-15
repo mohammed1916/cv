@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3955,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin with an empty string and no answers.' },
     { id: 'leaf', label: 'Finished string', description: 'A full string is checked against the cost limit.' },
@@ -25,12 +27,26 @@ const definition = {
   ],
 }
 
-export default function ValidBinaryStringsCost() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <output aria-label="Current string">{`Current string: "${step.text}". Cost: ${step.cost}.`}</output>
     <output aria-label="Kept strings">{`Kept so far: [${step.answers.map(a => `"${a}"`).join(', ')}]`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function ValidBinaryStringsCost() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Building one position at a time means a string can be abandoned as soon as it puts two 1s together or its cost already exceeds k.</p>
     <p>Placing a 1 at position i adds i to the cost, so that cost can be checked before the branch is explored.</p>
   </>} />

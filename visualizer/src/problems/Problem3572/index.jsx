@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="y values" length={run.input.y.length} valueAt={index => `x${run.input.x[index]}: ${run.input.y[index]}`} active={step.index}
+    roleAt={index => (step.picked.includes(index) ? 'picked' : '')} />
+  <output aria-label="Y sum">{`Y sum so far: ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function DistinctXTriplet() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="y values" length={run.input.y.length} valueAt={index => `x${run.input.x[index]}: ${run.input.y[index]}`} active={step.index}
-      roleAt={index => (step.picked.includes(index) ? 'picked' : '')} />
-    <output aria-label="Y sum">{`Y sum so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Two entries with the same x value cannot both be used, so only the largest y for each x is a candidate.</p>
     <p>Taking the three largest candidates gives the best sum, because all three automatically have distinct x values.</p>
   </>} />

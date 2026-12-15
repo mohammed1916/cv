@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MeltView from './MeltView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const row = (product, a, b, c, d) => ({ product, quarter_1: a, quarter_2: b, quarter_3: c, quarter_4: d })
 const definition = {
@@ -26,8 +27,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <MeltView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ReshapeDataMelt() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MeltView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>In the wide table a quarter is stored in a column name, not in a value. Melting moves that name into the data: every sales cell becomes a row that spells out the product, the quarter and the number.</p>
     <p>The product column stays as an identifier and repeats once per quarter. Walking column by column gives the order pandas produces, so all quarter_1 rows come first.</p>
     <p>In practice this whole loop is one call: <code>pd.melt(report, id_vars=['product'], var_name='quarter', value_name='sales')</code>. The loop is written out here so each cell can be followed.</p>

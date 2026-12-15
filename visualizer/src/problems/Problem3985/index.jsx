@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -29,13 +30,23 @@ const definition = {
   ],
 }
 
-export default function PalindromicSubarraySum() {
-  return <>
-  <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.l}
       roleAt={i => (step.r >= 0 && i >= step.l && i <= step.r ? 'window' : '')} />
     <output aria-label="Best sum">{`Best so far: ${step.best ?? '(none)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PalindromicSubarraySum() {
+  return <>
+  <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every palindrome has a center, and it stays a palindrome while its outer ends keep matching.</p>
     <p>Walking outward from each center visits every palindromic subarray, and prefix sums give each one's sum directly.</p>
   </>} />

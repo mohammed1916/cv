@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CycleSlotView from './CycleSlotView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <CycleSlotView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SortByMovingItems() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CycleSlotView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each item must leave its current position for its target slot. Following those moves forms cycles; a cycle that includes the empty slot resolves with one fewer move than its length, and any other cycle needs one extra move to park the empty slot.</p>
   </>} />

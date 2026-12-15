@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3933,
   phases: [
     { id: 'start', label: 'Start', description: 'No cell has been checked yet.' },
     { id: 'local', label: 'Local maximum', description: 'No cell in this cell’s square is larger.' },
@@ -27,11 +29,25 @@ const definition = {
   ],
 }
 
-export default function LargestLocalValuesII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <MatrixGrid label="Matrix" matrix={run.input.matrix} activeCell={step.cell} />
     <output aria-label="Step message">{`Count: ${step.count}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestLocalValuesII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A cell's own value sets the size of its square, and the square's outer ring of corner cells is excluded.</p>
     <p>A cell is counted only if no cell in its square has a larger value, so one larger value anywhere in the square rules the cell out.</p>
   </>} />

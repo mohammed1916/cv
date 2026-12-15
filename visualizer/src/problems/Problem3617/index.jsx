@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, SAMPLE_TEXT } from './algorithm'
 
 function StageRail({ phases, active }) {
@@ -45,12 +46,23 @@ function Rows({ columns = [], rows = [] }) {
   </table>
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <StageRail phases={definition.phases} active={step.phase} />
+  <Rows columns={step.columns} rows={step.rows} />
+  <output aria-label="Step">{step.message}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindStudentsWithStudySpiralPattern() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <StageRail phases={definition.phases} active={step.phase} />
-    <Rows columns={step.columns} rows={step.rows} />
-    <output aria-label="Step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A session is a repeat when its subject matches the one three sessions earlier. A run of repeats extends the pattern.</p>
     <p>The spiral length counts the three opening sessions plus the repeats in the longest run.</p>
   </>} />

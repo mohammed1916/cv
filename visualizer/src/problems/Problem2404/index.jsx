@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function MostFrequentEvenElement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => (run.input[i] % 2 === 0 ? 'even' : 'skipped')} />
     <FrequencyComparison leftTitle="Even counts" rightTitle="Best" left={step.counts} right={step.best === -1 ? {} : { [step.best]: step.counts[step.best] ?? 0 }} />
     <output aria-label="Best even so far">{`Best even so far: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MostFrequentEvenElement() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Odd values can never be the answer, so they are skipped before counting.</p>
     <p>Ties are broken by the smaller value, which is why candidates are compared on both count and value.</p>
   </>} />

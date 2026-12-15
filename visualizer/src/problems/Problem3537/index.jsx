@@ -1,13 +1,24 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SpecialGridView from './SpecialGridView'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples, url } from './algorithm'
 import { meta } from './meta'
 
 const definition = { number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, inputLabel, complexity, examples, url }
 
+const renderVisualStep = ({ run, step }) => <SpecialGridView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FillASpecialGrid() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <SpecialGridView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>The comparison rule tells us how to share out the values. Four equal quadrants need four equal runs of consecutive values, and the rule forces their order: top-right lowest, then bottom-right, bottom-left and top-left.</p>

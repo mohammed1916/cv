@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function MinimumAverageDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.index}
       roleAt={index => index === step.bestIndex && step.best !== null ? 'best split' : index < step.index ? 'left' : index > step.index ? 'right' : ''} />
     <output aria-label="Averages">{step.leftAvg === null || step.leftAvg === undefined ? 'Averages appear once a split is checked' : `Left average ${step.leftAvg}, right average ${step.rightAvg}, difference ${step.diff}`}</output>
     <output aria-label="Best split">{step.best === null ? 'Best split: none yet' : `Best split: index ${step.bestIndex} with difference ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumAverageDifference() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each split is compared using a running left sum, and the right sum is the total minus the left sum, so no slice is ever rebuilt.</p>
     <p>Averages are rounded down, and an empty right side counts as 0. Ties keep the earlier index because only a strictly smaller difference replaces the best.</p>
   </>} />

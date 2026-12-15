@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function MinimumAnagramConcatenation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="String" length={run.input.length} valueAt={i => run.input[i]} active={step.from >= 0 ? step.from : -1} roleAt={i => (step.from >= 0 && i >= step.from && i < step.to ? (step.ok === false ? 'mismatch' : 'block') : '')} />
     <output aria-label="Candidate length">{step.k === null ? 'No length chosen yet' : `Candidate length: ${step.k}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumAnagramConcatenation() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The answer must divide the string length, so only divisors need checking, from shortest to longest.</p>
     <p>A length works when every block has the same letters as the first block, because anagrams share letter counts.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function OperationChips({ s, active }) {
@@ -35,11 +36,22 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <OperationChips s={run.input.s} active={step.index} />
+  <output aria-label="Position">{`Operations: ${run.input.s}. Position ${step.pos} of ${step.total} (operation ${step.index >= 0 ? step.index + 1 : '-'})`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SpecialOperationsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <OperationChips s={run.input.s} active={step.index} />
-    <output aria-label="Position">{`Operations: ${run.input.s}. Position ${step.pos} of ${step.total} (operation ${step.index >= 0 ? step.index + 1 : '-'})`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The final string is never built. Each reversal maps a position to its mirror image, and each copy maps a position in the second half back into the first half.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,25 @@ const definition = {
   ],
 }
 
-export default function SpecialPermutations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Numbers in the subset" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={-1} roleAt={i => ((step.mask >> i) & 1 ? 'in subset' : '')} />
     <output aria-label="Subset">{`Subset bits: ${step.mask.toString(2).padStart(run.input.nums.length, '0')}, valid arrangements: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SpecialPermutations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A permutation is special when each adjacent pair has one number dividing the other, so only the last number placed matters for the next step.</p>
     <p>Tracking the used numbers as a bitmask and the last number gives a table with 2^n * n states.</p>
   </>} />

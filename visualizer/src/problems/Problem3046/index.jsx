@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function SplitTheArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => (step.value !== null && run.input[i] === step.value ? (step.phase === 'fail' ? 'mismatch' : 'counted') : '')} />
     <output aria-label="Current value">{step.value === null ? `Length ${run.input.length}: each half needs ${run.input.length / 2} distinct values` : `${step.value} appears ${step.count} times`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SplitTheArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each half must hold distinct values, so any value can contribute at most one copy to each half.</p>
     <p>A value with three or more copies cannot be split that way, and two copies always can, so one count check decides the answer.</p>
   </>} />

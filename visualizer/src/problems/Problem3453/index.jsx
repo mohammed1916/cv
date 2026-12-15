@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function SeparateSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Squares">
       <thead><tr><th>x</th><th>y (bottom)</th><th>side</th><th>top</th></tr></thead>
       <tbody>{run.input.squares.map(([x, y, l], i) => <tr key={i}><td>{x}</td><td>{y}</td><td>{l}</td><td>{y + l}</td></tr>)}</tbody>
@@ -36,7 +36,18 @@ export default function SeparateSquares() {
     <AnswerRangeBar title="Line height search" min={run.low0} max={run.high0} low={step.low} high={step.high}
       probe={step.mid} verdict={step.phase === 'probe' ? !step.goLow : null} />
     <output aria-label="Bisection">{step.mid === null ? `lo ${step.low}, hi ${step.high}` : step.phase === 'done' ? `Answer y = ${step.mid.toFixed(4)}` : `Tested y = ${step.mid.toFixed(4)}: area below ${step.below.toFixed(4)} of ${step.half}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SeparateSquares() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A square of side l contributes width l times the height of its part below the line, capped at l. The area below rises as the line rises, so bisection on the line height works.</p>
   </>} />

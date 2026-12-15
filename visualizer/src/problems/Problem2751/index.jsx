@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,26 @@ const definition = {
   ],
 }
 
-export default function RobotCollisions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Robots (direction and health)" length={run.input.positions.length}
       valueAt={i => `${run.input.directions[i]} ${step.healths[i]}`} active={step.robot}
       roleAt={i => (step.healths[i] > 0 ? (step.stack.includes(i) ? 'waiting' : 'alive') : 'out')} />
     <output aria-label="Stack">{`Right movers waiting: ${step.stack.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RobotCollisions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Only a right mover followed by a left mover can collide, so robots are processed in position order and right movers wait on a stack.</p>
     <p>A left mover fights the nearest waiting right mover, and the winner keeps going.</p>
   </>} />

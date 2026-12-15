@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -43,8 +44,7 @@ function CostBars({ budget, sorted, costs, r, k }) {
   </div>
 }
 
-export default function MaximumCapacityWithinBudget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <CostBars budget={run.input.budget} sorted={step.sorted} costs={run.input.costs} r={step.r} k={step.k} />
     <IndexedSequence label="Machines by sorted position" length={step.sorted.length} active={step.r}
       valueAt={pos => run.input.capacity[step.sorted[pos]]}
@@ -55,7 +55,18 @@ export default function MaximumCapacityWithinBudget() {
         <td>{pos}</td><td>{m}</td><td>{run.input.costs[m]}</td><td>{run.input.capacity[m]}</td><td>{step.prefix[pos]}</td></tr>)}</tbody>
     </table>
     <output aria-label="Best so far">{`budget ${run.input.budget} · best ${step.best}${step.r >= 0 ? ` · current position ${step.r}${step.k >= 0 ? `, partner up to ${step.k}` : ''}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumCapacityWithinBudget() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After sorting by cost, every machine cheaper than a given one forms a prefix. A partner that is affordable with the current machine is therefore any machine in that prefix.</p>
     <p>The best partner is the one with the largest capacity in that prefix, which the prefix maximum provides immediately.</p>
   </>} />

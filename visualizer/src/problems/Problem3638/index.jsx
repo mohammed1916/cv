@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ShipmentBarsView from './ShipmentBarsView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <ShipmentBarsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumBalancedShipments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ShipmentBarsView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A shipment needs some parcel strictly heavier than its last one. The first moment a parcel is lighter than the running peak, the shipment can end there.</p>
     <p>Ending it right away is never worse. Any longer version uses up more parcels and still counts as one shipment, while the shorter one leaves a longer line for the rest.</p>
     <p>A parcel equal to the peak cannot end a shipment, because the comparison is strict.</p>

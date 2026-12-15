@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -34,14 +35,24 @@ function RowTable({ rows, columns }) {
   </table>
 }
 
-export default function Problem3421() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const columns = step.rows[0] && 'exams' in step.rows[0] ? GROUP_COLUMNS : step.rows[0] && 'exam_date' in step.rows[0] ? SCORE_COLUMNS : RESULT_COLUMNS
     return <>
       <RowTable rows={step.rows} columns={columns} />
       <output aria-label="Current state">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3421() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting each pair by date turns "first" and "latest" into the first and last positions, so no extra self-join is needed in the teaching model.</p>
     <p>A student with a single exam date has nothing to compare, and an equal first and latest score is not an improvement.</p>
   </>} />

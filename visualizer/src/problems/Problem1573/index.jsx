@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function NumberOfWaysToSplitString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={index => run.input.s[index]} active={step.index}
       roleAt={index => step.ones.includes(index) ? 'one' : ''} />
     <output aria-label="Gap counts">{`First cut gaps: ${step.firstGaps ?? '(not yet)'}, second cut gaps: ${step.secondGaps ?? '(not yet)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfWaysToSplitString() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each part must hold the same number of ones, so the ones are grouped in threes and the cuts are restricted to the gaps between groups.</p>
     <p>The first cut can move freely between the last one of the first group and the first one of the second group, and the second cut works the same way.</p>
   </>} />

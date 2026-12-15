@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function CountDominantIndices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
       roleAt={i => (i > step.at && step.at >= 0 ? 'suffix' : '')} />
     <output aria-label="Suffix check">{step.at >= 0
       ? `suffix sum ${step.suffix} over ${step.length} later element${step.length === 1 ? '' : 's'}; count ${step.count}`
       : `count ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountDominantIndices() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Multiplying the average comparison by the number of later elements removes the division, so the test uses whole numbers only.</p>
     <p>Moving leftward, the suffix sum grows by one element per step, so each check costs constant time.</p>
   </>} />

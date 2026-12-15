@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function SplicedArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums1, nums2 } = run.input
     const inBest = i => step.bestL >= 0 && i >= step.bestL && i <= step.bestR
     const role = (i, list) => (step.l >= 0 && i === step.r ? 'r' : step.l >= 0 && i === step.l ? 'l' : step.l >= 0 && i >= step.l && i <= step.r ? 'window' : inBest(i) ? 'best' : '')
@@ -39,7 +39,18 @@ export default function SplicedArrays() {
       <output aria-label="Totals and gains">{`nums1 ${step.total1 ?? ''} · nums2 ${step.total2 ?? ''} · best gain ${step.gain}`}</output>
       <p role="status">{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function SplicedArrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Swapping a subarray changes sum(nums1) by the sum of (nums2 - nums1) over that subarray, and changes sum(nums2) by the opposite. The score is the larger final sum.</p>
     <p>So the best score is the larger of two options: nums1's total plus its best subarray gain, or nums2's total plus its best gain. Each best gain is a maximum subarray sum, found with a running sum that restarts when it turns negative.</p>
   </>} />

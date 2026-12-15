@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function DiagonalDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const above = step.above ? step.above.map(([row, col]) => ({ row, col })) : []
     const below = step.below ? step.below.map(([row, col]) => ({ row, col })) : []
     return <>
@@ -36,7 +36,19 @@ export default function DiagonalDifference() {
       <MatrixGrid label="Gap per cell" matrix={step.answer} tone="accent" showRowLabels={false} />
       <output aria-label="Cell status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DiagonalDifference() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each cell looks at two diagonals: the cells above-left of it and the cells below-right. Only distinct values count, so repeats on a diagonal add nothing.</p>
     <p>The answer for each cell is the absolute difference between those two distinct counts.</p>
   </>} />

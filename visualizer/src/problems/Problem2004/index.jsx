@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -34,12 +35,22 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function SeniorsAndJuniorsJoin() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <SqlStages code={code} activeLine={step.activeLine} />
     <Rows columns={step.columns} rows={step.rows} />
     <output aria-label="Query output">{step.phase === 'done' ? run.result.map(row => `${row.experience}: ${row.accepted_candidates}`).join(', ') : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SeniorsAndJuniorsJoin() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Seniors come first because the budget is spent on them before juniors are considered. Within each group, sorting by salary and taking a running total hires the longest affordable prefix.</p>
     <p>A group can accept zero candidates, so both rows are always returned. Candidates with equal salary are ordered by employee_id; the counts do not depend on that order.</p>
   </>} />

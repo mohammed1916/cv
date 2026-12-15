@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,13 +29,24 @@ const definition = {
 
 const label = v => (v === null ? '-' : String(v))
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Numbers" length={run.nums.length} active={step.index}
+    valueAt={index => run.nums[index]}
+    roleAt={index => (index < step.index ? 'done' : '')} />
+  <output aria-label="State at index">{step.index < 0 ? 'Start' : `Index ${step.index}: rising ${label(step.run)}, falling ${label(step.fall)}, final rising ${label(step.climb)}, best ${label(step.best)}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function TrionicSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Numbers" length={run.nums.length} active={step.index}
-      valueAt={index => run.nums[index]}
-      roleAt={index => (index < step.index ? 'done' : '')} />
-    <output aria-label="State at index">{step.index < 0 ? 'Start' : `Index ${step.index}: rising ${label(step.run)}, falling ${label(step.fall)}, final rising ${label(step.climb)}, best ${label(step.best)}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A trionic subarray rises, falls, then rises again, with each part strictly monotone and sharing its turning points.</p>
     <p>Keeping the best sum for each state at each index means every subarray is considered without enumerating them.</p>
   </>} />

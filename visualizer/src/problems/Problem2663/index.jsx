@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +29,22 @@ const definition = {
   ],
 }
 
-export default function SmallestBeautiful() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => (<>
+const renderVisual = ({ step }) => (<>
     <IndexedSequence label="Letters of the current string" length={step.text.length} valueAt={i => step.text[i]} active={step.index} />
     <output aria-label="Current string">{`String: ${step.text || '(empty)'}${step.index >= 0 ? `, position ${step.index}` : ''}`}</output>
-  </>)} renderReasoning={() => <>
+  </>)
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestBeautiful() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A palindrome of length 2 or 3 is the only kind to avoid locally, so each letter just needs to differ from the two before it.</p>
     <p>Raising the rightmost possible position gives the smallest string above s, and filling the rest with the smallest safe letters finishes it.</p>
   </>} />

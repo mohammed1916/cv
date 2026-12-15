@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,12 +31,22 @@ const definition = {
   ],
 }
 
-export default function MinimumDeletionsKSpecial() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Word" length={run.input.word.length} valueAt={i => run.input.word[i]} />
     <FrequencyComparison leftTitle="Before" rightTitle="After this target" left={step.before} right={step.after} />
     <output aria-label="Fewest deletions so far">{`Target low: ${step.low ?? 'none yet'} · Fewest deletions: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDeletionsKSpecial() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>In a k-special word every kept letter count lies in one window of width k, so choose the window&apos;s lowest count as the target.</p>
     <p>Letters below the target must be deleted entirely, and letters above the window are trimmed down to its top.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python, phases } from './algorithm'
 
 const definition = {
@@ -22,16 +23,27 @@ const definition = {
   ],
 }
 
-export default function MakeObjectImmutable() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
       <ul aria-label="Wrapped objects" style={{ listStyle: 'none', padding: 0 }}>
         {step.frozen.map((name, i) => <li key={i} style={{ padding: '2px 0' }}>{`wrapped: ${name}`}</li>)}
         {step.frozen.length === 0 && <li>Nothing wrapped yet.</li>}
       </ul>
       {step.target && <output aria-label="Attempt">{`${step.target}: ${step.blocked ? `refused with "${step.error}"` : 'allowed'}`}</output>}
-    </>}
+    </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MakeObjectImmutable() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
+    definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

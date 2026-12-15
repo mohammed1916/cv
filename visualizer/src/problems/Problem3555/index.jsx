@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import SlidingSortView from './SlidingSortView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,18 +31,29 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+    <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => {
+      const l = step.start >= 0 && step.left >= 0 ? step.start + step.left : -1
+      const r = step.start >= 0 && step.right >= 0 ? step.start + step.right : -1
+      if (i === l) return 'l'
+      if (i === r) return 'r'
+      return step.start >= 0 && i >= step.start && i < step.start + run.input.k ? 'window' : ''
+    }} />
+    <SlidingSortView run={run} step={step} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SmallestSubarrayToSortInEverySlidingWindow() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <>
-      <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => {
-        const l = step.start >= 0 && step.left >= 0 ? step.start + step.left : -1
-        const r = step.start >= 0 && step.right >= 0 ? step.start + step.right : -1
-        if (i === l) return 'l'
-        if (i === r) return 'r'
-        return step.start >= 0 && i >= step.start && i < step.start + run.input.k ? 'window' : ''
-      }} />
-      <SlidingSortView run={run} step={step} />
-    </>}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderStateVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>A window is repaired exactly by sorting the span between its first and last mismatch with the sorted copy.</p>

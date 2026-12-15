@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python, STATE_TEXT } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function TimeToCrossBridge() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <section aria-label="Bridge" style={{ marginBottom: 12 }}>
       <h3 style={{ color: 'var(--text)' }}>Bridge</h3>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text)' }}>
@@ -43,7 +43,18 @@ export default function TimeToCrossBridge() {
       rows={run.input.time.map((t, i) => ({ worker: i, state: STATE_TEXT[step.status[i]], until: step.status[i] === 'left' || step.status[i] === 'ready' ? '-' : step.until[i], time: `${t[0]}/${t[1]}/${t[2]}/${t[3]}` }))}
       activeRow={step.bridgeWorker} />
     <output aria-label="Elapsed minutes">{step.result === null ? `Minute ${step.now}` : `Answer ${step.result}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TimeToCrossBridge() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The bridge serves one worker at a time. When it is free, a worker who already holds a box on the right crosses first; only if none does, a worker from the left crosses, and only while boxes remain unclaimed.</p>
     <p>Among the workers allowed to cross, the least efficient one goes: the largest total of crossing times, with ties going to the higher index.</p>
   </>} />

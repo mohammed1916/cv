@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function SquareSpread() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Boundary points" length={run.input.points.length}
       valueAt={i => `(${run.input.points[i][0]}, ${run.input.points[i][1]})`}
       roleAt={i => (step.witness.includes(i) ? 'chosen' : '')} />
     <output aria-label="Status">{`Search range ${step.lo} to ${step.hi} over the candidates. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SquareSpread() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>If k points can be chosen with every pair at least d apart, then a smaller d also works. That monotone property allows binary search over the distances.</p>
     <p>The answer is always one of the pairwise Manhattan distances, so the search runs over that sorted list.</p>
   </>} />

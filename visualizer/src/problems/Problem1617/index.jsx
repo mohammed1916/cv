@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import View from './View'
 import { buildTrace, parseInput, code, python, pythonLineMap, phases, examples, complexity } from './algorithm.js'
 
@@ -20,10 +21,20 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <View run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1617Visualizer() {
-  return <AlgorithmWorkspace
+  return <GuidedProblemWorkspace
     definition={definition}
-    renderVisual={({ run, step }) => <View run={run} step={step} />}
+    renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={() => <>
       <p>A subset is a valid subtree only when its cities stay connected through the tree's own edges.</p>
       <p>Its diameter is the longest distance between two of its cities. Each subset goes into exactly one bucket.</p>

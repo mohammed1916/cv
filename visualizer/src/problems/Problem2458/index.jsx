@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,17 +29,27 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const roles = {}
+  step.removed.forEach(id => { roles[id] = 'pruned' })
+  if (step.node !== null) roles[step.node] = 'active'
+  return <>
+    <BinaryTreeLane title="Tree with answers" root={run.root} roles={roles} tags={step.tags} />
+    <output aria-label="Answers so far">{step.result ? `Answers so far: [${step.result.join(', ')}]` : step.message}</output>
+    <p>{step.message}</p>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SubtreeRemovalHeight() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const roles = {}
-    step.removed.forEach(id => { roles[id] = 'pruned' })
-    if (step.node !== null) roles[step.node] = 'active'
-    return <>
-      <BinaryTreeLane title="Tree with answers" root={run.root} roles={roles} tags={step.tags} />
-      <output aria-label="Answers so far">{step.result ? `Answers so far: [${step.result.join(', ')}]` : step.message}</output>
-      <p>{step.message}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Removing a subtree leaves the rest of the tree, and its height is the larger of two parts: the height above the removed node's parent, and the deepest path through the parent that avoids the removed child.</p>
     <p>Filling these answers from the top down reuses the answer of each parent, so every query is one lookup.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function MinimumImpossibleOr() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <output aria-label="Numbers">{`nums: ${run.input.nums.join(', ')}`}</output>
     <output aria-label="Candidate">{`Candidate: ${step.candidate}${step.present.includes(step.candidate) ? ' (present in nums)' : ' (absent)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumImpossibleOr() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every value below the answer is an OR of some subsequence, and each power of two can only be produced by a subsequence that contains that power of two.</p>
     <p>So the first power of two missing from nums is the smallest impossible OR.</p>
   </>} />

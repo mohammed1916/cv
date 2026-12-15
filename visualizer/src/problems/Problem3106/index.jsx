@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function SmallestStringWithBudget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.at} roleAt={i => (i < step.out.length ? 'done' : '')} />
     {step.at >= 0 && <div className="algorithm-alphabet" aria-label="Letters around the cycle" style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
       {'abcdefghijklmnopqrstuvwxyz'.split('').map(c => {
@@ -40,7 +40,18 @@ export default function SmallestStringWithBudget() {
       })}
     </div>}
     <output aria-label="Budget and result">{`budget left ${step.budget}, result so far "${step.out}"`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestStringWithBudget() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Positions are decided from left to right, so an earlier smaller letter always beats any later change. Each position takes the smallest letter whose cyclic distance still fits the remaining budget.</p>
   </>} />
 }

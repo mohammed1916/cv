@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,25 @@ const definition = {
   ],
 }
 
-export default function MinimumBeautifulSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Fewest pieces ending at each position (null = unset)" length={step.dp.length} valueAt={i => (step.dp[i] === null ? '-' : step.dp[i])}
       active={step.end} roleAt={i => (step.start >= 0 && i === step.start ? 'start' : '')} />
     <output aria-label="Piece">{step.start >= 0 ? `Piece ${run.input.s.slice(step.start, step.end)} from ${step.start} to ${step.end}` : `String ${run.input.s}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumBeautifulSubstrings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A piece is beautiful when its binary value is a power of 5 and it does not start with a zero. Powers of 5 are sparse, so the check is quick.</p>
     <p>dp[i] is the fewest beautiful pieces covering the first i characters, which lets each position reuse the best earlier answer.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import PairGridView from './PairGridView'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function ExcellentPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const shown = step.tally.map((count, bits) => ({ bits, count })).filter(row => row.count > 0)
     return <>
       <table aria-label="Distinct values by set bit count">
@@ -42,7 +42,18 @@ export default function ExcellentPairs() {
       <PairGridView tally={step.tally} k={run.input.k} pair={step.pair} />
       <output aria-label="Pairs so far">{`Pairs counted: ${step.total} (k = ${run.input.k})`}</output>
     </>
-  }} renderReasoning={() => (
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function ExcellentPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>For any two numbers, the bits set in their OR plus the bits set in their AND equal the bits set in each number added together.</p>
       <p>So a pair is excellent exactly when the two set-bit counts add up to at least k, and only the distinct values matter.</p>

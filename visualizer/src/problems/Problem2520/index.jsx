@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -32,11 +33,7 @@ const definition = {
   ],
 }
 
-export default function CountDigitsThatDivide() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <IndexedSequence
             label="Digits read from the right"
@@ -47,7 +44,21 @@ export default function CountDigitsThatDivide() {
           />
           <output aria-label="Digit count so far">Count: {step.count} for {run.input.num}</output>
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountDigitsThatDivide() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   )

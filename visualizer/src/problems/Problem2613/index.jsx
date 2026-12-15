@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PointSweepView from './PointSweepView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -35,11 +36,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <PointSweepView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function BeautifulPairs() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <PointSweepView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message} Points left of the current one are split by height: those below use x + y, those above use x - y.</p>}
     />
   )

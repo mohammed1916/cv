@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -36,9 +37,7 @@ function Table({ columns, rows, empty }) {
   </div>
 }
 
-export default function CeoSubordinateHierarchy() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <section aria-label="Table state">
+const renderVisualStep = ({ run, step }) => <section aria-label="Table state">
       <h3>Working table</h3>
       <p>{step?.message}</p>
       <Table columns={step?.columns ?? []} rows={step?.rows ?? []} empty="No rows at this step." />
@@ -46,7 +45,19 @@ export default function CeoSubordinateHierarchy() {
       {step?.phase === 'done'
         ? <Table columns={step.columns} rows={run.result} empty="The query returns no rows." />
         : <p>The result is written at the final step.</p>}
-    </section>}
+    </section>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CeoSubordinateHierarchy() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>This is an independently written teaching model. The sample tables were invented for this visualization.</p>

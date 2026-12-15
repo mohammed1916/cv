@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ step }) => <>
+  <IndexedSequence label="Sorted skills" length={step.values.length} valueAt={i => step.values[i]}
+    active={step.left} roleAt={i => (i === step.right ? 'right' : '')} />
+  <output aria-label="Team total">{`Team total: ${step.total ?? 'not set'}, chemistry: ${step.chemistry}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function EqualSkillTeams() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <IndexedSequence label="Sorted skills" length={step.values.length} valueAt={i => step.values[i]}
-      active={step.left} roleAt={i => (i === step.right ? 'right' : '')} />
-    <output aria-label="Team total">{`Team total: ${step.total ?? 'not set'}, chemistry: ${step.chemistry}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Sorting puts the weakest and strongest players on the outside, so every valid team total must equal their sum.</p>
   </>} />

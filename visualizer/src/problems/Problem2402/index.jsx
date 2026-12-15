@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -44,12 +45,22 @@ function RoomTimeline({ n, schedule, horizon }) {
   </section>
 }
 
-export default function MeetingRoomsIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RoomTimeline n={run.input.n} schedule={step.schedule} horizon={Math.max(1, ...step.schedule.map(s => s.end), ...run.input.meetings.map(([, e]) => e))} />
     <IndexedSequence label="Meetings held per room" length={step.count.length} valueAt={i => step.count[i]} active={step.room} />
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MeetingRoomsIII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Meetings are handled in start order. A room that is free takes the meeting, with the lowest number preferred so the choice is fixed.</p>
     <p>When every room is busy, the meeting starts when the earliest room frees and keeps its duration, so the busy heap records that room’s new end time.</p>
   </>} />

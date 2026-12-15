@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function LongestSpecialPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const n = run.input.nums.length
     const labels = run.input.nums.map((value, i) => `${i}:${value}`)
     const edges = run.input.edges.map(([u, v]) => [u, v])
@@ -38,7 +38,18 @@ export default function LongestSpecialPath() {
         current={step.node >= 0 ? step.node : null} />
       <output aria-label="Best special path">{`Best so far: length ${step.best[0]}, ${step.best[1]} node${step.best[1] === 1 ? '' : 's'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestSpecialPath() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A special path has no repeated values, so a walk from a start node stops as soon as it reaches a value already on its path.</p>
     <p>Among special paths the longest wins, and between equal lengths the one with fewer nodes wins.</p>
   </>} />

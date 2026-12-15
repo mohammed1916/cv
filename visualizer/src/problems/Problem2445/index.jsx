@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import BinaryToggleTreeView from "./BinaryToggleTreeView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2445",
@@ -26,11 +27,22 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <BinaryToggleTreeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function NumberNodesValueOne() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <BinaryToggleTreeView run={run} step={step} />}
+      edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           A query toggles its subtree. Instead of toggling many nodes, each query marks only its own node. A node's value is then the XOR of marks on itself and its ancestors, which a single top-down pass computes.

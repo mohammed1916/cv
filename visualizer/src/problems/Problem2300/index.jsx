@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function SuccessfulPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const inRange = index => step.lo !== null && index >= step.lo && index < step.hi
     return <>
       <IndexedSequence label="Sorted potions" length={step.sorted.length} active={step.mid}
@@ -36,7 +36,18 @@ export default function SuccessfulPairs() {
         roleAt={index => (index === step.mid ? 'probe' : inRange(index) ? 'range' : '')} />
       <output aria-label="Spell state">{step.need === null ? 'Sorted and ready' : `Spell ${step.spell}: needs ${step.need}${step.count === null ? '' : `, count ${step.count}`}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function SuccessfulPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A spell succeeds with a potion when the product reaches success, so each spell needs a threshold of ceil(success / spell).</p>
     <p>Once the potions are sorted, every potion at or above the threshold is counted by one binary search.</p>
   </>} />

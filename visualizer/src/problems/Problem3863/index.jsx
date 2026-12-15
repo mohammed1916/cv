@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 
 const definition = {
+  number: 3863,
   phases: [
     { id: 'setup', label: 'Target', description: 'Sort the letters to get the target.' },
     { id: 'level', label: 'Level', description: 'Strings reachable after each operation.' },
@@ -37,15 +39,29 @@ function LevelStrings({ target, level, count }) {
   </div>
 }
 
-export default function MinimumOperationsToSortAString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const target = [...run.input.s].sort().join('')
     return <>
       <IndexedSequence label="input string" length={run.input.s.length} valueAt={i => run.input.s[i]} roleAt={i => run.input.s[i] !== target[i] ? 'misplaced' : ''} />
       <LevelStrings target={target} level={step.level} count={step.count} />
       <output aria-label="Operation count">{`Operations so far: ${step.ops} · strings in this level: ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsToSortAString() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A move re-sorts a stretch of letters, as long as that stretch is not the whole word. The search keeps every string reachable after the same number of operations and stops at the first level that contains the sorted string.</p>
     <p>Strings already seen are skipped, so each string is expanded once.</p>
   </>} />

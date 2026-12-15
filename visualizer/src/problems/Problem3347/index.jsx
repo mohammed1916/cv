@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function MaxFrequencyAfterOperationsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Candidate targets">
       <thead><tr><th>Target</th><th>Equal</th><th>Within k</th><th>Frequency</th></tr></thead>
       <tbody>{run.candidates.map(v => <tr key={v} data-role={step.value === v ? 'active' : undefined}>
@@ -34,7 +34,18 @@ export default function MaxFrequencyAfterOperationsII() {
       </tr>)}</tbody>
     </table>
     <output aria-label="Best frequency">{`Best so far: ${step.best}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxFrequencyAfterOperationsII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>For a target v, numbers equal to v cost nothing, and up to numOperations of the other numbers within k can be moved onto v.</p>
   </>} />

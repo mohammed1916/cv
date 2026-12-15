@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function RearrangeAvoidPair() {
-  return <>
-    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
       <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index} />
       <output aria-label="Result">{`Result so far: ${step.phase === 'done' ? buildResult(run) : 'in progress'}`}</output>
-    </>} renderReasoning={() => <>
+    </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RearrangeAvoidPair() {
+  return <>
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
       <p>Putting every y in front of all other letters makes every y come before every x.</p>
       <p>The other letters keep their order, so the result uses exactly the same characters as s.</p>
     </>} />

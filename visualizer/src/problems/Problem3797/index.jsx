@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import RouteGridView from './RouteGridView'
 
@@ -30,8 +31,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <RouteGridView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountRoutesToClimbGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RouteGridView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Every route ends on the top row. Arrivals are routes that reached a cell by a start or a step up. Sideways counts add the arrivals within distance d in the same row, excluding the cell itself.</p>
     <p>A sideways count is never summed again, so a sideways move cannot follow another sideways move. Only arrivals and sideways counts together can step up.</p>

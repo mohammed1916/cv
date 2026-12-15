@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const sample = '{"Cities":[{"state":"Ardena","city":"Alder Bay"},{"state":"Ardena","city":"Arrow"},{"state":"Ardena","city":"Brook"},{"state":"Ardena","city":"Anvil"},{"state":"Belmar","city":"Cove"},{"state":"Belmar","city":"Dunes"},{"state":"Belmar","city":"Harbor"},{"state":"Cassel","city":"Cinder"},{"state":"Cassel","city":"Mesa"},{"state":"Cassel","city":"Quarry"}]}'
@@ -32,8 +33,7 @@ function RowsTable({ columns, rows, caption }) {
   </table>
 }
 
-export default function FindCitiesInEachState() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <div aria-label="States so far" style={{ display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', margin: '8px 0' }}>
       {step.groups.map(g => {
         const status = g.count < 3 ? 'fewer than 3 cities' : g.matching === 0 ? 'no city starts with the state letter' : 'kept'
@@ -52,7 +52,18 @@ export default function FindCitiesInEachState() {
     </div>
     <RowsTable caption="Result rows so far" columns={['state', 'cities', 'matching_letter_count']} rows={step.rows} />
     <output aria-label="Result">{`${run.result.length} state row${run.result.length === 1 ? '' : 's'} in the final result`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindCitiesInEachState() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Cities are grouped by state. A state needs at least three cities, and at least one of them must start with the same letter as the state name.</p>
   </>} />

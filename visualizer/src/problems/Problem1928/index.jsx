@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function MinimumCostInTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <DPTable title="Cost by time (rows) and city (columns)" values={step.table}
       rowLabels={step.table.map((_, t) => `t${t}`)} columnLabels={run.input.passing_fees.map((_, v) => `city ${v}`)}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
     <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Time budget ${run.input.max_time}, last city ${run.input.passing_fees.length - 1}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostInTime() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each road takes a fixed number of time units, so the state is the exact time and the city where the journey is.</p>
     <p>Fees count every city visited, including the start and the destination, and cities may be revisited.</p>
   </>} />

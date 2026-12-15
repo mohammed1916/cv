@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TreeMatchView from "./TreeMatchView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <TreeMatchView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function ChooseEdgesMaximizeScore() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <TreeMatchView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           Each node records two totals: free (its edge to a child is not used) and matched (it is paired with one child). A pair blocks both endpoints, so a child that is matched to its parent must use its free total.

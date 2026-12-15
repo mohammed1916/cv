@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,13 +28,28 @@ const definition = {
   ],
 }
 
-export default function PushesToType() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Letters by frequency" length={step.ranked.length}
       valueAt={i => `${step.ranked[i].letter}:${step.ranked[i].freq}`}
       active={step.rank} roleAt={i => `key ${Math.floor(i / 8) + 1}`} />
     <output aria-label="Pushes so far">{`Total pushes so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function PushesToType() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A letter typed on the first press of its key costs one push per occurrence, so the most frequent letters belong in first positions.</p>
     <p>Eight keys each have a first position, so ranks 0 to 7 cost one press, ranks 8 to 15 cost two, and so on.</p>
   </>} />

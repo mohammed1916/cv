@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,10 +29,21 @@ const definition = {
   ],
 }
 
-export default function ZeroArrayOne() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Coverage" length={run.input.nums.length} valueAt={i => step.cover?.[i] ?? '·'} roleAt={i => `needs ${run.input.nums[i]}`} active={step.index} />
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ZeroArrayOne() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each query may lower any subset of its positions, so each position only needs enough queries covering it.</p>
     <p>A difference array counts coverage in linear time, and the answer is yes exactly when no position is short.</p>
   </>} />

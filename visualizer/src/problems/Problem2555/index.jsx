@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MaximizeWinTwoSegments() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Prize positions" length={run.input.prize_positions.length} valueAt={index => run.input.prize_positions[index]} active={step.right}
       roleAt={index => (step.right >= 0 && step.left <= index && index <= step.right ? 'segment' : '')} />
     <output aria-label="Segment totals">{step.right < 0 ? 'No prizes scanned yet' : `Segment covers ${step.covered || step.right - step.left + 1}, best before it ${step.before}. Best answer: ${step.answer}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeWinTwoSegments() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Prizes are sorted, so each segment covers a contiguous run of prizes. A segment that starts at prize i and ends at the last prize within k of it is the most it can cover.</p>
     <p>For the second segment, it is enough to use the best segment that ends before the first one starts. Counting both in one pass gives the answer.</p>
   </>} />

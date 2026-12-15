@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LeagueTableView from './LeagueTableView'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -33,8 +35,23 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => <LeagueTableView step={step} />;
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function PremierLeagueTableRankingIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <LeagueTableView step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Points and goal difference come from one row alone, so they are worked out first. Position depends on the other teams in the season, so it needs a window function.</p>
     <p><code>PARTITION BY season_id</code> restarts the numbering each season. The window's <code>ORDER BY</code> is the tie-break ladder: a lower rung is only read when every rung above it is tied.</p>
     <p>The outer <code>ORDER BY</code> arranges the output and is separate from the window ordering that assigned the positions.</p>

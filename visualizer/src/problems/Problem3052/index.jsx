@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -67,12 +68,22 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function MaximizeItems() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <Rows columns={step.columns} rows={step.rows} />
     <output aria-label="Space left">{`Space left: ${step.remaining}`}</output>
     <output aria-label="Packing state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeItems() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Teaching rule: each category is one set, and its footprint is the total square footage of its rows.</p>
     <p>Prime sets are packed first, smallest footprint first. Taking the smallest sets gives the most sets and leaves the most space.</p>
     <p>Non-prime sets then use only the space left over, using the same smallest-first order.</p>

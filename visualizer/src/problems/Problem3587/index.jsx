@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Values" length={run.input.length} valueAt={i => run.input[i]}
+    roleAt={i => (run.input[i] % 2 === 0 ? 'even' : 'odd')} />
+  <output aria-label="Pattern costs">{step.costs.length ? step.costs.map(c => `${c.start}-first: ${c.cost}`).join(', ') : 'Costs not computed yet'}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function AlternateParity() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Values" length={run.input.length} valueAt={i => run.input[i]}
-      roleAt={i => (run.input[i] % 2 === 0 ? 'even' : 'odd')} />
-    <output aria-label="Pattern costs">{step.costs.length ? step.costs.map(c => `${c.start}-first: ${c.cost}`).join(', ') : 'Costs not computed yet'}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Swaps only exchange an even value with an odd value, so each swap moves exactly one even value by one step. The total movement of the evens equals the number of swaps.</p>
     <p>An alternating arrangement fixes the target position of every even value, so the cost is the sum of how far each even value must move.</p>
   </>} />

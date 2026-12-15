@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,15 +28,30 @@ const definition = {
   ],
 }
 
-export default function MaximumXorProduct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
     const n = run.input.n
     return <>
       <IndexedSequence label="Bits of x, high to low" length={n} valueAt={i => (step.x >> (n - 1 - i)) & 1}
         active={step.bit === null ? -1 : n - 1 - step.bit} roleAt={i => (step.bit !== null && i > n - 1 - step.bit ? 'decided' : '')} />
       <output aria-label="Current values">{`a xor x = ${run.input.a ^ step.x}, b xor x = ${run.input.b ^ step.x}, gap = ${step.gap}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MaximumXorProduct() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The product is largest when the two values are as large as possible and as close as possible.</p>
     <p>Where both values have a 0, flipping x makes both 1, which adds the most. Where they differ, x only chooses which value gets the 1, so the choice keeps their difference small.</p>
   </>} />

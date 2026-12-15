@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function MakeDistinctEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <div className="frequency-count-pair">
       <FrequencyCountTable title="word1 letters" entries={step.c1} active={step.pair ? step.pair[0] : null} />
       <FrequencyCountTable title="word2 letters" entries={step.c2} active={step.pair ? step.pair[1] : null} />
     </div>
     <output aria-label="Swap under test">{step.pair ? `Swap ${step.pair[0]} (word1) with ${step.pair[1]} (word2): distinct counts ${step.n1} and ${step.n2}.` : `Distinct counts: ${step.d1} and ${step.d2}.`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MakeDistinctEqual() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A swap only changes the counts of the two letters involved, so the distinct count of each word can be updated in constant time.</p>
     <p>Swapping a letter with itself changes nothing, so that case is judged by the original counts.</p>
   </>} />

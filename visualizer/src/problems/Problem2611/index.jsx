@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function MiceAndCheese() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Cheese reward for each mouse" length={run.input.reward1.length} valueAt={i => `${run.input.reward1[i]} / ${run.input.reward2[i]}`} active={step.index} roleAt={i => step.assign[i] ? `${step.assign[i]} mouse` : ''} />
     <output aria-label="Running total">{`Total so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MiceAndCheese() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each cheese type is worth reward1 to the first mouse and reward2 to the second. Only the difference matters once the total is fixed.</p>
     <p>The first mouse should take the k types where its advantage (reward1 minus reward2) is largest, so sorting by that gap is enough.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function AdjacentIncreasingSubarraysDetectionII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.focus.length ? step.focus[0][0] : -1}
       roleAt={i => {
@@ -38,7 +38,18 @@ export default function AdjacentIncreasingSubarraysDetectionII() {
         return i === block[0] ? 'l' : i === block[1] - 1 ? 'r' : 'run'
       }} />
     <output aria-label="Best k">{`best k so far: ${step.best}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AdjacentIncreasingSubarraysDetectionII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair of adjacent subarrays of length k is two increasing blocks of length k placed side by side.</p>
     <p>Both blocks lie inside increasing runs. Either both come from one run, which gives length divided by two, or they straddle a boundary between neighboring runs, which gives the smaller run length.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
-export default function MovePieces() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="start" length={run.input.start.length} valueAt={i => run.input.start[i]} active={step.i < run.input.start.length ? step.i : -1} />
       <IndexedSequence label="target" length={run.input.target.length} valueAt={i => run.input.target[i]} active={step.j < run.input.target.length ? step.j : -1} />
       <output aria-label="Current step">{step.message}</output>
     </>
-  )} renderReasoning={() => (
+  );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MovePieces() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Pieces never pass each other, so the k-th non-blank piece of start must become the k-th non-blank piece of target.</p>
       <p>An L can only move left and an R can only move right, which is a direction check on each matched pair.</p>

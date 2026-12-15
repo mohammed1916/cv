@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import EmailDedupeView from './EmailDedupeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { meta } from './meta'
+import edgeCaseData from './edgeCaseData.json'
 
 const customer = (customer_id, name, email) => ({ customer_id, name, email })
 const sample = customers => JSON.stringify({ customers })
@@ -29,8 +30,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <EmailDedupeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DropDuplicateRows() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <EmailDedupeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only the email decides whether two rows are duplicates. Names and ids can differ and the later row is still removed.</p>
     <p>Reading from the top means the first row with an email reaches the map before any repeat, so a map hit always marks a later row. Rows are never reordered.</p>
     <p>In pandas the whole scan is one call: <code>customers.drop_duplicates(subset=["email"])</code>, whose default is to keep the first row.</p>

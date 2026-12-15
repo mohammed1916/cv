@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,15 +28,27 @@ const definition = {
   ],
 }
 
-export default function NextPermutationAboveTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Target letters" length={run.input.target.length} valueAt={i => run.input.target[i]}
       active={step.prefix ? step.prefix.length : -1}
       roleAt={i => i < (step.prefix || '').length ? 'kept prefix' : (step.pick && i === (step.prefix || '').length) ? 'position to raise' : ''} />
     <output aria-label="Letters">{`s = ${run.input.s}, target = ${run.input.target}`}</output>
     <output aria-label="Prefix">{`Kept prefix: ${step.prefix || '(none)'}${step.pick ? `, raised letter: ${step.pick}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A permutation that shares a longer prefix with target and is still larger is smaller overall, so the search starts with the longest prefix.</p>
     <p>At the first position that differs, pick the smallest available letter that is larger than the target letter, then place the remaining letters in sorted order.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NextPermutationAboveTarget() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

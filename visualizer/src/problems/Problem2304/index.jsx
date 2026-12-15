@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function MinimumPathCost() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid matrix={run.grid} label="Grid" activeCell={step.col >= 0 ? { row: step.row, col: step.col } : null} />
     <MatrixGrid matrix={step.table} label="Cheapest path cost to each cell" activeCell={step.col >= 0 ? { row: step.row, col: step.col } : null} />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MinimumPathCost() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path takes one cell per row. Moving from a cell with value v into column c costs move_cost[v][c], and each visited cell adds its own value.</p>
     <p>Only the cheapest arrival into each cell matters for later rows, so the table keeps one number per cell.</p>
   </>} />

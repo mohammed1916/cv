@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function StatePlane({ run, step }) {
@@ -43,12 +44,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <StatePlane run={run} step={step} />
+  <output aria-label="Current state">{step.state ? `State: (${step.state[0]}, ${step.state[1]}), distance ${step.distance}` : `No path, answer ${step.distance}`}</output>
+  <output aria-label="Start">{`Start: (${run.input[0]}, ${run.input[1]}), target: (${run.input[2]}, ${run.input[3]})`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumMovesTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <StatePlane run={run} step={step} />
-    <output aria-label="Current state">{step.state ? `State: (${step.state[0]}, ${step.state[1]}), distance ${step.distance}` : `No path, answer ${step.distance}`}</output>
-    <output aria-label="Start">{`Start: (${run.input[0]}, ${run.input[1]}), target: (${run.input[2]}, ${run.input[3]})`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A move adds the larger coordinate to one of the two coordinates, so the values only grow. Run the walk in reverse from the target.</p>
     <p>Undoing a move has at most four possibilities, and the search keeps only states that are not below the start in either coordinate.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SqlStages from './SqlStages'
 import { buildTrace, parseInput, code, python, sampleText } from './algorithm'
 
@@ -37,11 +38,21 @@ function CurrentTable({ table }) {
   </div>
 }
 
-export default function LeetcodifySimilarFriends() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <SqlStages code={code} activeLine={step.activeLine} />
     <CurrentTable table={step.table} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LeetcodifySimilarFriends() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Count the distinct songs each pair of users shares on each day. A pair qualifies with three or more shared songs on at least one day.</p>
     <p>The output keeps only qualifying pairs that are already friends. Friendships are stored in either order, so each one is first written with the smaller id, which keeps the output free of duplicates.</p>
   </>} />

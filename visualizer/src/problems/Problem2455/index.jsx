@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2455',
@@ -29,13 +30,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
+    roleAt={i => (run.input.nums[i] % 6 === 0 && i <= step.at ? 'counted' : '')} />
+  <output aria-label="Running average">{`sum ${step.total}, count ${step.count}`}</output>
+  <p role="status">{step.message}</p>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function AverageEvenDivisibleByThree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
-      roleAt={i => (run.input.nums[i] % 6 === 0 && i <= step.at ? 'counted' : '')} />
-    <output aria-label="Running average">{`sum ${step.total}, count ${step.count}`}</output>
-    <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A number is even and divisible by three exactly when it is divisible by six. Only those numbers join the sum.</p>
     <p>The average is the sum divided by the count, rounded down; with no matches the answer is zero.</p>
   </>} />

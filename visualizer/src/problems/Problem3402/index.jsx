@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,23 @@ const definition = {
 
 const toCell = ([row, col]) => ({ row, col })
 
-export default function StrictlyIncreasingColumns() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid matrix={run.input.grid} label="Grid (values as given)"
       activeCell={step.cell ? toCell(step.cell) : null} />
     <output aria-label="Increments">{`Increments so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StrictlyIncreasingColumns() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each column is independent, so the work goes top to bottom in each column.</p>
     <p>A cell that is not above the cell before it is raised to exactly one more than that cell, the smallest change that works.</p>
   </>} />

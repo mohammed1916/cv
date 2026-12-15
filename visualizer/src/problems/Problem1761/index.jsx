@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumDegreeTrio() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const tags = {}
     ;(step.trio || []).forEach(v => { tags[v - 1] = 'trio' })
     if (step.bestTrio) step.bestTrio.forEach(v => { if (!tags[v - 1]) tags[v - 1] = 'best' })
@@ -38,7 +38,18 @@ export default function MinimumDegreeTrio() {
       <GraphTraversalView title="Graph (1-based labels)" n={run.input.n} labels={labels} edges={edges} tags={tags} />
       <output aria-label="Best trio">{`Best so far: ${step.best ?? 'none'}${step.trio ? `, checking ${step.trio.join(', ')}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDegreeTrio() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each edge that leaves a trio adds one to the trio degree. The three internal edges are counted twice in the degree sum, so six is subtracted.</p>
     <p>Checking every triple of nodes is small enough here because the visualization caps the graph at 10 nodes.</p>
   </>} />

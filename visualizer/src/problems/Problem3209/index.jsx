@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function SubarraysWithAndK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Values" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.index} />
     <table aria-label="AND groups ending here">
       <thead><tr><th>AND value</th><th>Subarrays</th></tr></thead>
       <tbody>{step.groups.map(([value, count]) => <tr key={value}><td>{value}</td><td>{count}</td></tr>)}</tbody>
     </table>
     <output aria-label="Total">{`Total so far: ${step.total} (target AND ${run.input.k})`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SubarraysWithAndK() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Subarrays ending at one index have AND values that only lose bits as they widen, so there are few distinct values.</p>
     <p>Each group keeps how many subarrays produce its value, and the count for k is added at every index.</p>
   </>} />

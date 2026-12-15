@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3871,
   phases: [
     { id: 'setup', label: 'Start', description: 'No commas counted yet.' },
     { id: 'group', label: 'Group', description: 'Count the numbers that gain a comma at this threshold.' },
@@ -43,15 +45,29 @@ function ThresholdLine({ n, group }) {
   </svg>
 }
 
-export default function CountCommasInRangeII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <ThresholdLine n={BigInt(run.input.n)} group={step.group} />
     <table aria-label="Comma groups">
       <thead><tr><th scope="col">Group starts at</th><th scope="col">Numbers gaining a comma</th></tr></thead>
       <tbody>{step.group ? <tr data-role="target"><th scope="row">{Number(step.group).toLocaleString('en-US')}</th><td>{Number(step.added).toLocaleString('en-US')}</td></tr> : null}</tbody>
     </table>
     <output aria-label="Comma total">{`Commas so far: ${Number(step.commas).toLocaleString('en-US')}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountCommasInRangeII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every number at or above a thousand-group threshold gains one more comma, so each threshold contributes the count of numbers from it up to n.</p>
     <p>The totals can pass the range of ordinary integers in other languages, so the walkthrough uses exact integer arithmetic.</p>
   </>} />

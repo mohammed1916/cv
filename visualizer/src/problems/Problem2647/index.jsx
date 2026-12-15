@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TriangleView from './TriangleView'
 import { buildTrace, code, parseInput, phases, python } from './algorithm'
 
@@ -23,8 +24,19 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <TriangleView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function ColorTheTriangleRed() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <TriangleView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The spreading rule never lets a cell with fewer than two neighbours fill in, so the apex and both bottom corners must be seeded. Upward cells on the bottom row have only two neighbours, which makes them expensive to reach and cheap to seed.</p>
     <p>Reading upward from the bottom row, the seeding repeats every four rows. A row of upward seeds fills its own row. A lone seed in the next row then spreads sideways, because every upward cell there already touches a red cell below. The next two rows work the same way, with the left-corner seed releasing the last gap.</p>
     <p>The sweeps then run the rule for real, so you can watch white cells reach a count of 2 and flip. The rule is a pattern, not a formula derived step by step: the test suite checks minimality by trying every smaller starting set for small sizes.</p>

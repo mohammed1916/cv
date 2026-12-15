@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,11 +28,22 @@ const definition = {
   ],
 }
 
-export default function MinimumProcessingTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Finish time per processor (earliest-free first)" length={run.input.processorTime.length} valueAt={i => step.finish[i] ?? '…'} active={step.index} roleAt={i => (step.finish[i] !== undefined ? 'finished' : '')} />
     <output aria-label="Best finish so far">{`Latest finish so far: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumProcessingTime() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The answer is the latest finish time over all processors. Each processor’s finish time is its availability plus the largest of its four tasks.</p>
     <p>Giving the earliest-free processor the four largest tasks is the greedy choice that keeps the maximum as small as possible.</p>
   </>} />

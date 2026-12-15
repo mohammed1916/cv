@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -31,15 +32,30 @@ const definition = {
   ],
 }
 
-export default function MaximumElementsInSubset() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.length} valueAt={i => run.input[i]} active={-1}
       roleAt={i => (step.cur !== null && run.input[i] === step.base ? 'base' : step.cur !== null && run.input[i] === step.cur ? 'top' : '')} />
     <ol className="algorithm-chain" aria-label="Chain climbing from the base">
       {step.climb.length === 0 ? <li>No chain yet</li> : step.climb.map((value, i) => <li key={i} data-role={i === step.climb.length - 1 ? 'top' : 'below'}>{value}</li>)}
     </ol>
     <output aria-label="Chain state">{`base = ${step.base ?? 'none'}, current = ${step.cur ?? 'none'}, length = ${step.length ?? 'none'}, best = ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MaximumElementsInSubset() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A valid subset arranges as x, x squared, x to the fourth, up to a top value, then back down. Every value below the top must appear at least twice.</p>
     <p>Ones are special because 1 squared is still 1, so any odd count of ones forms a valid subset.</p>
   </>} />

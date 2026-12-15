@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import CircleFlowView from './CircleFlowView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -27,11 +28,26 @@ const definition = {
 
 const COLUMNS = ['round', 'from', 'to', 'units', 'price each', 'moves added', 'moves total']
 
-export default function MinimumMovesCircularII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <div style={{ display: 'grid', gap: 14 }}>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ step }) => <div style={{ display: 'grid', gap: 14 }}>
     <CircleFlowView step={step} />
     <RecordStateTable label="Shipments so far" columns={COLUMNS} rows={step.rounds} activeRow={step.phase === 'push' ? step.rounds.length - 1 : -1} />
-  </div>} renderReasoning={() => <>
+  </div>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumMovesCircularII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A unit that walks d steps costs d moves, so this is about choosing which spare unit serves which shortage. Only the number of units crossing each edge matters, and the total cost is the sum of those counts.</p>
     <p>Always shipping along the currently cheapest route gives the minimum, as long as an earlier choice can be taken back. Pushing against units already crossing an edge removes a move, so that step costs -1. A later round can therefore shorten an earlier shipment instead of adding to it. Spare units never have to be used up, so only shortages drive the loop.</p>
   </>} />

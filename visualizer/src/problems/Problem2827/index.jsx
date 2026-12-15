@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -40,15 +41,26 @@ function StateTable({ states }) {
   </div>
 }
 
-export default function BeautifulIntegers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <output aria-label="Range" style={{ color: 'var(--text)' }}>{`Range: ${run.input.low} to ${run.input.high}, divisible by ${run.input.k}`}</output>
     {step.states && <>
       <p style={{ color: 'var(--text)', margin: 0 }}>{`Counting from 1 up to ${step.digits}. A digit adds 1 to the difference when it is even and subtracts 1 when it is odd; the goal is difference 0 and remainder 0.`}</p>
       <StateTable states={step.states} />
     </>}
     <output aria-label="Running count" style={{ color: 'var(--text)' }}>{`Count so far: ${step.total}${step.bound !== '' ? ` (up to ${step.bound})` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BeautifulIntegers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A beautiful integer has as many even digits as odd digits and is divisible by k. Tracking the even-minus-odd difference and the remainder mod k as the digits are read captures both conditions.</p>
     <p>Each bound is counted once with memoised states, and the range is the difference of the two bounds.</p>
   </>} />

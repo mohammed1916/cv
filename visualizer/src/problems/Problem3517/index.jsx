@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,11 +30,21 @@ const definition = {
   ],
 }
 
-export default function SmallestPalindromicRearrangement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Palindrome letters" length={run.input.s.length} valueAt={index => run.input.s[index]} active={-1} />
     <output aria-label="Build so far">{`Left half: ${step.left || '(empty)'}, middle: ${step.middle || '(none)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestPalindromicRearrangement() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome is fixed by its left half and its middle letter, so the smallest one puts the smallest letters first.</p>
     <p>Only the middle can hold an odd-count letter, and the right half mirrors the left half.</p>
   </>} />

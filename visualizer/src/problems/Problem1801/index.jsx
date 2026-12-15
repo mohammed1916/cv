@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import HeapView from '../../components/shared/HeapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function NumberOfOrdersBacklog() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <HeapView title="Buy backlog (max heap by price)" items={step.buy.map(e => `${e.price}×${e.amount}`)} order="max" />
     <HeapView title="Sell backlog (min heap by price)" items={step.sell.map(e => `${e.price}×${e.amount}`)} order="min" />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfOrdersBacklog() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A buy matches the cheapest sell it can afford, and a sell matches the highest buy it can meet. Each match removes the smaller of the two amounts.</p>
     <p>Whatever cannot match waits in its heap, so the top of each heap is always the order that the next arrival would meet first.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function TotalInteractionCostTreeGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { group } = run.input
     const roleAt = i => {
       if (step.pair && (i === step.pair[0] || i === step.pair[1])) return 'pair'
@@ -35,7 +35,18 @@ export default function TotalInteractionCostTreeGroups() {
       return ''
     }
     return <IndexedSequence label="Group labels" length={group.length} valueAt={i => group[i]} active={step.source >= 0 ? step.source : -1} roleAt={roleAt} />
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TotalInteractionCostTreeGroups() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The interaction cost of two nodes is the number of edges on the path between them, found here by breadth-first search.</p>
   </>} />

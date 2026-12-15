@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function ExactSteps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { k: steps, start_pos: start, end_pos: end } = run.input
     const target = Math.min(run.width - 1, Math.max(0, end - start + steps))
     return <>
@@ -36,7 +36,18 @@ export default function ExactSteps() {
         roleAt={i => (i === target ? 'target' : '')} />
       <output aria-label="Target">{`Target displacement ${end - start} after ${steps} steps`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ExactSteps() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each step moves one unit left or right, so after s steps the displacement lies between -s and s.</p>
     <p>Counting sequences by their current displacement lets the table stay small and never enumerates every sequence.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,13 +26,23 @@ const definition = {
   ],
 }
 
-export default function LeftRightSumDifferences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.index}
       roleAt={index => step.index < 0 ? '' : index < step.index ? 'left' : index > step.index ? 'right' : ''} />
     <output aria-label="Left sum">{`Left sum ${step.left ?? 0}, right sum ${step.right ?? 0}`}</output>
     <output aria-label="Answer so far">{`Answer so far: ${step.answer.length ? step.answer.join(', ') : '(empty)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LeftRightSumDifferences() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The right sum at index i is the total minus the left sum minus nums[i], so one running total is enough.</p>
     <p>Each index moves the left sum forward once, which keeps the whole pass linear.</p>
   </>} />

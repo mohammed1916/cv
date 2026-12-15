@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function TaskManager() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Live tasks">
       <thead><tr><th scope="col">Task</th><th scope="col">User</th><th scope="col">Priority</th></tr></thead>
       <tbody>{step.tasks.length === 0 ? <tr><td colSpan={3}>No tasks</td></tr> : step.tasks.map(t => <tr key={t.task}><th scope="row">{t.task}</th><td>{t.user}</td><td>{t.priority}</td></tr>)}</tbody>
     </table>
     <output aria-label="Answer">{step.answer === null ? 'No execTop in this step.' : `execTop answered ${step.answer}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TaskManager() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Edits and removals leave their old heap entries in place. Each entry records the priority it was pushed with, so an entry is stale once the task's current priority differs or the task is gone.</p>
     <p>Ties on priority go to the higher task id, which the heap order gives directly.</p>
   </>} />

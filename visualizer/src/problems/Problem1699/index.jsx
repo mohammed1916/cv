@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import { meta } from './meta'
 
@@ -46,8 +47,7 @@ const definition = {
   ],
 }
 
-export default function NumberOfCallsBetweenTwoPersons() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const stageIndex = step.phase === 'load' ? 0 : step.phase === 'pair' ? 1 : 3
     // The call being grouped is the Nth pair frame, counting from the first one.
     const callRow = step.phase === 'pair' ? run.frames.slice(0, run.frames.indexOf(step) + 1).filter(f => f.phase === 'pair').length - 1 : -1
@@ -64,7 +64,18 @@ export default function NumberOfCallsBetweenTwoPersons() {
         <TableView caption={step.phase === 'done' ? 'Result: one row per pair' : 'Pair totals so far'} columns={step.columns} rows={step.rows} />
       </div>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfCallsBetweenTwoPersons() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Calls from 1 to 2 and calls from 2 to 1 belong to the same pair, so each call is first put in a canonical order, the smaller id first.</p>
     <p>The totals per pair are then a single grouping: count the rows and add their durations.</p>
   </>} />

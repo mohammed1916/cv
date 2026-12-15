@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
-export default function MinimumAbsoluteDifferenceQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.index}
       roleAt={index => step.range && index >= step.range[0] && index <= step.range[1] ? 'in range' : ''} />
     <output aria-label="Values present">{`Values in range: ${step.present.length ? step.present.join(', ') : '(none yet)'}`}</output>
     <output aria-label="Best gap">{`Smallest gap: ${step.best === null || step.best === -1 ? (step.best === -1 ? 'none yet' : '(none)') : step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumAbsoluteDifferenceQueries() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the neighbours in sorted order can give the smallest gap, so the values in a range are listed in increasing order.</p>
     <p>Prefix counts show which values occur in a range in constant time, which avoids scanning the range for each value.</p>
   </>} />

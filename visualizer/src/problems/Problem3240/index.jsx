@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -33,11 +34,7 @@ const definition = {
   ],
 };
 
-export default function BinaryGridPalindromeVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const { grid, m, n } = run.input
         const flat = Array.from({ length: m * n }, (_, index) => index)
         const inOrbit = new Set(step.cells.map(([r, c]) => r * n + c))
@@ -50,7 +47,21 @@ export default function BinaryGridPalindromeVisualizer() {
             <p>Remainder table dp: {step.dp.map(value => (value === Infinity ? "inf" : value)).join(" · ")}</p>
           </div>
         )
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BinaryGridPalindromeVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
+     
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,22 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Words" length={run.input.words.length} valueAt={i => run.input.words[i]} active={step.removed ?? -1} roleAt={i => (i === step.removed ? 'removed' : '')} />
+  <output aria-label="Answers">{`Answers so far: ${step.answer.join(', ') || 'none'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function AdjacentPrefixAfterRemovals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Words" length={run.input.words.length} valueAt={i => run.input.words[i]} active={step.removed ?? -1} roleAt={i => (i === step.removed ? 'removed' : '')} />
-    <output aria-label="Answers">{`Answers so far: ${step.answer.join(', ') || 'none'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Removing index r breaks the pairs on both sides of it and creates one new pair from its neighbours, so only that pair needs fresh work.</p>
   </>} />

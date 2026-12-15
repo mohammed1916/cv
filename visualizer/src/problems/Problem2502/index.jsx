@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Memory units" length={run.input.n} active={step.r ?? -1}
+    valueAt={i => (step.memory[i] === 0 ? 'free' : `id ${step.memory[i]}`)}
+    roleAt={i => (i === step.l ? 'l' : i === step.r ? 'r' : step.memory[i] !== 0 ? 'owned' : '')} />
+  <output aria-label="Operation result">{step.result === null ? `${run.result.length} operations` : `Result ${step.result}`}</output>
+  <p role="status">{step.message}</p>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DesignMemoryAllocator() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Memory units" length={run.input.n} active={step.r ?? -1}
-      valueAt={i => (step.memory[i] === 0 ? 'free' : `id ${step.memory[i]}`)}
-      roleAt={i => (i === step.l ? 'l' : i === step.r ? 'r' : step.memory[i] !== 0 ? 'owned' : '')} />
-    <output aria-label="Operation result">{step.result === null ? `${run.result.length} operations` : `Result ${step.result}`}</output>
-    <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An allocation needs a contiguous block, so the scan keeps a free run from l to r and stops at the first run long enough. Freeing needs no search of the blocks, only a sweep for the owner.</p>
   </>} />
 }

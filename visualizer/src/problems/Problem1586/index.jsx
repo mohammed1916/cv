@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function BinarySearchTreeIteratorII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Values in order (the tree read left to right)" length={run.input.values.length}
       active={step.cursor} valueAt={index => run.input.values[index]}
       roleAt={index => (index === step.cursor ? 'cursor' : '')} />
     <p>{step.cursor < 0 ? 'The cursor is before the first value; prev and hasPrevious are false.' : `The cursor is on index ${step.cursor}. next moves right, prev moves left.`}</p>
     <ul aria-label="Iterator state">{step.state.map((line, index) => <li key={index}>{line}</li>)}</ul>
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BinarySearchTreeIteratorII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A binary search tree read in order is a sorted sequence, so the iterator is a cursor on that sequence.</p>
     <p>Each query checks the cursor against the ends first, so a call past either end returns null without moving.</p>
   </>} />

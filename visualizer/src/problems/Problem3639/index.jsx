@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ActivationView from './ActivationView'
 import { buildTrace, parseInput, code, python, phases, inputLabel, complexity, examples, url } from './algorithm'
 import { meta } from './meta'
@@ -10,9 +11,20 @@ const definition = {
   ],
   number: meta.number, phases, parse: parseInput, build: buildTrace, code, python, inputLabel, complexity, examples, url }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <ActivationView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTimeToActivateString() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <ActivationView run={run} step={step} />}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderStateVisual}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>Stars are never removed, so the count of valid substrings only grows and the first time it reaches k is the answer. There is no need to recount from scratch: only substrings that had no star before can become valid now.</p>

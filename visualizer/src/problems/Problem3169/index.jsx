@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python, viewFor } from './algorithm'
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function CountDaysWithoutMeetings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const view = viewFor(run, step)
     return <>
       {view && <IntervalView {...view} />}
@@ -35,7 +35,18 @@ export default function CountDaysWithoutMeetings() {
         valueAt={i => (step.busy[i] ? 'busy' : 'free')} roleAt={i => (step.busy[i] ? 'busy' : '')} />
       <output aria-label="Covered days">{`Busy days so far: ${step.covered}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountDaysWithoutMeetings() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Meetings that overlap or touch form one busy block, so the busy days are the total length of the merged blocks.</p>
     <p>Subtracting the busy days from the total leaves the free days.</p>
   </>} />

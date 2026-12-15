@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -32,13 +33,26 @@ const definition = {
   ],
 }
 
-export default function MaximumElegance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Items by profit (profit, category)" length={run.sorted.length}
       valueAt={i => `${run.sorted[i].profit}, cat ${run.sorted[i].category}`}
       active={step.cursor} roleAt={i => (step.chosen[i] ? 'chosen' : 'left out')} />
     <output aria-label="Elegance">{`Total profit ${step.total}, distinct ${step.distinct}, elegance ${step.total + step.distinct ** 2}, best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumElegance() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Elegance is total profit plus the square of the distinct categories. Start with the k most profitable items, then trade a duplicate for an unused category whenever that raises the score.</p>
     <p>Each trade gives up the least profitable duplicate, because the chosen items are sorted and that one costs the least.</p>
   </>} />

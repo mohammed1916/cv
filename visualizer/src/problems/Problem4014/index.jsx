@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,8 +26,8 @@ const definition = {
   ],
 }
 
-export default function MinimumTotalPriceDiscounts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <table aria-label="Pairings">
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <table aria-label="Pairings">
     <thead><tr><th>Price</th><th>Discount</th></tr></thead>
     <tbody>{run.input.prices.slice().sort((x, y) => y - x).map((price, i) => {
       const discount = run.input.discounts.slice().sort((x, y) => y - x)[i]
@@ -36,7 +37,22 @@ export default function MinimumTotalPriceDiscounts() {
       </tr>
     })}</tbody>
     <caption>{`Running total in hundredths: ${step.total}`}</caption>
-  </table>} renderReasoning={() => <>
+  </table>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumTotalPriceDiscounts() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A saving equals price times discount divided by 100, so the largest products come from pairing the largest prices with the largest discounts.</p>
     <p>Each item takes at most one discount and each discount is used at most once.</p>
   </>} />

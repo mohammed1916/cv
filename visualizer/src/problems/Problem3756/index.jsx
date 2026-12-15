@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function ConcatenateNonZeroDigitsAndMultiplyBySumII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.at}
       roleAt={i => {
         if (!step.span) return ''
@@ -43,7 +43,18 @@ export default function ConcatenateNonZeroDigitsAndMultiplyBySumII() {
     <output aria-label="Query reading">{step.x === null
       ? `Window ${step.span ? `${step.span[0]} to ${step.span[1]}` : 'not chosen yet'}`
       : `x = ${step.x}, digit sum = ${step.sum}, answer = ${step.answer}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConcatenateNonZeroDigitsAndMultiplyBySumII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Nonzero digits are read as one number, so a prefix can store the number built so far and each window can remove the older part by a power of ten.</p>
     <p>The digit sum and the nonzero count are prefix sums too, so every query costs constant work after the preparation.</p>
   </>} />

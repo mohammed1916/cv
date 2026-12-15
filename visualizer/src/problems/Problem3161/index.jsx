@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function BlockPlacementQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Cells 0 to 15 (blocked marked)" length={16} active={step.window ?? -1}
       valueAt={i => (step.blocked[i] ? 'X' : '.')} roleAt={i => (step.window !== null && i <= step.window ? 'in range' : '')} />
     <output aria-label="Answer">{step.answer === null ? 'No check yet' : `Block fits: ${step.answer} (longest free run ${step.longest})`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BlockPlacementQueries() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each tree node knows its free prefix, free suffix, and longest free run. Two neighbouring ranges join by extending a run across their boundary.</p>
     <p>A check combines the nodes that cover cells 0 to x, and the longest run in that combined summary decides whether the block fits.</p>
   </>} />

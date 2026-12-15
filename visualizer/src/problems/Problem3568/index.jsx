@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ClassroomSearchView from './ClassroomSearchView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,8 +24,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <ClassroomSearchView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumMovesToCleanTheClassroom() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ClassroomSearchView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The same cell can mean very different things: standing there with no energy and all litter left is not the same as standing there refilled with one piece left. So the search runs over states, made of the cell, the energy left and the set of litter left.</p>
     <p>Every step costs exactly one move, so a queue visits states in order of moves. The first time the last litter goes, no shorter route can exist.</p>
     <p>The small number in a cell is the most energy it has been reached with for the current litter set. Anything arriving later has used at least as many moves, so with no more energy than that it cannot do better and is dropped. That is why the purple numbers only ever go up.</p>

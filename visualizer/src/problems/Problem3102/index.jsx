@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function MinimizeManhattan() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Points (removed point is marked)" length={run.input.points.length}
       valueAt={i => `(${run.input.points[i][0]}, ${run.input.points[i][1]})`}
       active={Math.max(0, step.removed)} roleAt={i => (i === step.removed ? 'removed' : '')} />
     <output aria-label="Best spread">{`Spread after removal: ${step.distance ?? '-'}; best so far: ${step.best ?? '-'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeManhattan() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Manhattan distance |dx| + |dy| equals the larger of |ds| and |dt| when s = x + y and t = x - y, so the maximum distance is the larger spread of s and t.</p>
     <p>Removing one point changes the spread only if it was an extreme, so the two extremes of each list are enough.</p>
   </>} />

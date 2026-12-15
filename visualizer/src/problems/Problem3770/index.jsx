@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function LargestPrimeFromConsecutivePrimeSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
     <IndexedSequence label="Running prime sums" length={step.sums.length} valueAt={i => step.sums[i]}
       active={step.sums.length - 1} roleAt={i => (step.sums[i] === step.best ? 'best' : '')} />
-  )} renderReasoning={({ step }) => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestPrimeFromConsecutivePrimeSum() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The running sums 2, 5, 10, 17, ... grow quickly, so only a few are at most n. The best answer is the largest one that is also prime.</p>
   </>} />

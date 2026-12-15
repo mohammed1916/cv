@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import HammingPairView from "./HammingPairView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 
@@ -36,11 +37,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <HammingPairView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function MaximumHammingDistancesVisualizer() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <HammingPairView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (
         <p>
           For each number, the scan keeps the largest count of differing bits against every other number. The answers for this input are [{run.result.join(", ")}].

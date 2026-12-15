@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function MaximumScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="nums1" length={run.input.nums1.length} valueAt={i => run.input.nums1[i]} active={step.i < run.input.nums1.length ? step.i : -1}
         roleAt={i => (i === step.i ? 'l' : i < step.i ? 'taken' : '')} />
@@ -38,7 +38,18 @@ export default function MaximumScore() {
         roleAt={i => (i === step.j ? 'r' : i < step.j ? 'taken' : '')} />
       <output aria-label="Running sums">{`First sum ${step.first}, second sum ${step.second}, total ${step.total}`}</output>
     </>
-  )} renderReasoning={() => (
+  );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumScore() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Between shared values a path must stay on one list, so the score is a choice of list for each gap between shared values.</p>
       <p>At each shared value the best choice is the list with the larger running sum, because the future is the same from either side.</p>

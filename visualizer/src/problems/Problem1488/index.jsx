@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -31,14 +32,24 @@ const definition = {
   ],
 }
 
-export default function AvoidFlood() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Plan (-1 rain, 1 default dry, lake number when used)" length={run.input.rains.length} valueAt={i => step.ans[i]} active={step.day ?? -1} />
     <RecordStateTable label="Lakes and dry days" columns={['lake', 'last rain day', 'dry days still free']}
       rows={[...(step.lastRain || []).map(([lake, day]) => ({ lake, 'last rain day': day, 'dry days still free': '' })),
         ...(step.dryLeft || []).map(d => ({ lake: '—', 'last rain day': '', 'dry days still free': d }))]} />
     <output aria-label="Full lakes">{`Full lakes: ${step.full.length ? step.full.join(', ') : 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AvoidFlood() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A dry day can only help a lake that rained before it, so each flood needs a dry day after that lake's last rain.</p>
     <p>Using the earliest such dry day keeps the later dry days free for lakes that need them.</p>
   </>} />

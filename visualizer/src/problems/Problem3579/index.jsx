@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DPDependencyView from '../../components/shared/DPDependencyView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import PieceAlignmentView from './PieceAlignmentView'
@@ -35,14 +36,25 @@ const sourcesFor = step => {
   return []
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <div style={{ display: 'grid', gap: 14 }}>
+  <PieceAlignmentView run={run} step={step} />
+  <DPDependencyView title="Cheapest cost for each prefix" shape="linear" values={step.dp} target={step.end ?? 0}
+    sources={sourcesFor(step)}
+    recurrence="dp[end] = min over start of dp[start] + min(as is, reversed + 1)" />
+  {step.candidates.length > 0 && <RecordStateTable label={`Places the last piece of the first ${step.end} letters can begin`} columns={COLUMNS} rows={step.candidates} activeRow={step.phase === 'relax' ? step.candidates.length - 1 : -1} />}
+</div>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumStepsToConvertString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <div style={{ display: 'grid', gap: 14 }}>
-    <PieceAlignmentView run={run} step={step} />
-    <DPDependencyView title="Cheapest cost for each prefix" shape="linear" values={step.dp} target={step.end ?? 0}
-      sources={sourcesFor(step)}
-      recurrence="dp[end] = min over start of dp[start] + min(as is, reversed + 1)" />
-    {step.candidates.length > 0 && <RecordStateTable label={`Places the last piece of the first ${step.end} letters can begin`} columns={COLUMNS} rows={step.candidates} activeRow={step.phase === 'relax' ? step.candidates.length - 1 : -1} />}
-  </div>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Pieces do not interact, so the best answer for a prefix is the best answer for some shorter prefix plus the price of one last piece. That is a table over prefix lengths.</p>
     <p>Inside a piece, a reverse is all or nothing and can be done at most once, so there are just two cases to price. After that each position either matches or does not. Two wrong positions that want each other's letters are fixed by one swap, and any other wrong position needs its own replace.</p>
   </>} />

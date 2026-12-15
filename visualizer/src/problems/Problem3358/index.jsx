@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -32,11 +33,22 @@ function RowTable({ rows, columns }) {
   </table>
 }
 
-export default function Problem3358() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RowTable rows={step.rows} columns={step.rows[0] && 'author' in step.rows[0] ? COLUMNS : ['book_id', 'title']} />
     <output aria-label="Current state">{step.result ? `Result: ${run.result.length} book${run.result.length === 1 ? '' : 's'}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3358() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>In SQL a missing value is not equal to anything, so a comparison with zero or with an equals sign never matches NULL. The test has to be IS NULL.</p>
     <p>A zero rating is a real value and is therefore excluded from this result.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,14 +29,24 @@ const definition = {
   ],
 }
 
-export default function CornerReachable() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Circles" length={run.input.circles.length}
       valueAt={i => `(${run.input.circles[i][0]}, ${run.input.circles[i][1]}) r=${run.input.circles[i][2]}`}
       active={step.circle ?? -1}
       roleAt={i => (step.seen[i] ? 'in wall' : 'free')} />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CornerReachable() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The start is the bottom-left corner and the target is the top-right corner. Walls made of the outer edges split the boundary into two arcs.</p>
     <p>The corner is blocked exactly when a chain of overlapping circles links an arc touching the top or left edges to one touching the bottom or right edges.</p>
   </>} />

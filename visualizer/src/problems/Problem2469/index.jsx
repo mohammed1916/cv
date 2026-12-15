@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2469',
@@ -33,25 +34,35 @@ function Chain({ title, operation, result, active, done }) {
   </section>
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const c = run.input.celsius
+  const kelvinActive = step.phase === 'kelvin'
+  const fahrenheitActive = step.phase === 'fahrenheit'
+  const done = step.phase === 'done'
+  return <>
+    <p className="algorithm-readout" aria-label="Celsius input">Celsius input: <strong>{c}</strong></p>
+    <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
+      <Chain title="Kelvin chain" operation={`${c} + 273.15`} result={fixed(step.kelvin)} active={kelvinActive} done={done || step.kelvin !== null} />
+      <Chain title="Fahrenheit chain" operation={`${c} × 1.80 + 32`} result={fixed(step.fahrenheit)} active={fahrenheitActive} done={done || step.fahrenheit !== null} />
+    </div>
+    <dl className="algorithm-readout" aria-label="Converted temperature">
+      <dt>Kelvin</dt><dd>{fixed(step.kelvin)}</dd>
+      <dt>Fahrenheit</dt><dd>{fixed(step.fahrenheit)}</dd>
+    </dl>
+    <p role="status">{step.message}</p>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ConvertTheTemperature() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const c = run.input.celsius
-    const kelvinActive = step.phase === 'kelvin'
-    const fahrenheitActive = step.phase === 'fahrenheit'
-    const done = step.phase === 'done'
-    return <>
-      <p className="algorithm-readout" aria-label="Celsius input">Celsius input: <strong>{c}</strong></p>
-      <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-        <Chain title="Kelvin chain" operation={`${c} + 273.15`} result={fixed(step.kelvin)} active={kelvinActive} done={done || step.kelvin !== null} />
-        <Chain title="Fahrenheit chain" operation={`${c} × 1.80 + 32`} result={fixed(step.fahrenheit)} active={fahrenheitActive} done={done || step.fahrenheit !== null} />
-      </div>
-      <dl className="algorithm-readout" aria-label="Converted temperature">
-        <dt>Kelvin</dt><dd>{fixed(step.kelvin)}</dd>
-        <dt>Fahrenheit</dt><dd>{fixed(step.fahrenheit)}</dd>
-      </dl>
-      <p role="status">{step.message}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Kelvin is Celsius shifted by 273.15. Fahrenheit is Celsius multiplied by 1.80 and then shifted by 32.</p>
     <p>Each conversion is a single formula, so the answer is computed directly.</p>
   </>} />

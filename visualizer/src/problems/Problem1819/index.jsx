@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,15 +27,25 @@ const definition = {
   ],
 }
 
-export default function DifferentSubsequenceGcds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const largest = Math.max(...run.input.nums)
     return <>
       <IndexedSequence label="Candidate g (1 to largest)" length={largest} valueAt={i => i + 1} active={step.g - 1}
         roleAt={i => (step.achieved.includes(i + 1) ? 'achieved' : '')} />
       <output aria-label="Count">{`Achieved so far: ${step.achieved.join(', ') || 'none'}. Count ${step.count}.`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DifferentSubsequenceGcds() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A value g is achieved by some subsequence exactly when the gcd of all array values divisible by g is g itself.</p>
     <p>Checking every candidate g up to the largest value counts each achievable gcd once.</p>
   </>} />

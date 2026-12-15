@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MaxXorWithElement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const m = step.m
     return <>
       <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]}
@@ -42,7 +42,18 @@ export default function MaxXorWithElement() {
       <output aria-label="Query">{step.x === null ? 'Waiting for a query' : `Query x = ${step.x}, limit m = ${step.m}`}</output>
       <output aria-label="Answers so far">{`Answers so far: [${step.answers.join(', ')}]`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxXorWithElement() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each trie node stores the smallest number in its subtree. A branch with a smallest value above m holds no usable number, so the query skips it.</p>
     <p>Greedy choice from the top bit: take the opposite bit whenever a usable number exists down that branch, which maximises the xor bit by bit.</p>
   </>} />

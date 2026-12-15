@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -26,14 +27,25 @@ const definition = {
   ],
 }
 
-export default function CounterII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <div aria-label="Shared counter" style={{ fontSize: 48, fontWeight: 700, textAlign: 'center' }}>{step.value}</div>
     <p style={{ textAlign: 'center' }}>Start value {run.input.init}, shared by all three methods.</p>
     <ol aria-label="Returned values" style={{ display: 'flex', gap: 8, listStyle: 'none', padding: 0, justifyContent: 'center' }}>
       {step.results.map((value, index) => <li key={index} style={{ padding: '4px 10px', border: '1px solid currentColor', borderRadius: 6 }}>{value}</li>)}
     </ol>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CounterII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The three methods are closures over the same local variable, so a change made by one is visible to the others.</p>
     <p>reset does not remember the history; it only restores the number captured when the counter was created.</p>
   </>} />

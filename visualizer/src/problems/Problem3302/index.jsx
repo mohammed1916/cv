@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
 const definition = {
@@ -33,25 +35,42 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => (
+  <>
+    <IndexedSequence label="word1" length={run.input.word1.length} active={step.i}
+      valueAt={i => run.input.word1[i]}
+      roleAt={i => (step.chosen.includes(i) ? (i === step.changedAt ? 'changed' : 'chosen') : '')} />
+    <table>
+      <caption>Bounds for word2 suffixes (-1 means impossible)</caption>
+      <thead><tr><th scope="col">j</th><th scope="col">exact[j]</th><th scope="col">almost[j]</th></tr></thead>
+      <tbody>{step.exact.map((value, j) => (
+        <tr key={j}><th scope="row">{j}</th><td>{value}</td><td>{step.almost[j]}</td></tr>
+      ))}</tbody>
+    </table>
+    <p>Picked so far: [{step.chosen.join(', ')}] · changed: {step.changed ? 'yes' : 'no'}</p>
+  </>
+);
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function SmallestValidSequenceVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
+      template={template}
+      edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => (
-        <>
-          <IndexedSequence label="word1" length={run.input.word1.length} active={step.i}
-            valueAt={i => run.input.word1[i]}
-            roleAt={i => (step.chosen.includes(i) ? (i === step.changedAt ? 'changed' : 'chosen') : '')} />
-          <table>
-            <caption>Bounds for word2 suffixes (-1 means impossible)</caption>
-            <thead><tr><th scope="col">j</th><th scope="col">exact[j]</th><th scope="col">almost[j]</th></tr></thead>
-            <tbody>{step.exact.map((value, j) => (
-              <tr key={j}><th scope="row">{j}</th><td>{value}</td><td>{step.almost[j]}</td></tr>
-            ))}</tbody>
-          </table>
-          <p>Picked so far: [{step.chosen.join(', ')}] · changed: {step.changed ? 'yes' : 'no'}</p>
-        </>
-      )}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   )

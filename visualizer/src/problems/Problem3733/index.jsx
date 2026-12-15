@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,26 @@ const definition = {
   ],
 }
 
-export default function MinimumTimeToCompleteAllDeliveries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="hour" length={Math.max(step.time, 1)} valueAt={i => (i + 1 === step.time ? 'T' : i + 1)}
       active={step.time - 1} roleAt={i => (run.input.r.some(p => (i + 1) % p === 0) ? 'recharge' : 'free')} />
     <AnswerRangeBar title="Total time search" min={1} max={Math.max(step.time, 1)} low={Math.max(1, step.time)} high={Math.max(1, step.time)} probe={step.time > 0 ? step.time : null} verdict={step.feasible} />
     <output aria-label="Feasibility">{step.feasible === null ? 'Setting up.' : `T = ${step.time}: ${step.feasible ? 'feasible' : 'not feasible'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A drone is blocked at each multiple of its recharge period. Counting its free hours in 1..T is a subtraction.</p>
     <p>Two drones need the free hours to be disjoint. The schedule exists exactly when each drone has enough hours, and together they have enough hours where at least one is free.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumTimeToCompleteAllDeliveries() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

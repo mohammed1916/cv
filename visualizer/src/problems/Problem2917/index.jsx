@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,13 +29,24 @@ const definition = {
   ],
 }
 
-export default function KOr() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Numbers with each bit set (bit 0 to 5)" length={step.counts.length} valueAt={i => step.counts[i]} active={step.bit}
       roleAt={i => (step.result & (1 << i) ? 'kept' : '')} />
     <output aria-label="Result">{`Result so far: ${step.result}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KOr() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A bit belongs to the k-or when at least k numbers have it set, which is a counting question per bit position.</p>
     <p>Equivalently, the k-or is the OR of the AND of every group of k numbers, which is why the counts are enough.</p>
   </>} />

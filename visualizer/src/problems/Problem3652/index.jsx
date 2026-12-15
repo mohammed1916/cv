@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,14 +27,26 @@ const definition = {
   ],
 }
 
-export default function BestTimeStrategy() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="prices" length={run.input.prices.length} valueAt={i => run.input.prices[i]}
       active={step.start >= 0 ? step.start : -1}
       roleAt={i => (step.start < 0 ? '' : i === step.start ? 'l' : i === step.mid ? 'mid' : i === step.end ? 'r' : i > step.start && i < step.end ? 'window' : '')} />
     <output aria-label="Strategy change">{`window ${step.start >= 0 ? step.start : 'none'}, change ${step.change}, best change ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>One window is rewritten to hold on its first half and sell on its second half. Only that window's profit changes.</p>
     <p>Keep the largest change seen, including zero for leaving the strategy as it is.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function BestTimeStrategy() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

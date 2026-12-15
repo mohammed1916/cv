@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import FrequencyWindowView from './FrequencyWindowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3960,
   phases: [
     { id: 'start', label: 'Start', description: 'No balanced subarray is recorded yet.' },
     { id: 'start-index', label: 'Start index', description: 'Begin a window at this index.' },
@@ -28,8 +30,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <FrequencyWindowView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function FrequencyBalanceSubarray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FrequencyWindowView run={run} step={step} />} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>{step.message} {run ? `Longest qualifying length: ${run.result}.` : ''}</p>
   )} />
 }

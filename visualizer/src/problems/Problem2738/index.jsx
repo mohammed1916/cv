@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 import { meta } from './meta'
 
@@ -35,12 +36,25 @@ function StageStrip({ phases = [], current }) {
   </ol>
 }
 
-export default function CountOccurrences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <StageStrip phases={definition.phases} current={step.phase} />
     <h3>{meta.title}: working table</h3>
     <RowTable rows={step.rows} />
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountOccurrences() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A file counts for a word only when the word has a space on both sides, so “bulls”, “bullish” and a word followed by a period do not match.</p>
     <p>Each word is counted once per file that contains it, so the result is the number of files, not the number of matches inside a file.</p>
     <p>Both target words are returned, so a word that never appears still gets a zero row. The sample table is invented.</p>

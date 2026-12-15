@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3932,
   phases: [
     { id: 'start', label: 'Start', description: 'Set up the count for the range.' },
     { id: 'hit', label: 'In range', description: 'This power lies inside the range and is counted.' },
@@ -27,11 +29,25 @@ const definition = {
   ],
 }
 
-export default function CountKthRoots() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <output aria-label="Current base">{`Base x = ${step.x ?? '-'}, power = ${step.power ?? '-'}, count = ${step.count}`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountKthRoots() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Powers of a non-negative base grow, so the loop can stop as soon as a power exceeds r.</p>
     <p>Only the non-negative bases are needed: a negative base gives the same power for even k, and a negative power for odd k cannot lie in a range starting at 0.</p>
   </>} />

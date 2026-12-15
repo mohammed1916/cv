@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function CountKConstraintSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Binary string" length={run.input.s.length} valueAt={index => run.input.s[index]} active={step.right}
       roleAt={index => (step.right >= 0 && step.left <= index && index <= step.right ? 'window' : '')} />
     <output aria-label="Window counts">{`Window zeros ${step.window.zeros}, ones ${step.window.ones}, k = ${run.input.k}. Valid substrings so far: ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountKConstraintSubstrings() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A substring is valid when it has at most k zeros or at most k ones. Shrinking a valid substring keeps it valid, so the valid starts for each end form a block that ends at that end.</p>
     <p>A left pointer that only moves forward finds the first valid start for each right edge, and the block size is added to the count.</p>
   </>} />

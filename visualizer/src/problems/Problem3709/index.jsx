@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function DesignExamScoresTracker() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <ol aria-label="Call list" style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 4 }}>
       {run.input.operations.map((op, i) => <li key={i} data-current={i === step.call ? 'yes' : undefined}
         style={{ border: '1px solid var(--surface2)', borderRadius: 6, padding: '4px 8px', background: i === step.call ? 'var(--primary)' : 'transparent', color: i === step.call ? 'var(--primary-contrast)' : 'var(--text)' }}>
@@ -35,8 +35,21 @@ export default function DesignExamScoresTracker() {
     </ol>
     <output aria-label="Last call">{step.call < 0 ? 'Waiting for the first call' : `Call ${step.call + 1}: ${step.phase === 'query' ? `returns ${step.output}` : 'records an exam'}`}</output>
     <output aria-label="Answers so far">{`Answers so far: ${step.outputs.map(v => (v === null ? 'null' : v)).join(', ') || 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Times arrive in increasing order, so the recorded times form a sorted list. Prefix sums over the scores let a range sum be found in constant time once the two ends are located.</p>
     <p>The visualization shows the call sequence as the design would see it, one call at a time.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignExamScoresTracker() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

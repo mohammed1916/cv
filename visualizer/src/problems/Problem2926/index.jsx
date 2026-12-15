@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,12 +29,23 @@ const definition = {
   ],
 }
 
-export default function BalancedSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Keys nums[i] - i" length={step.key.length} valueAt={index => step.key[index]} active={step.i} />
     <IndexedSequence label="Best balanced sum ending at each index" length={step.best.length} valueAt={index => step.best[index]} active={step.i} />
     <output aria-label="Step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BalancedSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The rule that consecutive picks satisfy nums[b] - nums[a] at least b - a is the same as key[a] at most key[b], with key[i] = nums[i] - i.</p>
     <p>So the best balanced subsequence ending at i extends the best one ending at an earlier index with a smaller or equal key.</p>
   </>} />

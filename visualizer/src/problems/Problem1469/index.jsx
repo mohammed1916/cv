@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LonelyNodesView from './LonelyNodesView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm.js'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1469',
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <LonelyNodesView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem1469Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <LonelyNodesView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   )

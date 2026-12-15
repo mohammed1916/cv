@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
+import { template } from "./templates";
 import LargestPartnerView from "./LargestPartnerView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 
@@ -34,11 +36,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <LargestPartnerView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumNumberZeroAndPartner() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
       definition={definition}
-      renderVisual={({ run, step }) => <LargestPartnerView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (
         <p>
           Any x that keeps n's top bit shares that bit with n, so the range AND keeps it. Clearing the top bit and setting every lower bit gives x = {run.result}, and the range from x to n then has an AND of 0.

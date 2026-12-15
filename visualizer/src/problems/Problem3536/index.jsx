@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function MaximumProductOfTwoDigits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Digits of n" length={String(run.input).length} valueAt={index => String(run.input)[index]}
       active={step.index} roleAt={index => { const d = Number(String(run.input)[index]); return d === step.first ? 'largest so far' : d === step.second ? 'second so far' : '' }} />
     <output aria-label="Tracked digits">{`largest ${step.first}, second ${step.second}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumProductOfTwoDigits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The best product uses the two largest digits in different positions. Tracking those two values while reading the digits once gives the answer without sorting.</p>
     <p>A digit that is not above the second largest cannot change the product, so it is skipped.</p>
   </>} />

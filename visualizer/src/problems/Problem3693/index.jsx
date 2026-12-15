@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,24 @@ const definition = {
   ],
 }
 
-export default function ClimbingStairsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <IndexedSequence label="dp by step" length={step.dp.length} valueAt={index => (step.dp[index] === null ? '-' : step.dp[index])} active={step.step} />
     <output aria-label="Jump">{step.from === null ? `Minimum cost so far at step ${step.step}` : `Step ${step.step} is reached from step ${step.from}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The cheapest way to reach a step is the cheapest way to reach one of the three steps before it, plus the jump cost into this step.</p>
     <p>Each jump of length d pays the destination step cost plus d squared, so long jumps are penalised.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ClimbingStairsII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

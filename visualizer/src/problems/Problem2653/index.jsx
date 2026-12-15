@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,23 @@ const definition = {
   ],
 }
 
-export default function SlidingSubarrayBeauty() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]} active={step.right}
       roleAt={index => (step.right >= 0 && step.left <= index && index <= step.right ? 'window' : '')} />
     <output aria-label="Beauty values">{`Beauty of each window so far: [${step.results.join(', ')}]${step.beauty === null ? '' : `. This window: ${step.beauty}`}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SlidingSubarrayBeauty() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The beauty of a window is its x-th smallest negative value, or 0 when it has fewer than x negatives.</p>
     <p>Values lie between -50 and -1 for negatives, so a tally indexed by magnitude replaces sorting each window.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function ReachableNodes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const tags = Object.fromEntries(run.input.restricted.map(v => [v, 'blocked']))
     return <>
       <GraphTraversalView title="Tree (undirected)" n={run.input.n} edges={run.input.edges} current={step.current}
         neighbour={step.neighbour} visited={step.visited} frontier={step.frontier} done={[]} tags={tags} frontierTitle="Queue" />
       <output aria-label="Reach state">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function ReachableNodes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Restricted nodes simply cannot be entered, so they cut the tree; everything beyond a cut is unreachable from node 0.</p>
     <p>A tree has no cycles, so each unrestricted node is reached exactly once and the count is the size of node 0's piece.</p>
   </>} />

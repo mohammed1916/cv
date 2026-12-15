@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MinimumTimeToCollectApples() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const tags = {}
     run.input.has_apple.forEach((has, id) => { if (has) tags[id] = 'apple' })
     return <>
@@ -37,7 +37,18 @@ export default function MinimumTimeToCollectApples() {
         done={step.finished} tags={tags} />
       <output aria-label="Total time">{`Total time so far: ${step.total} seconds`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumTimeToCollectApples() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every edge that leads to a subtree containing an apple must be walked down and back, so it costs two seconds.</p>
     <p>A depth-first walk from vertex 0 answers this in one pass: each child reports whether its subtree needs a visit.</p>
   </>} />

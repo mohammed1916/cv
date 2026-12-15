@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,15 +28,26 @@ const definition = {
   ],
 }
 
-export default function CutIntoSections() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     {step.axis && <p aria-label="Axis">{`Axis: ${step.axis}`}</p>}
     {step.spans.length > 0 && <table aria-label="Spans">
       <thead><tr><th>Start</th><th>End</th><th>Section</th></tr></thead>
       <tbody>{step.spans.map((s, i) => <tr key={i}><td>{s.start}</td><td>{s.end}</td><td>{s.group ?? '-'}</td></tr>)}</tbody>
     </table>}
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CutIntoSections() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A cut is valid when no rectangle crosses it. Merging rectangles whose spans overlap on one axis finds the sections that cannot be split further.</p>
     <p>Two cuts give three sections exactly when the merge produces at least three groups along one axis.</p>
   </>} />

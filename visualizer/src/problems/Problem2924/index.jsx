@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2924",
@@ -31,10 +32,21 @@ const definition = {
   ],
 };
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <GraphTraversalView title="Strength graph" n={step.n} edges={step.edges}
+      directed tags={step.tags} current={step.current} neighbour={step.neighbour} done={step.done} showFrontier={false} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2924() {
-  return <AlgorithmWorkspace
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
     definition={definition}
-    renderVisual={({ step }) => <GraphTraversalView title="Strength graph" n={step.n} edges={step.edges}
-      directed tags={step.tags} current={step.current} neighbour={step.neighbour} done={step.done} showFrontier={false} />}
+    renderVisual={renderStep}
     renderReasoning={({ step }) => <p>{step.message}</p>} />;
 }

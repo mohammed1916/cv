@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function PrerequisiteMap({ run, mask, node }) {
@@ -45,12 +46,22 @@ const definition = {
   ],
 }
 
-export default function TopologicalProfit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <PrerequisiteMap run={run} mask={step.mask} node={step.node} />
     <output aria-label="Placed set">{`Placed set (bitmask ${step.mask.toString(2).padStart(run.input.n, '0')}): ${[...Array(run.input.n).keys()].filter(v => step.mask & (1 << v)).join(', ') || 'none'}`}</output>
     <output aria-label="Profit">{`Best profit for this set: ${step.value}${step.node >= 0 ? `, last placed node ${step.node}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TopologicalProfit() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A node placed at position p earns score times p, so the order matters. Positions are assigned left to right.</p>
     <p>A set of placed nodes fixes the next position, so the best profit for each set can be built from smaller sets with one node added.</p>
   </>} />

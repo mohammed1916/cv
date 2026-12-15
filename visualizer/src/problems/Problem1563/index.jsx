@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function StoneGameV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Stones" length={run.input.stones.length} valueAt={i => run.input.stones[i]}
       roleAt={i => !step.cell ? '' : i === step.cell[0] ? 'l' : i === step.cell[1] ? 'r' : i === step.split ? 'split' : i > step.cell[0] && i < step.cell[1] ? 'window' : ''} />
     <DPTable title="best[i][j]: score from stones i to j" values={step.table}
       rowLabels={step.table.map((_, i) => i + 1)} columnLabels={step.table.map((_, j) => j + 1)}
       activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StoneGameV() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Bob always throws away the larger part, so Alice scores the smaller part and continues in it.</p>
     <p>A segment's best score is the best split: the smaller side's sum plus the best score of the side that is kept. A tie lets Alice pick the better side.</p>
   </>} />

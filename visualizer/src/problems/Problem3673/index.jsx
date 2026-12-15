@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases, sql } from './algorithm'
 import { meta } from './meta'
 
@@ -33,8 +34,7 @@ function StageRail({ phases, active }) {
   </ol>
 }
 
-export default function FindZombieSessions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <StageRail phases={phases} active={step.phase} />
     <table aria-label="Sessions">
       <thead><tr><th>session_id</th><th>last_active</th><th>is_open</th><th>idle</th><th>zombie</th></tr></thead>
@@ -48,5 +48,16 @@ export default function FindZombieSessions() {
       })}</tbody>
     </table>
     <output aria-label="Zombie ids">{`zombies: ${step.result.length ? step.result.join(', ') : 'none yet'}`}</output>
-  </>} renderReasoning={() => <>{reasoning.map(text => <p key={text}>{text}</p>)}</>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindZombieSessions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>{reasoning.map(text => <p key={text}>{text}</p>)}</>} />
 }

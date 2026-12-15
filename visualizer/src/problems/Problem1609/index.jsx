@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function EvenOddTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     for (const id of step.ids) roles[id] = step.ok ? 'active' : 'pruned'
     return <>
       <BinaryTreeLane title="Tree (depth parity rule)" root={run.root} roles={roles} />
       <output aria-label="Level state">{`Depth ${step.depth}: ${step.values.join(', ') || '(none)'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EvenOddTree() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Depth 0 is even, so the root must be odd. Each level alternates parity: even depths odd values, odd depths even values.</p>
     <p>Values must strictly increase left to right on even depths and strictly decrease on odd depths.</p>
   </>} />

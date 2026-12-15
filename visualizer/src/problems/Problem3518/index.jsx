@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function SmallestPalindromicRearrangementTwo() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="String s" length={run.input.s.length} valueAt={index => run.input.s[index]} active={-1} />
     <section aria-label="Letters available">
       <h4>Letters available for the left half</h4>
@@ -41,7 +41,18 @@ export default function SmallestPalindromicRearrangementTwo() {
     </section>
     <output aria-label="Left half so far">{`Left half so far: ${step.left || '(empty)'}`}</output>
     <output aria-label="Remaining rank">{`Remaining rank k: ${step.rank}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestPalindromicRearrangementTwo() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Distinct palindromes correspond to distinct arrangements of the left half, so the k-th palindrome is found by choosing one letter at a time.</p>
     <p>Each letter choice owns a block of palindromes; whole blocks are skipped by subtracting their size from k.</p>
   </>} />

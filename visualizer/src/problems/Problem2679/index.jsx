@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,22 @@ const definition = {
   ],
 }
 
-export default function SumInAMatrix() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <output aria-label="Matrix state">{`rows: ${JSON.stringify(step.rows)}, column ${step.column >= 0 ? step.column + 1 : 'none'}, best ${step.best}, score ${step.score ?? 0}`}</output>
     <MatrixGrid matrix={step.rows} label="Sorted rows" />
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumInAMatrix() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Every round removes the largest remaining value from each row, and the score gains the largest value removed that round.</p>
     <p>Sorting each row from largest to smallest turns round k into reading column k, so the answer is the sum of each column's maximum.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ChocolateSplitView from './ChocolateSplitView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,9 +24,22 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <ChocolateSplitView run={run} step={step} />
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2819Visualizer() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <ChocolateSplitView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={({ run, step }) => <>
       <p>Bob&apos;s share per chocolate is min(price, k) and Alice&apos;s is the remainder. Their difference is independent for each chocolate, so the best m chocolates are the m smallest differences.</p>
       <p>{run ? `Answers: ${run.result.join(', ')}.` : ''}</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import SetLineView from './SetLineView'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function SmallestInfiniteSet() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <SetLineView step={step} />
     <table aria-label="Infinite set state">
       <tbody>
@@ -37,7 +37,18 @@ export default function SmallestInfiniteSet() {
       </tbody>
     </table>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function SmallestInfiniteSet() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only numbers that were taken and then added back need storage. Every other positive integer is still in the set, so the counter stands in for all of them.</p>
     <p>A number is stored only when it is below the counter, which keeps the heap from holding anything that is already in the set.</p>
   </>} />

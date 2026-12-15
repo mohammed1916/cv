@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import View3800 from './View3800'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <View3800 run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumCostToMakeTwoBinaryStringsEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <View3800 run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only indices where the bits disagree matter. Type A has s 0 and t 1; type B has s 1 and t 0. Positions are classified only as the scan reaches them.</p>
     <p>A mixed pair (one A with one B) is fixed by one within-string swap or by two flips. A same-type pair is fixed by two flips or by a cross swap plus a within-string swap. A lone leftover mismatch needs one flip.</p>
     <p>Try every number of mixed pairs, price the leftovers, and keep the cheapest total. The winning breakdown stays visible at the result.</p>

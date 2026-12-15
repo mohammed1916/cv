@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function CoprimeProductSplit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Prime factors">
       <thead><tr><th>Index</th><th>Value</th><th>Prime factors</th></tr></thead>
       <tbody>{run.input.nums.map((value, i) => <tr key={i} className={i === step.index ? 'is-active' : ''}>
@@ -34,7 +34,18 @@ export default function CoprimeProductSplit() {
       </tr>)}</tbody>
     </table>
     <output aria-label="Reach">{`Reach ${step.reach}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CoprimeProductSplit() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two products share no prime exactly when every prime in the prefix ends before the split.</p>
     <p>Tracking the furthest last index among the prefix primes answers that in one pass.</p>
   </>} />

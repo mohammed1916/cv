@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,12 +30,23 @@ const definition = {
   ],
 }
 
-export default function MinimumSizeInfiniteArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Two copies of nums" length={run.input.nums.length * 2} valueAt={index => run.input.nums[index % run.input.nums.length]}
       active={step.right} roleAt={index => (step.right >= 0 && step.left <= index && index <= step.right ? 'window' : '')} />
     <output aria-label="Window sum">{`Window sum ${step.window} against leftover ${step.rem} (whole copies ${step.full}). Best length: ${step.best ?? 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumSizeInfiniteArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Every whole copy of nums adds the same total, so the target can be split into full copies and a leftover sum below one copy.</p>
     <p>The leftover is found as the shortest window in two copies, because a window with that sum never needs more than one wrap.</p>
   </>} />

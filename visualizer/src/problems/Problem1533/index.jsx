@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LargeIndexView from './LargeIndexView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,8 +34,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <LargeIndexView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindLargeIntegerIndex() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LargeIndexView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Two equal-length halves cancel out their shared base value, so only the half holding the larger element sums higher.</p>
   </>} />

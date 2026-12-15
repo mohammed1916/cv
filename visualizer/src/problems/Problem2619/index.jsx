@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,9 +28,7 @@ const definition = {
   ],
 }
 
-export default function ArrayPrototypeLast() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const items = run.input.items
       const last = items.length - 1
       const answered = step.phase === 'done'
@@ -41,7 +40,20 @@ export default function ArrayPrototypeLast() {
               roleAt={index => (index === last ? (answered ? 'answer' : 'last index') : '')} />}
         {answered && <output>{`Answer: ${JSON.stringify(run.result)}`}</output>}
       </section>
-    }}
+    }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ArrayPrototypeLast() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>The last position is always length minus one, so one read answers the question.</p>
       <p>An empty array has no such position, so the answer is the sentinel -1.</p>

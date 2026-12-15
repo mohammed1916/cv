@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,14 +27,26 @@ const definition = {
   ],
 }
 
-export default function CountBinaryPalindromes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     {(() => { const bits = run.input.toString(2); return <IndexedSequence label="Bits of n (most significant first)" length={bits.length}
       valueAt={i => bits[i]} active={-1} roleAt={i => i < step.length ? 'processed' : 'pending'} /> })()}
     <output aria-label="Bit length">{`Bit length processed: ${step.length} of ${run.input.toString(2).length || 0}`}</output>
     <output aria-label="Count">{`Palindromes of this length: ${step.count}. Running total: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A binary palindrome of a given length is fixed by its first half, and the palindromes of one length come out in increasing order.</p>
     <p>So the palindromes that do not exceed n form a prefix of the first halves, and binary search finds where it ends.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountBinaryPalindromes() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

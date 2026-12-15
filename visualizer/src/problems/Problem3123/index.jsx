@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
@@ -29,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function EdgesOnShortestPaths() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const states = {}
     step.decisions.forEach((d, i) => { if (d === true) states[i] = 'chosen'; else if (d === false) states[i] = 'rejected' })
     if (step.current >= 0) states[step.current] = 'active'
@@ -44,7 +45,18 @@ export default function EdgesOnShortestPaths() {
         valueAt={i => `${run.input.edges[i][0]}-${run.input.edges[i][1]} (${run.input.edges[i][2]})`}
         roleAt={i => (step.decisions[i] === true ? 'on path' : step.decisions[i] === false ? 'off path' : '')} />
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EdgesOnShortestPaths() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>An edge a-b can be used in the forward or the backward direction. It is on a shortest path only when going from node 0 to a and from b to node n-1 costs exactly the shortest total minus the edge weight.</p>
   </>} />

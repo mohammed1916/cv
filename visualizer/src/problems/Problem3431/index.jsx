@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GateBandView from './GateBandView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -25,8 +26,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <GateBandView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumUnlockedIndicesToSortNums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <GateBandView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Allowed swaps only exchange values that differ by one, so a 1 and a 3 can never pass each other. A 3 anywhere before a 1 makes sorting impossible, whatever is unlocked.</p>
     <p>Otherwise, take the first 2 and the last 1. In sorted order that 1 has to end up left of that 2, and everything between them has to settle too, so every gate from the first 2 up to just before the last 1 gets used. The same holds for the first 3 and the last 2.</p>
     <p>Those two bands are exactly the gates needed: gates outside them never have to carry anything. So the answer is simply how many locked gates lie inside a band, and the replay at the end shows those gates are enough.</p>

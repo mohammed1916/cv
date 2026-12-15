@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BulbBoard from './BulbBoard'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <BulbBoard run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ToggleLightBulbs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <BulbBoard run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each entry flips exactly one bulb. A bulb that is flipped an even number of times ends off, and an odd number of times ends on.</p>
     <p>Keeping one boolean per bulb makes each flip a constant-time update.</p>
   </>} />

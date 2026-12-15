@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -31,18 +32,28 @@ const definition = {
   ],
 };
 
-export default function AlternatingGroupsVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <IndexedSequence label="Tiles on the circle" length={run.input.colors.length}
             valueAt={i => (run.input.colors[i] === 1 ? "B" : "R")}
             active={step.index} roleAt={i => (i === step.index ? "active" : i === step.window[0] ? "l" : i === step.window[2] ? "r" : step.window.includes(i) ? "window" : "")} />
           <p>Alternating groups so far: {step.count}</p>
         </>
-      )}
+      );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function AlternatingGroupsVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

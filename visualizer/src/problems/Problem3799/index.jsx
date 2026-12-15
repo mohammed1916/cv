@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
 
 const ROLES = ['top', 'left', 'right', 'bottom']
 
-export default function WordSquaresII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { words } = run.input
     const roleAt = i => {
       if (!step.tuple) return ''
@@ -37,7 +37,18 @@ export default function WordSquaresII() {
       return at >= 0 ? ROLES[at] : ''
     }
     return <IndexedSequence label="Words" length={words.length} valueAt={i => words[i]} active={-1} roleAt={roleAt} />
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function WordSquaresII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The top word starts the square, its last letter must start the right word, and the bottom word must match the left word's last letter and the right word's last letter.</p>
   </>} />

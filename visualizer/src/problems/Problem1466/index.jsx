@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function ReorderRoutes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <GraphTraversalView title="Roads drawn as arrows; search from city zero" n={run.input.n}
         edges={run.input.connections} directed
@@ -39,7 +39,18 @@ export default function ReorderRoutes() {
         legend={{ neighbour: 'road being walked' }} />
       <output aria-label="Reversals so far">{`Reversals counted: ${step.count}`}</output>
     </>
-  )} renderReasoning={() => (
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ReorderRoutes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Searching outward from city zero, each road is crossed exactly once. A road crossed in its drawn direction points away from zero and must be reversed.</p>
       <p>The search reaches every city because the roads form a tree, so each road is counted exactly once.</p>

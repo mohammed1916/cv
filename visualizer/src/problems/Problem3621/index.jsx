@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function PopcountChips({ n, c }) {
@@ -36,12 +37,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <PopcountChips n={run.input.n} c={step.c} />
+  <output aria-label="Class">{step.c === null ? `n = ${run.input.n}, k = ${run.input.k}` : `Popcount ${step.c}: ${step.count} numbers, depth of this class ${step.depth + 1}`}</output>
+  <output aria-label="Total">{`Running total: ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function PopcountDepthCount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <PopcountChips n={run.input.n} c={step.c} />
-    <output aria-label="Class">{step.c === null ? `n = ${run.input.n}, k = ${run.input.k}` : `Popcount ${step.c}: ${step.count} numbers, depth of this class ${step.depth + 1}`}</output>
-    <output aria-label="Total">{`Running total: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The depth of x is one more than the depth of its popcount, so a number has depth k exactly when its popcount has depth k minus 1.</p>
     <p>Each popcount class up to n is counted from the bits of n with binomial coefficients, so n up to 10^15 needs no enumeration.</p>
   </>} />

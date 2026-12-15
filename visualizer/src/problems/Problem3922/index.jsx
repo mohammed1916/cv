@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3922,
   phases: [
     { id: 'start', label: 'Start', description: 'No characters read yet; the cheapest state is (0, 0).' },
     { id: 'scan', label: 'Read', description: 'Try both characters at this position and keep the cheapest state for each progress pair.' },
@@ -27,12 +29,26 @@ const definition = {
   ],
 }
 
-export default function MinimumFlipsCoherent() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Original string" length={run.input.s.length} valueAt={j => run.input.s[j]} active={step.i} />
     <output aria-label="Progress states">{`Progress pairs (011, 110) and fewest flips: ${step.best.map(([k, c]) => `(${k}) ${c}`).join(', ') || 'none'}`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumFlipsCoherent() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A string avoids 011 and 110 as subsequences exactly when neither pattern is completed by greedy matching, so the matching progress is a complete summary of the prefix.</p>
     <p>Only the cheapest flip count per progress pair matters, which keeps the table tiny.</p>
   </>} />

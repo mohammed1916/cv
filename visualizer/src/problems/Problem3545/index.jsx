@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function MinimumDeletionsAtMostK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { s } = run.input
     const roleAt = i => {
       if (step.kept) return step.kept.includes(s[i]) ? 'kept' : 'deleted'
@@ -41,7 +41,18 @@ export default function MinimumDeletionsAtMostK() {
       <FrequencyCountTable title="Letter counts" entries={step.counts} active={step.index >= 0 ? s[step.index] : null} />
       <output aria-label="Kept letters">{step.kept ? `Kept: ${step.kept.join(', ') || 'none'}.` : 'Kept letters are chosen after the counts are ranked.'}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDeletionsAtMostK() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Keeping the most frequent letters removes the fewest characters, so only the top k letter counts matter.</p>
     <p>Every occurrence of a letter that is not kept is deleted, so the answer is the length of the string minus the kept total.</p>
   </>} />

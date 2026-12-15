@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumGarbageTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="houses" length={run.input.garbage.length} valueAt={index => run.input.garbage[index] || '(empty)'} active={step.index}
       roleAt={index => (step.truck && index === step.index ? `${step.truck} stop` : '')} />
     <table aria-label="Truck stops">
@@ -39,7 +39,18 @@ export default function MinimumGarbageTime() {
       })}</tbody>
     </table>
     <output aria-label="Running total">{`Minutes so far: ${step.total}${step.truck ? `, ${step.truck} truck` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MinimumGarbageTime() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each truck must visit its last house that holds its garbage, and it passes every earlier house on the way.</p>
     <p>The drive to any house is a prefix sum of travel times, so each truck costs one lookup.</p>
   </>} />

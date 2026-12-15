@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,25 @@ const definition = {
   ],
 }
 
-export default function MinimumArraySum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at} />
     <ul aria-label="Usage patterns">
       {step.table.map(row => <li key={row.key}>{`used (halve, subtract) = (${row.key}), smallest sum ${row.sum}`}</li>)}
     </ul>
     {step.result !== undefined && <output aria-label="Minimum sum">{`Minimum sum ${step.result}`}</output>}
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumArraySum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each number is independent except for the shared move limits. A table keyed by how many halvings and subtractions were spent stores the smallest sum reachable with that usage.</p>
     <p>When a number gets both moves, the two orders can give different values, so the cheaper order is kept.</p>
   </>} />

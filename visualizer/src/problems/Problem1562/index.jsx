@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, pythonLineMap } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function FindLatestGroupOfSizeM() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Binary string" length={run.input.arr.length} valueAt={i => step.bits[i]} active={step.active}
       roleAt={i => {
         if (step.left === undefined || step.pos === undefined) return step.bits[i] === 1 ? 'on' : ''
@@ -41,5 +41,16 @@ export default function FindLatestGroupOfSizeM() {
         return step.bits[i] === 1 ? 'on' : ''
       }} />
     <p>Step {step.step ?? 0} · groups of length m: {step.groupsOfM} · last: {step.last}</p>
-  </>} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindLatestGroupOfSizeM() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

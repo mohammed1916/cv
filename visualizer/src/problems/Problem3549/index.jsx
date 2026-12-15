@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PolynomialView from './PolynomialView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,9 +27,20 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <PolynomialView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MultiplyTwoPolynomials() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <PolynomialView run={run} step={step} />}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderStateVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Because the list index is the degree, the product of x to the i and x to the j lands at index i plus j.</p>

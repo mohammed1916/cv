@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function MaximumIntegersRangeI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Integers 1 to n (banned or taken)" length={run.input.n} valueAt={i => i + 1} indexOffset={1} active={step.value ? step.value - 1 : -1} roleAt={i => (run.input.banned.includes(i + 1) ? 'banned' : i + 1 <= step.value && step.count && !run.input.banned.includes(i + 1) ? 'taken' : '')} />
     <output aria-label="Sum and count">{`Sum ${step.sum}, count ${step.count} (limit ${run.input.maxSum})`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumIntegersRangeI() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Taking the smallest allowed integers first gives the most integers for a given sum, because any swap for a larger value only uses more of the budget.</p>
     <p>Once the next allowed integer would exceed the limit, every later integer does too, so the scan can stop.</p>
   </>} />

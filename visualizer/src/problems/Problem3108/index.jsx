@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -38,8 +39,7 @@ function rootOf(parent, x) {
   return at
 }
 
-export default function MinimumCostWalk() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const labels = Array.from({ length: run.input.n }, (_, i) => String(i))
     const edgeStates = {}
     if (step.edge >= 0) edgeStates[step.edge] = step.phase === 'merge' ? 'chosen' : 'current'
@@ -52,7 +52,18 @@ export default function MinimumCostWalk() {
       <RecordStateTable label="Component of each node" columns={['node', 'parent', 'root', 'cost of component']} rows={rows} />
       <output aria-label="Current step">{step.message}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostWalk() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A walk may repeat edges, so from any node you can detour through every edge of your component and come back. The cheapest walk therefore uses the AND of all edge weights in the component.</p>
     <p>Adding edges can only clear more bits, so the AND never rises. Nodes in different components have no walk at all, so their answer is -1.</p>

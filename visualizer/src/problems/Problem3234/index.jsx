@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -32,18 +33,28 @@ const definition = {
   ],
 };
 
-export default function CountDominantOnesVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <div>
           <IndexedSequence label="Binary string s" length={run.input.s.length} active={Math.max(0, step.right)}
             valueAt={index => run.input.s[index]}
             roleAt={index => (index === step.left ? "l" : index === step.right ? "r" : step.left <= index && index <= step.right ? "window" : "")} />
           <p>Zeros {step.zeros} · Ones {step.ones} · Dominant substrings {step.count}</p>
         </div>
-      )}
+      );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function CountDominantOnesVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

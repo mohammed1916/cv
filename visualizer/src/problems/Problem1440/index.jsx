@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const phases = [
   { id: 'load', label: 'Variables', description: 'Read each variable and its integer value.' },
@@ -61,11 +62,21 @@ function StageTable({ run, step, phases }) {
   </section>
 }
 
-export default function EvaluateBooleanExpression() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p>{step.message}</p>
     <StageTable run={run} step={step} phases={definition.phases} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EvaluateBooleanExpression() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>Each expression names two variables. Their values are looked up first, then the operator decides the outcome, which is reported as the text true or false.</p>
   </>} />

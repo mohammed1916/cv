@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,18 +27,28 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const cross = step.row >= 0 ? [
+    ...run.input.grid[0].map((_, c) => ({ row: step.row, col: c })),
+    ...run.input.grid.map((_, r) => ({ row: r, col: step.col })),
+  ] : []
+  return <>
+    <MatrixGrid label="Input grid" matrix={run.input.grid} highlightedCells={cross} activeCell={step.row >= 0 ? { row: step.row, col: step.col } : null} />
+    <MatrixGrid label="Differences" matrix={step.result} tone="accent" showRowLabels={false} />
+    <output aria-label="Cell status">{step.message}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function OnesMinusZeros() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const cross = step.row >= 0 ? [
-      ...run.input.grid[0].map((_, c) => ({ row: step.row, col: c })),
-      ...run.input.grid.map((_, r) => ({ row: r, col: step.col })),
-    ] : []
-    return <>
-      <MatrixGrid label="Input grid" matrix={run.input.grid} highlightedCells={cross} activeCell={step.row >= 0 ? { row: step.row, col: step.col } : null} />
-      <MatrixGrid label="Differences" matrix={step.result} tone="accent" showRowLabels={false} />
-      <output aria-label="Cell status">{step.message}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The difference for a cell is the ones in its row plus the ones in its column, minus the zeros in its row and column.</p>
     <p>Each row and column is tallied once, so the cells reuse those four counts instead of recounting.</p>
   </>} />

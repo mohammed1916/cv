@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function TwoGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const n = run.cost[0].length
     return <>
       <DPTable title="dp[i][mask]: cheapest total with i first-group points placed" values={step.table}
@@ -35,7 +35,18 @@ export default function TwoGroups() {
         columnLabels={step.table[0].map((_, mask) => mask.toString(2).padStart(n, '0'))} />
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TwoGroups() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The first group is processed one point at a time, and a mask of the second group records which of its points already have an edge.</p>
     <p>Second-group points left uncovered at the end must still be reached, and the cheapest edge into each one is added at the end.</p>
   </>} />

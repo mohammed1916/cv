@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -30,11 +31,22 @@ function RowTable({ rows, columns }) {
   </table>
 }
 
-export default function Problem3374() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <RowTable rows={step.rows} columns={['content_id', 'content_text']} />
     <output aria-label="Current state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3374() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A word starts at the beginning of the text or right after a separator. Matching that position with a pattern and uppercasing only the letter there handles every word in one rule.</p>
     <p>Digits never start a capitalized word in this rule, so x2-plans becomes X2-Plans: the x is the first letter, and plans follows the hyphen.</p>
   </>} />

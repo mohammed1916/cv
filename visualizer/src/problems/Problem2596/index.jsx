@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function KnightTour() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid label="Move numbers" matrix={run.input.grid}
       activeCell={step.to ? { row: step.to[0], col: step.to[1] } : null}
       highlightedCells={step.from ? [{ row: step.from[0], col: step.from[1] }] : []} cellWidth={44} cellHeight={40} />
     <output aria-label="Move check">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KnightTour() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A valid configuration is a knight's tour: move 0 sits in the corner, and every later number sits one knight move from the number before it.</p>
     <p>Checking the consecutive pairs in order is enough, because the grid already holds each number exactly once.</p>
   </>} />

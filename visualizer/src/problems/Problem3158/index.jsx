@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function XorOfTwice() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => (run.input.nums[i] === step.value ? (step.phase === 'fold' ? 'xored' : 'checked') : '')} />
     <table aria-label="Counts">
       <thead><tr><th>value</th><th>count</th></tr></thead>
       <tbody>{Object.entries(step.counts).map(([value, count]) => <tr key={value} data-current={Number(value) === step.value ? 'true' : undefined}><td>{value}</td><td>{count}</td></tr>)}</tbody>
     </table>
     <output aria-label="Result">{`Result so far: ${step.result}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function XorOfTwice() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Xor cancels equal pairs, so a value seen twice would cancel to nothing if it were xored in twice. Instead the algorithm xors each qualifying value once, after its count is known.</p>
     <p>Values appearing once or three times are left out, which is the rule of the problem.</p>
   </>} />

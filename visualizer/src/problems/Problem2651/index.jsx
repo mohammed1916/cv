@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function CalculateDelayedArrivalTime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { arrivalTime, delayedTime } = run.input
     const reached = step.total
     const roleAt = hour => {
@@ -39,7 +39,19 @@ export default function CalculateDelayedArrivalTime() {
       <IndexedSequence label="24-hour clock" length={24} active={reached ?? arrivalTime} valueAt={hour => `${hour}:00`} roleAt={roleAt} />
       <output aria-label="Clock reading">{`arrival ${arrivalTime} + delay ${delayedTime} = ${arrivalTime + delayedTime}${arrivalTime + delayedTime >= 24 ? `, wrapped to ${reached}` : ''}`}</output>
     </section>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CalculateDelayedArrivalTime() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The train arrives at the station after adding the delay to the arrival hour.</p>
     <p>A time past 23 wraps around midnight, so the answer is the sum taken modulo 24.</p>
   </>} />

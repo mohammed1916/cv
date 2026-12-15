@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,12 +31,22 @@ const definition = {
   ],
 }
 
-export default function LongestSpecialPathII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums by node" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
       roleAt={i => (step.path.includes(i) ? 'on path' : '')} />
     <output aria-label="Path state">{`walking ${step.path.length ? step.path.join(' up to ') : 'nothing yet'}; ${step.repeat ? 'one repeat used' : 'no repeat yet'}; best [${step.bestLen}, ${step.bestNodes}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestSpecialPathII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A special path runs from an ancestor down to a descendant. Starting at each lower end and walking up gives every candidate path exactly once.</p>
     <p>Once a second repeat appears, every higher ancestor produces an illegal path too, so the walk can stop there.</p>
     <p>Distance from the root turns any ancestor-to-descendant length into one subtraction.</p>

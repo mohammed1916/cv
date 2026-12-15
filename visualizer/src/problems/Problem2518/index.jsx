@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function GreatPartitions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Subsets by sum" length={run.input.nums.reduce((a, b) => a + b, 0) + 1} valueAt={i => (step.ways[i] ?? 0)}
       active={step.answer === null && step.ways.length ? -1 : -1} roleAt={i => (i >= run.input.k && i <= step.total - run.input.k ? 'counted' : '')} />
     <output aria-label="Answer">{step.answer === null ? `Items added: ${step.item === null ? 0 : step.item + 1}` : `Answer: ${step.answer}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GreatPartitions() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Choosing a subset A fixes its complement B, so the ordered partitions correspond to subsets whose sum s satisfies k &lt;= s and total - s &gt;= k.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function CountNumberOfTexts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Pressed keys" length={run.input.pressed_keys.length} valueAt={i => run.input.pressed_keys[i]}
       active={step.start} roleAt={i => (step.start >= 0 && i >= step.start && i < step.start + step.length ? 'run' : '')} />
     <output aria-label="Total">{step.ways.length > 0 ? `Ways for this run: ${step.ways.join(', ')}; total ${step.total}` : `Total ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountNumberOfTexts() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each letter uses one to three presses of its key, or one to four for keys 7 and 9.</p>
     <p>Runs of different digits are independent, so the answer is the product of the ways for each run.</p>
   </>} />

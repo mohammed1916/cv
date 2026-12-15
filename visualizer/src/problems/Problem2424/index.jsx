@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
 import PointerRail from '../../components/shared/PointerRail'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function LUPrefixVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Uploaded videos">
       <thead><tr>{step.uploaded.map((_, i) => <th key={i} scope="col">{i + 1}</th>)}</tr></thead>
       <tbody><tr>{step.uploaded.map((u, i) => <td key={i} data-role={i + 1 <= step.prefix ? 'prefix' : u ? 'uploaded' : 'missing'}
@@ -38,7 +38,18 @@ export default function LUPrefixVisual() {
     <output aria-label="Longest prefix">{`longest prefix ${step.prefix}`}</output>
     <OperationLog title="Calls" ops={step.log} current={step.log.length - 1} />
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LUPrefixVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The prefix length only moves forward. When a video arrives, check whether it extends the prefix; if so, keep advancing while the next video is already uploaded.</p>
     <p>Each video is passed over by the pointer at most once, so the total work over all calls stays linear.</p>
   </>} />

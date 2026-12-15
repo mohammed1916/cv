@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function LongestBinarySubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Bits" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index}
       roleAt={i => (i >= run.input.s.length - step.kept ? 'kept' : '')} />
     <output aria-label="Scan state">{`Value ${step.value} of at most ${run.input.k}, kept length ${step.kept}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function LongestBinarySubsequence() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Leading zeros add nothing to a value, so every zero to the left of the kept part is free to include.</p>
     <p>The kept part is the longest suffix whose binary value stays at most k. Extending it leftward only adds a larger place value, so the scan stops at the first one that does not fit.</p>
   </>} />

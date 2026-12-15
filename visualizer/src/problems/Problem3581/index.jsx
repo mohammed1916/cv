@@ -1,4 +1,4 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import LetterParityView from './LetterParityView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,9 +28,12 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <LetterParityView run={run} step={step} />
+
 export default function CountOddLettersFromNumber() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <LetterParityView run={run} step={step} />}
+  return <GuidedProblemWorkspace definition={definition}
+    renderVisual={renderStateVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Flipping a parity twice cancels out, so one boolean per letter is enough to track odd totals.</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function ChangeMinimumCharacters() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const countOf = (text, i) => [...text].filter(ch => ch.charCodeAt(0) - 97 === i).length
     // Letters below the boundary go to one string, letters at or above it to the other; both rules cost the same kind of change.
     const roleAt = i => (step.boundary === null || step.boundary === undefined ? '' : i < step.boundary ? 'below' : 'at or above')
@@ -39,7 +39,18 @@ export default function ChangeMinimumCharacters() {
         active={step.boundary ?? -1} roleAt={roleAt} />
       <output aria-label="Fewest changes">{`Boundary: ${step.boundary ? String.fromCharCode(96 + step.boundary) : 'none'}, fewest so far: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ChangeMinimumCharacters() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two strings satisfy the rules if all letters of one are below all letters of the other, or both are one letter.</p>
     <p>For a split letter, count the characters that sit on the wrong side of it; prefix sums over the 26 letters make each split cheap.</p>
   </>} />

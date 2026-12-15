@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumAdjacentSwaps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { marked } = step
     const l = marked.length ? marked[0] : -1
     const r = marked.length ? marked[marked.length - 1] : -1
@@ -44,7 +44,18 @@ export default function MinimumAdjacentSwaps() {
       <output aria-label="Window">{marked.length ? `Window of ${run.input.k} ones at positions ${marked.join(', ')}; median one at ${median}.` : 'No window yet.'}</output>
       <output aria-label="Best cost">{`Best cost so far: ${step.best ?? '(none)'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumAdjacentSwaps() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the relative order of the ones matters, so compare windows of k consecutive ones.</p>
     <p>Gathering k ones costs the sum of distances to a common block, and moving them to the median one is cheapest.</p>
   </>} />

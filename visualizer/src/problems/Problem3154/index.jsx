@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,12 +25,22 @@ const definition = {
   ],
 }
 
-export default function KthStair() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Stairs 0 to k + 1" length={run.k + 2} valueAt={i => i}
       active={Math.min(step.stair, run.k + 1)} roleAt={i => (i === run.k ? 'target' : '')} />
     <output aria-label="State">{`Stair ${step.stair}, jump ${step.jump}, down ${step.canDown ? 'allowed' : 'not allowed'}, ways ${step.ways}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthStair() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A down move cannot follow another down move, and an up move by 2^jump only grows the stair, so a state above k + 1 can never return to k.</p>
     <p>The state (stair, jump, down allowed) fully determines the future, so memoising on it avoids recounting the same continuations.</p>
   </>} />

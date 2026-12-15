@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function BestPokerHand() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="ranks" length={run.input.ranks.length} valueAt={i => run.input.ranks[i]} active={step.index ?? -1}
       roleAt={i => run.input.suits[i]} />
     <p aria-label="Hand">{`Suits all match: ${step.flush === null ? '(not yet)' : String(step.flush)}; largest rank group: ${step.most ?? '(not yet)'}`}</p>
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function BestPokerHand() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A flush needs one suit throughout, which outranks every pair-based hand.</p>
     <p>Otherwise the hand is graded by its largest group of equal ranks: three or more is a triple, two is a pair, and one is high card.</p>
   </>} />

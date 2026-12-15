@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const WORK_COLUMNS = ['record_id', 'book_id', 'borrower_name', 'borrow_date', 'return_date']
@@ -62,12 +63,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <StageRail phases={definition.phases} active={step.phase} />
+  <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
+  <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindBooksWithNoAvailableCopies() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <StageRail phases={definition.phases} active={step.phase} />
-    <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
-    <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A record with no return date is a copy still on loan. Count those per book, then compare the count with the number of copies the library owns.</p>
     <p>The test is reached-or-exceeded, so a book whose last copy is out is listed.</p>
   </>} />

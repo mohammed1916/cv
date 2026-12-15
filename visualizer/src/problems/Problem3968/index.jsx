@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MoveWalkView from './MoveWalkView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3968,
   phases: [
     { id: 'count', label: 'Count', description: 'Add up the fixed moves and count the underscores.' },
     { id: 'sign', label: 'Direction', description: 'Pick the side of zero that every underscore should push toward.' },
@@ -27,8 +29,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <MoveWalkView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumManhattanDistanceAfterAllMoves() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MoveWalkView run={run} step={step} />} renderReasoning={({ step }) => (
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => (
     <p>Every underscore can add one to the distance from the origin, but only if it moves away from zero. Replaying with the chosen direction keeps every blank useful. {step.message}</p>
   )} />
 }

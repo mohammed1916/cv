@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +29,24 @@ const definition = {
   ],
 }
 
-export default function InsertGreatestCommonDivisors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
     const roles = Object.fromEntries(step.active.map(id => [id, 'active']))
     return <LinkedListLane title="Linked list" nodes={step.nodes} roles={roles} />
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function InsertGreatestCommonDivisors() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each pair of neighbouring nodes gets one new node holding their gcd, so every original node is visited once.</p>
     <p>The new node is spliced in before moving on, so the walk continues from the original next node.</p>
   </>} />

@@ -2,8 +2,9 @@ import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspa
 import { getExamples } from "../../config/examplesRegistry";
 import StockStory from "./StockStory";
 import { template } from "./templates";
-import { code, python, parseInput, buildTrace, pythonLineMap } from "./algorithm";
+import { code, python, parseInput, buildTrace, pythonLineMap } from './algorithm';
 import "./BestTimeBuySellStockVisualizer.css";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: 121,
@@ -30,14 +31,24 @@ const definition = {
   examples: getExamples("best-time-to-buy-and-sell-stock").map(({ label, prices }) => ({ label, input: JSON.stringify({ prices }) })),
 };
 
+const renderVisualStep = ({ run, step }) => (
+        <StockStory story={run} step={step} />
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function BestTimeBuySellStockVisualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
       template={template}
-      renderVisual={({ run, step }) => (
-        <StockStory story={run} step={step} />
-      )}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.explanation ?? step.message}</p>}
     />
   );

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TreeDiameterView from './TreeDiameterView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <TreeDiameterView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindDiameterEndpointsOfATree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <TreeDiameterView run={run} step={step} />} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Two breadth-first searches suffice: the farthest node from any start is an endpoint of some diameter, and the farthest node from that endpoint closes it.</p>
     {run ? <p>Final answer: {run.result.join(' and ')}.</p> : null}

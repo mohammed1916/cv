@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimizeMaxOfTwoArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <AnswerRangeBar title="Largest value search" min={run.domain[0]} max={run.domain[1]} low={step.lo} high={step.hi} probe={step.mid} verdict={step.verdict} />
     <table aria-label="Available numbers at this limit">
       <tbody>
@@ -36,7 +36,18 @@ export default function MinimizeMaxOfTwoArrays() {
         <tr><th scope="row">Usable by either set</th><td>{step.counts.freeBoth}</td><th scope="row">needed together</th><td>{run.input.uniqueCnt1 + run.input.uniqueCnt2}</td></tr>
       </tbody>
     </table>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeMaxOfTwoArrays() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Set one may not use multiples of divisor1, and set two may not use multiples of divisor2. Each set needs enough usable numbers, and the two sets together need enough numbers that at least one of them may use.</p>
     <p>These three counts are the whole condition, so checking them for a candidate limit is enough.</p>
   </>} />

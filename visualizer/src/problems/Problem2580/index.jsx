@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python, viewFor } from './algorithm'
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function CountWaysOverlappingRanges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const view = viewFor(run, step)
     return <>
       <IndexedSequence label="Ranges" length={run.input.length} valueAt={i => JSON.stringify(run.input[i])} active={step.index ?? -1} />
       {view && <IntervalView {...view} />}
       <output aria-label="Components">{`Components so far: ${step.groups}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountWaysOverlappingRanges() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two ranges that share at least one number must be in the same group, so they form one component together.</p>
     <p>Each component can go into either group independently, which gives 2 raised to the number of components.</p>
   </>} />

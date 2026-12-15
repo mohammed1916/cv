@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PowerGridView from './PowerGridView'
 import { buildTrace, code, parseInput, phases, python } from './algorithm'
 
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <PowerGridView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function PowerGridMaintenance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PowerGridView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A shutdown never removes a cable, so grid membership is fixed once the cables are read. Union-find works it out once, and queries never have to rebuild it.</p>
     <p>Stations only ever go offline, never back on. An offline station at the front of a sorted list can therefore be skipped permanently, so a one-way pointer always leads to the smallest running station.</p>
     <p>The pointer moves only when a check needs it. A shutdown just flips one flag, so the pointer may rest on an offline station until the next lookup, and all its moves together are bounded by the length of the list.</p>

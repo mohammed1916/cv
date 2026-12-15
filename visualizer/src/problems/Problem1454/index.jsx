@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const phases = [
   { id: 'load', label: 'Accounts', description: 'Read the accounts in id order.' },
@@ -60,11 +61,21 @@ function StageTable({ run, step, phases }) {
   </section>
 }
 
-export default function ActiveUsers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p>{step.message}</p>
     <StageTable run={run} step={step} phases={definition.phases} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ActiveUsers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>Repeated logins on one day are merged. Consecutive days are measured as calendar-day differences, so a run can cross a month or leap day.</p>
   </>} />

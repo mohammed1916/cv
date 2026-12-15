@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function ConsecutiveIntegersFromStream() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Stream (window from l to r)" length={run.input.stream.length} active={step.r}
       valueAt={i => run.input.stream[i]}
       roleAt={i => (i === step.l ? 'l' : i === step.r ? 'r' : step.l !== null && i > step.l && i < step.r ? 'in window' : '')} />
     <output aria-label="Match count">{`Matches of ${run.input.value} in the window: ${step.matches} of ${run.input.k}`}</output>
     <p role="status">{step.message}</p>
     {step.out !== null && <p aria-label="Answer">{`Answer: ${step.out ? 'true' : 'false'}`}</p>}
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConsecutiveIntegersFromStream() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>The window always holds the last k numbers, from l to r. The answer is true only when the window is full and every number in it equals the value.</p>
     <p>{step.message}</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import CompressionLedgerView from "./CompressionLedgerView";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 
@@ -33,11 +34,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <CompressionLedgerView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function BetterCompressionVisualizer() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <CompressionLedgerView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run }) => (
         <p>
           A letter can appear in several groups, so its frequencies are added first. Writing the letters in alphabetical order gives one group per letter: {run.result}.

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function LargestCombinationAnd() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { candidates } = run.input
     const roleOf = index => (step.bit >= 0 && (candidates[index] >> step.bit) & 1 ? 'has bit' : '')
     return <>
@@ -36,7 +36,18 @@ export default function LargestCombinationAnd() {
         valueAt={i => candidates[i].toString(2)} active={-1} roleAt={roleOf} />
       <output aria-label="Best combination">{`Best so far: ${step.best} candidates${step.bestBit >= 0 ? ` (bit ${step.bestBit})` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestCombinationAnd() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A combination's AND is nonzero when every member shares at least one set bit. Choosing all numbers that have one bit set guarantees this.</p>
     <p>So the answer is the largest count of candidates sharing one bit position.</p>
   </>} />

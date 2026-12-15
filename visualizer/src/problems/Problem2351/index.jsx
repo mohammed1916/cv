@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import HashMapView from '../../components/shared/HashMapView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function FirstRepeatedLetter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Letters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index}
       roleAt={i => (step.index >= 0 && i < step.index && run.input.s.indexOf(run.input.s[i]) !== i ? 'repeat' : '')} />
     <HashMapView maps={step.maps} ops={step.ops} />
     <output aria-label="Answer">{step.result ? `Answer: ${step.result}` : 'Answer not found yet'}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function FirstRepeatedLetter() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Scanning left to right, the first letter that is already in the seen set is the one whose second copy comes earliest in the string.</p>
     <p>The set answers “seen before?” in one step, so no letter is compared with every other letter.</p>
   </>} />

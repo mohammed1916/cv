@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DeviceTransferView from './DeviceTransferView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import { meta } from './meta'
 
 const definition = {
@@ -25,8 +27,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ step }) => <DeviceTransferView step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximizeSumOfDeviceRatings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <DeviceTransferView step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A device's rating only rises when its lowest unit leaves, and one send can remove only one unit, so the best a device can ever rate is its second-lowest.</p>
     <p>Every unit that leaves has to land somewhere, and receiving can only lower a rating. So send them all to one device and accept one bad rating instead of many.</p>
     <p>That sink ends up rating the lowest unit overall, whether it received it or held it all along. Its loss is its second-lowest minus that value, so the device with the smallest second-lowest gives up the least.</p>

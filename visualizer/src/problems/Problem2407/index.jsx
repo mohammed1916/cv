@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SegtreeView from '../../components/shared/SegtreeView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function LongestIncreasingSubsequenceII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums (input array): i is the current value" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.index ?? -1} />
     <SegtreeView {...step.seg} />
     <output aria-label="Best length">{`Best so far: ${step.best}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestIncreasingSubsequenceII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The run ending at x can extend any earlier run that ended at a value between x minus k and x minus one.</p>
     <p>A segment tree over values answers that range maximum and absorbs each new run length.</p>
   </>} />

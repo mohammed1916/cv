@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,14 +30,24 @@ const definition = {
 
 const label = pair => `${pair[0]}:${pair[1]}`
 
-export default function MergeArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums1" length={run.input.nums1.length} valueAt={i => label(run.input.nums1[i])} active={step.i}
       roleAt={i => (i < step.i ? 'used' : '')} />
     <IndexedSequence label="nums2" length={run.input.nums2.length} valueAt={i => label(run.input.nums2[i])} active={step.j}
       roleAt={i => (i < step.j ? 'used' : '')} />
     <output aria-label="Merged">{`Merged so far: ${step.merged.map(label).join(', ') || 'nothing yet'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MergeArrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Both lists are sorted by id, so the smaller current id is always the next id in the merged result.</p>
     <p>When the two current ids match, their values are added into one entry.</p>
   </>} />

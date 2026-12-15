@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -31,18 +32,28 @@ const definition = {
   ],
 }
 
-export default function OriginalTypedStringOneVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <IndexedSequence label="Typed word" length={run.input.word.length} active={step.index}
             valueAt={i => run.input.word[i]}
             roleAt={i => (step.index === i && step.repeated ? 'repeat' : '')} />
           <output aria-label="Original count">Total so far: {step.total}</output>
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function OriginalTypedStringOneVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   )

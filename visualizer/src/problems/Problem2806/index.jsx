@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -49,10 +50,23 @@ const definition = {
   ],
 }
 
-export default function AccountBalanceAfterRoundedPurchaseVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Multiples of 10 from 0 to 100" length={11} valueAt={i => i * 10}
       active={step.rounded === null ? -1 : step.rounded / 10} roleAt={i => (step.rounded !== null && i === step.rounded / 10 ? 'window' : '')} />
     <output aria-label="Balance">{`Purchase ${step.purchase}, rounded ${step.rounded ?? '-'}`}</output>
-  </>} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function AccountBalanceAfterRoundedPurchaseVisualizer() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

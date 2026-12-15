@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3870,
   phases: [
     { id: 'setup', label: 'Start', description: 'No commas counted yet.' },
     { id: 'group', label: 'Group', description: 'Count the numbers that gain a comma here.' },
@@ -43,8 +45,7 @@ function ThresholdLine({ n, group }) {
   </svg>
 }
 
-export default function CountCommasInRange() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <ThresholdLine n={run.input.n} group={step.group} />
     <table aria-label="Comma thresholds">
       <thead><tr><th scope="col">Threshold</th><th scope="col">Numbers gaining a comma</th></tr></thead>
@@ -52,7 +53,22 @@ export default function CountCommasInRange() {
         <tr key={t} data-role={step.group === t ? 'target' : ''}><th scope="row">{t.toLocaleString('en-US')}</th><td>{run.input.n - t + 1}</td></tr>)}</tbody>
     </table>
     <output aria-label="Comma total">{`Commas so far: ${step.commas}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountCommasInRange() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A number has a comma for each thousand group above its first three digits. So every number from 1,000 up gets one, every number from 1,000,000 up gets a second, and so on.</p>
     <p>Each threshold therefore contributes n minus the threshold plus one.</p>
   </>} />

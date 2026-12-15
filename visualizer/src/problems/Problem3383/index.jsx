@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RuneGraphView from './RuneGraphView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,11 +32,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <RuneGraphView run={run} step={step} />
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumRunesToAdd() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <RuneGraphView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => (
         <>
           <p>Runes that reach each other form one group, and arrows between groups form an ordering. A group with no arrow in and no initial rune can only be started directly.</p>

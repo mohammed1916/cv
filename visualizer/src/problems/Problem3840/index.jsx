@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function HouseRobberV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Houses (amount, with colour in the role line)" length={run.input.nums.length} active={step.at}
       valueAt={index => run.input.nums[index]}
       roleAt={index => `colour ${run.input.colors[index]}${index > 0 && run.input.colors[index] === run.input.colors[index - 1] ? ' (same as left)' : ''}`} />
@@ -38,7 +38,18 @@ export default function HouseRobberV() {
         <td>{step.skip[i] ?? ''}</td><td>{step.take[i] === null || step.take[i] === undefined ? '' : step.take[i]}</td></tr>)}</tbody>
     </table>
     <output aria-label="Current house">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function HouseRobberV() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only adjacent pairs with the same colour are restricted. Robbing a house is allowed after a skipped neighbour, or after a neighbour of a different colour.</p>
     <p>Two running totals capture everything needed: one for houses where the latest one was skipped, and one where it was robbed.</p>
   </>} />

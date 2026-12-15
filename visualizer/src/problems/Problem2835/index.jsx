@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,11 +30,22 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsTargetSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Copies of 2^b (index b)" length={11} valueAt={i => step.cnt[i]} active={step.bit >= 0 && step.bit <= 10 ? step.bit : -1} />
     <output aria-label="Operations so far">{`Operations so far: ${step.ops}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsTargetSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each bit of the target is paid for from the lowest bit upward. A missing bit is produced by splitting the nearest larger power, and each split costs one operation.</p>
     <p>Taking the cheapest available power for each bit keeps the number of splits minimal.</p>
   </>} />

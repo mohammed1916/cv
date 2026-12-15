@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 
@@ -64,8 +65,7 @@ const definition = {
   ],
 }
 
-export default function CustomerOrderFrequency() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const rows = step.rows
     const focusIndex = (step.phase === 'total' || step.phase === 'decide') ? rows.length - 1 : -1
     const current = focusIndex >= 0 ? rows[focusIndex] : null
@@ -83,7 +83,18 @@ export default function CustomerOrderFrequency() {
         {'july' in current && <MonthBar label="July" value={current.july} />}
       </section>}
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CustomerOrderFrequency() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Spending is price times quantity, summed per month. Orders outside June and July are ignored, and both months must reach 100 for the customer to qualify.</p>
     <p>Every stage is a table: customers, then monthly totals, then the filter on both months, then the sorted result.</p>
   </>} />

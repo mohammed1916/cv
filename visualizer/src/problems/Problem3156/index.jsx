@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
@@ -33,8 +34,7 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function EmployeeTaskDuration() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IntervalView title="Tasks per employee (each bar is one task)"
       intervals={run.input.Tasks.map(task => ({ start: task.start_time, end: task.end_time, group: `Employee ${task.employee_id}`, role: 'pending', label: `#${task.task_id}` }))}
       marker={step.phase === 'depth' && step.rows.length ? step.rows[step.rows.length - 1].at_time : null}
@@ -42,7 +42,18 @@ export default function EmployeeTaskDuration() {
       note="Overlapping bars of one employee are merged for the duration and stacked for the concurrency count." />
     <Rows columns={step.columns} rows={step.rows} />
     <output aria-label="Query output">{step.phase === 'done' ? `Output rows: ${run.result.length}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EmployeeTaskDuration() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Overlapping tasks are merged into blocks, so shared time is counted once. Each block contributes its end minus its start, and the total is rounded down to whole hours.</p>
     <p>For the concurrency count, starts and ends are sorted by time with ends first at equal times, so a task that ends when another begins is not counted twice.</p>
   </>} />

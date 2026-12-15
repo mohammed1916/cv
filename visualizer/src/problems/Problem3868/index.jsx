@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3868,
   phases: [
     { id: 'setup', label: 'Count', description: 'Count each value in both arrays.' },
     { id: 'value', label: 'Values', description: 'Check parity and surplus for each value.' },
@@ -26,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumCostToEqualizeArraysUsingSwaps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const current = step.rows.length ? step.rows[step.rows.length - 1].value : null
     return <>
       <IndexedSequence label="nums1 (cells of the value being counted are marked)" length={run.input.nums1.length} active={-1}
@@ -41,7 +42,22 @@ export default function MinimumCostToEqualizeArraysUsingSwaps() {
       </table>
       <output aria-label="Running cost">{`Running cost: ${step.cost}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostToEqualizeArraysUsingSwaps() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Swaps inside one array are free, so positions do not matter. Only how many copies of each value sit in each array matters.</p>
     <p>A paid swap moves one copy across, so the answer is the total of the surpluses that must cross, provided every value has an even total.</p>
   </>} />

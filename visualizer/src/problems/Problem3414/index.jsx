@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function MaximumScoreNonOverlappingIntervals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="intervals" length={run.input.intervals.length}
       valueAt={i => `${run.input.intervals[i][0]}-${run.input.intervals[i][1]} w${run.input.intervals[i][2]}`}
       active={step.at}
       roleAt={i => (step.chosen.includes(i) ? 'match' : '')} />
     <output aria-label="Best set so far">{`Chosen [${step.chosen.join(', ')}] · best score ${step.bestScore}${step.best ? ` at [${step.best.join(', ')}]` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumScoreNonOverlappingIntervals() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Intervals that share even one endpoint count as overlapping, so a chosen set must have every pair strictly separated.</p>
     <p>Keep every candidate set of at most four indices, and break score ties by the smaller index list in lexicographic order.</p>
   </>} />

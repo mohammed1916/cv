@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function TwoBoxesSameDistinct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Balls per colour" length={run.input.length} valueAt={index => run.input[index]}
       active={step.color} roleAt={index => (index < step.color ? 'done' : '')} />
     {step.rows && <RecordStateTable label="Split states after this colour (box 1 balls, colours in box 1, colours in box 2)"
@@ -38,7 +38,18 @@ export default function TwoBoxesSameDistinct() {
         return { 'box 1 balls': size, 'colours in box 1': d1, 'colours in box 2': d2, ways: w }
       })} />}
     <output aria-label="Split states">{`Split states tracked: ${step.states}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TwoBoxesSameDistinct() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Balls of one colour are distinct objects, so a colour with c balls can send k of them to box one in C(c, k) ways.</p>
     <p>Each box is described only by its ball count and how many colours it holds, so the DP stays small and the final probability is the favourable count over C(T, T/2).</p>
   </>} />

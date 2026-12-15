@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function UniqueMiddleMode() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roleAt = index => {
       if (index === step.middle) return 'middle'
       return step.picked.includes(index) ? 'picked' : ''
@@ -37,7 +37,19 @@ export default function UniqueMiddleMode() {
       <IndexedSequence label="nums" length={run.input.length} valueAt={index => run.input[index]} active={step.middle} roleAt={roleAt} />
       <output aria-label="Total">{`Qualifying subsequences so far: ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UniqueMiddleMode() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subsequence of size 5 has its middle element at position 2. That element must be the only value that appears most often among the five.</p>
     <p>The visualization fixes each middle position, then tries every pair before it and every pair after it.</p>
   </>} />

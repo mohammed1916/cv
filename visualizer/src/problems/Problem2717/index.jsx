@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import edgeCaseData from "./edgeCaseData.json"
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -35,11 +36,7 @@ const definition = {
   ],
 };
 
-export default function SemiOrderedPermutationVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence
             label="nums (permutation)"
@@ -58,7 +55,22 @@ export default function SemiOrderedPermutationVisualizer() {
           </dl>
           {step.phase === "done" && <output aria-label="Semi-ordered permutation result">Minimum swaps: {run.result}</output>}
         </>
-      )}
+      )
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SemiOrderedPermutationVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => (
         <>
           <p>Moving 1 to the front costs one swap per position it must pass. Moving n to the end costs one swap per position between it and the last index.</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const WORK_COLUMNS = ['user_id', 'category']
@@ -62,12 +63,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <StageRail phases={definition.phases} active={step.phase} />
+  <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
+  <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindCategoryRecommendationPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <StageRail phases={definition.phases} active={step.phase} />
-    <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
-    <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>First reduce the purchases to one row per user and category. Then each category pair is judged by how many distinct users appear in both categories.</p>
     <p>Pairs are written once with the alphabetically smaller category first, so the same pair is never listed twice.</p>
   </>} />

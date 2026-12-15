@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Array segments" length={run.input.length} valueAt={i => run.input[i]} active={step.q}
+    roleAt={i => (i <= step.p ? 'rising' : i <= step.q ? 'falling' : 'rising again')} />
+  <output aria-label="Trionic state">{step.message}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function TrionicArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Array segments" length={run.input.length} valueAt={i => run.input[i]} active={step.q}
-      roleAt={i => (i <= step.p ? 'rising' : i <= step.q ? 'falling' : 'rising again')} />
-    <output aria-label="Trionic state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The first rise must end at a peak p, and the fall from p must end at a valley q. Both are forced by the greedy scan.</p>
     <p>Trionic needs 0 less than p, p less than q, and q before the last index, so the tail has at least two values to rise through.</p>
   </>} />

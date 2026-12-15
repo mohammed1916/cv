@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,19 +29,30 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const { grid } = run.input
+  const view = {
+    rows: grid.length, cols: grid[0].length,
+    text: (r, c) => String(grid[r][c]),
+    blocked: (r, c) => grid[r][c] === 0,
+  }
+  return <>
+    <GraphTraversalView title="Grid (values, non-zero cells are land)" grid={view} current={step.current} visited={step.visited} showFrontier={false} />
+    <output aria-label="Island total">{`Island total so far: ${step.total}. Islands counted: ${step.count}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountIslandsDivisibleByK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const { grid } = run.input
-    const view = {
-      rows: grid.length, cols: grid[0].length,
-      text: (r, c) => String(grid[r][c]),
-      blocked: (r, c) => grid[r][c] === 0,
-    }
-    return <>
-      <GraphTraversalView title="Grid (values, non-zero cells are land)" grid={view} current={step.current} visited={step.visited} showFrontier={false} />
-      <output aria-label="Island total">{`Island total so far: ${step.total}. Islands counted: ${step.count}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each island is one flood fill over its non-zero cells, so every cell is added to exactly one island total.</p>
     <p>Only the total is compared with k, so the cell positions matter only for finding which cells belong together.</p>
   </>} />

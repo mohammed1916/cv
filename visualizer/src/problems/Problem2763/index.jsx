@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -60,8 +61,7 @@ const definition = {
   ],
 }
 
-export default function SumImbalanceNumbersVisualizer() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const [a, b] = step.window.length ? step.window : [-1, -1]
     const sorted = [...new Set(a >= 0 ? run.input.nums.slice(a, b + 1) : [])].sort((x, y) => x - y)
     return <>
@@ -78,7 +78,21 @@ export default function SumImbalanceNumbersVisualizer() {
       <output aria-label="Running total">{`Subarray ${step.i}-${step.j}, distinct ${step.distinct}, adjacent pairs ${step.adjacent}, total ${step.total}`}</output>
       <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumImbalanceNumbersVisualizer() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>l is the start of the subarray and r is its end. A subarray's imbalance counts the gaps between consecutive sorted distinct values, which equals distinct minus one minus the consecutive pairs already present.</p>
     <p>{step.message}</p>
   </>} />

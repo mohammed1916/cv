@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function GenerateSchedule() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Days" length={step.slots.length} valueAt={i => step.slots[i]} active={step.at >= 0 ? step.at : -1}
       roleAt={i => (i < step.at + 1 && step.slots[i] !== '·' ? 'placed' : '')} />
     <output aria-label="Schedule status">{`${run.input.n} teams, ${step.slots.filter(slot => slot !== '·').length} of ${step.slots.length} matches placed, ${step.ok === false ? 'backtracking' : step.ok ? 'complete' : 'searching'}`}</output>
@@ -38,7 +38,18 @@ export default function GenerateSchedule() {
       nodes={run.tree.slice(0, step.treeCount).map(node => (step.returnedIds.includes(node.id) ? { ...node, decision: 'pruned', pruneReason: 'dead end' } : node))}
       activeNodeId={step.nodeId ?? null}
       getTitle={node => node.choice} getSubtitle={node => node.subtitle} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GenerateSchedule() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every pair of distinct teams gives two fixtures, one with each side hosting. Counting them all leaves n(n-1) fixtures to fit onto days.</p>
     <p>Place one pair per day. If the pair shares a team with the previous day, skip it. When no pair fits, undo the last placement and try another.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -67,8 +68,7 @@ function TreeTargets({ n, edges, x, y, z, current, special }) {
   </svg>
 }
 
-export default function PythagoreanDistanceNodes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const special = step.table.filter(row => row.special).map(row => row.u)
     const sorted = step.dist
     return <>
@@ -82,7 +82,18 @@ export default function PythagoreanDistanceNodes() {
       </table>
       <output aria-label="Count so far">{`special so far: ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PythagoreanDistanceNodes() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each target contributes one breadth-first search, which gives the exact distance from every node to that target.</p>
     <p>Sorting the three distances puts the candidate legs first and the candidate hypotenuse last, so one squared comparison decides each node. A zero distance is allowed.</p>
   </>} />

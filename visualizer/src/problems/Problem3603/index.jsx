@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AlternatingPathView from './AlternatingPathView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
@@ -14,8 +15,19 @@ const definition = {
   complexity, examples,
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <AlternatingPathView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumCostPathWithAlternatingDirectionsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <AlternatingPathView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Because moves and waits strictly alternate, the timing never offers a choice: only the route does. Every cell on a route charges one entry and, unless it is the first or last cell, one wait.</p>
     <p>Moves only go right or down, so a cell can be entered from just two neighbours, both finished earlier in row order. Its cheapest total is the cheaper neighbour's total plus that neighbour's wait plus its own entry.</p>
   </>} />

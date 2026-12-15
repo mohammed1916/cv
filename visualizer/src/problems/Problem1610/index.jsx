@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +30,7 @@ const definition = {
 
 const inWindow = (deg, start, width) => start !== null && (((deg - start) % 360 + 360) % 360) <= width + 1e-9
 
-export default function MaxVisiblePoints() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { points, angle, location } = run.input
     const [lx, ly] = location
     const drawn = points.map(([x, y]) => {
@@ -46,7 +46,18 @@ export default function MaxVisiblePoints() {
         roleAt={i => (i === step.left ? 'l' : i === step.right ? 'r' : step.left !== null && i > step.left && i < step.right ? 'window' : '')} />
       <output aria-label="Window">{step.phase === 'window' ? `Window holds ${step.count} point(s); best so far ${step.best}` : `Best so far ${step.best} (plus ${step.same} at the viewer)`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxVisiblePoints() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>From the viewer, each point is one direction. A view of a given width covers a contiguous arc of directions.</p>
     <p>Sorting the directions and sliding a window of that width finds the arc with the most points; points at the viewer always count.</p>
   </>} />

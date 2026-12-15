@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MaxRowsCovered() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const chosen = []
     for (let c = 0; c < run.matrix[0].length; c++) {
       if ((step.mask >> c) & 1) for (let r = 0; r < run.matrix.length; r++) chosen.push({ row: r, col: c })
@@ -36,7 +36,18 @@ export default function MaxRowsCovered() {
       <MatrixGrid matrix={run.matrix} label="Matrix (highlighted columns are chosen)" highlightedCells={chosen} />
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxRowsCovered() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A row is covered when every column holding a 1 in that row is chosen. A row of zeros is covered by any choice.</p>
     <p>There are few enough column choices to try them all, using a bitmask for each choice, and keep the best count.</p>
   </>} />

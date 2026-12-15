@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import WeightedMappingVisual from './WeightedMappingVisual'
 
@@ -29,8 +30,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <WeightedMappingVisual run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function WeightedWordMapping() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <WeightedMappingVisual run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each word contributes the sum of its letter weights. Taking that sum modulo 26 gives an index from 0 to 25.</p>
     <p>That index is read from the back of the alphabet, so 0 becomes z and 25 becomes a. The output panel keeps every letter built so far.</p>
   </>} />

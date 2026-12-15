@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import MatrixGrid from "../../components/shared/MatrixGrid";
 import { code, python, parseInput, buildTrace } from "./algorithm";
@@ -30,11 +31,7 @@ const definition = {
   ],
 };
 
-export default function GoodPairsVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const { nums1, nums2, k } = run.input;
         const good = (a, b) => nums1[a] % (nums2[b] * k) === 0;
         const matrix = nums1.map((_, a) => nums2.map((_, b) => (good(a, b) ? 1 : 0)));
@@ -57,7 +54,21 @@ export default function GoodPairsVisualizer() {
             <p>{`Count so far: ${step.count}`}</p>
           </>
         );
-      }}
+      };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function GoodPairsVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

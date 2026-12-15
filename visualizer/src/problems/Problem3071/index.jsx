@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function LetterY() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <output aria-label="Counts">{`Y counts ${step.yCounts.join(', ')}; other counts ${step.otherCounts.join(', ')}`}</output>
     <output aria-label="Pair">{step.pair ? `Y becomes ${step.pair[0]}, rest becomes ${step.pair[1]}; best ${step.best ?? 'none'}` : step.cell ? `cell (${step.cell[0]}, ${step.cell[1]})` : 'counting'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LetterY() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The Y uses one value and the rest of the grid uses a different value. Counting how many cells of each value lie inside and outside the Y gives every cost in constant time.</p>
   </>} />
 }

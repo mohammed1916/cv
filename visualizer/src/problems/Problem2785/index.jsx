@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -42,14 +43,27 @@ function SortedPool({ letters, next }) {
   </ol>
 }
 
-export default function SortVowels() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="String being rebuilt" length={run.input.s.length} valueAt={i => step.text[i]}
       active={step.at ?? -1} roleAt={i => (VOWELS.includes(run.input.s[i]) ? 'vowel' : 'consonant')} />
     <SortedPool letters={step.sorted} next={step.k ?? -1} />
     <output aria-label="Current string">{`Current string: ${step.text}`}</output>
     <output aria-label="Position being written">{step.at === null ? 'No position being written' : `Writing position ${step.at}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SortVowels() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Only the vowel positions change, so consonants and their places in the string stay fixed.</p>
     <p>Sorting by character code puts every uppercase vowel before every lowercase vowel, which matches the required order.</p>
   </>} />

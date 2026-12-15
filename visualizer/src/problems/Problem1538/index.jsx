@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MajorityProbeView from './MajorityProbeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -34,8 +35,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <MajorityProbeView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function GuessMajorityHiddenArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MajorityProbeView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A four-index reading only tells whether two bits agree. Swapping one index for index 4 reveals whether that index shares bit 0, so the indices split into two classes whose sizes decide the answer.</p>
   </>} />

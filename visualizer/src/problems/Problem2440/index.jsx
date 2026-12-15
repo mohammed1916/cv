@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function CreateComponentsWithSameValue() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const tags = {}
     run.input.nums.forEach((value, id) => { tags[id] = `${step.left[id]} of ${value}` })
     return <>
@@ -41,7 +41,18 @@ export default function CreateComponentsWithSameValue() {
         {step.k === null ? 'No split chosen yet' : step.target === null ? `k = ${step.k}: skipped` : `k = ${step.k}, target ${step.target}, cuts ${step.cuts}`}
       </output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CreateComponentsWithSameValue() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>If the tree splits into k components of equal sum, the total must be k times that sum, so only divisors of the total are candidates.</p>
     <p>Each candidate is checked bottom-up: a subtree whose remaining sum equals the target is cut, and one above the target rejects the split.</p>
   </>} />

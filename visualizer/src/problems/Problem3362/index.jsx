@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,23 @@ const definition = {
   ],
 }
 
-export default function ZeroArrayTransformation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Required coverage (nums)" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.at} roleAt={i => (i === step.at ? `covered ${step.cover}` : '')} />
     <output aria-label="Heap and used">{`Heap (largest right end on top): [${step.heap.join(', ')}]  used: ${step.used}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ZeroArrayTransformation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each query can lower any subset of its range by one, so a set of queries works when every index is covered at least nums[i] times. The goal is to use as few queries as possible.</p>
     <p>Sweeping left to right, a query that reaches far to the right is the most useful one to pick, so the heap hands out the largest right ends first. Unused queries are the ones removed.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -40,9 +41,19 @@ function RowTable({ step }) {
   </div>
 }
 
+const renderVisualStep = ({ step }) => <RowTable step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FriendsWithNoMutualFriends() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <RowTable step={step} />}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>The sample tables are invented for this visualization.</p>

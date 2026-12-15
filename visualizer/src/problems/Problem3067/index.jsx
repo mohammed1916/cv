@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function ConnectableServers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <GraphTraversalView title="Weighted tree of servers" n={run.input.edges.length + 1}
       edges={run.input.edges.map(([a, b]) => [a, b])} current={step.server ?? null}
       visited={(step.reached ?? []).map(([node]) => node)}
@@ -39,7 +40,18 @@ export default function ConnectableServers() {
     <IndexedSequence label="answer" length={run.input.edges.length + 1} valueAt={i => step.answer[i]} active={step.server ?? -1}
       roleAt={i => (i === step.server ? 'server' : '')} />
     <output aria-label="Branch state">{step.server === null || step.server === undefined ? 'waiting' : `server ${step.server}: ${step.seen ?? 0} servers in earlier branches${step.branch !== null ? `, this branch ${step.branch}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConnectableServers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair of servers connects through the chosen server only when their paths leave it through different neighbors. Each branch is counted separately and multiplied against the branches before it.</p>
     <p>A server counts in a branch only when the weight of its path from the chosen server is divisible by the signal speed.</p>
   </>} />

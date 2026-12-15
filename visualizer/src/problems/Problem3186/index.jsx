@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,12 +26,22 @@ const definition = {
   ],
 }
 
-export default function SpellDamage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Distinct powers, smallest first" length={step.vals.length} valueAt={index => step.vals[index]} active={step.i - 1} />
     <IndexedSequence label="Best total using the first i distinct powers" length={step.best.length} valueAt={index => step.best[index]} active={step.i} />
     <output aria-label="Step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SpellDamage() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Spells with the same power do not block each other, so all of them are cast or none are.</p>
     <p>Casting a power blocks the powers one and two below and above it, so the best choice before it uses only powers at most three below.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function CountMentions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="Mentions per user" length={run.input.numberOfUsers} valueAt={u => step.counts[u]} active={-1} />
       <output aria-label="Event">{step.event ? `Event: ${step.event.join(' ')}` : 'Start'}</output>
     </>
-  )} renderReasoning={() => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountMentions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An offline user returns 60 time units after going offline, and events at the same timestamp are handled in a fixed order so the status is right when a message arrives.</p>
     <p>HERE counts only users online at that moment, while ALL and explicit ids count everyone named.</p>
   </>} />

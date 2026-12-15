@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MaximumDifferenceScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <div className="algorithm-workspace__matrices">
       <MatrixGrid matrix={run.input} label="Grid values" activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null} cellWidth={48} cellHeight={44} />
       <MatrixGrid matrix={(step.mn ?? run.input).map(row => row.map(v => (v === Infinity ? '∞' : v)))} label="Smallest value that reaches each cell" tone="muted"
@@ -36,7 +36,18 @@ export default function MaximumDifferenceScore() {
     </div>
     <output aria-label="Current cell">{step.cell ? `cell (${step.cell[0]}, ${step.cell[1]}) = ${run.input[step.cell[0]][step.cell[1]]}, smallest earlier ${step.prev === Infinity ? 'none' : step.prev}` : 'Scan starts at the top-left cell.'}</output>
     <output aria-label="Best score">{`best score: ${step.best === -Infinity ? 'none' : step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumDifferenceScore() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path's score is its last value minus its first value, because each step adds the difference of neighboring cells. For each cell, the best path ending there starts at the smallest value that can reach it.</p>
     <p>Keeping the smallest value seen over each top-left region gives that starting value in constant time per cell.</p>
   </>} />

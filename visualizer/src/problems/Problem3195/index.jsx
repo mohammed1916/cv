@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumAreaOnesI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const highlighted = []
     if (step.box) {
       for (let r = step.box.top; r <= step.box.bottom; r++) for (let c = step.box.left; c <= step.box.right; c++) highlighted.push({ row: r, col: c })
@@ -38,7 +38,18 @@ export default function MinimumAreaOnesI() {
       <output aria-label="Box area">{step.area === null ? 'No 1 seen yet' : `Box area so far: ${step.area}`}</output>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumAreaOnesI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A single rectangle covers every 1 exactly when it reaches the topmost, bottommost, leftmost and rightmost 1, so only those four extremes matter.</p>
   </>} />
 }

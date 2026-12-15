@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,15 +27,25 @@ const definition = {
   ],
 }
 
-export default function EqualRowColumnPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const row = step.row >= 0 ? run.input.grid[step.row].map((_, col) => ({ row: step.row, col })) : []
     return <>
       <MatrixGrid label="Grid" matrix={run.input.grid} highlightedCells={row} activeCell={step.row >= 0 ? { row: step.row, col: 0 } : null} />
       <p>{step.row >= 0 ? `Pointer r = row ${step.row}` : 'Pointer r waits for the first row.'}</p>
       <output aria-label="Pair total">{`Equal pairs so far: ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function EqualRowColumnPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A row and a column form a pair when they hold the same values in the same order. Storing each column as one key lets every row be matched with a single lookup.</p>
     <p>A column that repeats adds one pair for every matching row, which the count handles directly.</p>
   </>} />

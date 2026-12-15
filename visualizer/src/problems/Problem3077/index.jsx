@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const show = value => (value === -Infinity ? '-∞' : String(value))
@@ -27,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function KDisjointStrength() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Best strengths by number of subarrays">
       <caption>Best strength for j subarrays, with the last element closed or inside the j-th subarray</caption>
       <thead><tr><th scope="col">j</th><th scope="col">closed</th><th scope="col">open</th></tr></thead>
       <tbody>{step.closed.map((value, j) => <tr key={j}><th scope="row">{j}</th><td>{show(value)}</td><td>{show(step.open[j])}</td></tr>)}</tbody>
     </table>
     <output aria-label="Step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KDisjointStrength() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The strength formula alternates signs across the chosen subarrays, and each weight shrinks by one, so the position of a subarray matters.</p>
     <p>Two states per count are enough: whether the current element is inside the latest subarray or not.</p>
   </>} />

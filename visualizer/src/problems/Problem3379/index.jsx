@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,24 @@ const definition = {
   ],
 }
 
-export default function TransformedArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Input values" length={run.input.length} valueAt={i => run.input[i]} active={step.index} />
     <IndexedSequence label="Result so far" length={run.input.length}
       valueAt={i => (i < step.result.length ? step.result[i] : '')} active={step.result.length - 1} />
     <output aria-label="Move state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TransformedArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A positive value moves right and a negative value moves left, and the array wraps around like a circle.</p>
     <p>Adding the value to the index and taking the remainder modulo the length, then adding the length back for negatives, gives the landing index.</p>
     <p>A zero value lands on its own index, so the result copies it unchanged.</p>

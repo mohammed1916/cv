@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,8 +29,7 @@ const definition = {
 
 const cell = { padding: '6px 12px', textAlign: 'right', borderBottom: '1px solid var(--border)' }
 
-export default function SeparateSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Strips" style={{ borderCollapse: 'collapse' }}>
       <thead><tr>
         <th style={cell}>Strip</th><th style={cell}>Bottom</th><th style={cell}>Top</th><th style={cell}>Union width</th><th style={cell}>Area</th><th style={cell}>Area below</th>
@@ -43,7 +43,18 @@ export default function SeparateSquares() {
       })}</tbody>
     </table>
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SeparateSquares() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Between two consecutive edge heights, the covered width stays the same, so the area below a line grows linearly inside each strip.</p>
     <p>Overlapping squares count once, so each strip uses the union of its x ranges. The answer is the height where the area below reaches half the total.</p>
   </>} />

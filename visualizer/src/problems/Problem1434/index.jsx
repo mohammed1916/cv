@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,15 +27,25 @@ const definition = {
   ],
 }
 
-export default function DifferentHats() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const n = run.hats.length
     return <>
       <DPTable title="ways[mask]: people in mask have hats" values={[step.dp]} rowLabels={['ways']}
         columnLabels={step.dp.map((_, mask) => mask.toString(2).padStart(n, '0'))} />
       <output aria-label="Status">{step.hat === null ? step.message : `Hat ${step.hat}: ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DifferentHats() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A mask records which people already wear a hat. Hats are processed one at a time, so no hat can be given twice.</p>
     <p>Offering a hat either leaves a mask alone or adds one person who likes it, which is why each hat contributes at most once.</p>
   </>} />

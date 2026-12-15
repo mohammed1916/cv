@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,16 +28,28 @@ const definition = {
   ],
 }
 
-export default function MaximizeDistinctSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { nums, k } = run.input
     const roleAt = i => (step.chosen.includes(nums[i]) && nums.indexOf(nums[i]) === i ? 'chosen' : '')
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} roleAt={roleAt} />
       <output aria-label="Chosen">{`Chosen so far: [${step.chosen.join(', ')}] (k = ${k})`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const renderReasoning = () => <>
     <p>Every value is positive, so adding a value never lowers the sum. The best choice is the largest distinct values, up to k of them.</p>
     <p>Duplicates are removed first because the statement requires distinct values.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeDistinctSum() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

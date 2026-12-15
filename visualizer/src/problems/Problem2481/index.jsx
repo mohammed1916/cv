@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2481',
@@ -46,18 +47,28 @@ function CircleCuts({ n, kind }) {
   </svg>
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const { n } = run.input
+  const shown = step.phase === 'done' || step.phase === 'even' || step.phase === 'odd'
+  return <div style={{ display: 'grid', gap: 10, justifyItems: 'center', color: 'var(--text)' }}>
+    {shown && step.cutKind !== 'none'
+      ? <CircleCuts n={n} kind={step.cutKind} />
+      : <p className="algorithm-readout">{n === 1 ? 'One slice is the whole circle, so no cut is needed.' : 'Checking whether one piece is already the answer.'}</p>}
+    <output aria-label="Cuts">{`n = ${n}, cuts = ${step.result === null ? '...' : step.result}`}</output>
+    <p role="status">{step.message}</p>
+  </div>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumCutsToDivideACircle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const { n } = run.input
-    const shown = step.phase === 'done' || step.phase === 'even' || step.phase === 'odd'
-    return <div style={{ display: 'grid', gap: 10, justifyItems: 'center', color: 'var(--text)' }}>
-      {shown && step.cutKind !== 'none'
-        ? <CircleCuts n={n} kind={step.cutKind} />
-        : <p className="algorithm-readout">{n === 1 ? 'One slice is the whole circle, so no cut is needed.' : 'Checking whether one piece is already the answer.'}</p>}
-      <output aria-label="Cuts">{`n = ${n}, cuts = ${step.result === null ? '...' : step.result}`}</output>
-      <p role="status">{step.message}</p>
-    </div>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>With an even count, every cut is a diameter through the centre, and two diameters give four equal pieces, so n/2 diameters give n pieces.</p>
     <p>With an odd count, diameters cannot give an odd number of equal pieces, so each cut is a radius from the centre to the edge and the answer is n. One piece needs no cut at all.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function DeliveringBoxes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const last = step.i ? step.i - 1 : -1
     const hasStart = step.j !== null && step.j !== undefined
     // l and r are the trip's first and last box; the boxes between them are the window being priced.
@@ -47,7 +47,18 @@ export default function DeliveringBoxes() {
       <IndexedSequence label="Fewest trips for each prefix" length={step.trips.length} valueAt={index => show(step.trips[index])} active={step.i} />
       <output aria-label="Step">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DeliveringBoxes() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Boxes must be delivered in order, so every trip carries a consecutive block of boxes.</p>
     <p>A trip costs 2 for the trip from and back to storage, plus one for each change of port between neighbouring boxes in the block.</p>
     <p>The table value for prefix i is the cheapest of these costs over every legal starting box.</p>

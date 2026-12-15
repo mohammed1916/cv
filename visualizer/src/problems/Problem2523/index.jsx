@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function ClosestPrimes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Numbers in the range (prime cells are marked)" length={run.input.right - run.input.left + 1} valueAt={i => run.input.left + i} active={step.index}
       roleAt={i => {
         const x = run.input.left + i
@@ -38,7 +38,18 @@ export default function ClosestPrimes() {
         return step.primes.includes(x) ? 'prime' : ''
       }} />
     <output aria-label="Answer">{`Primes so far: ${step.primes.join(', ') || 'none'}. Best gap: ${step.best ?? 'unset'}. Answer: [${step.answer.join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ClosestPrimes() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only primes matter. Once the primes are listed in order, the closest pair is two neighbours in that list.</p>
     <p>Walking the range once and comparing each prime with the one before it finds that pair. A tie keeps the earlier pair because the comparison is strict.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Characters" length={run.input.s.length} valueAt={index => run.input.s[index]} active={step.start ?? step.end - 1}
+    roleAt={index => (step.start !== null && step.start <= index && index < step.end ? 'candidate' : '')} />
+  <output aria-label="Best counts">{`Best counts for prefixes 0 to ${step.end}: [${step.best.slice(0, step.end + 1).join(', ')}]`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumNonOverlappingPalindromes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Characters" length={run.input.s.length} valueAt={index => run.input.s[index]} active={step.start ?? step.end - 1}
-      roleAt={index => (step.start !== null && step.start <= index && index < step.end ? 'candidate' : '')} />
-    <output aria-label="Best counts">{`Best counts for prefixes 0 to ${step.end}: [${step.best.slice(0, step.end + 1).join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The best count for each prefix either matches the prefix before it or ends with a new palindrome of length at least k that starts after an earlier best prefix.</p>
     <p>The palindrome table lets each candidate be tested in constant time, so the full scan stays quadratic.</p>
   </>} />

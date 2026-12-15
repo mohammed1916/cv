@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,11 +29,22 @@ const definition = {
   ],
 }
 
-export default function SetBitIndexSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Values by index" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.index} roleAt={i => (i === step.index ? (step.phase === 'add' ? 'added' : 'skipped') : '')} />
     <output aria-label="Total">{`Total: ${step.total}${step.bits !== null ? ` · index ${step.index} has ${step.bits} set bits` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SetBitIndexSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The index is the position in the array, and its set-bit count is the number of 1 digits in its binary form.</p>
     <p>Each index is checked once, so the whole array is scanned in one pass.</p>
   </>} />

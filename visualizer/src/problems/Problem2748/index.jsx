@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
 
 const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b))
 
-export default function NumberOfBeautifulPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const current = step.index ?? -1
     const last = current >= 0 ? run.input.nums[current] % 10 : null
     return <>
@@ -50,7 +50,21 @@ export default function NumberOfBeautifulPairs() {
       </section>
       <output aria-label="Pairs" style={{ display: 'block', marginTop: 8, color: 'var(--text)' }}>{`${step.message} Total ${step.total}.`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfBeautifulPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Only the first digit of earlier numbers and the last digit of the current number matter, so ten counters are enough.</p>
     <p>Each new number is checked against the nine possible first digits, and the counts of the coprime ones are added at once.</p>
   </>} />

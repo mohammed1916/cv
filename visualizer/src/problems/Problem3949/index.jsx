@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CooldownTreeView from './CooldownTreeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3949,
   phases,
   parse: parseInput, build: buildTrace, code, python,
   inputLabel: 'Object with edges, nums and k',
@@ -23,8 +26,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <CooldownTreeView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function SubtreeInversionSumII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CooldownTreeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Inversions cancel in pairs, so a node's sign depends only on whether an odd or even number of inverted nodes sit on its path from the root. Each subtree therefore needs an answer for both cases.</p>
     <p>The rule covers every pair, including nodes in different branches. Two branches meet at their lowest common node, and the closest pair across them is formed by each branch's nearest inverted node. So the table records that nearest distance, and only those two distances need checking at a merge.</p>
     <p>Inverting a node puts the nearest inverted node at distance 0, so everything below it must be at least k away. Any distance from k upward can never cause a conflict, so those share one column.</p>

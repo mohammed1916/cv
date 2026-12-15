@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from "./edgeCaseData.json";
 import authoredExamples0 from "../../config/examples/local--417.js";
 import ParticleFlowView from "./ParticleFlowView";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
@@ -26,12 +27,22 @@ const definition = {
   })),
 };
 
+const renderVisualStep = ({ run, step }) => <ParticleFlowView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem417Visualizer() {
   return (
-    <GuidedProblemWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
       template={template}
-      renderVisual={({ run, step }) => <ParticleFlowView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Final answer:${run.answer.length} cell${run.answer.length === 1 ? "" : "s"} in the final result.` : ""}

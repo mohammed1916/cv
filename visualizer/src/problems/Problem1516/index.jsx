@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MoveSubtreeView from './MoveSubtreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -36,8 +37,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <MoveSubtreeView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MoveSubtreeNAryTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MoveSubtreeView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>When q lies below p, moving p first would cut q off from the tree. Lifting q into p's old slot keeps every node reachable before p is appended under q.</p>
   </>} />

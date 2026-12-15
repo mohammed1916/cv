@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SpreadGridView from './SpreadGridView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,8 +31,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <SpreadGridView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTimeForKVirusVariants() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SpreadGridView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A day works when some cell is within that many steps of k variants. Once a day works, every later day works too, so binary search over the day is valid.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function RangeProductPowers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const [left, right] = step.query ?? [-1, -2]
     return <>
       <IndexedSequence label={`Powers of two for n = ${run.input.n}`} length={step.powers.length} valueAt={i => step.powers[i]}
@@ -36,7 +36,18 @@ export default function RangeProductPowers() {
       <output aria-label="Product so far">{`Product: ${step.product}. Answers: [${step.answers.join(', ')}]`}</output>
       <p>{step.phase === 'multiply' ? `Multiply by ${step.powers[step.k]}` : ''}</p>
     </>
-  }} renderReasoning={() => (
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RangeProductPowers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>The binary digits of n list exactly the powers of two that sum to n, and their order is fixed, so every query is a slice of one array.</p>
       <p>Each product is taken modulo 1000000007 after every multiplication so the running value stays small.</p>

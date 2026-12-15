@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import * as model from './algorithm'
@@ -19,9 +20,7 @@ const definition = {
   examples: [{ label: 'Small positive step', input: '{"num1":17,"num2":-2}' }, { label: 'Zero step', input: '{"num1":9,"num2":0}' }, { label: 'Step of one', input: '{"num1":1,"num2":1}' }, { label: 'Largest start, large negative step', input: '{"num1":1000,"num2":-1000}' }, { label: 'Zero step from mid value', input: '{"num1":500,"num2":0}' }, { label: 'Long run: start 1, step 1000', input: '{"num1":1,"num2":1000}' }],
 }
 
-export default function ProblemVisual() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       // One row per trial count k. The row shows x = num1 - k * num2, its set bits, and the test popcount <= k <= x.
       const tried = run.frames.filter(f => f.phase === 'accept' || f.phase === 'reject')
       const rows = tried.map(f => ({ k: f.k, x: f.x, bits: f.bits ?? '-', verdict: f.phase === 'accept' ? 'works' : 'no' }))
@@ -32,6 +31,21 @@ export default function ProblemVisual() {
         <RecordStateTable label="Trial operation counts" columns={['k', 'x', 'bits', 'verdict']} rows={rows} activeRow={current} />
         <p style={{ color: 'var(--text)' }}>{step.phase === 'done' ? `Result ${run.result}` : 'Each operation subtracts a power of two plus num2. Exactly k operations can remove x only if set bits(x) <= k <= x.'}</p>
       </>
-    }}
+    }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ProblemVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>Fix k, then num1 - k * num2 must equal a sum of exactly k powers of two. That is possible when its set-bit count is at most k and it is at least k.</p>} />
 }

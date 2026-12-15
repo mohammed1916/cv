@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,11 +26,22 @@ const definition = {
   ],
 }
 
-export default function CountOfIntegers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <output aria-label="Range">{`Range: ${run.input.num1} to ${run.input.num2}, digit sum ${run.input.min_sum} to ${run.input.max_sum}`}</output>
     <output aria-label="Running count">{`Count so far: ${step.total}${step.bound ? ` (bound ${step.bound})` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountOfIntegers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Counting integers up to a bound is a digit walk: at each position, a smaller digit leaves every completion free, and those completions are read from the digit-sum table.</p>
     <p>The count for the range is the count up to num2 minus the count up to num1, plus num1 itself when its digit sum fits.</p>
   </>} />

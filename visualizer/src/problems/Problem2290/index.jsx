@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MinObstacleRemoval() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Grid cells (row-major; 1 is an obstacle)" length={run.input.length * run.input[0].length} valueAt={i => run.input[Math.floor(i / run.input[0].length)][i % run.input[0].length]} active={step.cell ? step.cell[0] * run.input[0].length + step.cell[1] : -1} />
     <DistanceMatrixView label="Fewest obstacles removed so far to each cell" matrix={step.matrix} activeCell={step.cell ? { row: step.cell[0], col: step.cell[1] } : null} queueLabel="Deque (front to back)" queue={step.queue} />
     <output aria-label="Answer">{step.phase === 'done' ? `Obstacles to remove: ${run.result}` : 'Searching...'}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinObstacleRemoval() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Removing an obstacle and walking through empty cells are not the same cost, so BFS by steps is wrong. The deque keeps cells in order of obstacles removed: empty steps go to the front, obstacle steps to the back.</p>
   </>} />

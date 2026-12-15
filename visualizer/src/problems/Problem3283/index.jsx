@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
 const definition = {
@@ -30,24 +32,41 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => {
+  const rowLabels = Array.from({ length: 1 << step.n }, (_, m) => m.toString(2).padStart(step.n, '0'));
+  const columnLabels = Array.from({ length: step.n + 1 }, (_, i) => (i === 0 ? 'knight' : `pawn ${i - 1}`));
+  return (
+    <>
+      <RecurrenceGrid label="Best remaining total by captured mask (rows) and last point (columns)"
+        rowLabels={rowLabels} columnLabels={columnLabels}
+        row={step.mask} column={step.last < 0 ? 0 : step.last}
+        valueAt={(r, c) => step.best[r]?.[c] ?? ''}
+        roleAt={(r, c) => (r === step.mask && c === step.last ? 'current' : '')} />
+      <output aria-label="Maximum moves">{step.phase === 'done' ? `Answer: ${step.answer}` : `Mask ${step.mask}`}</output>
+    </>
+  );
+};
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true; } catch { return false; }
+});
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === "requirements"),
+  strategy: usableCases.filter(item => item.origin === "strategy"),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined;
+
 export default function KillPawnsVisualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
+      template={template}
+      edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ step }) => {
-        const rowLabels = Array.from({ length: 1 << step.n }, (_, m) => m.toString(2).padStart(step.n, '0'));
-        const columnLabels = Array.from({ length: step.n + 1 }, (_, i) => (i === 0 ? 'knight' : `pawn ${i - 1}`));
-        return (
-          <>
-            <RecurrenceGrid label="Best remaining total by captured mask (rows) and last point (columns)"
-              rowLabels={rowLabels} columnLabels={columnLabels}
-              row={step.mask} column={step.last < 0 ? 0 : step.last}
-              valueAt={(r, c) => step.best[r]?.[c] ?? ''}
-              roleAt={(r, c) => (r === step.mask && c === step.last ? 'current' : '')} />
-            <output aria-label="Maximum moves">{step.phase === 'done' ? `Answer: ${step.answer}` : `Mask ${step.mask}`}</output>
-          </>
-        );
-      }}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   )

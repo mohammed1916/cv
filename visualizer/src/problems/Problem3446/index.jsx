@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function SortMatrixDiagonals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <MatrixGrid matrix={step.matrix} label="Matrix" highlightedCells={step.cells.map(([row, col]) => ({ row, col }))} cellWidth={44} cellHeight={40} />
     <output aria-label="Diagonal">{step.diagonal === null ? 'All diagonals sorted' : `Diagonal ${step.diagonal}: ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SortMatrixDiagonals() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The cells on one diagonal share the same row minus column, so each diagonal can be gathered, sorted, and written back on its own.</p>
     <p>On and below the main diagonal the values go largest first, and above it they go smallest first.</p>
   </>} />

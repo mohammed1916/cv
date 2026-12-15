@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PlacementView from './PlacementView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,8 +24,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <PlacementView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ConstructingTwoIncreasingArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PlacementView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Imagine handing out integers from small to large. Whichever entry gets the current largest integer must be the last placed entry of nums1 or of nums2, so a state only needs how many entries of each array are done.</p>
     <p>Everything already placed sits at or below the current maximum, so the new entry simply takes the next integer of its parity above that maximum. That also keeps each array increasing and every integer unique.</p>
     <p>A smaller maximum is never worse for later entries, so keeping only the smallest value per cell is safe.</p>

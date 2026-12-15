@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
+import edgeCaseData from './edgeCaseData.json'
 
 const COLUMNS = ['emp_id', 'name', 'salary', 'dept']
 
@@ -31,11 +32,21 @@ function RowTable({ rows, columns }) {
   </table>
 }
 
-export default function Problem3338() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <RowTable rows={step.rows} columns={step.rows[0] && 'rnk' in step.rows[0] ? [...COLUMNS, 'rnk'] : COLUMNS} />
     <output aria-label="Current state">{step.result ? 'Result ready' : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3338() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Dense ranking gives equal salaries the same rank, so the second distinct salary is always rank 2 even when several people tie at the top.</p>
     <p>Departments with a single distinct salary never receive rank 2, which is why they disappear from the result.</p>
   </>} />

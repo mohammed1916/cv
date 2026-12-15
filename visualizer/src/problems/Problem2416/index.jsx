@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TrieStateDiagram from '../../components/shared/TrieStateDiagram'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -22,12 +23,22 @@ const definition = {
   ],
 }
 
-export default function SumOfPrefixScores() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <TrieStateDiagram nodes={step.nodes} activeNode={step.activeNode} />
     <p className="algorithm-readout">Each node shows how many words pass through its prefix. A word's score adds those counts along its own path.</p>
     <output aria-label="Scores">{`Answer so far: ${step.answer.join(', ') || 'none'}${step.score === null ? '' : `. Current word score ${step.score}`}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumOfPrefixScores() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A prefix shared by several words is one trie node, and its pass count is how many words go through it.</p>
     <p>The score of a word is the sum of pass counts along its path, so the work is proportional to the total length of the words.</p>
   </>} />

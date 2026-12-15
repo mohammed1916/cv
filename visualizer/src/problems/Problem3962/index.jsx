@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SwapWindowView from './SwapWindowView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3962,
   phases: [
     { id: 'start', label: 'Start', description: 'Set up the best total.' },
     { id: 'window', label: 'Window', description: 'Sum the window before any swap.' },
@@ -28,8 +30,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <SwapWindowView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumSubarraySumAfterAtMostKSwaps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SwapWindowView run={run} step={step} />} renderReasoning={({ run, step }) => (
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ run, step }) => (
     <p>
       Swaps only help when a large value from outside the window replaces a small value inside it, so each window pairs its smallest values with the largest outside values. {step.message} {run ? `Best sum: ${run.result}.` : ''}
     </p>

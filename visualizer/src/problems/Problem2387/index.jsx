@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SortedRowsView from "./SortedRowsView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <SortedRowsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MedianRowWiseSorted() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <SortedRowsView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           The median is the smallest value x such that at least half the elements are at most x. That property is monotone, so a binary search over values finds it. Each probe counts the elements at most mid in every sorted row with a binary search.

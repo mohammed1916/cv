@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LogCutView from './LogCutView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,8 +24,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <LogCutView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindMinimumLogTransportationCost() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LogCutView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Three trucks and two logs allow exactly one cut, and valid inputs never have both logs over the limit. So only the longest log can need cutting.</p>
     <p>Its two pieces have a fixed sum, and a fixed sum gives the smallest product when the parts are as far apart as possible. The largest legal piece is k, so the cut is k and longest minus k.</p>
   </>} />

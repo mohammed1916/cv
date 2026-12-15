@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,23 @@ const definition = {
   ],
 }
 
-export default function MakeArrayEmpty() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Front of the array" length={step.queue.length} valueAt={i => step.queue[i]} active={0}
       roleAt={i => (i === 0 && step.phase === 'rotate' ? 'moved' : '')} />
     <output aria-label="Operation count">{`operations so far: ${step.operations}, values left: ${step.queue.length} of ${run.input.nums.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MakeArrayEmpty() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Only the front of the array can be removed, so the algorithm rotates the front to the back until the smallest remaining value reaches the front.</p>
     <p>Each operation either removes a value or rotates the array, and the count of both is the answer.</p>
   </>} />

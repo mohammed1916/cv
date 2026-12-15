@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -33,11 +34,8 @@ const definition = {
   ],
 };
 
-export default function IncremovableSubarraysVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => (
         <>
           <IndexedSequence
             label="nums"
@@ -52,7 +50,25 @@ export default function IncremovableSubarraysVisualizer() {
             Prefix ends at p = {step.p} · suffix starts at q = {step.q} · a = {step.a ?? "-"} · b = {step.b ?? "-"} · count {step.count}
           </p>
         </>
-      )}
+      )
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function IncremovableSubarraysVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

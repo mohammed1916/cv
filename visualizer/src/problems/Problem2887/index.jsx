@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MissingQuantityTable from './MissingQuantityTable'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <MissingQuantityTable run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FillMissingData() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MissingQuantityTable run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Missing is a state of a cell, not a value, so it has to be asked about separately. A quantity of 0 is a real count and the mask leaves it alone.</p>
     <p>The mask is a column of True and False, and assigning through it changes only the selected rows of the one named column. pandas also offers <code>fillna(0)</code> on the column, which does the same two steps in one call.</p>
   </>} />

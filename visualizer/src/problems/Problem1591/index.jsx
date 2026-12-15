@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from "../../components/shared/GraphTraversalView";
 
 const cellStyle = { width: 30, height: 30, textAlign: "center", fontFamily: "monospace", color: "var(--text)", border: "1px solid var(--border)" };
@@ -70,11 +71,7 @@ const definition = {
   ],
 };
 
-export default function StrangePrinterIIVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
         <BoxGrid grid={run.input.targetGrid} colors={run.colors} current={step.current} />
         <PrereqList colors={run.colors} edges={step.edges} done={step.done} current={step.current} />
@@ -92,7 +89,21 @@ export default function StrangePrinterIIVisualizer() {
           tags={step.tags}
         />
         </>
-      )}
+      );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StrangePrinterIIVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run }) => <p>{`Colors: ${run.colors.join(", ")}. The grid is printable exactly when this graph has no cycle.`}</p>}
     />
   );

@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3885,
   phases: [
     { id: 'setup', label: 'Setup', description: 'Load the active events.' },
     { id: 'update', label: 'Update', description: 'Change one active priority.' },
@@ -36,8 +39,7 @@ function Ranking({ snapshot, removed }) {
     </li>))}</ol>
 }
 
-export default function DesignEventManager() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const ops = run.input.ops.map((op, i) => ({ name: op[0], args: op.slice(1), returned: step.phase === 'done' || i <= step.op ? run.result[i] : undefined }))
     return <>
       <section aria-label="Active events">
@@ -47,7 +49,22 @@ export default function DesignEventManager() {
       <OperationLog title="Operations" ops={ops} current={step.op} through={step.op >= 0 ? step.op : ops.length - 1} />
       <output aria-label="Answers so far">{step.answer !== null ? `Returned ${step.answer}` : step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignEventManager() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>An event is active until a poll removes it. Updates change only active events, so the map of current priorities is the whole state.</p>
     <p>A poll picks the largest priority and breaks ties with the smallest id, which is the first row of the ranking shown.</p>
   </>} />

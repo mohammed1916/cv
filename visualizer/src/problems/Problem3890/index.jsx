@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3890,
   phases: [
     { id: 'start', label: 'Start', description: 'No sums have been counted yet.' },
     { id: 'a', label: 'Pairs for a', description: 'Add every pair that starts with this a.' },
@@ -26,11 +28,25 @@ const definition = {
   ],
 }
 
-export default function MultipleCubeSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <IndexedSequence label="Cube bases" length={Math.max(1, step.a ?? 1)} valueAt={i => i + 1} active={(step.a ?? 1) - 1} />
     <output aria-label="Result">{step.result ? `Results: [${step.result.join(', ')}]` : `Sums counted: ${step.sums}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MultipleCubeSums() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each cube base is at most the cube root of n, so only a few hundred pairs need to be listed. Sums that appear in two different pairs are the answers.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function LexicographicallySmallestNegatedPermutation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="answer so far" length={run.input.n} valueAt={i => (step.chosen[i] === undefined ? '·' : step.chosen[i])}
       active={step.at} roleAt={i => (i === step.at ? 'window' : '')} />
     <output aria-label="Remaining target">{`remaining target ${step.need}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LexicographicallySmallestNegatedPermutation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Negating a set N of values gives a total of (sum of 1 to n) minus twice the sum of N. So the target is reachable exactly when some subset of the still-unused values has the right sum.</p>
     <p>Filling positions left to right with the smallest feasible value gives the lexicographically smallest array.</p>
   </>} />

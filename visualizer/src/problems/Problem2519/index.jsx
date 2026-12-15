@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import SmallerSidesView from "./SmallerSidesView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2519",
@@ -27,11 +28,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <SmallerSidesView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountKBigIndices() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <SmallerSidesView run={run} step={step} />}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ run, step }) => (
         <p>
           For each index, count the strictly smaller values to its left and to its right. The index is k-big when both counts reach k. Equal values never count as smaller.

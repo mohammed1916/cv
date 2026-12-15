@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -40,12 +41,27 @@ function FloorShaft({ n, floor, target }) {
   </div>
 }
 
-export default function ElevatorRequestsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Requests in order" length={run.input.requests.length} valueAt={i => run.input.requests[i]} active={step.index} />
     <FloorShaft n={run.input.n} floor={step.floor} target={step.index >= 0 ? run.input.requests[step.index] : null} />
     <output aria-label="Elevator">{`Floor ${step.floor}, time ${step.time}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ElevatorRequestsI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The elevator serves requests in order, so the time for each leg is the distance between the current floor and the next request.</p>
     <p>A request on the current floor adds no time.</p>
   </>} />

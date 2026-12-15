@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3957,
   phases: [
     { id: 'start', label: 'Start', description: 'The empty prefix has total 0 with no subarrays.' },
     { id: 'row', label: 'Extend prefix', description: 'For each count, take the better of skipping this value or ending a subarray here.' },
@@ -33,8 +35,7 @@ function bestCount(row) {
   return bestJ
 }
 
-export default function MaxSumNonOverlappingII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const n = run.input.nums.length
     const top = step.table[0].length - 1
     const cur = step.i
@@ -58,7 +59,22 @@ export default function MaxSumNonOverlappingII() {
       </table>
       <output aria-label="Step message">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxSumNonOverlappingII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Each cell asks whether the current value is skipped or ends a subarray whose length is between l and r.</p>
     <p>Tracking the number of subarrays used keeps the at-most-m limit exact, and at least one subarray is required by taking j from 1.</p>
     <p>The l and r pointers mark the subarray that the row's best count chose to end at the current value.</p>

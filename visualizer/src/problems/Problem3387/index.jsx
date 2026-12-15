@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function MaximizeAmountAfterTwoDays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Best amounts by currency">
       <thead><tr><th>Currency</th><th>Best day 1</th><th>Best day 2 return</th><th>Combined</th></tr></thead>
       <tbody>{step.rows.map(row => <tr key={row.name}>
@@ -37,7 +37,19 @@ export default function MaximizeAmountAfterTwoDays() {
       </tr>)}</tbody>
     </table>
     {step.result !== undefined && <output aria-label="Best amount">{`Best ${run.input.initialCurrency} amount ${step.result.toFixed(4)}`}</output>}
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeAmountAfterTwoDays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Day one and day two are independent legs of the same trip. For a middle currency c, the best outcome is the best day one amount of c times the best day two return from c.</p>
     <p>Each leg is a path problem where the value is multiplied at every hop, so the relaxation keeps the largest product rather than the smallest.</p>
   </>} />

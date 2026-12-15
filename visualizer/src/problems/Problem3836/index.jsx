@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MaximumScoreExactlyKPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     // The pair taken at (i - 1, j - 1) is highlighted in both lists, so the product is visible.
     const [pi, pj] = step.pair ?? [-1, -1]
     return <>
@@ -47,7 +47,18 @@ export default function MaximumScoreExactlyKPairs() {
       <output aria-label="Current cell">{step.message}{step.pair ? ` · pair (${step.pair[0]}, ${step.pair[1]}) taken` : ''}</output>
       <p>Input: nums1 = [{run.input.nums1.join(', ')}], nums2 = [{run.input.nums2.join(', ')}], k = {run.input.k}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumScoreExactlyKPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A chain of pairs with increasing indices in both lists can be built from smaller chains: either a list has no more pairs to use, or the last pair ends exactly at the current indices.</p>
     <p>The layer for t pairs depends only on the layer for t - 1, so each layer is one sweep over the grid.</p>
   </>} />

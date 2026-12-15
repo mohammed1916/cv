@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,8 @@ const definition = {
 
 const cell = { padding: '4px 8px', borderBottom: '1px solid var(--surface2)', color: 'var(--text)', textAlign: 'left' }
 
-export default function EquilibriumQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <GraphTraversalView title="Tree (each node shows its edge weight to the parent)" n={step.tags ? Object.keys(step.tags).length : 0}
       edges={step.edges} directed={false} labels={null} tags={step.tags} visited={step.pathNodes} done={[]} showFrontier={false} />
     <ol aria-label="Path weights" className="algorithm-chain">
@@ -42,7 +43,18 @@ export default function EquilibriumQueries() {
       </tr>)}</tbody>
     </table>}
     <output aria-label="Cost">{step.cost === null ? 'Waiting for a query' : `Cost for this query: ${step.cost}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EquilibriumQueries() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each operation changes one edge to any weight, so the cheapest target is the most common weight on the path.</p>
     <p>Every other edge on that path needs exactly one change.</p>
   </>} />

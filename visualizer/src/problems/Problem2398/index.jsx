@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MaximumRobotsWithinBudget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Charge times" length={run.input.charge_times.length} valueAt={i => run.input.charge_times[i]}
       active={step.r} roleAt={i => (i === step.l && i === step.r ? 'l = r' : i === step.l ? 'l' : i === step.r ? 'r' : i > step.l && i < step.r ? 'window' : '')} />
     <IndexedSequence label="Running costs" length={run.input.running_costs.length} valueAt={i => run.input.running_costs[i]}
@@ -39,7 +39,18 @@ export default function MaximumRobotsWithinBudget() {
       <p>{step.deque.length ? step.deque.map(i => `robot ${i} (charge ${run.input.charge_times[i]})`).join(' | ') : 'empty'}</p>
     </section>
     <output aria-label="Window">{`Window ${step.l} to ${step.r}, cost ${step.cost}, best ${step.best}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumRobotsWithinBudget() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The deque keeps robots whose charge times decrease, so its front always holds the maximum charge in the window.</p>
   </>} />

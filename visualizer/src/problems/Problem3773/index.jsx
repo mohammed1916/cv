@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RunsView from './RunsView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -28,8 +29,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <><IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} roleAt={i => { const r = step.runs && step.current >= 0 ? step.runs[step.current] : null; if (!r) return ''; return i === r.start ? 'l' : i === r.start + r.length - 1 ? 'r' : i > r.start && i < r.start + r.length - 1 ? 'window' : '' }} /><RunsView run={run} step={step} /></>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumNumberOfEqualLengthRuns() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <><IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} roleAt={i => { const r = step.runs && step.current >= 0 ? step.runs[step.current] : null; if (!r) return ''; return i === r.start ? 'l' : i === r.start + r.length - 1 ? 'r' : i > r.start && i < r.start + r.length - 1 ? 'window' : '' }} /><RunsView run={run} step={step} /></>} renderReasoning={({ run, step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ run, step }) => <>
     <p>{step.message}</p>
     <p>Each maximal run is measured once, then runs are grouped by length. The answer is the largest group size, whatever character fills the runs.</p>
     {run ? <p>Final answer: {run.result}.</p> : null}

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i} roleAt={i => i < step.i ? 'seen' : ''} />
+  <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={step.j} roleAt={i => i < step.j ? 'matched' : ''} />
+  <output aria-label="Matched">{`Matched ${step.j} of ${run.input.t.length} letters of t.`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function AppendCharacters() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.i} roleAt={i => i < step.i ? 'seen' : ''} />
-    <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={step.j} roleAt={i => i < step.j ? 'matched' : ''} />
-    <output aria-label="Matched">{`Matched ${step.j} of ${run.input.t.length} letters of t.`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Matching t greedily in s uses the earliest possible letter each time, which leaves the most room for the rest of t.</p>
     <p>The letters of t that never matched form the suffix that must be appended.</p>
   </>} />

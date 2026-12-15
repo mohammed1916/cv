@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -42,13 +43,23 @@ function buildTree(employees) {
   return root
 }
 
-export default function Problem3482() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RootedTreeDiagram root={buildTree(run.input.employees)} title="Reporting tree" roles={{ [step.focus]: 'focus' }} />
     {Object.entries(run.input).map(([name, rows]) => <section key={name}><h3>{name} (input)</h3><Grid rows={rows} /></section>)}
     <section><h3>Computed so far</h3><Grid rows={step.rows} /></section>
     <output aria-label="Result">{`Rows returned: ${run.result.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3482() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The top manager is level 1. Each employee's level comes from counting the managers above them, which is the climb through the chain.</p>
     <p>Team size and budget come from the people whose chain of managers passes through the employee, so the employee's own salary is added to theirs.</p>
   </>} />

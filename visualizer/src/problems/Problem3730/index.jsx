@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import JumpZigzagView from './JumpZigzagView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases,
@@ -27,16 +28,24 @@ const definition = {
   ],
 }
 
-export default function Problem3730Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <><IndexedSequence label="sorted heights" length={run.input.length} valueAt={i => [...run.input].sort((a, b) => a - b)[i]} roleAt={i => i === step.lo ? 'lo' : i === step.hi ? 'hi' : ''} /><JumpZigzagView run={run} step={step} /></>}
-      renderReasoning={({ run, step }) => (
+const renderVisual = ({ run, step }) => <><IndexedSequence label="sorted heights" length={run.input.length} valueAt={i => [...run.input].sort((a, b) => a - b)[i]} roleAt={i => i === step.lo ? 'lo' : i === step.hi ? 'hi' : ''} /><JumpZigzagView run={run} step={step} /></>
+
+const renderReasoning = ({ run, step }) => (
         <p>
           {step ? step.message : ''} {run ? `Result: ${JSON.stringify(run.result)}.` : ''}
         </p>
-      )}
-    />
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3730Visualizer() {
+  return (
+    <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
   )
 }

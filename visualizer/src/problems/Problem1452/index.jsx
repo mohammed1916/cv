@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function FavoriteCompanies() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Lists and bitmasks">
       <thead><tr><th>Person</th><th>Companies</th><th>Bitmask</th><th>Status</th></tr></thead>
       <tbody>{run.lists.map((list, i) => <tr key={i} data-role={i === step.current ? 'active' : undefined}>
@@ -39,7 +39,18 @@ export default function FavoriteCompanies() {
       </tr>)}</tbody>
     </table>
     <output aria-label="Companies">{`Bits: ${step.bits.map(([name, bit]) => `${name}=${bit}`).join(', ') || 'none yet'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FavoriteCompanies() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each company gets a bit, so a list is a mask. List i is contained in list j exactly when every bit of i is also set in j, which is one AND and one comparison.</p>
     <p>A person is kept only when no other list contains theirs. Two identical lists are never allowed, so a contained list always has a strictly larger partner.</p>
   </>} />

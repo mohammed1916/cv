@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,15 +30,26 @@ const definition = {
   ],
 }
 
-export default function CountVisitedNodes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => (
     <>
       <IndexedSequence label="Visited count per node (0 means not yet answered)" length={run.input.edges.length}
         valueAt={i => step.ans[i]} active={step.node ?? -1} roleAt={i => (step.path.includes(i) ? 'on-walk' : '')} />
       <output aria-label="Current walk">{`Current walk: ${step.path.length ? step.path.join(' -> ') : '(none)'}`}</output>
       <p>{step.message}</p>
     </>
-  )} renderReasoning={() => (
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountVisitedNodes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => (
     <>
       <p>Each node has one outgoing edge, so the nodes reached from a start form a path that either ends in a cycle or reaches a node already answered.</p>
       <p>The number of distinct nodes from a node on a cycle is the cycle length, and any node before the cycle is one more than the node it points to.</p>

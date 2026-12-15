@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function HeightBars({ points, level }) {
@@ -42,12 +43,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <HeightBars points={run.input} level={step.level} />
+  <output aria-label="Height being counted">{`height = ${step.level ?? 'none'}`}</output>
+  <output aria-label="Segments">{`segments on this height = ${step.pairs}, seen before = ${step.seen}, total = ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountTrapezoidsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <HeightBars points={run.input} level={step.level} />
-    <output aria-label="Height being counted">{`height = ${step.level ?? 'none'}`}</output>
-    <output aria-label="Segments">{`segments on this height = ${step.pairs}, seen before = ${step.seen}, total = ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Two horizontal segments on different heights form one trapezoid with any other pair of such segments, so each height contributes its pair count times the pair counts of all earlier heights.</p>
     <p>A running total of segments seen so far turns this into one pass over the heights.</p>
   </>} />

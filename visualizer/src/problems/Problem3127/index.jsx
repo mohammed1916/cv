@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
+import { template } from "./templates";
 import MatrixGrid from "../../components/shared/MatrixGrid";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -30,11 +32,7 @@ const definition = {
   ],
 };
 
-export default function SquareSameColorVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const [r, c] = step.square ?? [-1, -1];
         const windowCells = [];
         if (step.square) {
@@ -55,7 +53,21 @@ export default function SquareSameColorVisualizer() {
             {step.square && <output aria-label="Blue cells in square">{`Blue cells in this square: ${blue}`}</output>}
           </>
         );
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SquareSameColorVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => (
         <>
           <p>{step.message}</p>

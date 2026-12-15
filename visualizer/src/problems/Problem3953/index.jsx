@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3953,
   phases: [
     { id: 'start', label: 'Start', description: 'No index has been scored yet.' },
     { id: 'index', label: 'Index', description: 'Score every final value for this index, paying one change for each neighbour that shares a factor.' },
@@ -26,11 +28,25 @@ const definition = {
   ],
 }
 
-export default function MaxScoreCoPrime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={j => run.input.nums[j]} active={step.index} />
     <output aria-label="Best score">{`Best score so far: ${step.best ?? '-'}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxScoreCoPrime() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every other element that shares a factor with the chosen value must be changed, and changing it to 1 is always enough because 1 is co-prime with everything.</p>
     <p>So the score of an index and value is the value minus the count of blockers, and the best one wins.</p>
   </>} />

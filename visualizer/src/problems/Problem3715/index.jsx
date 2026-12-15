@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, squareFreePart } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function SumOfPerfectSquareAncestors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const roles = {}
     if (step.node >= 0) {
       step.path.forEach(a => { roles[a] = 'best' })
@@ -40,8 +40,21 @@ export default function SumOfPerfectSquareAncestors() {
         roleAt={i => (step.node >= 0 && i === step.node ? 'focus' : (step.matches && step.matches.includes(i) ? 'match' : ''))} />
       <output aria-label="Node count">{step.node < 0 ? `total ${step.total}` : step.node === 0 ? 'root has no ancestors' : `node ${step.node}: ${step.t} matching ancestor${step.t === 1 ? '' : 's'}; total ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const renderReasoning = () => <>
     <p>Two positive integers multiply to a perfect square exactly when they have the same square-free part, which is the product of primes that appear an odd number of times.</p>
     <p>During a walk from the root, a count per square-free part tells how many ancestors match the current node. The highlighted path is the set of ancestors being counted.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumOfPerfectSquareAncestors() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

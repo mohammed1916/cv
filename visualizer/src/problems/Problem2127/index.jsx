@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -24,13 +25,23 @@ const definition = {
   ],
 }
 
-export default function MaximumEmployees() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Favorite of each employee" length={run.input.favorite.length} valueAt={i => `→ ${run.input.favorite[i]}`}
       active={step.current} roleAt={i => (step.removed[i] ? 'removed' : 'in cycle')} />
     <IndexedSequence label="Chain depth" length={step.depth.length} valueAt={i => step.depth[i]} />
     <output aria-label="Pairs and longest cycle">{`Pair total ${step.pairTotal}, longest cycle ${step.longest}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumEmployees() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each employee has one favorite, so the favorites form cycles with chains hanging off them. Chains that point into nobody are peeled off first, and their lengths are remembered.</p>
     <p>A cycle longer than two can seat only its own members. Every two-person cycle can sit side by side with its chains, so those are added together.</p>
   </>} />

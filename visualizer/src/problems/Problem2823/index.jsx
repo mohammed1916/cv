@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DeepFilterView from './DeepFilterView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2823',
@@ -33,8 +34,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <DeepFilterView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DeepObjectFilter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DeepFilterView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Only plain values face the predicate. A container is judged afterwards, by whether any child survived, so the recursion has to finish the children first.</p>
     <p>That order lets removal cascade upward: a value disappears, its array empties, and the array then disappears from its own parent.</p>
     <p>Returning a distinct "nothing" keeps a legitimate null value separate from a removed one.</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -24,8 +25,7 @@ const CELL = { border: '1px solid var(--border)', padding: '3px 8px', color: 'va
 const STORES = ['store1', 'store2', 'store3']
 
 // The wide table on the left; the store column being unpivoted is highlighted. The long rows built so far are on the right.
-export default function UnpivotVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const storeFrames = run.frames.slice(0, run.frames.indexOf(step) + 1).filter(f => f.phase === 'store')
     const activeStore = step.phase === 'store' ? STORES[storeFrames.length - 1] : null
     return <>
@@ -46,5 +46,16 @@ export default function UnpivotVisual() {
         </table>
       </div>
     </>
-  }} renderReasoning={() => <p>Each store column is read in turn. A NULL price means the store does not carry the product, so no row is written for it.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UnpivotVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each store column is read in turn. A NULL price means the store does not carry the product, so no row is written for it.</p>} />
 }

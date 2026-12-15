@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function RearrangingFruits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Basket 1 (left) and basket 2 (right) fruit costs" length={run.input.basket1.length} valueAt={i => `${run.input.basket1[i]} / ${run.input.basket2[i]}`} active={-1} roleAt={() => ''} />
     <output aria-label="Cost so far">{`Cost so far: ${step.cost}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RearrangingFruits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After the counts balance, the surplus fruits must be swapped pairwise. A swap costs the smaller of the two fruits, or the cheapest fruit overall used twice as a relay.</p>
     <p>Sorting the surplus and taking the cheaper route for the smaller half gives the minimum cost.</p>
   </>} />

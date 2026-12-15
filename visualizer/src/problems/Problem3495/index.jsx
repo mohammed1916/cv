@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,14 +29,24 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsToMakeArrayElementsZero() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Values in this range" length={Math.max(1, step.r - step.l + 1)} valueAt={i => step.l + i}
       active={step.x >= 0 ? step.x - step.l : -1} roleAt={i => (step.l + i === step.l ? 'low' : '')} />
     <output aria-label="Range state">{step.ops !== null
       ? `Range [${step.l}, ${step.r}]: total digits ${step.total}, operations ${step.ops}`
       : step.x >= 0 ? `digits4(${step.x}) = running total ${step.total}` : `Answer so far ${step.answer}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsToMakeArrayElementsZero() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each value is shrunk by repeated division by four, so it has a fixed number of base-4 digits. An operation can remove two of those steps at once.</p>
     <p>The smallest value in the range can never be paired more cheaply than its own count, so the range answer is the larger of that count and half the total, rounded up.</p>
   </>} />

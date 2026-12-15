@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const WORK_COLUMNS = ['user_id', 'activity_date', 'activity_type', 'activity_duration']
@@ -62,12 +63,22 @@ const definition = {
   ],
 }
 
-export default function AnalyzeSubscriptionConversion() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <StageRail phases={definition.phases} active={step.phase} />
     <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
     <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AnalyzeSubscriptionConversion() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A user converts only when a paid row falls after that user's first trial row. Users who never trial, or who pay only before trialling, drop out here.</p>
     <p>Averages are taken per user and per activity type, then rounded to two decimals.</p>
   </>} />

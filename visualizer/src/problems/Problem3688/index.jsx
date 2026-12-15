@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,13 +28,25 @@ const definition = {
   ],
 }
 
-export default function BitwiseOrOfEvens() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Numbers in nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]}
       active={step.index} roleAt={index => (index <= step.index ? (run.input.nums[index] % 2 === 0 ? 'even' : 'odd') : '')} />
     <output aria-label="Running OR">{`Running OR of evens: ${step.result}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Only the even numbers are OR-ed together. An empty set of even numbers gives 0, which is the starting value.</p>
     <p>OR keeps every bit that is set in any chosen number, so the running result only grows.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function BitwiseOrOfEvens() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

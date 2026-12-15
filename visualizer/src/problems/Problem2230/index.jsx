@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import StageStrip from './StageStrip'
 import { phases, parseInput, buildTrace, code, python } from './algorithm'
@@ -24,8 +25,7 @@ const definition = {
 
 const cell = { border: '1px solid var(--border)', padding: '4px 8px', color: 'var(--text)' }
 
-export default function EligibleUsersForDiscount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { purchases, start, end, minAmount } = run.input
     const current = step.snapshot.row
     const currentIndex = current ? purchases.findIndex(([user, time, amount]) => user === current.user && time === current.time && amount === current.amount) : -1
@@ -45,7 +45,18 @@ export default function EligibleUsersForDiscount() {
       </table>
       <output aria-label="Eligible users">{`Eligible so far: ${step.snapshot.result.length ? step.snapshot.result.join(', ') : 'none'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EligibleUsersForDiscount() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A purchase counts only when its time lies inside the interval, with both ends included.</p>
     <p>Among those, a purchase whose amount reaches minAmount makes its user eligible. A user with several such purchases is listed once.</p>
   </>} />

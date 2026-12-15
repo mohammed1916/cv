@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = "JSON object with a Salaries table"
 const complexity = "One pass over the salary rows, plus constant work to combine the two department maxima."
@@ -82,9 +83,8 @@ function Table({ columns, rows }) {
   </div>
 }
 
-export default function KnowledgeDerivedSqlProblem() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <section aria-label="Table state">
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <section aria-label="Table state">
       <h3>Working table</h3>
       <p>{step?.message}</p>
       <Table columns={step?.columns ?? []} rows={step?.rows ?? []} />
@@ -92,7 +92,19 @@ export default function KnowledgeDerivedSqlProblem() {
       {step?.phase === 'done'
         ? <Table columns={step.columns} rows={run.result} />
         : <p>The result is written at the final step.</p>}
-    </section>}
+    </section>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KnowledgeDerivedSqlProblem() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>This is a knowledge-derived teaching model. The sample tables were invented for this visualization.</p>

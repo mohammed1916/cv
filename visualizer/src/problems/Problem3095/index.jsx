@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function ShortestSubarrayOrI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums } = run.input
     const roleOf = i => (i === step.start ? 'l' : i === step.end ? 'r' : step.start < i && i < step.end ? 'subarray' : '')
     return <>
       <IndexedSequence label="Values" length={nums.length} valueAt={i => nums[i]} active={Math.max(step.end, step.start, 0)} roleAt={roleOf} />
       <output aria-label="Subarray OR">{`Subarray ${step.start}-${step.end}, OR ${step.or}, target k ${run.input.k}, best ${step.best ?? 'none'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ShortestSubarrayOrI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each start index grows its subarray one value at a time. The OR never decreases as the subarray grows, so the first end that reaches k is the shortest for that start.</p>
     <p>Comparing those lengths over all starts gives the answer.</p>
   </>} />

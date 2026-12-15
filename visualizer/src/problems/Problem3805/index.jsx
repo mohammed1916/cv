@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, gapKey } from './algorithm'
 
 const definition = {
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function CountCaesarCipherPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <output aria-label="Current signature">{step.key !== undefined ? `Signature ${step.key}: ${step.matches} earlier word${step.matches === 1 ? '' : 's'} share it` : 'Waiting for the first word'}</output>
     <table aria-label="Signatures">
       <thead><tr><th>index</th><th>word</th><th>gap signature</th></tr></thead>
@@ -36,7 +36,18 @@ export default function CountCaesarCipherPairs() {
         <td>{i}</td><td>{word}</td><td>{gapKey(word)}</td></tr>)}</tbody>
     </table>
     <output aria-label="Pairs so far">{`pairs ${step.pairs}${step.at >= 0 ? `, current signature ${step.key}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountCaesarCipherPairs() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Shifting every letter by the same amount keeps the differences between neighbouring letters, and the gaps from the first letter, unchanged.</p>
     <p>Two words are similar exactly when their gap signatures match, so a counter of earlier signatures gives each new word its pair count directly.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function CousinsSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const roles = {}
     const tags = {}
     for (const id of step.ids) roles[id] = 'active'
@@ -37,7 +37,19 @@ export default function CousinsSums() {
       <BinaryTreeLane title="Tree (original values)" root={run.root} roles={roles} tags={tags} />
       <output aria-label="Level total">{step.total === null ? 'Waiting for the next level' : `Level total ${step.total}${step.group !== null ? `, sibling group ${step.group}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CousinsSums() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Cousins are nodes at the same depth with a different parent, so the new value is the level total minus the node’s own sibling group.</p>
     <p>The root has no cousins, which makes its replacement zero.</p>
   </>} />

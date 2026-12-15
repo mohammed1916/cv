@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ColumnChainView from './ColumnChainView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -31,10 +32,20 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <ColumnChainView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumConsistentColumns() {
   return <>
-    <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
-      renderVisual={({ run, step }) => <ColumnChainView run={run} step={step} />}
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <>
         <p>{step.message}</p>
         <p>A column pair is tested across every row; the chain length at each column builds on the best compatible earlier column.</p>

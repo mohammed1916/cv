@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
+import { template } from "./templates";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import PatternStrip from "./PatternStrip";
 import { code, python, pythonLineMap, parseInput, buildTrace, sampleInputs } from "./algorithm";
@@ -27,11 +29,7 @@ const definition = {
   examples: sampleInputs.map(({ label, input }) => ({ label, input: JSON.stringify(input) })),
 };
 
-export default function NumberOfSubarraysPatternVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <div className="algorithm-visual">
           <IndexedSequence
             label="nums"
@@ -48,7 +46,21 @@ export default function NumberOfSubarraysPatternVisualizer() {
           <PatternStrip nums={run.input.nums} pattern={run.input.pattern} start={step.start} k={step.k} />
           <p>pattern: [{run.input.pattern.join(", ")}] &nbsp; count: {step.count}</p>
         </div>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfSubarraysPatternVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   );

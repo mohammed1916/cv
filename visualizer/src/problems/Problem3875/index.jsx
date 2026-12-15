@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3875,
   phases: [
     { id: 'plan', label: 'Plan', description: 'Pick one parity to aim for.' },
     { id: 'assign', label: 'Assign', description: 'Each slot keeps or subtracts.' },
@@ -26,13 +28,27 @@ const definition = {
   ],
 }
 
-export default function ConstructUniformParityArrayI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="nums1" length={run.input.nums1.length} valueAt={i => run.input.nums1[i]} active={step.index}
       roleAt={i => (step.index >= 0 && i === step.index ? 'current' : '')} />
     <IndexedSequence label="nums2 so far" length={step.out.length} valueAt={i => step.out[i]} active={step.out.length - 1} />
     <output aria-label="Parity status">{step.result ? 'Result: true' : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConstructUniformParityArrayI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>If an odd value exists, it can serve as a helper: every even value subtracts it and becomes odd, while odd values stay as they are.</p>
     <p>If no odd value exists, every value is already even and can stay put.</p>
   </>} />

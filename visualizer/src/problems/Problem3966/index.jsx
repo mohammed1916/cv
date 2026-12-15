@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3966,
   phases: [
     { id: 'start', label: 'Range', description: 'Count up to r, then subtract the count up to l - 1.' },
     { id: 'bound', label: 'Bound', description: 'Walk the digits of a bound, remembering the previous digit and whether the walk is still tight.' },
@@ -25,11 +27,25 @@ const definition = {
   ],
 }
 
-export default function CountGoodIntegers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <output aria-label="Digit walk">{`Bound: ${step.bound ?? '-'}, memo states: ${step.states}, count: ${step.count ?? '-'}`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountGoodIntegers() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Counting the good numbers up to a bound is a digit walk: the only thing the future depends on is the previous digit, the tight flag, and whether a digit has started.</p>
     <p>Subtracting the count up to l - 1 from the count up to r leaves the good numbers in the range.</p>
   </>} />

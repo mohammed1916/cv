@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GridBuildView from './GridBuildView'
 import { buildTrace, parseInput, code, python, phases, alternatives } from './algorithm'
 import { template } from './templates'
@@ -26,9 +27,19 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <GridBuildView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CreateGridWithExactlyKPathsII() {
   return <>
-  <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition} renderVisual={({ run, step }) => <GridBuildView run={run} step={step} />} renderReasoning={() => <>
+  <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Reading k in binary from the left, each digit means double the count, then add the digit. That reaches k in at most nine rounds, and the grid only has to supply those two operations.</p>
     <p>An open 2 by 2 block doubles, since a path can cross it two ways. The first row and first column can each be reached in only one way, so a corridor from either adds exactly 1.</p>
     <p>Each added 1 costs three columns and one row, or the reverse. Choosing the side with more room left keeps both dimensions within 25.</p>

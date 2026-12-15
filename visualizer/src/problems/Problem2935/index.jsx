@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,15 +30,30 @@ const definition = {
   ],
 }
 
-export default function MaxStrongPairXor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
     const sorted = [...run.input].sort((a, b) => a - b)
     return <>
       <IndexedSequence label="Sorted numbers (window in brackets)" length={sorted.length} valueAt={index => sorted[index]}
         active={step.right} roleAt={index => (index >= step.left && index <= step.right ? 'window' : 'outside')} />
       <output aria-label="Window">{`Window: ${step.right >= step.left ? `${sorted[step.left]} to ${sorted[step.right] ?? ''}` : 'empty'} · best xor: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MaxStrongPairXor() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A pair (x, y) with x at most y is strong when y is at most 2x. Sorted order makes the valid partners of each new value a sliding window.</p>
     <p>A trie of the window answers the best xor partner in B steps, and removing a number from the trie only decrements counts.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function CountPalindromePaths() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const roles = {}
     step.path.forEach(x => { roles[x] = 'target' })
     if (step.u >= 0) roles[step.u] = 'focus'
@@ -39,7 +39,21 @@ export default function CountPalindromePaths() {
       <IndexedSequence label="Letters by node" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.v ?? -1} roleAt={i => (step.path.includes(i) ? 'path' : '')} />
       <output aria-label="Path letters">{step.u < 0 ? `Pairs counted: ${step.count}` : `Path ${step.u} to ${step.v} reads "${step.text}": ${step.ok ? 'palindrome-able' : 'not'}. Count ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountPalindromePaths() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A string can be rearranged into a palindrome exactly when at most one letter occurs an odd number of times.</p>
     <p>Each pair is checked by collecting the letters along its path, which includes both ends.</p>
   </>} />

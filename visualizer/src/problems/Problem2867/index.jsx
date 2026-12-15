@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -30,8 +31,8 @@ const definition = {
   ],
 }
 
-export default function CountValidPathsInATree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
     const edges = run.input.edges.map(([a, b]) => [a - 1, b - 1])
     const labels = Array.from({ length: run.input.n }, (_, i) => String(i + 1))
     return <>
@@ -39,7 +40,18 @@ export default function CountValidPathsInATree() {
         current={step.u > 0 ? step.u - 1 : null} visited={step.reached.map(v => v - 1)} />
       <output aria-label="Count">{`Walk from ${step.u > 0 ? step.u : '-'}, reached ${step.v > 0 ? step.v : '-'} with ${step.primes} prime${step.primes === 1 ? '' : 's'}. Valid pairs: ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountValidPathsInATree() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A pair (u, v) with u less than v is valid when its path holds exactly one node whose label is prime.</p>
     <p>Walking outward from each start node carries the prime count along the path, so every pair is checked once.</p>
   </>} />

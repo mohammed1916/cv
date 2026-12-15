@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function AlmostMissing() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums, k } = run.input
     const start = step.index
     return <>
@@ -39,7 +39,18 @@ export default function AlmostMissing() {
       <FrequencyCountTable title="Windows containing each value" entries={step.counts} active={step.key} />
       <output aria-label="Best so far">{`Best so far: ${step.best}. ${step.message ?? ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AlmostMissing() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A value is almost missing when exactly one length-k window contains it, so the windows are the thing to count.</p>
     <p>Each window counts a value once even if the value repeats inside it.</p>
   </>} />

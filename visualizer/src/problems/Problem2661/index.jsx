@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function FirstPainted() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const painted = step.painted.map(({ row, col }) => ({ row, col }))
     return <>
       <IndexedSequence label="Paint order (arr)" length={run.input.arr.length} valueAt={i => run.input.arr[i]} active={step.index} />
@@ -36,7 +36,19 @@ export default function FirstPainted() {
         activeCell={step.row >= 0 ? { row: step.row, col: step.col } : null} />
       <output aria-label="Paint status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FirstPainted() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each value is painted at a known cell. A row is complete when its count reaches the number of columns, and a column is complete when its count reaches the number of rows.</p>
     <p>Counting instead of rescanning the grid after each paint keeps every step constant time.</p>
   </>} />

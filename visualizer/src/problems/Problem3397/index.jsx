@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
-export default function DistinctAfterOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Original values" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       active={step.index} roleAt={i => (step.assigned[i] !== null ? `now ${step.assigned[i]}` : 'pending')} />
     <output aria-label="Distinct count so far">{`Distinct count so far: ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DistinctAfterOperations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each value can move within k of itself by one shared step, so the best target for a value is the smallest free number above the previous target that is still in range.</p>
     <p>Processing values in sorted order makes that greedy choice safe, since earlier values never need a target above a later one's.</p>
   </>} />

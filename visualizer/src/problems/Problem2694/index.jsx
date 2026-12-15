@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code } from './algorithm'
 
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
-export default function EventEmitter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisual = ({ step }) => {
     const rows = Object.entries(step.events).map(([event, listeners]) => ({ event, listeners: listeners.join(', ') || '(none)' }))
     return <section style={{ display: 'grid', gap: 10 }}>
       <RecordStateTable label="Listeners by event" columns={['event', 'listeners']} rows={rows} />
       <p style={{ margin: 0, color: 'var(--text)' }}>Calls so far: <code>{JSON.stringify(step.calls)}</code></p>
     </section>
-  }} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function EventEmitter() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

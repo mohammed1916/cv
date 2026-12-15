@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, PREDICATES } from './algorithm'
 
@@ -30,9 +31,7 @@ const definition = {
   ],
 }
 
-export default function FilterElementsFromArray() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { arr } = run.input
       const kept = new Set(step.view.keptIndices)
       const checked = step.view.focus
@@ -46,7 +45,20 @@ export default function FilterElementsFromArray() {
         <IndexedSequence label="Input" length={arr.length} active={checked} valueAt={index => arr[index]} roleAt={roleAt} />
         <IndexedSequence label="Kept" length={step.view.keptIndices.length} active={-1} valueAt={index => arr[step.view.keptIndices[index]]} roleAt={index => `index ${step.view.keptIndices[index]}`} />
       </section>
-    }}
+    }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FilterElementsFromArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>The callback is called once per element with that element and its index. A truthy answer keeps the element; a falsy answer drops it.</p>
       <p>{step.view.verdict === false ? 'This test failed, so nothing is added.' : step.view.verdict ? 'This test passed, so the element joins the kept list.' : 'The kept list keeps the original order.'}</p>

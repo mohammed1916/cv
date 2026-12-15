@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,20 +27,31 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const cut = step.cut
+  return <>
+    <table aria-label="Grid">
+      <tbody>{run.input.grid.map((row, r) => <tr key={r}>{row.map((value, c) => {
+        const side = !cut ? '' : cut.kind === 'row' ? (r <= cut.index ? 'top' : 'bottom') : (c <= cut.index ? 'left' : 'right')
+        const tint = side === 'top' || side === 'left' ? 'var(--primary)' : side === 'bottom' || side === 'right' ? 'var(--accent, var(--surface2))' : 'transparent'
+        return <td key={c} data-side={side} style={{ border: '1px solid var(--surface2)', padding: '4px 8px', textAlign: 'center', background: tint, opacity: side ? 0.85 : 1 }}>{value}</td>
+      })}</tr>)}</tbody>
+    </table>
+    <output aria-label="Cut sums">{step.acc === null || step.acc === undefined ? `Total ${step.total}` : `First part ${step.acc}, total ${step.total}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function EqualSumGridPartitionOne() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const cut = step.cut
-    return <>
-      <table aria-label="Grid">
-        <tbody>{run.input.grid.map((row, r) => <tr key={r}>{row.map((value, c) => {
-          const side = !cut ? '' : cut.kind === 'row' ? (r <= cut.index ? 'top' : 'bottom') : (c <= cut.index ? 'left' : 'right')
-          const tint = side === 'top' || side === 'left' ? 'var(--primary)' : side === 'bottom' || side === 'right' ? 'var(--accent, var(--surface2))' : 'transparent'
-          return <td key={c} data-side={side} style={{ border: '1px solid var(--surface2)', padding: '4px 8px', textAlign: 'center', background: tint, opacity: side ? 0.85 : 1 }}>{value}</td>
-        })}</tr>)}</tbody>
-      </table>
-      <output aria-label="Cut sums">{step.acc === null || step.acc === undefined ? `Total ${step.total}` : `First part ${step.acc}, total ${step.total}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A straight cut leaves two parts with equal sums only when the first part sums to exactly half the total.</p>
     <p>Row sums and column sums are accumulated from one edge, so each cut is checked as one comparison.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function DigitDifferences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums } = run.input
     const digits = String(nums[0]).length
     const column = step.position
@@ -37,7 +37,18 @@ export default function DigitDifferences() {
       <FrequencyCountTable title={column >= 0 ? `Digits in column ${column} from the right` : 'Digits by column'} entries={step.counts} emptyText={`Each number has ${digits} digit(s).`} />
       <output aria-label="Running total">{`Total so far: ${step.total}${column >= 0 ? `, this column adds ${step.differ}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DigitDifferences() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pair contributes one for every column where its digits differ, so columns can be summed separately.</p>
     <p>In one column, the pairs that agree are the pairs drawn from the same digit, so differing pairs equal all pairs minus those.</p>
   </>} />

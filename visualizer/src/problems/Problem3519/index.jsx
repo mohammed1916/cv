@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function NonDecreasingDigits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     {step.digits && <IndexedSequence label={`Base-${run.input.b} digits of the ${step.part === 'l-1' ? 'bound below l' : 'upper bound'}`} length={step.digits.length}
       valueAt={index => step.digits[index]} active={step.position} roleAt={index => index < step.position ? 'matched' : index === step.position ? 'choosing' : 'open'} />}
     <output aria-label="Current bound">{`Counting ${step.part === 'l-1' ? 'below l' : 'up to r'}, digit ${step.digit ?? '-'} at position ${step.position}`}</output>
     <output aria-label="Running count">{`Count so far: ${step.total} (base ${run.input.b})`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NonDecreasingDigits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Count the qualifying numbers up to r, subtract the count up to l minus one, and reduce modulo 1000000007.</p>
     <p>Shorter numbers are multiset counts; for the bound itself, each smaller digit that keeps the order opens a block of completions counted in one binomial.</p>
   </>} />

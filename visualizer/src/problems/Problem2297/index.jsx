@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ArcJumpView from './ArcJumpView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,9 +34,19 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <ArcJumpView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
 export default function JumpGameVIII() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <ArcJumpView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Two stacks hold every index that can still reach the future. A peak stack keeps indices that beat everything after them; a valley stack keeps indices that stay at or below everything after them.</p>

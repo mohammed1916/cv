@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -58,8 +59,7 @@ function ReachPlane({ towers, center, radius, current, best }) {
   </svg>
 }
 
-export default function BestReachableTower() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <ReachPlane towers={run.input.towers} center={run.input.center} radius={run.input.radius} current={step.at} best={step.best} />
     <table aria-label="Towers">
       <thead><tr><th>index</th><th>x, y</th><th>quality</th><th>distance to center</th><th>state</th></tr></thead>
@@ -72,7 +72,18 @@ export default function BestReachableTower() {
       })}</tbody>
     </table>
     <output aria-label="Best so far">{step.best ? `best (${step.best[0]}, ${step.best[1]})` : 'no best yet'}{` · center (${run.input.center[0]}, ${run.input.center[1]}), radius ${run.input.radius}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BestReachableTower() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The dashed diamond is every point whose Manhattan distance from the center equals the radius. Towers inside or on it are reachable.</p>
     <p>Among reachable towers, a higher quality wins. An equal quality is settled by the smaller x, then the smaller y.</p>
   </>} />

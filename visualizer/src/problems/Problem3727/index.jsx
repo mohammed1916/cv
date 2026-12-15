@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,24 @@ const definition = {
   ],
 }
 
-export default function AlternatingSumSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Sorted squares" length={run.input.nums.length} valueAt={index => run.input.nums.map(x => x * x).sort((a, b) => b - a)[index]} active={step.index} roleAt={index => (index < step.plus ? 'plus' : 'minus')} />
     <output aria-label="Score">{`Plus positions: ${step.plus}. Score so far: ${step.score}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The plus positions are the even indices, and there are ceil(n / 2) of them. Each square contributes with its sign, so the score is the sum of plus squares minus the sum of minus squares.</p>
     <p>Giving the largest squares to the plus positions maximizes that difference.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function AlternatingSumSquares() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -23,8 +24,7 @@ const definition = {
 const CELL = { border: '1px solid var(--border)', padding: '3px 8px', color: 'var(--text)', fontFamily: 'monospace' }
 
 // Each association row with the test it goes through: Y flag, or the only department of its employee.
-export default function PrimaryDepartmentVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const checkedId = step.phase === 'check' ? step.rows[step.rows.length - 1]?.employee_id : null
     const decided = step.phase === 'check' ? new Map(step.rows.map(r => [`${r.employee_id}:${r.department_id}`, r.kept])) : null
     const single = new Set(run.input.map(r => r.employee_id).filter((id, i, all) => all.filter(x => x === id).length === 1))
@@ -48,5 +48,16 @@ export default function PrimaryDepartmentVisual() {
         <tbody>{step.rows.map((r, i) => <tr key={i}><td style={CELL}>{r.employee_id}</td><td style={CELL}>{r.department_id}</td></tr>)}</tbody>
       </table>}
     </>
-  }} renderReasoning={() => <p>An employee with one association keeps it whatever its flag. An employee with several keeps the row flagged Y, so the output has exactly one department per employee.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PrimaryDepartmentVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>An employee with one association keeps it whatever its flag. An employee with several keeps the row flagged Y, so the output has exactly one department per employee.</p>} />
 }

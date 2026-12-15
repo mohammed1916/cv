@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RopeTreeView from './RopeTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,19 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <RopeTreeView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function ExtractKthCharacterFromRopeTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RopeTreeView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>A rope node stores the total length of its subtree. The left child's length says how many positions lie to the left, so one comparison picks the side.</p>
       <p>When the index moves right, the left length is subtracted first so the index is relative to the right child.</p>

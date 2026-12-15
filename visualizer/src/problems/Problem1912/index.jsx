@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const definition = {
@@ -37,10 +38,7 @@ function ChipRow({ label, items, highlight }) {
   </div>
 }
 
-export default function Problem1912Visualizer() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
       const movies = step.state.unrented
       return <>
         <section aria-label="Unrented copies by movie">
@@ -56,7 +54,20 @@ export default function Problem1912Visualizer() {
         </section>
         <output aria-label="Operation result">{step.op >= 0 && step.result !== null ? `Result: ${JSON.stringify(step.result)}` : step.op >= 0 ? 'Update applied.' : 'All results are ready.'}</output>
       </>
-    }}
+    }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem1912Visualizer() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
+    definition={definition}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Each movie keeps its unrented shops in price order, so search reads the cheapest few. Rented copies live in one global order that report reads.</p>

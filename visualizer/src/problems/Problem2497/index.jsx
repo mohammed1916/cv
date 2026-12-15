@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Node values" length={run.input.vals.length} valueAt={index => run.input.vals[index]} active={step.index} roleAt={index => (step.marked.includes(index) ? 'neighbour' : '')} />
+  <output aria-label="Best star sum">{`Best star sum so far: ${step.best ?? '(none)'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumStarSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Node values" length={run.input.vals.length} valueAt={index => run.input.vals[index]} active={step.index} roleAt={index => (step.marked.includes(index) ? 'neighbour' : '')} />
-    <output aria-label="Best star sum">{`Best star sum so far: ${step.best ?? '(none)'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A star uses one center and at most k of its edges. Only positive neighbour values can help the sum.</p>
     <p>For each center, sort its neighbours by value and take the largest positive ones up to k.</p>
   </>} />

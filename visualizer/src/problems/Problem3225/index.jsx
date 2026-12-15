@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function MaximumScoreFromGridOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="black height per column" length={run.input.grid.length}
       valueAt={i => (step.heights ? step.heights[i] : 0)} active={-1} />
     <output aria-label="Height choice score">{step.score == null
       ? 'Trying height choices.'
       : `heights ${step.heights.join(', ')}: score ${step.score}, best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumScoreFromGridOperations() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An operation blacks a column from the top down to one row, so a column's several operations collapse to its tallest one. Each column is therefore one number, its height.</p>
     <p>A white cell scores when a neighbouring column is taller than the cell's row. Trying every height combination on a small grid finds the best total.</p>
   </>} />

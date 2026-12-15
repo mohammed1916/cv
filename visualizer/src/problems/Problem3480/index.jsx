@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function MaximizeSubarraysAfterRemovingOneConflictingPair() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Right ends" length={run.input.n} valueAt={i => i + 1} active={step.at}
       roleAt={i => (step.right > 0 && i + 1 <= step.right ? 'counted' : '')} />
     <output aria-label="Pair state">{`skip pair ${step.skip >= 0 ? `[${run.input.conflictingPairs[step.skip]}]` : 'none'}, right ${step.right}, blocked ${step.blocked}, total ${step.total}, best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeSubarraysAfterRemovingOneConflictingPair() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A subarray is bad when it contains both members of one remaining pair. For a fixed right end, the bad left ends form a prefix, so only the largest blocking left end matters.</p>
     <p>Trying each removal and sweeping the right ends keeps the work small enough to follow frame by frame.</p>
   </>} />

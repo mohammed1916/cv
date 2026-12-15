@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function IncrementSubmatrices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const grid = step.grid ?? Array.from({ length: run.input.n }, () => Array(run.input.n).fill(0))
     const [ar, ac] = step.cell ?? [-1, -1]
     return <table aria-label="Count grid" className="algorithm-grid">
       <tbody>{grid.map((row, r) => <tr key={r}>{row.map((value, c) => <td key={c} data-role={r === ar && c === ac ? 'active' : undefined} className={r === ar && c === ac ? 'is-active' : ''}>{value}</td>)}</tr>)}</tbody>
     </table>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function IncrementSubmatrices() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Adding one to a rectangle is the same as adding one at its corners of a two-dimensional difference grid.</p>
     <p>Two-dimensional prefix sums then recover the count for every cell in one pass.</p>
   </>} />

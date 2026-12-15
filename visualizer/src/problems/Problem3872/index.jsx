@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3872,
   phases: [
     { id: 'start', label: 'Start', description: 'Two neighbours always form a run of 2.' },
     { id: 'check', label: 'Check window', description: 'Can this window be made arithmetic with one change?' },
@@ -27,12 +29,26 @@ const definition = {
   ],
 }
 
-export default function LongestArithmeticOneChange() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Array" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.b}
       roleAt={i => (step.a >= 0 && i >= step.a && i <= step.b ? 'window' : '')} />
     <output aria-label="Best">{`Window [${step.a}..${step.b}], best ${step.best}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestArithmeticOneChange() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A window is fixable when one position can be dropped and the rest sit on one integer step. The changed value can then be set to continue that step.</p>
   </>} />

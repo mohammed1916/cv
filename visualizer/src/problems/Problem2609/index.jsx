@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -35,8 +36,7 @@ const definition = {
   ],
 }
 
-function LongestBalancedSubstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const inWindow = i => step.windowStart !== null && i >= step.windowStart && i <= step.windowEnd
     return <>
       <IndexedSequence label="String s" length={run.input.s.length} active={step.index ?? -1}
@@ -46,7 +46,18 @@ function LongestBalancedSubstring() {
         Zeros in run: {step.zeros} · Ones in run: {step.ones} · Best: {step.best}
       </output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+function LongestBalancedSubstring() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>l marks the start of the balanced block being checked and r marks the character being read.</p>
     <p>A balanced substring has the form 0...01...1 with equal counts. Each one can close a block of length 2 * ones when the one count does not exceed the current zero run.</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,22 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Coupons" length={run.input.code.length} valueAt={index => `${run.input.code[index] || '(empty)'} · ${run.input.business_line[index]}`} active={step.index} roleAt={index => (index === step.index ? (step.phase === 'keep' ? 'kept' : step.phase === 'drop' ? 'rejected' : '') : '')} />
+  <output aria-label="Kept">{`Kept so far: ${step.kept}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function CouponValidator() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Coupons" length={run.input.code.length} valueAt={index => `${run.input.code[index] || '(empty)'} · ${run.input.business_line[index]}`} active={step.index} roleAt={index => (index === step.index ? (step.phase === 'keep' ? 'kept' : step.phase === 'drop' ? 'rejected' : '') : '')} />
-    <output aria-label="Kept">{`Kept so far: ${step.kept}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each coupon is judged on three independent rules: a non-empty code of letters, digits and underscores; a known business line; and an active flag.</p>
     <p>The kept coupons are then sorted by the fixed business order, and by code inside each group.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import DisjointSubtreePairsView from "./DisjointSubtreePairsView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2479",
@@ -26,11 +27,22 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <DisjointSubtreePairsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaxXorNonOverlappingSubtrees() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <DisjointSubtreePairsView run={run} step={step} />}
+      edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           Each node's subtree sum is computed from its leaves upward. Two nodes can both be chosen only when neither is an ancestor of the other. The table tests every pair and keeps the largest XOR of disjoint sums.

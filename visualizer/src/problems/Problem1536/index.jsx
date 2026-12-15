@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function BinaryGridSwaps() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Row positions (top to bottom)" length={step.order.length} valueAt={index => `row ${step.order[index]}`} active={step.row} />
     <output aria-label="Swaps">{`Adjacent swaps so far: ${step.swaps}`}</output>
     <output aria-label="Input size">{`Grid size: ${run.input.grid.length} by ${run.input.grid.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BinaryGridSwaps() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Position i needs a row with at least n - 1 - i trailing zeros, so the top rows need the most zeros.</p>
     <p>Taking the nearest suitable row and moving it up one swap at a time keeps the other rows in their relative order, which is what makes the total minimal.</p>
   </>} />

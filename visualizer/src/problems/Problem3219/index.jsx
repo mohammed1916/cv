@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function Cake() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const h = [...run.input.horizontalCut].sort((a, b) => b - a)
     const v = [...run.input.verticalCut].sort((a, b) => b - a)
     return <>
@@ -36,7 +36,18 @@ export default function Cake() {
       <IndexedSequence label="Vertical cut costs (largest first)" length={v.length} valueAt={i => v[i]} active={step.v < v.length ? step.v : -1} roleAt={i => (i < step.v ? 'made' : '')} />
       <output aria-label="Piece counts">{`Pieces: ${step.hp} horizontal by ${step.vp} vertical. Total cost: ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Cake() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A horizontal cut crosses every vertical strip, so its cost is multiplied by the number of vertical pieces at that moment, and the reverse for vertical cuts.</p>
     <p>Making the most expensive cut first is the greedy choice: a cut made later is multiplied by at least as many pieces.</p>
   </>} />

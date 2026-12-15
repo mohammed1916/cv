@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import GoodGroupView from "./GoodGroupView";
-import { code, python, parseInput, buildTrace } from "./algorithm";
+import { code, python, parseInput, buildTrace } from './algorithm'
 
 const definition = {
   number: "3272",
@@ -36,11 +37,7 @@ const definition = {
   ],
 };
 
-export default function GoodIntegersVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <div>
           <IndexedSequence label="Palindromes with n digits" length={step.candidates.length}
             active={Math.max(0, step.index)} valueAt={index => step.candidates[index].text}
@@ -48,7 +45,21 @@ export default function GoodIntegersVisualizer() {
           <GoodGroupView run={run} step={step} />
           <p>k = {run.input.k}.</p>
         </div>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GoodIntegersVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -41,8 +42,7 @@ function TreeNode({ node, depth = 0 }) {
   </div>
 }
 
-export default function DesignAnExpressionTreeWithEvaluateFunction() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <section aria-label="Subtrees on the stack">
       <h3 style={{ color: 'var(--text)' }}>Subtrees waiting on the stack</h3>
       <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'flex-start' }}>
@@ -51,7 +51,18 @@ export default function DesignAnExpressionTreeWithEvaluateFunction() {
       </div>
     </section>
     <output aria-label="Current step" style={{ display: 'block', marginTop: 10, color: 'var(--text)' }}>{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignAnExpressionTreeWithEvaluateFunction() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each operator's two operands are the two most recent subtrees, which is why a stack builds the tree bottom up.</p>
     <p>Evaluating while combining gives the same value as evaluating the finished tree, and it needs no extra pass.</p>
   </>} />

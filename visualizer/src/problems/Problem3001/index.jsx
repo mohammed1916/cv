@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,8 @@ const definition = {
   ],
 }
 
-export default function CaptureTheQueen() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
     const board = Array.from({ length: 8 }, () => new Array(8).fill('·'))
     board[run.rook[0] - 1][run.rook[1] - 1] = 'R'
     board[run.bishop[0] - 1][run.bishop[1] - 1] = 'B'
@@ -36,7 +37,22 @@ export default function CaptureTheQueen() {
       <MatrixGrid label="Board (row = a, column = b; R rook, B bishop, Q queen)" matrix={board} showFlatIndices={false} />
       <output aria-label="Check">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function CaptureTheQueen() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A rook captures along its row or column and a bishop along its diagonal, provided no other piece stands between them.</p>
     <p>If neither piece lines up with the queen unblocked, one quiet move repositions a piece so that it does, which gives two.</p>
   </>} />

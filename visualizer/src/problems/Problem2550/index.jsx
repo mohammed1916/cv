@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function MonkeyCollisions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Monkeys landing on each vertex" length={run.n} valueAt={i => step.counts[i]}
       active={-1} roleAt={i => (step.counts[i] > 1 ? 'collision' : '')} />
     <output aria-label="Choices">{`Total choices 2^${run.n} = ${2 ** run.n}; collision choices = total - 2`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MonkeyCollisions() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>If no two monkeys share a vertex, each vertex receives exactly one monkey, which forces all monkeys to face the same way.</p>
     <p>So only the all-clockwise and all-anticlockwise choices avoid collisions, and the answer is 2^n - 2.</p>
   </>} />

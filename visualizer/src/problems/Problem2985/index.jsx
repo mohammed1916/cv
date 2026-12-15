@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = "JSON object with an Orders table"
 const complexity = "One pass over the compressed rows, keeping two running sums."
@@ -57,9 +58,8 @@ function Table({ columns, rows }) {
   </div>
 }
 
-export default function KnowledgeDerivedSqlProblem() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <section aria-label="Table state">
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <section aria-label="Table state">
       <h3>Working table</h3>
       <p>{step?.message}</p>
       <Table columns={step?.columns ?? []} rows={step?.rows ?? []} />
@@ -67,7 +67,23 @@ export default function KnowledgeDerivedSqlProblem() {
       {step?.phase === 'done'
         ? <Table columns={step.columns} rows={run.result} />
         : <p>The result is written at the final step.</p>}
-    </section>}
+    </section>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function KnowledgeDerivedSqlProblem() {
+  return <GuidedProblemWorkspace definition={definition}
+    renderVisual={renderStep} edgeCases={edgeCases}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>This is a knowledge-derived teaching model. The sample tables were invented for this visualization.</p>

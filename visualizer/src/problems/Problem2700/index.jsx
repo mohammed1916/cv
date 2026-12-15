@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { parseInput, buildTrace, code } from './algorithm'
 
@@ -30,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function DifferencesBetweenTwoObjects() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     // Each differing key is one row: its path, the value in obj1, and the value in obj2.
     const rows = Object.entries(step.diff ?? {}).map(([path, [x, y]]) => ({ path, obj1: JSON.stringify(x ?? null), obj2: JSON.stringify(y ?? null) }))
     const current = rows.length - 1
@@ -39,5 +39,17 @@ export default function DifferencesBetweenTwoObjects() {
       <RecordStateTable label="Keys that differ" columns={['path', 'obj1', 'obj2']} rows={rows} activeRow={step.phase === 'differ' ? current : -1} />
       {step.phase === 'done' && <pre style={{ color: 'var(--text)', whiteSpace: 'pre-wrap' }}>{JSON.stringify(run.result)}</pre>}
     </section>
-  }} renderReasoning={({ step }) => <p>{step.message ?? 'Keys present on only one side are compared against undefined.'}</p>} />
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DifferencesBetweenTwoObjects() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message ?? 'Keys present on only one side are compared against undefined.'}</p>} />
 }

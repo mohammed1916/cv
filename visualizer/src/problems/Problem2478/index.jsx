@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <DPTable title={`Ways by end position (rows) and parts (columns), s = ${run.input.s}`} values={step.table}
+    activeCell={step.parts > 0 ? { row: step.end, column: step.parts } : null} />
+  <output aria-label="Result">{step.total === null ? `Ending at digit ${step.end} of ${run.input.s.length}` : `Answer: ${step.total}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function NumberOfBeautifulPartitions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <DPTable title={`Ways by end position (rows) and parts (columns), s = ${run.input.s}`} values={step.table}
-      activeCell={step.parts > 0 ? { row: step.end, column: step.parts } : null} />
-    <output aria-label="Result">{step.total === null ? `Ending at digit ${step.end} of ${run.input.s.length}` : `Answer: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A valid part opens with a prime digit and closes with a non-prime digit, so a cut is legal only after a non-prime digit.</p>
     <p>Each cell adds up the ways to finish the earlier prefix with one fewer part, using only starts that leave the part long enough.</p>
   </>} />

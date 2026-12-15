@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,15 +27,25 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const costs = run.input.costs
+  return <>
+    <IndexedSequence label="Worker costs" length={costs.length} valueAt={i => costs[i]} active={step.picked}
+      roleAt={i => (step.hired.includes(i) ? 'hired' : step.front.includes(i) || step.back.includes(i) ? 'candidate' : '')} />
+    <output aria-label="Total cost">{`Total cost so far: ${step.total}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function TotalCostToHire() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const costs = run.input.costs
-    return <>
-      <IndexedSequence label="Worker costs" length={costs.length} valueAt={i => costs[i]} active={step.picked}
-        roleAt={i => (step.hired.includes(i) ? 'hired' : step.front.includes(i) || step.back.includes(i) ? 'candidate' : '')} />
-      <output aria-label="Total cost">{`Total cost so far: ${step.total}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the first and last few workers can be hired next, so two pools of candidates are enough. Each pool is a heap ordered by cost, then by index.</p>
     <p>After a hire, the pool that lost a worker takes the next unassigned worker from its side, so every pool keeps its size.</p>
   </>} />

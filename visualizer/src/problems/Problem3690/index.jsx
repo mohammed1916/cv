@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,14 +28,26 @@ const definition = {
   ],
 }
 
-export default function SplitAndMergeArrayTransformation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Current array" length={step.array.length} valueAt={i => step.array[i]} active={-1}
       roleAt={i => (step.array[i] === step.target[i] ? 'match' : '')} />
     <IndexedSequence label="Target array" length={step.target.length} valueAt={i => step.target[i]} active={-1} />
     <output aria-label="Operation count">{`depth ${step.depth}, ${step.ok === true ? 'target reached' : step.ok === false ? 'unreachable' : 'searching'} for ${run.input.nums1.length} values`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>An operation cuts one contiguous block out of the array and reinserts it somewhere else. Breadth-first search tries all single operations first, so the first time the target appears, its depth is the minimum.</p>
     <p>A set of seen arrangements prevents expanding the same state twice.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SplitAndMergeArrayTransformation() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

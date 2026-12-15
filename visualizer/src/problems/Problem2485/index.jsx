@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Numbers 1 to n" length={run.input.n} valueAt={index => index + 1} roleAt={index => (index + 1 === step.x ? 'pivot' : index + 1 < step.x ? 'left' : '')} active={Math.max(step.x - 1, -1)} indexOffset={1} />
+  <output aria-label="Sums">{`Left sum: ${step.left}. Right sum: ${step.right}.`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function PivotInteger() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Numbers 1 to n" length={run.input.n} valueAt={index => index + 1} roleAt={index => (index + 1 === step.x ? 'pivot' : index + 1 < step.x ? 'left' : '')} active={Math.max(step.x - 1, -1)} indexOffset={1} />
-    <output aria-label="Sums">{`Left sum: ${step.left}. Right sum: ${step.right}.`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The sum from 1 to x grows as x grows, and the sum from x to n shrinks, so there is at most one x where they are equal.</p>
     <p>Keeping the left sum as a running total gives the right sum from the overall total, so each check is constant time.</p>
   </>} />

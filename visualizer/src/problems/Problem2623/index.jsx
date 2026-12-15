@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import MemoView from './MemoView'
 
@@ -30,9 +31,20 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => <MemoView view={step.view} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Memoize() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <MemoView view={step.view} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>The cache maps an argument list to its answer. A repeated list is a hit and skips the real function.</p>
       <p>Serialising the arguments into a key lets equal lists match even though each call creates a new array.</p>

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -30,8 +31,8 @@ const definition = {
   ],
 }
 
-export default function LongestSubsequenceSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <>
     <DPTable
       title="best[s]: longest length reaching sum s"
       values={[step.best.map(v => (v === null ? '–' : v))]}
@@ -39,7 +40,18 @@ export default function LongestSubsequenceSum() {
       activeCell={step.cell === null ? null : { row: 0, column: step.cell }}
     />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestSubsequenceSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Scanning sums from high to low means a number updates best[s] only from values computed before this number was considered, so it is never used twice.</p>
     <p>Each sum keeps only the longest subsequence found so far, because a longer one with the same sum is always at least as good.</p>
   </>} />

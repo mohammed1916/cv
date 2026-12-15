@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function MinimumMergedDiameter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
     <table aria-label="Diameter search">
       <tbody>
         <tr><th scope="row">Step</th><td>{step.label}</td></tr>
         <tr><th scope="row">Value</th><td>{step.value ?? '-'}</td></tr>
       </tbody>
     </table>
-  )} renderReasoning={() => <>
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumMergedDiameter() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Joining two trees with one edge never produces a longer diameter than the larger original diameter, unless the two halves must cross through the new edge.</p>
     <p>The crossing path runs from the far side of the first tree, through its centre, across the new edge, and into the second tree, so it has length ceil(d1 / 2) plus ceil(d2 / 2) plus 1.</p>
   </>} />

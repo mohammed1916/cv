@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -36,8 +37,7 @@ function rowsOf(s) {
   return rows
 }
 
-export default function CheckIfDigitsAreEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <div aria-label="Every round of the reduction" style={{ display: 'grid', gap: 4, marginBottom: 8 }}>
       {rowsOf(run.input.s).map((row, round) => {
         const current = run.input.s.length - step.row.length
@@ -51,7 +51,18 @@ export default function CheckIfDigitsAreEqual() {
       active={step.at >= 0 ? step.at : -1}
       roleAt={i => (step.at >= 0 && i === step.at ? 'l' : step.at >= 0 && i === step.at + 1 ? 'r' : '')} />
     <output aria-label="Next row so far">{step.next.length ? step.next.join(' ') : 'not built yet'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CheckIfDigitsAreEqual() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each round replaces every neighbouring pair with the sum of its digits modulo 10, so the row loses one digit per round.</p>
     <p>When two digits remain, the answer is simply whether they are equal. The visual shows each pair as it is combined.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MaximumTotalSubarrayValueII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at >= 0 ? step.at : -1}
       roleAt={i => (step.chosen.some(c => i >= c.l && i <= c.r) ? 'chosen' : '')} />
     <section aria-label="Candidate heap">
@@ -36,8 +36,21 @@ export default function MaximumTotalSubarrayValueII() {
       <ol>{step.candidates.slice(0, 5).map(c => <li key={`${c.l}-${c.r}`}>{`[${c.l}..${c.r}] value ${c.value}`}</li>)}</ol>
     </section>
     <output aria-label="Running total">{`chosen ${step.chosen.length} of ${run.input.k}, total ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>For a fixed left end, shrinking the right end never increases max minus min. So each left end forms a chain of values that only goes down, and the k best subarrays are found by merging the chains with a heap.</p>
     <p>Each pop removes one chosen subarray and exposes the next shorter one from the same left end.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumTotalSubarrayValueII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

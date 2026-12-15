@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function PermutationsIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <p aria-label="Prefix">{`Prefix so far: [${step.prefix.join(', ')}]`}</p>
     <p>{`Rank still to find: ${step.rest}`}</p>
     {step.candidates.length > 0 && <table aria-label="Candidates at this position">
@@ -39,7 +39,18 @@ export default function PermutationsIV() {
       </tr>)}</tbody>
     </table>}
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PermutationsIV() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Alternating permutations of a prefix's remaining values can be counted from how many odd and even values remain and the parity of the last one placed.</p>
     <p>For each position, the values are tried in increasing order, and each one whose block of completions lies entirely before the target rank is skipped in one step.</p>
   </>} />

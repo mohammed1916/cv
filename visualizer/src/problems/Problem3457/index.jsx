@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function EatPizzas() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Pizzas, heaviest first" length={step.ranked.length} valueAt={i => step.ranked[i]}
       active={step.gain ?? -1}
       roleAt={i => (i === step.partner ? 'discarded' : step.gained.includes(i) ? 'gained' : '')} />
     <output aria-label="Weight gained so far">{`Day ${step.day}, total gained ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EatPizzas() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Odd days gain the heaviest pizza they eat, and even days gain the second heaviest, so the largest pizzas are best spent as odd-day gains.</p>
     <p>Each even day must also eat a heavier pizza that is not counted. Pairing the leftover pizzas in order lets every even day discard the pizza just above its gain.</p>
   </>} />

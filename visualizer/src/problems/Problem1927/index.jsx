@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,14 +29,24 @@ const definition = {
   ],
 }
 
-export default function SumGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const half = run.input.num.length / 2
     return <>
       <IndexedSequence label="Characters" length={run.input.num.length} valueAt={i => run.input.num[i]} roleAt={i => (i < half ? 'left' : 'right')} />
       <output aria-label="Counts">{step.stats ? `Left: ${step.stats.cl} ?, sum ${step.stats.sl} · Right: ${step.stats.cr} ?, sum ${step.stats.sr}` : 'Counts appear after the split.'}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumGame() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Alice fills one question mark per turn and Bob fills another. If the count of question marks is odd, Alice makes the final move and can always make the halves differ.</p>
     <p>If the count is even, Bob can answer each move, and the only remaining question is whether the fixed sums can be pushed to equal; the formula compares the two halves directly.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,16 +28,28 @@ const definition = {
   ],
 }
 
-export default function CappedSubsetSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const { nums, k } = run.input
     const roleAt = i => (Math.min(nums[i], step.cap) === nums[i] ? '' : 'capped')
     return <>
       <IndexedSequence label="nums" length={nums.length} valueAt={i => Math.min(nums[i], step.cap || nums[i])} roleAt={roleAt} />
       <output aria-label="Cap">{`Cap ${step.cap || '-'} of ${nums.length}; target sum ${k}${step.answer === null ? '' : `: ${step.answer ? 'reachable' : 'not reachable'}`}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const renderReasoning = () => <>
     <p>A cap x replaces each value with the smaller of the value and x. Only the capped values matter for the subset-sum check.</p>
     <p>For each cap, a table of reachable sums is built one value at a time, going down from k so that each value is used at most once.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CappedSubsetSums() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,13 +26,25 @@ const definition = {
   ],
 }
 
-export default function LexicographicallySmallestAfterReverse() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="original letters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={-1}
       roleAt={i => (step.k === null ? '' : (step.side === 'front' ? (i < step.k ? 'reversed' : '') : (i >= run.input.s.length - step.k ? 'reversed' : '')))} />
     <output aria-label="Candidate">{step.k === null ? `best ${step.best}` : `candidate ${step.candidate}; best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Exactly one operation is required, so the answer is the smallest string among all prefix reversals and all suffix reversals.</p>
     <p>Trying each length in both directions covers every allowed result.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function LexicographicallySmallestAfterReverse() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

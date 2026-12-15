@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -22,11 +23,21 @@ const definition = {
   ],
 }
 
-export default function AbbreviateProduct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Range being multiplied" length={run.input.right - run.input.left + 1} valueAt={index => run.input.left + index} active={step.index} indexOffset={run.input.left} />
     <output aria-label="Trailing zeros">{`Trailing zeros removed so far: ${step.zeros}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AbbreviateProduct() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each trailing zero comes from one factor of 2 paired with one factor of 5, so counting both and removing the smaller count gives the zeros to report.</p>
     <p>The first digits come from summing base-10 logarithms, and the last digits come from multiplying modulo a power of ten.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -42,8 +43,7 @@ function SplitOptions({ best, x, chosen }) {
   </table>
 }
 
-export default function MinimumCostToSplitIntoOnes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Best cost table">
       <thead><tr><th scope="col">Size</th><th scope="col">Best cost</th></tr></thead>
       <tbody>{step.best.map((cost, size) => size === 0 || size > (step.x ?? 0) ? null
@@ -51,7 +51,18 @@ export default function MinimumCostToSplitIntoOnes() {
     </table>
     <SplitOptions best={step.best} x={step.x} chosen={step.a} />
     <output aria-label="Split status">{step.a ? `Best split of ${step.x}: ${step.a} + ${step.x - step.a}` : `Target size ${run.input.n}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostToSplitIntoOnes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Splitting x into parts a and b costs a times b, and each part can be split further at its own best cost.</p>
     <p>Each pair of unit pieces is separated exactly once over all splits, so the total is the same for every order, and the table confirms it.</p>
   </>} />

@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import NearestOppositeView from './NearestOppositeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3880,
   phases: [
     { id: 'start', label: 'Start', description: 'No pair has been seen yet.' },
     { id: 'scan', label: 'Scan', description: 'Visit the next index.' },
@@ -33,8 +35,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <NearestOppositeView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumAbsoluteDifferenceBetweenTwoValues() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <NearestOppositeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>A 1 and a 2 form a pair with the nearest opposite value seen before them, so only the latest index of each value needs to be remembered.</p>
     <p>Each index is checked once against the other value, giving a linear scan.</p>
   </>} />

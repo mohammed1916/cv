@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 import JobView from './JobView'
 
@@ -27,8 +28,19 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <JobView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function DesignCancellableFunction() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <JobView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Cancel is checked before each step is allowed to complete. Steps already finished stay finished; the one that would end after the cancel point gets the Cancelled error instead.</p>
     <p>If the job finishes first, its return value is the promise's result.</p>
   </>} />

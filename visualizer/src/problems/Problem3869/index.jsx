@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3869,
   phases: [
     { id: 'start', label: 'Start', description: 'No number has been checked yet.' },
     { id: 'count', label: 'Fancy', description: 'This number is fancy, so count it.' },
@@ -29,12 +32,27 @@ const definition = {
   ],
 }
 
-export default function CountFancyNumbers() {
-  const values = run => Array.from({ length: run.input.r - run.input.l + 1 }, (_, i) => run.input.l + i)
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const values = run => Array.from({ length: run.input.r - run.input.l + 1 }, (_, i) => run.input.l + i)
+
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Range" length={values(run).length} valueAt={i => values(run)[i]} active={step.x === null ? -1 : step.x - run.input.l} />
     <output aria-label="Count">{`Fancy so far: ${step.count}${step.x === null ? '' : `, digit sum ${step.total}`}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountFancyNumbers() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A good number has strictly monotone digits, and a single digit is always good. A number is fancy if it is good, or if its digit sum is good.</p>
   </>} />

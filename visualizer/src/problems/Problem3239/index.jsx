@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,14 +29,29 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
+  const pair = step.pair ? step.pair.map(([row, col]) => ({ row, col })) : []
+  return <>
+    <MatrixGrid label="Binary grid" matrix={run.input.grid} highlightedCells={pair} />
+    <output aria-label="Flip totals">{`Row flips: ${step.rowFlips}, column flips: ${step.colFlips}`}</output>
+  </>
+}
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function MinFlipsPalindromic() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const pair = step.pair ? step.pair.map(([row, col]) => ({ row, col })) : []
-    return <>
-      <MatrixGrid label="Binary grid" matrix={run.input.grid} highlightedCells={pair} />
-      <output aria-label="Flip totals">{`Row flips: ${step.rowFlips}, column flips: ${step.colFlips}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A row is a palindrome when each cell matches its mirror across the middle. Each mismatched pair costs one flip, so the row cost is the number of mismatched pairs in all rows.</p>
     <p>The same count run down the columns gives the column cost, and the answer is the smaller of the two.</p>
   </>} />

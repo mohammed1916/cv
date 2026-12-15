@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,15 +30,25 @@ const definition = {
   ],
 }
 
-export default function ShortestSubarrayOrII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums } = run.input
     const roleOf = i => (step.left <= i && i <= step.right ? 'window' : '')
     return <>
       <IndexedSequence label="Values" length={nums.length} valueAt={i => nums[i]} active={Math.max(step.right, 0)} roleAt={roleOf} />
       <output aria-label="Window OR">{`Window ${step.left}-${step.right}, OR ${step.windowOr}, k ${run.input.k}, best ${step.best ?? 'none'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ShortestSubarrayOrII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>For each right end, the window OR only grows as the window widens, so once it reaches k the left end can move right to look for a shorter window.</p>
     <p>Per-bit counts let the window remove a value on the left without recomputing the OR, since a bit stays set while any value in the window still has it.</p>
   </>} />

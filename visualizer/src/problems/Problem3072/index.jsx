@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FenwickView from '../../components/shared/FenwickView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function DistributeElementsTwoArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Input values" length={run.input.length} valueAt={i => run.input[i]} active={step.index ?? -1} roleAt={i => (step.arr1.includes(run.input[i]) ? 'arr1' : step.arr2.includes(run.input[i]) ? 'arr2' : '')} />
     <output aria-label="Decision">{step.index === null ? step.message : `Value ${step.value}: greater counts ${step.g1} (arr1) and ${step.g2} (arr2), goes to arr${step.target}`}</output>
     <div className="fenwick-pair">
@@ -37,7 +37,18 @@ export default function DistributeElementsTwoArrays() {
     </div>
     <p>{`arr1 = [${step.arr1.join(', ')}]`}</p>
     <p>{`arr2 = [${step.arr2.join(', ')}]`}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DistributeElementsTwoArrays() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each array's count of larger values is a prefix query on a Fenwick tree indexed by value rank, subtracted from the array length.</p>
     <p>Ties go to the shorter array, so the two arrays stay balanced when the counts are equal.</p>
   </>} />

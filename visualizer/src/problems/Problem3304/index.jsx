@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -30,18 +31,28 @@ const definition = {
   ],
 }
 
-export default function KthCharacterGameOneVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <IndexedSequence label="Built word" length={step.word.length} active={step.active}
             valueAt={i => step.word[i]}
             roleAt={i => (step.phase === 'append' && i >= step.word.length - (step.word.length / 2) ? 'appended' : '')} />
           <output aria-label="Current k-th character">{step.phase === 'done' ? `Answer: ${step.result}` : `Length ${step.length} of k = ${run.input.k}`}</output>
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthCharacterGameOneVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   )

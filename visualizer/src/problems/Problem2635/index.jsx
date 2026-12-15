@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, TRANSFORMS } from './algorithm'
 
@@ -29,9 +30,7 @@ const definition = {
   ],
 }
 
-export default function ApplyTransformOverEachElement() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       const { arr } = run.input
       const focus = step.view.focus
       return <section aria-label="Transform state">
@@ -39,7 +38,20 @@ export default function ApplyTransformOverEachElement() {
         <IndexedSequence label="Input" length={arr.length} active={focus} valueAt={index => arr[index]} roleAt={index => (index < step.view.out.length ? 'mapped' : '')} />
         <IndexedSequence label="Output" length={step.view.out.length} active={step.view.out.length - 1} valueAt={index => step.view.out[index]} roleAt={index => `from index ${index}`} />
       </section>
-    }}
+    }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ApplyTransformOverEachElement() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>A map builds a new list of the same length. The callback sees each element and its position, and its return value goes into the output at the same index.</p>
       <p>{step.view.next !== undefined ? `Current mapped value: ${step.view.next}.` : 'The input list is never changed.'}</p>

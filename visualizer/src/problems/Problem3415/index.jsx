@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
 import { meta } from './meta'
 
@@ -30,11 +31,21 @@ function RowTable({ rows, columns }) {
   </table>
 }
 
-export default function Problem3415() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <RowTable rows={step.rows} columns={step.rows[0] && 'description' in step.rows[0] ? ['product_id', 'product_name', 'description'] : ['product_id', 'product_name']} />
     <output aria-label="Current state">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem3415() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A pattern of exactly three digit characters matches anywhere in the text, so the test does not need to know where the digits sit.</p>
     <p>A longer run such as 9876 contains several overlapping three-digit windows, so it qualifies once.</p>
   </>} />

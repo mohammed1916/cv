@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,27 @@ const definition = {
   ],
 }
 
-export default function MinimumCoinsForFruits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Cost to finish from each fruit" length={run.input.prices.length} valueAt={i => step.values[i]}
       active={step.fruit - 1} roleAt={i => (step.lo > 0 && i + 1 >= step.lo && i + 1 <= Math.min(step.hi, run.input.prices.length) ? 'reach' : '')} />
     <output aria-label="Fruit">{step.fruit <= run.input.prices.length ? `Fruit ${step.fruit} price ${run.input.prices[step.fruit - 1]}` : 'Past the last fruit'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MinimumCoinsForFruits() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Buying fruit i gives fruits i+1 through 2i for free, so the next purchase must fall inside that reach or immediately after it.</p>
     <p>Working backward from the last fruit means each cost is already known when it is needed.</p>
   </>} />

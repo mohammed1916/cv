@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function Mailboxes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const inRange = i => step.range !== null && i >= step.range[0] && i <= step.range[1]
     const roleAt = i => (step.median !== null && i === step.median ? 'mailbox' : inRange(i) ? 'run' : '')
     return <>
@@ -40,7 +40,18 @@ export default function Mailboxes() {
         activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />}
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Mailboxes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>One mailbox serving a run of neighbouring houses is cheapest at the median house of that run.</p>
     <p>The layered table adds one mailbox at a time: the last run starts after some prefix that the earlier mailboxes already cover.</p>
   </>} />

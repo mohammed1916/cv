@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -33,14 +34,24 @@ const definition = {
   ],
 }
 
-export default function MaximumMinimumSumsSubsequences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Sorted values a" length={step.a.length} valueAt={index => step.a[index]}
       active={step.x} roleAt={index => (index <= step.x ? 'counted' : '')} />
     <IndexedSequence label="Prefix sums H" length={step.H.length} valueAt={index => (step.H[index] === null ? '–' : String(step.H[index]))}
       active={step.d ?? -1} roleAt={index => (step.H[index] !== null ? 'filled' : '')} />
     <p>Running total: {step.total === null ? 'not yet' : String(step.total)}</p>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumMinimumSumsSubsequences() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A subsequence's minimum and maximum are its smallest and largest sorted positions, so each pair of positions contributes once for every valid choice of middle elements.</p>
   </>} />

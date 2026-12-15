@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Zigzag values in walk order" length={run.z.length} valueAt={i => run.z[i]} active={step.at ?? -1}
+    roleAt={i => (i <= (step.at ?? -1) ? 'placed' : '')} />
+  <output aria-label="Sum">{step.phase === 'done' ? `Total: ${run.result}` : 'Total not known yet'}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumSumOfEdgeValues() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Zigzag values in walk order" length={run.z.length} valueAt={i => run.z[i]} active={step.at ?? -1}
-      roleAt={i => (i <= (step.at ?? -1) ? 'placed' : '')} />
-    <output aria-label="Sum">{step.phase === 'done' ? `Total: ${run.result}` : 'Total not known yet'}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The larger values go in the middle of the walk so that each large value is multiplied by two large neighbours.</p>
   </>} />

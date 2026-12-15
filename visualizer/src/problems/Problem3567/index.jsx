@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,24 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <MatrixGrid label="Grid" matrix={run.input.grid} highlightedCells={step.window ? step.window.cells : []}
+    activeCell={step.window ? { row: step.window.row, col: step.window.col } : null} />
+  <MatrixGrid label="Answer so far" matrix={step.answer.map(row => row.map(v => v))} tone="accent" showRowLabels={false} />
+  <output aria-label="Window status">{step.message}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SlidingMinDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <MatrixGrid label="Grid" matrix={run.input.grid} highlightedCells={step.window ? step.window.cells : []}
-      activeCell={step.window ? { row: step.window.row, col: step.window.col } : null} />
-    <MatrixGrid label="Answer so far" matrix={step.answer.map(row => row.map(v => v))} tone="accent" showRowLabels={false} />
-    <output aria-label="Window status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Equal values are one value for this problem: the gap is taken between distinct values in the window, so a window of repeated numbers has a gap of 0.</p>
     <p>Sorting the distinct values puts the closest pair next to each other, so only neighboring gaps need checking.</p>
   </>} />

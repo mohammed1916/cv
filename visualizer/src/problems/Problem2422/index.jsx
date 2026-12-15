@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import EndMergeView from "./EndMergeView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <EndMergeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MergeOperationsPalindrome() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <EndMergeView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           Two pointers grow a left group and a right group from the ends. When the groups are equal they match and move inward. Otherwise the smaller group must merge with its neighbour, since merging is the only way to grow it.

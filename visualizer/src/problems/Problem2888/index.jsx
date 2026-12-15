@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import StackView from './StackView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -23,8 +24,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <StackView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ReshapeDataConcatenate() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <StackView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Vertical stacking adds rows, not columns. Both tables have the same columns, so each row fits straight under the last one.</p>
     <p>Each DataFrame numbers its rows from 0. Without ignore_index the result would hold two rows labelled 0, so the labels are rebuilt from the top.</p>
     <p>Concatenating does no matching or de-duplicating: a student listed in both tables appears twice.</p>

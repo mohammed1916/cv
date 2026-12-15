@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumValidStringsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Target characters" length={run.input.target.length} valueAt={i => run.input.target[i]} active={step.p} />
     <table aria-label="Reach and cost">
       <thead><tr><th>Position</th><th>Reach</th><th>Cost</th></tr></thead>
@@ -36,7 +36,18 @@ export default function MinimumValidStringsI() {
       </tr>)}</tbody>
     </table>
     <output aria-label="Result">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumValidStringsI() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A valid string is any prefix of a word, so a piece starting at a position is valid for every length up to its reach.</p>
     <p>The cheapest way to reach each position is the cheapest way to reach an earlier position plus one piece.</p>
   </>} />

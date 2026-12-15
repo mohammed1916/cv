@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DifferByOneView from './DifferByOneView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -34,8 +35,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <DifferByOneView run={run} step={step} />;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function StringsDifferByOne() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DifferByOneView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Two words differ in exactly one position precisely when replacing that position with a wildcard gives the same key for both, so one set lookup per position finds the pair.</p>
   </>} />

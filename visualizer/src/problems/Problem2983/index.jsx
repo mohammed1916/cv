@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -34,17 +35,32 @@ const definition = {
   ],
 }
 
-export default function Problem2983() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
       <IndexedSequence label={"Mirror pairs A[i] | B[i]"} length={step.seq.length} valueAt={i => step.seq[i]} active={step.index} />
       <dl className="algorithm-workspace__stats">
         {Object.entries(step.stats || {}).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{typeof value === 'object' ? JSON.stringify(value) : String(value)}</dd></div>)}
       </dl>
       <p role="status">{step.message}</p>
       <p>Result: <output>{JSON.stringify(run.result)}</output></p>
-    </>}
+    </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function Problem2983() {
+  return <GuidedProblemWorkspace
+    definition={definition}
+    renderVisual={renderStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <>
       <p>{"Rearranging inside a range is any permutation. Positions outside both ranges must already mirror. Letters that can move between the ranges must match after removing fixed letters."}</p>
       <p>{step.message}</p>

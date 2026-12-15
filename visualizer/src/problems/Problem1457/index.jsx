@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function PseudoPalindromicPaths() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     if (step.node !== null) roles[step.node] = 'active'
     return <>
@@ -37,7 +37,18 @@ export default function PseudoPalindromicPaths() {
       <output aria-label="Odd-count digits">{`Odd-count digits on this path: ${step.odd.join(', ') || 'none'}`}</output>
       <output aria-label="Palindrome paths">{`Pseudo-palindromic paths so far: ${step.count}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PseudoPalindromicPaths() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A multiset of digits can be arranged as a palindrome when at most one digit appears an odd number of times.</p>
     <p>A 10-bit mask records the parity of each digit along the path, so toggling a digit is one XOR and the test is a single bit check.</p>
   </>} />

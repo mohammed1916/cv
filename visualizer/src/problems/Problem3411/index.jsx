@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function EqualProducts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const inWindow = index => step.start >= 0 && index >= step.start && index <= step.end
     return <>
       <IndexedSequence label="Numbers" length={run.input.nums.length} active={step.end}
@@ -35,7 +35,18 @@ export default function EqualProducts() {
         roleAt={index => (inWindow(index) ? (step.equal ? 'match' : 'window') : '')} />
       <output aria-label="Subarray check">{step.start < 0 ? 'Waiting' : `Product ${step.product}, gcd ${step.gcd}, lcm ${step.lcm}: ${step.equal ? 'equal' : 'not equal'}. Best ${step.best}.`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function EqualProducts() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The product of a subarray equals the product of its LCM and GCD exactly when every prime exponent splits as maximum plus minimum.</p>
     <p>Tracking the product, GCD and LCM while extending one end at a time avoids checking subarrays separately.</p>
   </>} />

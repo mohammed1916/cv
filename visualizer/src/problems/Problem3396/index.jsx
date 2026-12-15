@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
-export default function MinimumNumberOfOperationsToMakeElementsDistinct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.index}
       roleAt={i => (i === step.start && step.start < run.input.nums.length ? 'l' : i === run.input.nums.length - 1 && step.start < run.input.nums.length ? 'r' : i > step.start ? 'suffix' : '')} />
     <output aria-label="Distinct suffix">{`suffix starts at ${step.start}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumNumberOfOperationsToMakeElementsDistinct() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each operation removes three elements from the front, so only the suffix that remains matters.</p>
     <p>The shortest distinct suffix is found by growing it from the right until a value repeats.</p>
   </>} />

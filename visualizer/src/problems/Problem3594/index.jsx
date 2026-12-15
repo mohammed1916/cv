@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RiverView from './RiverView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -23,8 +24,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <RiverView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTimeToTransportAllIndividuals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <RiverView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>The future depends on only three things: who is still at camp, which bank has the boat, and the current stage. How the group got there does not matter, so each such combination is one state.</p>
     <p>Each trip is an edge whose weight is its length. All weights are positive, so Dijkstra applies: the first time a state with nobody at camp comes out of the queue, its time is the minimum.</p>
     <p>A greedy rule such as always sending the slowest together fails because stages change the price of a trip. A quick errand can move the stage to a cheap multiplier, and that can make the extra trips worthwhile.</p>

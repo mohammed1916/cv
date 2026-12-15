@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2490',
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="words" length={step.words.length} valueAt={i => step.words[i]} active={step.at}
+    roleAt={i => (step.next !== null && step.next !== undefined && i === step.next ? 'next' : '')} />
+  <output aria-label="Circular check">{step.result === null ? 'checking' : step.result ? 'circular' : 'not circular'}</output>
+  <p role="status">{step.message}</p>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CircularSentence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="words" length={step.words.length} valueAt={i => step.words[i]} active={step.at}
-      roleAt={i => (step.next !== null && step.next !== undefined && i === step.next ? 'next' : '')} />
-    <output aria-label="Circular check">{step.result === null ? 'checking' : step.result ? 'circular' : 'not circular'}</output>
-    <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A sentence is circular when the last letter of each word matches the first letter of the next word, and the last word's last letter matches the first word's first letter.</p>
     <p>Checking each word against its successor, with the successor wrapping around to the first word, covers every link once.</p>
   </>} />

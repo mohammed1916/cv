@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function ThreeSplits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const prefix = [0]
     run.nums.forEach(v => prefix.push(prefix[prefix.length - 1] + v))
     // i is the left end; lo and hi are the first and last middle ends that satisfy both bounds.
@@ -42,7 +42,18 @@ export default function ThreeSplits() {
       <IndexedSequence label="Prefix sums (index = number of values taken)" length={prefix.length} valueAt={index => prefix[index]} active={step.i} roleAt={roleAt} />
       <output aria-label="Split count">{`Count so far: ${step.count}${step.i >= 0 ? ` · left part ends at ${step.i}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ThreeSplits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>With prefix sums, the three sums are determined by two cut points, and the order condition becomes a range of valid middle cuts for each left cut.</p>
     <p>Because the numbers are non-negative, both boundaries of that range are found by binary search over the prefix sums.</p>
   </>} />

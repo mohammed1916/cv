@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PieceTrieView from './PieceTrieView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -25,8 +26,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <PieceTrieView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function PartitionString() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PieceTrieView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A piece is cut the moment it stops matching what has been kept. Until then, the growing piece is itself a kept piece, so each new piece is an earlier piece plus exactly one character.</p>
     <p>That is why a trie fits: testing "was this seen?" is one edge step from where the walk already stands, with no need to rehash the growing string. A set of strings gives the same answer but rereads each piece.</p>
     <p>If the string runs out while the piece still matches something kept, that tail never became unique and is not part of the answer.</p>

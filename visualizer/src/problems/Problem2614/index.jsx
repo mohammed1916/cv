@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function PrimeInDiagonal() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const size = run.input.nums.length
     const flat = run.input.nums.flat()
     const diagonal = i => { const r = Math.floor(i / size), c = i % size; return r === c || r + c === size - 1 }
@@ -39,7 +39,18 @@ export default function PrimeInDiagonal() {
         roleAt={i => (diagonal(i) ? 'diagonal' : '')} />
       <output aria-label="Best prime">{`Best prime so far: ${step.best || 'none'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PrimeInDiagonal() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only cells on the main diagonal (row equals column) and the anti-diagonal (row plus column equals n minus 1) can count.</p>
     <p>A centre cell in an odd matrix lies on both diagonals, so it is checked once per row and need not be counted twice.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function PaintHouseIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <DPTable title="Cheapest cost by neighbourhood count (rows) and colour (columns)" values={step.table}
       rowLabels={Array.from({ length: run.input.target + 1 }, (_, j) => `${j} groups`)}
       columnLabels={Array.from({ length: run.input.n }, (_, c) => `colour ${c + 1}`)}
       activeCell={step.color > 0 ? { row: step.count, column: step.color - 1 } : null} />
     <output aria-label="Result">{step.total === null ? `House ${step.house} of ${run.input.m}` : `Answer: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PaintHouseIII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Painting a house the same colour as the one before it keeps the neighbourhood count, while a new colour starts a new neighbourhood.</p>
     <p>Keeping the cheapest cost for each neighbourhood count and last colour lets each house reuse the answers for the house before it.</p>
   </>} />

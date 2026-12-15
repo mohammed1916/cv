@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function KthLargestLevelSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     for (const id of step.nodeIds) roles[id] = 'active'
     return <>
@@ -38,7 +38,18 @@ export default function KthLargestLevelSum() {
       <IndexedSequence label="Level sums so far" length={step.sums.length} valueAt={i => step.sums[i]} active={step.sums.length - 1} />
       <output aria-label="Heap">{`Heap: [${step.heap.join(', ')}]`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthLargestLevelSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each level of the tree is summed in turn. The heap keeps the k largest sums seen so far, and its top is the smallest of those.</p>
     <p>When every level is done, the top of the heap is the kth largest sum. If the tree has fewer than k levels, the answer is -1.</p>
   </>} />

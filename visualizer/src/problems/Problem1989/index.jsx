@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -19,8 +20,7 @@ const definition = {
   ],
 }
 
-export default function MaximumNumberCaughtInTag() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const { team, index, l, r, caughtAt, caught, lastCatch } = step.snapshot
     const role = i => {
       const parts = []
@@ -34,5 +34,16 @@ export default function MaximumNumberCaughtInTag() {
       <IndexedSequence label="Line of players (1 = it, 0 = runner)" length={team.length} valueAt={i => team[i]} active={index} roleAt={role} />
       <p>Catcher pointer <strong>index {index >= 0 ? index : '-'}</strong>; reach window from <strong>l</strong> to <strong>r</strong>. Caught: <strong>{caught}</strong>{lastCatch >= 0 ? `, last catch at ${lastCatch}` : ''}.</p>
     </>
-  }} renderReasoning={() => <p>Each catcher takes the leftmost runner it can reach. Runners left of the window are out of reach for all later catchers, so the pointer only moves forward.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumNumberCaughtInTag() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each catcher takes the leftmost runner it can reach. Runners left of the window are out of reach for all later catchers, so the pointer only moves forward.</p>} />
 }

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,25 @@ const definition = {
   ],
 }
 
-export default function CountBeautifulSplits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.j >= 0 ? step.j : -1}
         roleAt={i => (step.i < 0 ? '' : i < step.i ? 'first' : i < step.j ? 'second' : 'third')} />
       <output aria-label="Split">{step.i < 0 ? `Beautiful splits: ${step.count}` : `Cuts at ${step.i} and ${step.j}: ${step.reason}. Count ${step.count}`}</output>
     </>
-  )} renderReasoning={() => <>
+  )
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountBeautifulSplits() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A split into three parts is beautiful when the first part is a prefix of the second, or the second is a prefix of the third.</p>
     <p>Both conditions are checked for every pair of cuts, and a split satisfying either one is counted once.</p>
   </>} />

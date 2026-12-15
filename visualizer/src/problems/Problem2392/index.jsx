@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -44,8 +45,7 @@ function PrereqList({ title, map, processed }) {
   </section>
 }
 
-export default function BuildMatrixWithConditions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <PrereqList title="Row prerequisites" map={prerequisites(run.input.row_conditions, run.input.k)} processed={step.rows} />
     <PrereqList title="Column prerequisites" map={prerequisites(run.input.col_conditions, run.input.k)} processed={step.cols} />
     <IndexedSequence label="Row order" length={step.rows.length} valueAt={i => step.rows[i]} active={step.phase === 'rows' ? step.rows.length - 1 : -1} />
@@ -53,7 +53,18 @@ export default function BuildMatrixWithConditions() {
     <table aria-label="Matrix">
       <tbody>{step.grid.map((row, i) => <tr key={i}>{row.map((v, j) => <td key={j}>{v || '·'}</td>)}</tr>)}</tbody>
     </table>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function BuildMatrixWithConditions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Row conditions only involve the row positions, and column conditions only involve the column positions. Each value gets its row from one order and its column from the other.</p>
     <p>A value is placed only after everything that must sit above it has been ordered. If either set of conditions forms a cycle, no ordering exists and the answer is empty.</p>
   </>} />

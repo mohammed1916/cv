@@ -1,9 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IntervalView from '../../components/shared/IntervalView'
 import { intervalView } from '../../components/shared/intervalModel.js'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3975,
   phases: [
     { id: 'start', label: 'Start', description: 'Set the free window.' },
     { id: 'merge', label: 'Merge', description: 'Join intervals that overlap or touch.' },
@@ -28,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function FilterOccupiedIntervals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const { freeStart, freeEnd, occupiedIntervals } = run.input
     const sameBlock = (a, b) => a && b && a[0] === b[0] && a[1] === b[1]
     const intervals = [
@@ -47,7 +48,22 @@ export default function FilterOccupiedIntervals() {
       <output aria-label="Answer so far">{`Answer so far: ${step.answer.map(([s, e]) => `[${s}, ${e}]`).join(', ') || 'none yet'}`}</output>
       <output aria-label="Step message">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function FilterOccupiedIntervals() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Sorting by start lets each interval be compared only with the last merged block.</p>
     <p>After merging, the free window can split a block into at most two pieces, one on each side.</p>
   </>} />

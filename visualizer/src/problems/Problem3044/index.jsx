@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import RunGrid from './RunGrid'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MostFrequentPrime() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RunGrid matrix={run.input} step={step} />
     <output aria-label="Current run">{step.cell ? `from (${step.cell[0]}, ${step.cell[1]}) going (${step.dir[0]}, ${step.dir[1]}): ${step.num}` : 'no run yet'}</output>
     <output aria-label="Best prime">{`best so far: ${step.best ?? '-'}, count ${step.bestCount}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MostFrequentPrime() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every straight run of digits from each cell counts as one number. Runs are formed in all eight directions, and only primes above ten are kept.</p>
     <p>The answer is the prime seen most often; on a tie the larger prime wins.</p>
   </>} />

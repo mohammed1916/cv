@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RevertStrips from './RevertStrips'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,12 +29,27 @@ const definition = {
   ],
 }
 
-export default function RevertWordI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <RevertStrips word={run.input.word} t={step.t} k={run.input.k} rest={step.rest} prefix={step.prefix} />
     <output aria-label="Second being tested">{`t = ${step.t}, removed ${step.cut ?? 0} letters of ${run.input.word.length}`}</output>
     <output aria-label="Remaining letters and start">{step.rest !== undefined ? `remaining "${step.rest}" against start "${step.prefix}"` : 'no comparison yet'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function RevertWordI() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>After t seconds the first t times k letters are gone. The word can be restored when the letters left behind equal the start of the word, because the appended letters are free.</p>
     <p>Once t times k reaches the word length, nothing remains to compare, so the answer is t.</p>
   </>} />

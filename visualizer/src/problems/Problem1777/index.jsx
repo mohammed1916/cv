@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -34,8 +35,7 @@ function Rows({ columns = [], rows = [], highlight = null }) {
 }
 
 // The long rows (one per store) are turned into one wide row per product. The product being pivoted is highlighted.
-export default function PivotPricesVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const currentId = step.phase === 'group' ? step.rows[step.rows.length - 1].product_id : null;
     return <>
       <p style={{ margin: '0 0 8px' }}>{step.message}</p>
@@ -53,5 +53,16 @@ export default function PivotPricesVisual() {
       </div>
       <output aria-label="Query output" style={{ display: 'block', marginTop: 10 }}>{step.phase === 'done' ? `Output rows: ${run.result.length}` : ''}</output>
     </>
-  }} renderReasoning={() => <p>Each store becomes its own column. A store with no row for a product leaves that cell empty, which the query shows as NULL.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PivotPricesVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each store becomes its own column. A store with no row for a product leaves that cell empty, which the query shows as NULL.</p>} />
 }

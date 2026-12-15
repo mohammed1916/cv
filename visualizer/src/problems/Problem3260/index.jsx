@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecurrenceGrid from "../../components/shared/RecurrenceGrid";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
@@ -35,11 +36,7 @@ const definition = {
   ],
 };
 
-export default function LargestPalindromeVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const rows = Math.max(1, step.half)
         const rowLabels = Array.from({ length: rows }, (_, i) => `pos ${i}`)
         const columnLabels = Array.from({ length: step.k }, (_, c) => `rem ${c}`)
@@ -57,7 +54,21 @@ export default function LargestPalindromeVisualizer() {
             <p>Digits so far: {step.digits.join("") || "none"}</p>
           </div>
         )
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestPalindromeVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep}
+     
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

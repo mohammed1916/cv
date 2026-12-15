@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,12 +29,23 @@ const definition = {
   ],
 }
 
-export default function CyclicSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="str1" length={run.input.str1.length} valueAt={i => run.input.str1[i]} active={step.i} roleAt={i => (i < step.i ? 'seen' : '')} />
     <IndexedSequence label="str2" length={run.input.str2.length} valueAt={i => run.input.str2[i]} active={step.j} roleAt={i => (i < step.j ? 'matched' : '')} />
     <output aria-label="Matched">{`Matched ${step.j} of ${run.input.str2.length} letters of str2.`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CyclicSubsequence() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each letter of str1 may be used as is or after one cyclic increment, so a single greedy pass is enough.</p>
     <p>Matching the earliest possible letter keeps the most of str1 available for the rest of str2.</p>
   </>} />

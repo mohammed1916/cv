@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import DistributeLanesView from './DistributeLanesView'
 
@@ -26,8 +27,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <DistributeLanesView nums={run.input} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DistributeTwoArrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DistributeLanesView nums={run.input} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The first two values start the arrays. Each later value is compared with the last elements of the two arrays, and it joins the first array only when that last element is larger.</p>
     <p>Joining the arrays at the end keeps every value in the order it was placed.</p>
   </>} />

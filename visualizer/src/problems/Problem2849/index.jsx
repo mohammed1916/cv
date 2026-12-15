@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2849",
@@ -44,11 +45,8 @@ function Bar({ label, value, scale, highlight = false }) {
   </div>;
 }
 
-export default function Problem2849Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
         const { sx, sy, fx, fy, t } = run.input;
         const dx = Math.abs(fx - sx);
         const dy = Math.abs(fy - sy);
@@ -65,7 +63,21 @@ export default function Problem2849Visualizer() {
             {reached && <output aria-label="Verdict" style={{ color: "var(--text)" }}>{`Reachable: ${verdict}`}</output>}
           </section>
         );
-      }}
+      }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2849Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => <p>{step.detail}</p>}
     />
   );

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function MinimumJumpsToReachHome() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const forbidden = new Set(run.input.forbidden)
     return <>
       <IndexedSequence label="Positions" length={run.limit + 1} valueAt={i => i} active={step.current ?? -1}
         roleAt={i => (forbidden.has(i) ? 'forbidden' : step.frontier.includes(i) ? 'frontier' : step.visited.includes(i) ? 'visited' : '')} />
       <output aria-label="Jumps">{`Jumps so far: ${step.steps ?? 'not yet'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumJumpsToReachHome() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each jump is forward or backward, and the only state that matters beyond position is whether the last jump went backward.</p>
     <p>Breadth-first order finds the fewest jumps, and positions past a bound are never useful.</p>
   </>} />

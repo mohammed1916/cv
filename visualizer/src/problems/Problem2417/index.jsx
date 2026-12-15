@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import FairCandidatesView from "./FairCandidatesView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <FairCandidatesView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ClosestFairInteger() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <FairCandidatesView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           A number is fair when its odd and even digit counts match. Starting at n and checking upward finds the smallest fair value at or above n.

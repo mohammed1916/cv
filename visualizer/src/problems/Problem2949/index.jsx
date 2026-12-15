@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -42,8 +43,8 @@ function prefixRows(s, k, upTo) {
   return { rows, m }
 }
 
-export default function CountBeautifulSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
     const { rows, m } = prefixRows(run.input.s, run.input.k, step.at)
     const current = rows[rows.length - 1]
     const matches = rows.slice(0, -1).filter(r => r.key === current.key).map(r => r.prefix)
@@ -55,7 +56,22 @@ export default function CountBeautifulSubstrings() {
       <output aria-label="Prefix balance">{`vowels ${step.v}, consonants ${step.c}, earlier matches ${step.found}, total ${step.answer}`}</output>
       <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function CountBeautifulSubstrings() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Two prefixes bound a beautiful substring when they have the same vowel-minus-consonant balance, so its vowels equal its consonants.</p>
     <p>The product of equal counts is their square, so the vowel count only needs to be a multiple of the smallest m whose square is divisible by k. r is the prefix being read; l marks earlier prefixes with the same key.</p>
   </>} />

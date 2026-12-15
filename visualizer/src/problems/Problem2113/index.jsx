@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import ElementsAfterRemovalView from "./ElementsAfterRemovalView";
 import { buildTrace, parseInput, code, python } from "./algorithm.js";
 
@@ -28,11 +29,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <ElementsAfterRemovalView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ElementsInArrayAfterRemovingAndReplacing() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <ElementsAfterRemovalView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run && step.phase === "done" ? `Answers: ${run.result.join(", ")}.` : ""}

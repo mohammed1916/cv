@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,23 @@ const definition = {
   ],
 }
 
-export default function FlattenDeeplyNestedArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Output so far" length={step.result.length} valueAt={index => JSON.stringify(step.result[index])}
       active={step.result.length - 1} roleAt={index => index === step.result.length - 1 && step.phase === 'emit' ? 'just added' : ''} />
     <output aria-label="Current position">{step.path ? `Position ${step.path}, depth ${step.depth ?? '-'}, depth limit ${run.input.n}` : `Depth limit ${run.input.n}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FlattenDeeplyNestedArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each list is walked one level deeper only while its depth is less than the limit n. Top-level items have depth 0.</p>
     <p>A list at or past the limit is appended as it is, which is why a limit of 0 returns the input unchanged.</p>
   </>} />

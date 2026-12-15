@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MethodChainView from './MethodChainView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, examples, complexity, inputLabel } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   question: "Return the names of animals whose weight is above a threshold, sorted by weight from heaviest to lightest, using chained steps.",
@@ -15,8 +16,19 @@ const definition = {
   complexity, examples,
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <MethodChainView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MethodChaining() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MethodChainView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each pandas call hands back a new DataFrame, so the next call can attach directly to it and no temporary variable is needed.</p>
     <p>The order of the links matters. Filtering first means the sort touches fewer rows, and the name column can only go last because the sort still needs weight.</p>
   </>} />

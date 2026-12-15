@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,12 +32,22 @@ const definition = {
   ],
 }
 
-export default function UniqueThreeDigitEvenNumbers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="digits" length={run.input.length} valueAt={i => run.input[i]} active={step.picked?.length ? step.picked[step.picked.length - 1] : -1}
       roleAt={i => (step.picked?.[0] === i ? 'hundreds' : step.picked?.[1] === i ? 'tens' : step.picked?.[2] === i ? 'units' : '')} />
     <output aria-label="Distinct even numbers">{`distinct even numbers so far: ${step.count}${step.number !== null ? `, current ${step.number}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UniqueThreeDigitEvenNumbers() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every choice of three different positions forms one candidate. The hundreds digit cannot be zero, and the units digit decides whether the number is even.</p>
     <p>A set keeps each distinct value once, so repeated digit choices that build the same number are counted only once.</p>
   </>} />

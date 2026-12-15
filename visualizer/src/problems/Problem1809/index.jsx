@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases, inputLabel, complexity } from './algorithm'
 
@@ -48,8 +49,7 @@ function Windows({ input, current }) {
   </div>
 }
 
-export default function AdFreeSessionsVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const current = step.phase === 'check' ? step.rows[step.rows.length - 1].session_id : null
     return <>
       <Windows input={run.input} current={current} />
@@ -62,7 +62,18 @@ export default function AdFreeSessionsVisual() {
       </table>
       <output aria-label="Query output" style={{ display: 'block', marginTop: 8 }}>{step.phase === 'done' ? `Output rows: ${run.result.length}` : ''}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AdFreeSessionsVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A session is kept only when no ad from the same customer has a timestamp between its start and end, inclusive at both ends.</p>
     <p>Each check row shows the window test for one session, so you can see exactly which ad, if any, blocks it.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function MinimumSubstringPartition() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const [from, to] = step.piece ?? [-1, -1]
     return <>
       <IndexedSequence label="String" length={run.input.length} valueAt={i => run.input[i]} active={step.end - 1} roleAt={i => (i >= from && i < to ? 'piece' : '')} />
       <output aria-label="Best pieces so far">{`Prefix length ${step.end}: ${Number.isFinite(step.best) ? step.best : 'unset'} pieces`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumSubstringPartition() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A partition is optimal for a prefix if its last piece is balanced and the part before that piece is optimal too.</p>
     <p>Single letters are always balanced, so every prefix can be reached and the table never stays unset.</p>
   </>} />

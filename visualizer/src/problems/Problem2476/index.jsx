@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <BinaryTreeLane title="Binary search tree" root={run.root} roles={step.roles} />
+  <IndexedSequence label="In-order values" length={step.values.length} valueAt={i => step.values[i]}
+    active={step.lowIndex >= 0 ? step.lowIndex : step.highIndex} roleAt={i => (i === step.highIndex ? 'high' : '')} />
+  <output aria-label="Answer">{`Answer so far: ${step.answer.map(([lo, hi]) => `[${lo}, ${hi}]`).join(', ') || 'none yet'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ClosestNodesQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <BinaryTreeLane title="Binary search tree" root={run.root} roles={step.roles} />
-    <IndexedSequence label="In-order values" length={step.values.length} valueAt={i => step.values[i]}
-      active={step.lowIndex >= 0 ? step.lowIndex : step.highIndex} roleAt={i => (i === step.highIndex ? 'high' : '')} />
-    <output aria-label="Answer">{`Answer so far: ${step.answer.map(([lo, hi]) => `[${lo}, ${hi}]`).join(', ') || 'none yet'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Sorted values make both nearest neighbours of a query adjacent to its position, so the answer is the value just below and just above it.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import StageStrip from './StageStrip'
 
@@ -26,8 +27,7 @@ const chip = (active, all) => ({
   background: all ? 'var(--primary-glow)' : 'var(--surface2)', color: 'var(--text)',
 })
 
-export default function MultiIntersection() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const values = Object.keys(step.counts).map(Number).sort((x, y) => x - y)
     const arrays = run.input
     return <>
@@ -47,7 +47,18 @@ export default function MultiIntersection() {
       </tbody></table>
       <output aria-label="Intersection state">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MultiIntersection() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Within one array the values are distinct, so a count of how many arrays contain a value is exactly the number of arrays it appears in.</p>
     <p>A value belongs to the intersection when that count equals the number of arrays.</p>
   </>} />

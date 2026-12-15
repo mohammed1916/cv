@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -54,11 +55,22 @@ function FrequencyBars({ s, k, chosen }) {
   </table>
 }
 
-export default function CountKSubsequencesMaximumBeauty() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <FrequencyBars s={run.input.s} k={run.input.k} chosen={step.chosen} />
     <output aria-label="Count status" style={{ color: 'var(--text)' }}>{`k = ${run.input.k}. ${step.message ?? ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountKSubsequencesMaximumBeauty() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A k-subsequence with distinct letters has a beauty equal to the sum of the letter counts it uses, so the best choice takes the k largest counts.</p>
     <p>Letters that tie with the k-th count are interchangeable. Choose how many of them are needed, then one index from each chosen letter.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import edgeCaseData from "./edgeCaseData.json"
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -31,11 +32,7 @@ const definition = {
   ],
 };
 
-export default function FindTheWidthOfColumnsOfAGrid() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisual = ({ run, step }) => (
         <>
           <IndexedSequence
             label="Column widths so far"
@@ -48,7 +45,22 @@ export default function FindTheWidthOfColumnsOfAGrid() {
             <p>Cell [{step.r}][{step.c}] = {step.text} (length {step.length})</p>
           )}
         </>
-      )}
+      )
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindTheWidthOfColumnsOfAGrid() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   );

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,11 +28,26 @@ const definition = {
   ],
 }
 
-export default function MinimumNumberOfCoinsToBeAdded() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Sorted coins" length={[...run.input.coins].sort((a, b) => a - b).length} valueAt={i => [...run.input.coins].sort((a, b) => a - b)[i]} active={step.index} roleAt={i => (i < step.next ? 'used' : '')} />
     <output aria-label="Reachable range">{`Sums 1 to ${step.reach} are reachable. Added: ${step.added.join(', ') || 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MinimumNumberOfCoinsToBeAdded() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>If every sum from 1 to reach can be made, then a coin no larger than reach plus one extends the range to reach plus that coin.</p>
     <p>When the next coin is too large, the only way to extend the range is to add the value reach plus one, which doubles the range.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function FindMissingElements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const lo = Math.min(...run.input.nums)
     const hi = Math.max(...run.input.nums)
     return <>
@@ -37,8 +37,21 @@ export default function FindMissingElements() {
         roleAt={i => (run.input.nums.includes(lo + i) ? 'present' : 'missing')} />
       <output aria-label="Missing so far">{`missing = [${step.missing.join(', ')}]`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const renderReasoning = () => <>
     <p>The smallest and largest values fix the full range. Anything in that range that is not in the list is missing.</p>
     <p>A set answers "is this value present?" in constant time, so one pass over the range is enough.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindMissingElements() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

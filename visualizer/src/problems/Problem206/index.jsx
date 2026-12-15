@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { template } from './templates'
 import ReverseTutorialVisual from './ReverseTutorial'
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <ReverseTutorialVisual run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem206Visualizer() {
-  return <GuidedProblemWorkspace
+  return <GuidedProblemWorkspace edgeCases={edgeCases}
     definition={definition}
     template={template}
-    renderVisual={({ run, step }) => <ReverseTutorialVisual run={run} step={step} />}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

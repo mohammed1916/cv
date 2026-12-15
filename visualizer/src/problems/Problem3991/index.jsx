@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PrefixReversalView from './PrefixReversalView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -38,12 +39,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <PrefixReversalView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SortArrayUsingPrefixReversals() {
   return (
     <>
-    <GuidedProblemWorkspace template={template} alternatives={alternatives}
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives}
       definition={definition}
-      renderVisual={({ run, step }) => <PrefixReversalView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Result: ${run.result}.` : ''}

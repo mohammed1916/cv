@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace"
+import edgeCaseData from "./edgeCaseData.json"
 import CircularSplitView from "./CircularSplitView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
 
@@ -26,11 +27,22 @@ const definition = {
   ],
 };
 
+const renderVisual = ({ run, step }) => <CircularSplitView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SplitCircularLinkedList() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <CircularSplitView run={run} step={step} />}
+      renderVisual={renderVisual}
       renderReasoning={({ step }) => (
         <p>
           {step.message} The first list takes the ceiling of half the nodes, so an odd ring gives its extra node to the first list.

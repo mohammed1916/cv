@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MaximumCoinsFromKConsecutiveBags() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const active = step.start === null ? -1 : run.starts.indexOf(step.start)
     return <>
       <table aria-label="Bags">
@@ -38,7 +38,18 @@ export default function MaximumCoinsFromKConsecutiveBags() {
       <IndexedSequence label="Candidate window starts" length={run.starts.length} valueAt={i => run.starts[i]} active={active} />
       <output aria-label="Window">{step.start === null ? 'Collecting candidate starts' : `Window ${step.start} to ${step.end}: ${step.coins} coins, best ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumCoinsFromKConsecutiveBags() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Coins in a window change only when a window edge crosses a bag edge, so the best start is one of those edge positions.</p>
     <p>For each candidate, every bag contributes its overlap with the window times its coin value.</p>
   </>} />

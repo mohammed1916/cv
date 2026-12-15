@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,26 @@ const definition = {
   ],
 }
 
-export default function DigitOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const width = String(run.input.n).length
     const digits = String(step.value).padStart(width, '0').split('')
     return <>
       <IndexedSequence label={`Digits of the current value ${step.value}`} length={width} active={-1} valueAt={i => digits[i]} roleAt={i => `place ${i + 1}`} />
       <output aria-label="Cost">{step.phase === 'done' ? `Answer: ${run.result}` : `Running cost: ${step.cost ?? '-'}`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DigitOperations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Every value on the path is added to the cost, so the cheapest route is a Dijkstra search with the new value as the edge weight. Primes are simply removed from the graph.</p>
   </>} />

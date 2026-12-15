@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const phases = [
   { id: 'load', label: 'Salaries', description: 'Read every employee row.' },
@@ -60,11 +61,21 @@ function StageTable({ run, step, phases }) {
   </section>
 }
 
-export default function CalculateSalaries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p>{step.message}</p>
     <StageTable run={run} step={step} phases={definition.phases} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CalculateSalaries() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>The company maximum picks one rate for all of its staff: under 1000 pays nothing, 1000 to 10000 pays 24 percent, and above 10000 pays 49 percent. The result is rounded half up to a whole number.</p>
   </>} />

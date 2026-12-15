@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import CacheTreeView from './CacheTreeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <CacheTreeView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MemoizeII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CacheTreeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Turning arguments into a string breaks here: two separate objects would serialize alike and wrongly share an answer, and 1 and "1" could collide.</p>
     <p>A tree of maps avoids serializing at all. Each level reads one argument and each map compares keys the way === does, apart from NaN, which the task rules out. A path from the root therefore names one exact argument sequence.</p>
     <p>The value sits on the node where the path ends, not on the leaves only. That is why (3) and (3, 4) can both be cached, even though one path is a prefix of the other, and why a call with no arguments stores its value on the root.</p>

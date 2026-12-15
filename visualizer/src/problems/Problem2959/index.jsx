@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,8 @@ const definition = {
   ],
 }
 
-export default function ClosingBranches() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
     const { n, roads } = run.input
     const open = step.open || []
     const tags = Object.fromEntries(Array.from({ length: n }, (_, i) => [i, open.includes(i) ? 'open' : 'closed']))
@@ -38,7 +39,22 @@ export default function ClosingBranches() {
       <output aria-label="Valid sets so far">{`Valid sets so far: ${step.count}${step.mask >= 0 ? `; subset ${step.mask} (${open.length ? open.join(', ') : 'empty'}) worst distance ${step.worst ?? 'unreachable'}` : ''}`}</output>
       <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function ClosingBranches() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only roads whose two ends both stay open can be used. Each subset is judged on its own: the distances are recomputed for the open branches, and every pair of them must be within the limit.</p>
     <p>The empty set and single branches always count.</p>
   </>} />

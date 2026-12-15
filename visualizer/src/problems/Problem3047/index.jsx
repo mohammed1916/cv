@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function LargestSquareInTwoRectangles() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const rects = run.input.map(([x1, y1, x2, y2], i) => ({
       x1, y1, x2, y2, label: `R${i}`,
       role: step.pair && step.pair.includes(i) ? 'active' : undefined,
@@ -38,7 +39,18 @@ export default function LargestSquareInTwoRectangles() {
       <output aria-label="Overlap">{step.overlap ? `Overlap ${step.overlap.w} by ${step.overlap.h}, square side ${Math.max(0, step.overlap.side)}` : 'No pair under test'}</output>
       <p>{`Best area so far: ${step.best}`}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestSquareInTwoRectangles() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A square that fits inside two rectangles must fit inside their overlap, which is itself a box.</p>
     <p>The largest square in a box is the square of its shorter side, so only the pair's overlap sizes matter.</p>
   </>} />

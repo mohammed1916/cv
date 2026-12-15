@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import { meta } from './meta'
+import edgeCaseData from './edgeCaseData.json'
 
 const SAMPLE = {
   "HallEvents": [
@@ -77,17 +78,28 @@ function Table({ columns, rows, empty }) {
   </div>
 }
 
+const renderVisualStep = ({ run, step }) => <section aria-label="Table state">
+  <h3>Working table</h3>
+  <p>{step?.message}</p>
+  <Table columns={step?.columns ?? []} rows={step?.rows ?? []} empty="No rows at this step." />
+  <h3>Result</h3>
+  {step?.phase === 'done'
+    ? <Table columns={step.columns} rows={run.result} empty="No events to merge." />
+    : <p>The result is written at the final step.</p>}
+</section>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem2494() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => <section aria-label="Table state">
-      <h3>Working table</h3>
-      <p>{step?.message}</p>
-      <Table columns={step?.columns ?? []} rows={step?.rows ?? []} empty="No rows at this step." />
-      <h3>Result</h3>
-      {step?.phase === 'done'
-        ? <Table columns={step.columns} rows={run.result} empty="No events to merge." />
-        : <p>The result is written at the final step.</p>}
-    </section>}
+  return <GuidedProblemWorkspace definition={definition}
+    edgeCases={edgeCases}
+    renderVisual={renderVisualStep}
     renderReasoning={() => <>
       <p>{meta.description}</p>
       <p>Events are inclusive day ranges. Two ranges merge only when they share a day, so day 2 and day 3 touch and day 3 and day 5 start after the furthest end. In this model, adjacent days such as 2 and 3 stay separate.</p>

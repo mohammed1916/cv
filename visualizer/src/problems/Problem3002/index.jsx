@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,8 @@ const definition = {
   ],
 }
 
-export default function SetAfterRemovals() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
     const { nums1, nums2 } = run.input
     const set1 = new Set(nums1)
     const set2 = new Set(nums2)
@@ -40,7 +41,22 @@ export default function SetAfterRemovals() {
         roleAt={i => (set1.has(nums2[i]) ? 'shared' : 'only in nums2')} />
       <output aria-label="Kept so far">{`Kept: ${step.keep1} from nums1-only, ${step.keep2} from nums2-only, ${step.sharedKept} shared; set size ${step.result}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function SetAfterRemovals() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Values that only one array contains can only be kept through that array, so they are kept first, up to half of each array.</p>
     <p>Shared values can be kept through either array, so they fill whatever slots remain.</p>
   </>} />

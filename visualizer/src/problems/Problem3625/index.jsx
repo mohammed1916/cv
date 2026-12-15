@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import ParallelSegmentsView from './ParallelSegmentsView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -25,8 +26,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <ParallelSegmentsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountNumberOfTrapezoidsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <ParallelSegmentsView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Checking every four points is far too slow, so count from the parallel sides instead. Two segments with the same direction on different lines always bound a convex trapezoid, so each such pair of segments is one shape.</p>
     <p>Segments on the same line cannot be paired: their four points would be collinear. That is why segments are grouped by line within each direction, and only pairs across different lines count.</p>
     <p>A parallelogram has two pairs of parallel sides, so it was counted twice and must lose one. Its diagonals are the only pairing that shares a midpoint with different directions, which gives exactly one subtraction per parallelogram.</p>

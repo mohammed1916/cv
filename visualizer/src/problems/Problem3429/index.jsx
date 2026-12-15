@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -29,13 +30,22 @@ const definition = {
   ],
 }
 
-export default function PaintHouseIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <RecurrenceGrid
+const renderVisualStep = ({ step }) => <RecurrenceGrid
     label="Mirror-pair DP table (colors shown 1 to 3)" rowLabels={step.rowLabels} columnLabels={step.columnLabels}
     row={Math.max(0, step.row)} column={Math.max(0, step.column)}
     valueAt={(r, c) => (step.table[r][c] === null ? '–' : step.table[r][c])}
     roleAt={(r, c) => (r === step.row && c === step.column ? 'current' : (step.row > 0 && r === step.row - 1 ? 'source' : ''))} />
-  } renderReasoning={({ step }) => <>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PaintHouseIV() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The houses are processed in mirror pairs, so the only constraints between pairs are the two adjacent sides; each pair keeps its two colors distinct.</p>
   </>} />

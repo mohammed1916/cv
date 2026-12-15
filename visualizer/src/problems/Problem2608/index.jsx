@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
-export default function ShortestCycleInGraph() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { n, edges } = run.input
     return <>
       <GraphTraversalView title="Undirected graph" n={n} edges={edges} current={step.current} visited={step.reached} tags={step.tags} showFrontier={false} />
       <output aria-label="Best cycle">{`Source: ${step.source ?? '-'}. Shortest cycle so far: ${step.best ?? 'none yet'}.`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ShortestCycleInGraph() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A shortest cycle can be found from any of its own nodes, and from there a breadth-first search meets it through a non-tree edge.</p>
     <p>Trying every start node keeps the best closing edge found, so the minimum over all searches is the shortest cycle.</p>
   </>} />

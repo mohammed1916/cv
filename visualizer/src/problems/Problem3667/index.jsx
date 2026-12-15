@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AbsSelectionView from './AbsSelectionView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '3667',
@@ -28,10 +29,18 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <><IndexedSequence label="values" length={step.remaining.length} valueAt={i => run.input[step.remaining[i]]} roleAt={i => i === step.m ? 'm' : i === step.i ? 'i' : ''} /><AbsSelectionView run={run} step={step} /></>
+
+const renderReasoning = ({ step }) => <p>{step.message}</p>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem3667Visualizer() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <><IndexedSequence label="values" length={step.remaining.length} valueAt={i => run.input[step.remaining[i]]} roleAt={i => i === step.m ? 'm' : i === step.i ? 'i' : ''} /><AbsSelectionView run={run} step={step} /></>}
-    renderReasoning={({ step }) => <p>{step.message}</p>}
-  />
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

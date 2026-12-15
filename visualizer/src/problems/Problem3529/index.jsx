@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PatternCoverageView from './PatternCoverageView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -25,8 +26,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <PatternCoverageView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountCellsInOverlappingSubstrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PatternCoverageView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Wrapping makes each reading one long string: the rows joined end to end, and the columns joined end to end. A match that crosses a row or column boundary is then just an ordinary substring.</p>
     <p>KMP finds every occurrence, overlapping ones included, without rereading text: on a mismatch the fail table says how much of the pattern is already known to match.</p>
     <p>Marking each match cell by cell could be slow when matches overlap heavily. A +1 at the start and a -1 after the end, then one running sum, marks all of them in a single sweep.</p>

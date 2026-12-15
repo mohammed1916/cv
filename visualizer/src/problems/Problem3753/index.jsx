@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,26 @@ const definition = {
   ],
 }
 
-export default function TotalWavinessLarge() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     {(() => { const ds = String(step.bound); return <IndexedSequence label="Digits of the current bound" length={ds.length}
       valueAt={i => ds[i]} active={-1} roleAt={() => 'bound digit'} /> })()}
     <output aria-label="Bound">{`Current bound: ${step.bound}. Range [${run.input.num1}, ${run.input.num2}]`}</output>
     <output aria-label="Value">{`Prefix waviness for this bound: ${step.value}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Summing the waviness of every number up to a bound is a digit DP over position, the previous digit, the last step direction, whether the number is still tight to the bound, and whether it has started.</p>
     <p>A turn at the previous digit adds one for every completion that follows it, so each state carries both a count and a total.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function TotalWavinessLarge() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

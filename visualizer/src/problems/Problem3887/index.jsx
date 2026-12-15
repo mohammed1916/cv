@@ -1,7 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3887,
   phases: [
     { id: 'edge', label: 'Edges', description: 'Test each edge against the parity labels.' },
     { id: 'done', label: 'Result', description: 'Report how many edges were kept.' },
@@ -45,8 +48,7 @@ function Graph({ n, edges, index, results }) {
   </svg>
 }
 
-export default function IncrementalEvenWeightedCycleQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     return <>
       <Graph n={run.input.n} edges={run.input.edges} index={step.index >= 0 ? step.index : run.input.edges.length - 1} results={step.kept} />
       <section className="algorithm-sequence" aria-label="Node parity labels">
@@ -58,7 +60,22 @@ export default function IncrementalEvenWeightedCycleQueries() {
       </section>
       <output aria-label="Edge status">{`Kept ${step.count}. ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function IncrementalEvenWeightedCycleQueries() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>An edge is safe to keep when the graph still admits a 0 or 1 label on every node such that each edge weight equals the xor of its endpoint labels. That is exactly the condition that every cycle has even weight.</p>
     <p>Each node stores its parity relative to its component root, so a new edge inside one component can be checked in one comparison.</p>
   </>} />

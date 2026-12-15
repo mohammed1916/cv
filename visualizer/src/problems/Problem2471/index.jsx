@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,15 +27,25 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const roles = {}
+  for (const id of step.ids) roles[id] = 'active'
+  return <>
+    <BinaryTreeLane title="Tree (values)" root={run.root} roles={roles} />
+    <output aria-label="Level swaps">{step.depth >= 0 ? `Level ${step.depth}: [${step.values.join(', ')}], ${step.swaps} swap(s), total ${step.total}` : `Total ${step.total}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SortTreeLevels() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const roles = {}
-    for (const id of step.ids) roles[id] = 'active'
-    return <>
-      <BinaryTreeLane title="Tree (values)" root={run.root} roles={roles} />
-      <output aria-label="Level swaps">{step.depth >= 0 ? `Level ${step.depth}: [${step.values.join(', ')}], ${step.swaps} swap(s), total ${step.total}` : `Total ${step.total}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Within one level, the cheapest sort uses one swap per element outside each cycle of the permutation that maps values to their sorted positions.</p>
     <p>Levels are independent, so the answer is the sum of the per-level costs.</p>
   </>} />

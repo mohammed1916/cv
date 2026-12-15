@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SortedBlocksView from './SortedBlocksView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,11 +30,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <SortedBlocksView run={run} step={step} />
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SortedSubmatrices() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <SortedBlocksView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => (
         <>
           <p>For each left column, a row contributes a run of columns that stays at most k and non-increasing. A block of rows can use only the smallest run in it, so the block count is that minimum at each step.</p>

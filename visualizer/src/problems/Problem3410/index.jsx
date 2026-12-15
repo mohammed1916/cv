@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MaximizeSubarraySumAfterRemoval() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
       roleAt={i => (step.removed !== null && run.input.nums[i] === step.removed ? 'removed' : step.window && i === step.window.start ? 'l' : step.window && i === step.window.end ? 'r' : step.window && i > step.window.start && i < step.window.end ? 'window' : '')} />
     <output aria-label="Removal try">{`removed ${step.removed ?? 'nothing'}, window sum ${step.window ? step.window.sum : '-'}, best so far ${step.best.sum}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeSubarraySumAfterRemoval() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Removing a value joins the pieces on either side of it, so a subarray can span the gap. Skipping that value during the scan models exactly this.</p>
     <p>The scan keeps a running sum and restarts it whenever the running sum turns negative.</p>
   </>} />

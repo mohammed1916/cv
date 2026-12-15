@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
+import { template } from "./templates";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
 
@@ -33,11 +35,7 @@ const definition = {
   ],
 };
 
-export default function LatestTimeReplacingCharacters() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <IndexedSequence
           label="time"
           length={run.input.s.length}
@@ -45,7 +43,21 @@ export default function LatestTimeReplacingCharacters() {
           active={step.index}
           roleAt={(i) => (step.filled.includes(i) ? "read" : "")}
         />
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LatestTimeReplacingCharacters() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

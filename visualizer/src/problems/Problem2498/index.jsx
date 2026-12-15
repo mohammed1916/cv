@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2498',
@@ -43,14 +44,24 @@ function Routes({ stones, from, at }) {
   return <section aria-label="Two routes"><h3 style={{ color: 'var(--text)' }}>Two routes across the stones</h3>{row('Out (even stones)', 0)}{row('Back (odd stones)', 1)}</section>
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="stones" length={run.input.stones.length} valueAt={i => run.input.stones[i]} active={step.at}
+    roleAt={i => (step.from !== null && step.from >= 0 && (i === step.from || i === step.at) ? 'jump' : '')} />
+  <Routes stones={run.input.stones} from={step.from} at={step.at} />
+  <output aria-label="Largest jump">{`best ${step.best}`}</output>
+  <p role="status">{step.message}</p>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function FrogJumpII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="stones" length={run.input.stones.length} valueAt={i => run.input.stones[i]} active={step.at}
-      roleAt={i => (step.from !== null && step.from >= 0 && (i === step.from || i === step.at) ? 'jump' : '')} />
-    <Routes stones={run.input.stones} from={step.from} at={step.at} />
-    <output aria-label="Largest jump">{`best ${step.best}`}</output>
-    <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The frog visits the even-indexed stones on the way out and the odd-indexed stones on the way back, so the jumps that matter skip exactly one stone.</p>
     <p>The largest such gap, together with the first jump, is the smallest possible maximum jump.</p>
   </>} />

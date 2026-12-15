@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -24,8 +25,7 @@ const definition = {
   ],
 }
 
-export default function StoneRemovalGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Stones">
       <tbody>
         <tr><th scope="row">Stones left</th><td>{step.stones}</td></tr>
@@ -33,7 +33,19 @@ export default function StoneRemovalGame() {
         <tr><th scope="row">Last mover</th><td>{step.turn ?? 'none yet'}</td></tr>
       </tbody>
     </table>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StoneRemovalGame() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Alice removes 10, then Bob removes 9, then Alice removes 8, and so on. A player who cannot remove the required amount loses.</p>
     <p>Every move is forced, so the game is a fixed sequence of removals. The first player who cannot remove the required count loses; simulating the turns finds that player.</p>
   </>} />

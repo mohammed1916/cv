@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TargetCostView from './TargetCostView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -24,8 +25,23 @@ const definition = {
   ],
 }
 
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <TargetCostView run={run} step={step} />
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumOperationsToMakeArrayEqualIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <TargetCostView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>One operation jumps straight to any multiple or any divisor above 1, however far. So getting x to a target T costs 0 if they are equal, 1 if one divides the other, and otherwise 2: go through a common divisor above 1, or up to their least common multiple and back down.</p>
     <p>A least common multiple of the whole array costs at most one per element, so the answer never exceeds n. To beat it, a target must save more through exact matches than it loses on elements two operations away. With a target outside the array nothing matches exactly, so only values in the array can beat n.</p>
     <p>The cost for target v is therefore 2n minus the elements related to v minus the copies of v. Listing each value's divisors finds all related pairs without comparing every pair.</p>

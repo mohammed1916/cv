@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -31,13 +32,28 @@ const definition = {
 
 const cell = value => (value === Infinity ? '∞' : value)
 
-export default function MinimumCostConvertII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => <>
     {step.matrix.length > 0 && <DistanceMatrixView label="Cheapest conversion between rule strings" matrix={step.matrix} />}
     <output aria-label="Rule strings">{`Nodes: ${step.names.join(', ') || '(none)'}`}</output>
     {step.dp.length > 0 && <IndexedSequence label="Cheapest cost to convert each prefix" length={step.dp.length}
       valueAt={index => cell(step.dp[index])} />}
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MinimumCostConvertII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Rule strings can be longer than one letter, so the letters alone do not form the graph. Each distinct rule string becomes a node.</p>
     <p>The prefix DP asks where a piece of source ends and becomes the matching piece of target, and it charges the shortest-path cost for that piece.</p>
   </>} />

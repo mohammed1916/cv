@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const WORK_COLUMNS = ['review_id', 'employee_id', 'review_date', 'rating']
@@ -62,12 +63,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <StageRail phases={definition.phases} active={step.phase} />
+  <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
+  <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindConsistentlyImprovingEmployees() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <StageRail phases={definition.phases} active={step.phase} />
-    <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
-    <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Only the three most recent reviews matter. The ratings must rise at each step from the oldest to the newest, and a repeated rating disqualifies the employee.</p>
     <p>The reported improvement is the newest of those three ratings minus the oldest of them.</p>
   </>} />

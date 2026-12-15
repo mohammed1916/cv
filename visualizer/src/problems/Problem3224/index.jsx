@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function MinimumArrayChanges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const n = run.input.nums.length
     const pairRole = i => (step.pair >= 0 && (i === step.pair || i === n - 1 - step.pair) ? 'pair' : '')
     return <>
       <IndexedSequence label="nums" length={n} valueAt={i => run.input.nums[i]} active={step.pair >= 0 ? step.pair : -1} roleAt={pairRole} />
       <output aria-label="Totals">{`Difference ${step.target < 0 ? '-' : step.target}: total ${step.total}, best ${step.best ?? 'none'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumArrayChanges() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the gap between each mirrored pair matters, so every pair is judged against one common target difference.</p>
     <p>A pair needs no change when its gap already equals the target, one change when one element can move to create the target gap within 0 to k, and two changes otherwise.</p>
   </>} />

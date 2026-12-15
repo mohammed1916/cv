@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -35,8 +36,7 @@ function gridSize(cells) {
   }
 }
 
-export default function ConstructGridLayout() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const { rows, cols } = gridSize(step.cells)
     const focus = step.focus
     const at = new Map(step.cells.map(cell => [`${cell.r},${cell.c}`, cell.node]))
@@ -56,7 +56,18 @@ export default function ConstructGridLayout() {
       </div>
       <p>Placed {step.cells.length} of the nodes so far.</p>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConstructGridLayout() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>Distances from the two neighbours of the corner tell every node which way it lies. A node one step further from the second neighbour lies further along the top row.</p>
     <p>Once the top row and first column are known, each remaining cell has exactly one unplaced node adjacent to both its upper and left cells.</p>
     {step.phase === 'check' && <p>Every edge joins two cells that touch, which confirms the layout.</p>}

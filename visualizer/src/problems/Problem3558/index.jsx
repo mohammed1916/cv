@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import EdgeWeightPathView from './EdgeWeightPathView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import { meta } from './meta'
@@ -27,8 +28,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <EdgeWeightPathView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function NumberOfWaysToAssignEdgeWeightsI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <EdgeWeightPathView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Only the length of the path matters. Every deepest node gives a path with the same number of edges, so any of them gives the same count, and edges off the path are ignored.</p>
     <p>Weight 2 leaves the parity of the total alone and weight 1 flips it. So each edge sends every even total and every odd total into both columns, and the two counts stay equal from the first edge on.</p>
     <p>Put another way: choose the first d − 1 edges freely, then exactly one weight on the last edge makes the total odd. That gives 2^(d − 1) ways.</p>

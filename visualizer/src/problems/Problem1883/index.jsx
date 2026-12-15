@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function MinimumSkipsMeeting() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Skip count" length={step.times.length} valueAt={i => (step.times[i] === null ? 'none' : `${step.times[i].toFixed(2)} h`)}
       active={-1} roleAt={i => (step.times[i] !== null && step.times[i] <= run.input.hours_before ? 'in time' : '')} />
     <output aria-label="Result">{`Road ${step.road < 0 ? '-' : step.road + 1} of ${run.input.dist.length}; meeting in ${run.input.hours_before} hours`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumSkipsMeeting() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>After each road but the last, the rider either rests until a whole hour or skips the rest and keeps the exact time.</p>
     <p>Each skip count keeps only its earliest arrival time, so the first skip count that meets the deadline is the answer.</p>
   </>} />

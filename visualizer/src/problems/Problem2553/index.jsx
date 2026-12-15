@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, parseInput, buildTrace } from "./algorithm";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2553",
@@ -31,18 +32,28 @@ const definition = {
   ],
 };
 
-export default function SeparateDigitsVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
         <>
           <IndexedSequence label="nums" length={step.nums.length} active={step.valueIndex}
             valueAt={(index) => step.nums[index]} roleAt={(index) => (index === step.valueIndex ? "current value" : "")} />
           <IndexedSequence label="answer" length={step.answer.length} active={step.answer.length - 1}
             valueAt={(index) => step.answer[index]} roleAt={() => ""} />
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SeparateDigitsVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

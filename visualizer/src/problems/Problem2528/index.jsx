@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function MaximizeMinimumPower() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <AnswerRangeBar title="Best minimum power (lo and hi)" min={step.domain[0]} max={step.domain[1]} low={step.low} high={step.high}
       probe={step.target} verdict={step.verdict} />
     <IndexedSequence label="Stations per city" length={run.input.stations.length} valueAt={i => run.input.stations[i]} active={step.city}
@@ -38,7 +38,18 @@ export default function MaximizeMinimumPower() {
     <IndexedSequence label="Power of each city (stations within r)" length={step.power.length} valueAt={i => step.power[i]} active={step.city}
       roleAt={i => (step.city >= 0 && i === step.city ? 'checked' : '')} />
     <output aria-label="Search">{`Target ${step.target ?? 'none'}, range lo ${step.low} to hi ${step.high}, stations left ${step.budget}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeMinimumPower() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The search is over the answer itself. The middle of the range is tested; a reachable middle moves lo up, an unreachable one moves hi down.</p>
     <p>For a fixed target, a missing station is placed as far right as its range allows, because that covers the most cities still to come.</p>

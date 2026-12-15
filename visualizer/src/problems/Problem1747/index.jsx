@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -55,13 +56,23 @@ function Timeline({ input, pair }) {
   </div>
 }
 
-export default function BannedAccountsVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const pair = step.phase === 'pair' ? step.rows : []
     return <>
       <Timeline input={run.input} pair={pair} />
       <output aria-label="Query output" style={{ display: 'block', margin: '10px 0' }}>{step.phase === 'done' ? `Output rows: ${run.result.length}` : step.message}</output>
       <Rows columns={step.columns} rows={step.rows} />
     </>
-  }} renderReasoning={() => <p>Each pair of sessions on different IP addresses is checked with the two overlap comparisons. Touching endpoints count, so a logout at minute 5 and a login at minute 5 flag the account.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BannedAccountsVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>Each pair of sessions on different IP addresses is checked with the two overlap comparisons. Touching endpoints count, so a logout at minute 5 and a login at minute 5 flag the account.</p>} />
 }

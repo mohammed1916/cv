@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,25 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const chars = [...run.input]
+  return <>
+    <IndexedSequence label="s" length={chars.length} valueAt={i => chars[i]} active={step.index} />
+    <output aria-label="Counts">{`Base LCT: ${step.base}. ${step.gain === null ? '' : `Gain under this option: ${step.gain}.`}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaxSubsequencesAfterInsert() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const chars = [...run.input]
-    return <>
-      <IndexedSequence label="s" length={chars.length} valueAt={i => chars[i]} active={step.index} />
-      <output aria-label="Counts">{`Base LCT: ${step.base}. ${step.gain === null ? '' : `Gain under this option: ${step.gain}.`}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Inserting L at the front creates one new LCT for every CT pair already present. Inserting T at the end is symmetric and uses LC pairs.</p>
     <p>Inserting C is best where the number of L before it times the number of T after it is largest.</p>
   </>} />

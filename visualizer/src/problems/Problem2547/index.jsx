@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function MinimumCostToSplit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Best total for each prefix (unset = Infinity)" length={step.dp.length} valueAt={i => (Number.isFinite(step.dp[i]) ? step.dp[i] : '-')}
       active={step.end} roleAt={i => (step.start >= 0 && i === step.start ? 'start' : '')} />
     <output aria-label="Piece">{step.cost === null ? `Values ${run.input.nums.join(', ')}` : `Piece ${step.start}..${step.end - 1} costs ${step.cost}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostToSplit() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A piece costs k plus the values in it that appear more than once, since values that appear once are trimmed.</p>
     <p>The best total for a prefix is the cheapest over every last piece, so one table over prefix length gives the answer.</p>
   </>} />

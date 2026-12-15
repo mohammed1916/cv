@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -29,12 +30,23 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsSpecial() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="num" length={run.input.num.length} valueAt={i => run.input.num[i]} active={step.p >= 0 ? step.p : -1}
       roleAt={i => (i === step.q ? 'l keep' : i === step.p ? 'r keep' : '')} />
     <output aria-label="Deletion count">{`ending = ${step.pair ?? 'none'}, best deletions = ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsSpecial() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A number is divisible by 25 exactly when it ends in 00, 25, 50 or 75, or it is the single digit 0. Each ending is tested independently.</p>
     <p>For an ending ab, the digits kept are everything up to a, plus a and b, so the deletion count is n minus 2 minus the position of a. Choosing the last usable a gives the fewest deletions.</p>
   </>} />

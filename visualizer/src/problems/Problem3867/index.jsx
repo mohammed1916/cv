@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3867,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin the prefix GCD list.' },
     { id: 'prefix', label: 'Prefix GCD', description: 'Pair each value with the running maximum.' },
@@ -28,12 +31,26 @@ const definition = {
   ],
 }
 
-export default function SumGcdFormedPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="prefixGcd (sorted once built)" length={step.sorted.length} valueAt={i => step.sorted[i]} active={step.pair ? step.pair[0] : -1}
       roleAt={i => (step.pair && (i === step.pair[0] || i === step.pair[1]) ? 'pair' : '')} />
     <output aria-label="Total">{`Input length ${run.input.nums.length}, total ${step.total ?? 0}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumGcdFormedPairs() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>After sorting, the smallest value pairs with the largest, the next pair moves inward, and an odd middle value is skipped.</p>
   </>} />

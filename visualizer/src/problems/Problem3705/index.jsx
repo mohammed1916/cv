@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { phases, sql, code, python, parseInput, buildTrace } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = 'Object with an orders list of [order_id, customer_id, hour_of_day] rows'
 const complexity = 'O(n) time for n order rows, plus a sort of the distinct customers in the result. The visualization caps rows at 12.'
@@ -29,8 +30,7 @@ function StageRail({ phases, active }) {
   </ol>
 }
 
-export default function GoldenHourCustomers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <StageRail phases={phases} active={step.phase} />
     <table aria-label="Orders">
       <thead><tr><th>order_id</th><th>customer_id</th><th>hour_of_day</th></tr></thead>
@@ -46,9 +46,22 @@ export default function GoldenHourCustomers() {
       <tbody>{Object.keys(step.counts).map(Number).sort((a, b) => a - b).map(id => <tr key={id}><td>{id}</td><td>{step.counts[id]}</td></tr>)}</tbody>
     </table>
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Each order either falls inside the window, which adds one to its customer, or it is ignored. Counts are collected first, then each customer is compared with the threshold.</p>
     <p>The same logic as a grouped query:</p>
     <pre>{sql}</pre>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function GoldenHourCustomers() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

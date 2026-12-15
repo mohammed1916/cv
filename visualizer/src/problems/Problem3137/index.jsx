@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import FrequencyCountTable from "../../components/shared/FrequencyCountTable";
 import { code, python, parseInput, buildTrace } from "./algorithm";
@@ -29,11 +30,7 @@ const definition = {
   ],
 };
 
-export default function KPeriodicWordVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
         const total = run.input.word.length / run.input.k;
         const counts = Object.entries(step.counts);
         const top = counts.length ? counts.reduce((a, b) => (b[1] > a[1] ? b : a))[0] : null;
@@ -48,7 +45,21 @@ export default function KPeriodicWordVisualizer() {
             <p>Blocks that match the most common block stay as they are. Every other block costs one operation.</p>
           </>
         );
-      }}
+      };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function KPeriodicWordVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

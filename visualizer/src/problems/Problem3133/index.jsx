@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,15 +29,25 @@ const definition = {
 
 const bits = v => v.toString(2).padStart(9, '0')
 
-export default function MinimumArrayEnd() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <table aria-label="Bit placement">
+const renderVisualStep = ({ run, step }) => <table aria-label="Bit placement">
     <tbody>
       <tr><th scope="row">x</th><td>{bits(run.input.x)}</td></tr>
       <tr><th scope="row">value</th><td>{bits(step.value)}</td></tr>
       <tr><th scope="row">n - 1 left</th><td>{step.remaining}</td></tr>
       <tr><th scope="row">Position</th><td>{step.position}</td></tr>
     </tbody>
-  </table>} renderReasoning={() => <>
+  </table>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumArrayEnd() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every element must keep the bits of x, so only the zero bits of x can change. The smallest last element places the bits of n minus 1 into those zero positions, lowest first.</p>
     <p>Filling the lowest free positions first keeps the value as small as possible.</p>
   </>} />

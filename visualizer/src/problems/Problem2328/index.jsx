@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function IncreasingPathsInGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const highlighted = step.memo.map(e => ({ row: e.row, col: e.col }))
     return <>
       <MatrixGrid label="Grid" matrix={run.input.grid} activeCell={step.cell} highlightedCells={highlighted} />
@@ -39,7 +39,18 @@ export default function IncreasingPathsInGrid() {
       </table>
       <output aria-label="Current step">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function IncreasingPathsInGrid() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A path may only step to a neighbour with a strictly larger value, so the paths starting at a cell depend only on that cell.</p>
     <p>Each cell's count is stored once. Every cell is also a path by itself, which is why each count starts at one.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function StableBinaryArraysOne() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const active = step.cell ? { row: step.cell[0], column: step.cell[1] } : null
     return <>
       <DPTable title="Ends in 0 (rows: zeros, columns: ones)" values={step.ends0} activeCell={active} />
       <DPTable title="Ends in 1 (rows: zeros, columns: ones)" values={step.ends1} activeCell={active} />
       <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Counting arrays with ${run.input.zero} zeros, ${run.input.one} ones, limit ${run.input.limit}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function StableBinaryArraysOne() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A stable array never has a run longer than limit, because such a run would be a window with only one symbol.</p>
     <p>Each cell adds up the arrays whose last run is the other symbol, with run lengths from 1 to limit.</p>
   </>} />

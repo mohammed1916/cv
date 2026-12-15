@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AccessTimelineView from './AccessTimelineView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2933',
@@ -24,8 +25,23 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <AccessTimelineView run={run} step={step} />
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function HighAccessEmployees() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <AccessTimelineView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Records arrive out of order and mix employees, so first split them per person and put each person's times in order.</p>
     <p>If any three accesses fit under an hour, then three neighbours in sorted order fit too: the times between the earliest and latest of the trio only pull them closer. So comparing each time with the one two places earlier is enough, and no other trio needs checking.</p>
     <p>The test is strictly under 60, which leaves out times exactly one hour apart. Using minutes since midnight also means 23:55 and 00:10 stay far apart, as the day does not wrap.</p>

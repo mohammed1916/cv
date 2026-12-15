@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,11 +27,22 @@ const definition = {
   ],
 }
 
-export default function KReducibleNumbers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <output aria-label="Binary bound">{`N = ${run.input.s} (binary), k = ${run.input.k}`}</output>
     <output aria-label="Running count">{`Count so far: ${step.count}${step.popcount ? ` · popcount class ${step.popcount}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KReducibleNumbers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Replacing x with its popcount always shrinks it, so the number of operations for x is one more than for its popcount. Only the popcount of each x matters.</p>
     <p>Binomial coefficients count how many numbers below N have each popcount, which avoids listing them.</p>
   </>} />

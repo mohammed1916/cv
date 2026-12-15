@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -46,8 +47,7 @@ function Tally({ rows }) {
   </div>
 }
 
-export default function GrandSlamVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const year = step.phase === 'tally' ? run.input.Championships[step.rows.length ? countYears(run, step) : 0]?.year : null
     return <>
       <p style={{ margin: '0 0 8px' }}>{step.message}</p>
@@ -63,7 +63,18 @@ export default function GrandSlamVisual() {
         </div>
       </div>
     </>
-  }} renderReasoning={() => <p>The four tournament columns are stacked into one list of winner ids, so every win counts once no matter which tournament it came from. Players who never appear in that list drop out of the join.</p>} />
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GrandSlamVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The four tournament columns are stacked into one list of winner ids, so every win counts once no matter which tournament it came from. Players who never appear in that list drop out of the join.</p>} />
 }
 
 // Number of championship years already stacked at this step, so the matching row can be highlighted.

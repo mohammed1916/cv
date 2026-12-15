@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function ConstructStringMinimumCost() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <DPTable title="Cheapest cost to build each prefix" values={[step.best]} columnLabels={step.best.map((_, p) => p)}
       activeCell={step.index >= 0 && step.index < step.best.length ? { row: 0, column: step.index } : null} />
     <output aria-label="Target">{`Target ${run.input.target}, position ${step.index >= 0 && step.index < run.input.target.length ? step.index : 'end'}`}</output>
     <output aria-label="Result">{step.result === null ? step.message : `Answer: ${step.result}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConstructStringMinimumCost() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The cheapest way to build a prefix is the cheapest way to build a shorter prefix plus one matching word. Each prefix is therefore final once every shorter prefix before it is settled.</p>
     <p>Words may be reused, so each matching word simply offers another edge from the current position.</p>
   </>} />

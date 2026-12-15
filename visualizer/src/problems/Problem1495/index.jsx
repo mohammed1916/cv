@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SqlStageStrip from './SqlStageStrip'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -51,8 +52,7 @@ function RowTable({ caption, stage, rows, isCurrent = () => false, rowTone = () 
   )
 }
 
-export default function FriendlyMovies() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const airing = step.airing
     const sameAiring = row => airing && row.content_id === airing.content_id && row.program_date === airing.program_date
     const stage = {
@@ -69,7 +69,18 @@ export default function FriendlyMovies() {
       {airing && <p>Testing airing on {airing.program_date} for content {airing.content_id}: {airing.kept ? 'kept' : 'skipped'}.</p>}
       <RowTable caption="Result" stage="The distinct titles appear once each." rows={run.result} />
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FriendlyMovies() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A movie qualifies only when both its content flags match and at least one airing falls between June 1 and June 30, 2020.</p>
     <p>Each kept airing is joined to its title, and repeated titles collapse to one row in the final list.</p>
   </>} />

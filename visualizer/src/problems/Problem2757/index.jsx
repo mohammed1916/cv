@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import CircularGeneratorView from './CircularGeneratorView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
@@ -24,8 +25,21 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <CircularGeneratorView run={run} step={step} />
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function GenerateCircularArrayValues() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <CircularGeneratorView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Treating the array as a ring means only the remainder of a jump matters: going around n positions returns to the same index, so a huge jump costs no more than a small one.</p>
     <p>A generator fits because it pauses at each yield with its index still in place, and the value passed to the next call arrives as the result of that yield.</p>
     <p>In JavaScript the remainder of a negative sum is negative, so the reduction needs an extra step: ((i + jump) % n + n) % n. Python's % already returns a value from 0 to n - 1.</p>

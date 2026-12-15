@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,12 +31,22 @@ const definition = {
   ],
 }
 
-export default function MatchSubstringAfterReplacement() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.at >= 0 ? step.at : step.start}
       roleAt={i => (step.start >= 0 && i >= step.start && i < step.start + run.input.sub.length ? 'window' : '')} />
     <output aria-label="Replacement check">{`sub = ${run.input.sub}, window at ${step.start >= 0 ? step.start : 'none'}, ${step.ok === false ? 'fails' : step.ok ? 'fits' : 'checking'}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MatchSubstringAfterReplacement() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each start index is tested independently: every letter of sub must equal the letter it covers, or be a listed replacement for it.</p>
     <p>Storing the replacements in a set makes each letter check a constant-time lookup.</p>
   </>} />

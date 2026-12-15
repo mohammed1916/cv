@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import PrefixBarsView from './PrefixBarsView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,11 +29,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <PrefixBarsView run={run} step={step} />
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTotalOperations() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
+      edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <PrefixBarsView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => (
         <>
           <p>A prefix shift changes only the gap between its last index and the next value. Each unequal gap therefore needs one shift, and shifting by the gap closes it without disturbing the gaps before it.</p>

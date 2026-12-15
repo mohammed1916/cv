@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Sorted value/cost" length={step.sorted.length} valueAt={i => step.sorted[i]} active={step.at}
+    roleAt={i => (step.target !== null && i === step.at ? 'target' : i < step.at ? 'counted' : '')} />
+  <output aria-label="Weighted median">{`running ${step.running} of ${step.total}, target ${step.target ?? 'pending'}, cost ${step.result ?? 'pending'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumCostToMakeArrayEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Sorted value/cost" length={step.sorted.length} valueAt={i => step.sorted[i]} active={step.at}
-      roleAt={i => (step.target !== null && i === step.at ? 'target' : i < step.at ? 'counted' : '')} />
-    <output aria-label="Weighted median">{`running ${step.running} of ${step.total}, target ${step.target ?? 'pending'}, cost ${step.result ?? 'pending'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Moving one value by one step costs its weight, so the total cost is a weighted sum of distances to the target.</p>
     <p>The best target is the weighted median: the first value, in sorted order, where at least half the total weight has been reached.</p>
   </>} />

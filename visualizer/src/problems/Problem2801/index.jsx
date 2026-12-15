@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -49,8 +50,7 @@ function StateTable({ states }) {
   </div>
 }
 
-export default function CountSteppingNumbers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <output aria-label="Range" style={{ color: 'var(--text)' }}>{`Range: ${run.input.low} to ${run.input.high}`}</output>
     {step.digits !== undefined && <>
       <p style={{ color: 'var(--text)', margin: 0 }}>{`Counting from 1 up to ${step.digits}. Each state is (position, previous digit, still tight, started).`}</p>
@@ -58,7 +58,21 @@ export default function CountSteppingNumbers() {
       <StateTable states={step.states} />
     </>}
     <output aria-label="Running count" style={{ color: 'var(--text)' }}>{`Count so far: ${step.total}${step.bound ? ` (up to ${step.bound})` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountSteppingNumbers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A stepping number changes by exactly one between neighbouring digits, so the only information needed while walking the digits is the previous digit.</p>
     <p>Memoising on (position, previous digit, tight, started) means each state is solved once, and the same counts answer both bounds.</p>
   </>} />

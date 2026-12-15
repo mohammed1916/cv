@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
-export default function CreateSortedArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Sorted array so far" length={step.sorted.length} valueAt={i => step.sorted[i]}
       active={step.value === null ? -1 : step.sorted.indexOf(step.value)}
       roleAt={i => (step.value === null ? '' : step.sorted[i] < step.value ? 'less' : step.sorted[i] > step.value ? 'greater' : 'equal')} />
     <output aria-label="Running cost">{`Running cost: ${step.cost}${step.value !== null && step.less !== null ? ` (less ${step.less}, greater ${step.greater})` : ''}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CreateSortedArray() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each value can be inserted at a position that costs the number of smaller or larger values already present, whichever is fewer.</p>
   </>} />

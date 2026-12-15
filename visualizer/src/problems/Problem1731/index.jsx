@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
 import { meta } from './meta'
 
@@ -57,8 +58,7 @@ const definition = {
   ],
 }
 
-export default function NumberOfEmployeesWhichReportToEachEmployee() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const currentRow = step.phase === 'scan' ? step.rows[step.rows.length - 1] : null
     return <>
       <p>{step.message}</p>
@@ -67,7 +67,18 @@ export default function NumberOfEmployeesWhichReportToEachEmployee() {
         <TableView caption="Result rows so far" columns={step.columns} rows={step.rows} />
       </div>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfEmployeesWhichReportToEachEmployee() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each employee joins to their manager. An average of 20.5 rounds half up to 21, which is why the trace uses floor(x + 0.5) rather than the default banker's rounding.</p>
   </>} />
 }

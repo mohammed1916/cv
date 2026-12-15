@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MaxDifferenceChangingInteger() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Digits of num" length={run.text.length} valueAt={index => run.text[index]} active={-1} roleAt={index => (step.changed && run.text[index] === step.changed ? 'changed' : '')} />
     <RecordStateTable label="The two single substitutions" columns={['goal', 'digit replaced', 'result']}
       rows={[
@@ -37,7 +37,18 @@ export default function MaxDifferenceChangingInteger() {
         { goal: 'smallest', 'digit replaced': step.phase === 'done' || step.phase === 'min' ? (step.small === run.text ? 'none' : `${step.phase === 'min' ? (run.text[0] !== '1' ? run.text[0] + ' → 1' : step.changed + ' → 0') : ''}`) : '—', result: step.small ?? 'pending' },
       ]} />
     <output aria-label="Candidates">{`Largest: ${step.big ?? '(pending)'}, smallest: ${step.small ?? '(pending)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxDifferenceChangingInteger() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>One substitution is applied to get the largest value and another to get the smallest; the two are independent.</p>
     <p>For the largest, replace the first digit that is not 9. For the smallest, make the leading digit 1, or if it already is 1, lower the first later digit that is not 0 or 1 to 0.</p>
   </>} />

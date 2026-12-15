@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumBitwiseArrayII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roleAt = index => (index === step.index ? 'current' : '')
     return <>
       <IndexedSequence label="Primes in nums" length={run.input.nums.length} valueAt={index => run.input.nums[index]}
@@ -37,7 +37,18 @@ export default function MinimumBitwiseArrayII() {
         active={step.answers.length > 0 ? step.answers.length - 1 : -1} />
       <output aria-label="Lowest zero bit">{step.bit !== undefined ? `Lowest zero bit of ${step.prime}: index ${step.bit}` : 'No prime examined yet'}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumBitwiseArrayII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>If the lowest zero bit of p sits at index b, clearing bit b-1 gives x such that x OR (x + 1) equals p, and no smaller x works.</p>
     <p>The number 2 has bit 0 equal to zero, so no x exists and its answer is -1.</p>
   </>} />

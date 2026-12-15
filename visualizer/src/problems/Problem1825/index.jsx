@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function FindingMKAverage() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Stream" length={step.stream.length} valueAt={index => step.stream[index]} active={step.stream.length - 1}
       roleAt={index => (index >= step.stream.length - run.input.m ? 'last m' : '')} />
     <output aria-label="Records">{`Records so far: [${step.results.map(r => (r === null ? 'add' : r)).join(', ')}]${step.last === null ? '' : `. This calculation: ${step.last}`}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindingMKAverage() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only the last m values count. Among them, the k smallest and k largest are dropped so that outliers do not move the average.</p>
     <p>A fast solution keeps those values in ordered structures; this visualization sorts them again on every calculation so each step stays easy to follow.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,8 +32,7 @@ const definition = {
   ],
 }
 
-export default function LargestPalindromicNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { num } = run.input
     return <>
       <IndexedSequence label="Digits of num" length={num.length} valueAt={i => num[i]} active={step.index}
@@ -40,7 +40,18 @@ export default function LargestPalindromicNumber() {
       <FrequencyCountTable title="Digit counts" entries={step.counts} active={step.key} />
       <output aria-label="Half and middle">{`Half: ${step.half || '(empty)'}, middle: ${step.middle || '(none)'}${step.result ? `, answer: ${step.result}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function LargestPalindromicNumber() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome reads the same both ways, so each pair of equal digits can sit on opposite ends.</p>
     <p>Filling the outside from 9 down to 0 makes the number as large as possible, and one leftover digit with an odd count can go in the middle.</p>
   </>} />

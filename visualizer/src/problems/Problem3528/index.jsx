@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function UnitConversionI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="answer" length={step.result.length} valueAt={i => step.result[i]} active={step.unit ?? -1}
       roleAt={i => (step.edge && step.edge[1] === i ? 'target' : step.queue?.includes(i) ? 'queued' : '')} />
     <output aria-label="Current conversion">{step.edge ? `1 unit of ${step.edge[0]} = ${step.edge[2]} of ${step.edge[1]}` : `unit ${step.unit ?? 'none'}`}</output>
     <p>{`Input has ${run.input.length} conversions.`}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UnitConversionI() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The arrows form a tree rooted at unit 0. Walking outward with a queue means each unit's answer is final when it is first reached, because it is its parent's answer times one factor.</p>
     <p>Values are kept modulo 1000000007 at every multiplication, so the numbers stay small.</p>
   </>} />

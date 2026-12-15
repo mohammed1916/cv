@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function RobotSmallestPrint() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Robot stack t" length={step.stack.length} valueAt={index => step.stack[index]} active={step.stack.length - 1} />
     <output aria-label="Paper">{`Paper: ${step.paper || '(empty)'}`}</output>
     <output aria-label="Smallest unread letter">{step.smallest ? `Smallest unread letter: ${step.smallest}` : 'No letter unread in s'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RobotSmallestPrint() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Printing a letter is final, so the robot should print a letter only when no smaller letter can still arrive later.</p>
     <p>A stack top is printed once it is no larger than every letter still unread in s. Otherwise it waits, so a smaller letter can be printed first.</p>
   </>} />

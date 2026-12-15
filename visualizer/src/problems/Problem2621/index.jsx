@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import TimelineView from './TimelineView'
 
@@ -28,9 +29,20 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ step }) => <TimelineView view={step.view} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Sleep() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ step }) => <TimelineView view={step.view} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <>
       <p>A sleep is a timer that resolves its promise when its delay has passed. Several timers started together finish in delay order.</p>
       <p>Equal delays resolve in the order they were started, which is what the tie rule records.</p>

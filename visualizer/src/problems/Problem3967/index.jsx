@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import TaskTreeView from './TaskTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const phases = [
   { id: 'start', label: 'Setup', description: 'Build the adjacency lists.' },
@@ -36,11 +38,25 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <TaskTreeView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function FinishTimeOfTasksII() {
   return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <TaskTreeView run={run} step={step} />}
+    <GuidedProblemWorkspace
+      definition={definition} template={template} edgeCases={edgeCases}
+      renderVisual={renderTrace}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Answer so far: ${step.best ?? 'none yet'}.` : ''}

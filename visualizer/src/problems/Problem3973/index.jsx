@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GateTreeView from './GateTreeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '3973', phases, parse: parseInput, build: buildTrace, code, python,
@@ -23,8 +24,22 @@ const definition = {
   ],
 }
 
+const renderTrace = ({ run, step }) => <GateTreeView run={run} step={step} />
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
 export default function DistinctGatePathsToLca() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <GateTreeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only two things matter during a climb: the node and the card held. Leaving a node is therefore a 2 by 2 matrix: how many gates take each card to each card. A climb is the product of those matrices along the path.</p>
     <p>Walking every path per query would be too slow on a long chain, and some matrices cannot be inverted, so prefix products cannot be divided out. Storing products for jumps of 1, 2, 4 and so on lets any distance be assembled from its binary digits.</p>
     <p>The climbs share nothing, so Alice's count times Bob's count is the number of ways for that query. A person already at the LCA uses no gate and contributes exactly 1.</p>

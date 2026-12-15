@@ -1,4 +1,5 @@
 import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SumShapesView from './SumShapesView'
 import { buildTrace, parseInput, code, python, alternatives } from './algorithm'
 import { template } from './templates'
@@ -30,9 +31,19 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <SumShapesView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function GcdOfOddAndEvenSums() {
-  return <GuidedProblemWorkspace template={template} alternatives={alternatives} definition={definition}
-    renderVisual={({ run, step }) => <SumShapesView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} alternatives={alternatives} definition={definition}
+    renderVisual={renderVisualStep}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>The square has n² cells and the rectangle n(n + 1): they share the factor n, and n and n + 1 are coprime, so the gcd is exactly n.</p>

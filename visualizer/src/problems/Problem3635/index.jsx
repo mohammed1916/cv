@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function RideTimeline({ run, step }) {
@@ -39,15 +40,26 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <RideTimeline run={run} step={step} />
+  <div className="algorithm-workspace__rides" aria-label="Rides">
+    <ol aria-label="Land rides">{run.input.land.map(([open, dur], idx) => <li key={idx} data-chosen={step.a === idx ? 'yes' : undefined}>{`land ${idx}: opens ${open}, lasts ${dur}`}</li>)}</ol>
+    <ol aria-label="Water rides">{run.input.water.map(([open, dur], idx) => <li key={idx} data-chosen={step.b === idx ? 'yes' : undefined}>{`water ${idx}: opens ${open}, lasts ${dur}`}</li>)}</ol>
+  </div>
+  <output aria-label="Schedule check">{`${step.order ? `${step.order}: land ${step.a}, water ${step.b}, finish ${step.finish}` : 'no schedule yet'}; best ${step.best === null || step.best === undefined ? 'none' : step.best === Infinity ? 'unbounded' : step.best}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function EarliestFinishLandAndWater() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <RideTimeline run={run} step={step} />
-    <div className="algorithm-workspace__rides" aria-label="Rides">
-      <ol aria-label="Land rides">{run.input.land.map(([open, dur], idx) => <li key={idx} data-chosen={step.a === idx ? 'yes' : undefined}>{`land ${idx}: opens ${open}, lasts ${dur}`}</li>)}</ol>
-      <ol aria-label="Water rides">{run.input.water.map(([open, dur], idx) => <li key={idx} data-chosen={step.b === idx ? 'yes' : undefined}>{`water ${idx}: opens ${open}, lasts ${dur}`}</li>)}</ol>
-    </div>
-    <output aria-label="Schedule check">{`${step.order ? `${step.order}: land ${step.a}, water ${step.b}, finish ${step.finish}` : 'no schedule yet'}; best ${step.best === null || step.best === undefined ? 'none' : step.best === Infinity ? 'unbounded' : step.best}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Pick one land ride and one water ride. Whichever goes first ends at its own finish time; the second ride starts at the later of that moment and its opening time.</p>
     <p>Trying both orders for every pair covers every schedule, so the smallest finish among them is the answer.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,13 +27,25 @@ const definition = {
   ],
 }
 
-export default function MaximizeSumOfSquaresOfDigits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="digits" length={run.input.num} valueAt={i => (i < step.digits.length ? step.digits[i] : '-')} active={-1}
       roleAt={i => (i < step.digits.length && step.digits[i] === 9 ? 'nine' : '')} />
     <output aria-label="Digits so far">{step.digits.length === 0 && step.message.includes('no good') ? 'no good integer' : `digits so far: ${step.digits.join('') || 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>The sum of squares is largest when the digits are as uneven as possible: as many 9s as fit, one leftover digit, and zeros for the rest.</p>
     <p>Writing the digits in descending order gives the largest number among those with that maximum score.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeSumOfSquaresOfDigits() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

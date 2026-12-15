@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import SqlStageStrip from './SqlStageStrip'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -49,8 +50,7 @@ function RowTable({ caption, rows, current = null, stage }) {
   )
 }
 
-export default function GroupSoldProducts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const current = step.phase === 'group' ? step.date : null
     const stage = {
       load: 'FROM Activities: every sale row, repeats included.',
@@ -64,7 +64,18 @@ export default function GroupSoldProducts() {
       <RowTable caption="Working rows" rows={step.rows} current={current} stage={stage} />
       <RowTable caption="Result" rows={run.result} current={current} stage="Each date's row appears once its group is counted." />
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GroupSoldProducts() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each date is handled as its own group. Repeated product rows on one day are removed first, so the count is the number of distinct products.</p>
     <p>The product names for a date are sorted and joined with commas, which gives the output text.</p>
   </>} />

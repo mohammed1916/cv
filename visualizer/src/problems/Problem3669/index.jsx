@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 function Chips({ label, values, tone }) {
   return <section aria-label={label}>
@@ -34,13 +35,25 @@ const definition = {
   ],
 }
 
-export default function BalancedKFactorDecomposition() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <Chips label="Candidate factors" values={step.parts ?? []} />
     <Chips label="Best factors so far" values={step.best ?? []} tone="best" />
     <output aria-label="Factor split">{`n = ${run.input.n}, k = ${run.input.k}; candidate [${(step.parts ?? []).join(', ')}], best [${(step.best ?? []).join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Every factor divides n, so the search only tries divisors. Keeping factors in non-decreasing order avoids testing the same multiset twice.</p>
     <p>Once k - 1 factors are chosen, the last factor is forced to be what remains, so the spread is known immediately.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function BalancedKFactorDecomposition() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

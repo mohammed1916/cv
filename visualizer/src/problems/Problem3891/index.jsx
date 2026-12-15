@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, costOf } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3891,
   phases: [
     { id: 'cost', label: 'Costs', description: 'Price each interior index.' },
     { id: 'dp', label: 'Choose', description: 'Decide whether to make this index special.' },
@@ -43,8 +45,7 @@ function ChooseTable({ nums, frames, current }) {
   </table>
 }
 
-export default function MinimumIncreaseToMaximizeSpecialIndices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const { frames } = buildTrace(run.input)
     const nums = run.input.nums
     return <>
@@ -58,7 +59,22 @@ export default function MinimumIncreaseToMaximizeSpecialIndices() {
       <ChooseTable nums={nums} frames={frames} current={step.k >= 0 ? step.k : null} />
       <output aria-label="Best choice so far">{step.best ? `Special ${step.best.count}, cost ${step.best.cost}. ${step.message}` : step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumIncreaseToMaximizeSpecialIndices() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two special indices cannot be neighbours, because each would have to be larger than the other. So the choice is a set of interior positions with gaps between them.</p>
     <p>Raising a value only ever helps that position itself, so each chosen index is priced as the raise needed to beat its larger neighbour.</p>
   </>} />

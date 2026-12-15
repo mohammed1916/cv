@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function DesignAuctionSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <ol aria-label="Operations">{run.input.ops.map((op, i) => <li key={i} data-current={step.at === i ? 'yes' : undefined}>
       {op.join(', ')}{step.at >= i && run.result[i] !== null ? ` → ${run.result[i]}` : ''}</li>)}</ol>
     <table aria-label="Bids on the focused item">
@@ -37,7 +37,18 @@ export default function DesignAuctionSystem() {
       <tbody>{step.bids.map(([user, amount]) => <tr key={user}><td>{user}</td><td>{amount}</td></tr>)}</tbody>
     </table>
     <output aria-label="Current operation">{step.item !== null && step.item !== undefined ? `item ${step.item}: ${step.message}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignAuctionSystem() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A map keyed by user makes a replacement, update or removal one step, because one user has at most one bid per item.</p>
     <p>The highest bidder is the largest amount, with ties going to the larger user id, which is exactly the order of the sorted bid list shown.</p>
   </>} />

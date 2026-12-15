@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
 
 const show = v => (Number.isFinite(v) ? v : '-')
 
-export default function TargetMultiples() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Cheapest cost for each set of covered targets (bit j = target j)" length={step.dp.length}
       valueAt={i => show(step.dp[i])} active={-1} roleAt={i => (i ? '' : 'nothing covered')} />
     <output aria-label="Best cost">{`Cheapest cost to cover all targets so far: ${show(step.total)}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TargetMultiples() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A number raised to a multiple of the lcm of some targets covers all of them at once, so each number takes one subset of targets.</p>
     <p>The bitmask records which targets are covered, and each number can extend any covered set by the subset it takes.</p>
   </>} />

@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function LargestIntegerWithCost() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table aria-label="Most digits for each total cost">
       <thead><tr><th>Total cost</th>{run.input.cost && Array.from({ length: run.input.target + 1 }, (_, t) => <th key={t}>{t}</th>)}</tr></thead>
       <tbody><tr><th>Most digits</th>{step.length.map((value, t) => <td key={t} data-role={step.total === t ? 'active' : undefined}>{value < 0 ? '-' : value}</td>)}</tr></tbody>
     </table>
     <output aria-label="Digits chosen">{`Answer so far: ${step.digits || '(none)'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestIntegerWithCost() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The largest integer has the most digits, so the length table is computed first. Then digits are chosen from 9 down, taking the first digit that keeps the remaining cost on a path of the right length.</p>
   </>} />

@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -29,15 +31,30 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
+  const inWindow = i => step.start >= 0 && i >= step.start && i < step.start + step.length
+  return <>
+    <IndexedSequence label="Text s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.start >= 0 ? step.start : -1}
+      roleAt={i => (inWindow(i) ? 'window' : '')} />
+    <output aria-label="Window">{`Pattern: ${run.input.pattern}, mismatches in window: ${step.mismatches}`}</output>
+  </>
+}
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function FirstAlmostEqual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const inWindow = i => step.start >= 0 && i >= step.start && i < step.start + step.length
-    return <>
-      <IndexedSequence label="Text s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.start >= 0 ? step.start : -1}
-        roleAt={i => (inWindow(i) ? 'window' : '')} />
-      <output aria-label="Window">{`Pattern: ${run.input.pattern}, mismatches in window: ${step.mismatches}`}</output>
-    </>
-  }} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Stopping at the second mismatch keeps each window's check short, and a window with at most one mismatch is almost equal to the pattern.</p>
   </>} />

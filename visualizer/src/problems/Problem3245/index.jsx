@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,13 +29,28 @@ const definition = {
   ],
 }
 
-export default function AlternatingGroupsIII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Tile colours on the circle" length={step.colors.length} active={step.query && step.query[0] === 2 ? step.query[1] : -1}
       valueAt={i => step.colors[i]} roleAt={i => (step.query && step.query[0] === 2 && step.query[1] === i ? 'changed' : '')} />
     <output aria-label="Groups">{step.count === null ? 'No count yet' : `Groups: ${step.count} (good runs: ${step.runs.join(', ') || 'none'})`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function AlternatingGroupsIII() {
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Two tiles are a good pair when their colours differ. A group of size s is s tiles with s minus 1 good pairs in a row.</p>
     <p>A run of r good pairs holds r minus s plus 2 such groups, and a fully alternating circle counts every start.</p>
   </>} />

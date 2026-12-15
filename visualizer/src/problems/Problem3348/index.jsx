@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -31,8 +32,7 @@ const definition = {
 
 const NAMES = ['2', '3', '5', '7']
 
-export default function SmallestDivisibleDigitProduct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const digits = String(step.digits ?? run.input.num)
     const keep = step.keep
     const raise = step.raise
@@ -51,7 +51,18 @@ export default function SmallestDivisibleDigitProduct() {
       </ul>
       <output aria-label="Digit check">{`${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestDivisibleDigitProduct() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The answer keeps the longest possible prefix of num. Raising one digit beats any longer-prefix choice only when it is the first difference, so the scan goes from the longest prefix down.</p>
     <p>Only the exponents of 2, 3, 5 and 7 matter, and a digit of 1 contributes nothing, so the rest can be filled greedily with the smallest digit that still leaves room.</p>
   </>} />

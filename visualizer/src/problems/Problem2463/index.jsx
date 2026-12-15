@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <DPTable title="Minimum distance (rows: factories, columns: robots repaired)" values={step.table}
+    activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
+  <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Robots ${run.input.robot.length}, factories ${run.input.factory.length}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTotalDistance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <DPTable title="Minimum distance (rows: factories, columns: robots repaired)" values={step.table}
-      activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
-    <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Robots ${run.input.robot.length}, factories ${run.input.factory.length}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting the robots and the factories lets each factory take a contiguous block of robots in an optimal solution.</p>
     <p>Each cell chooses how many of the next robots this factory repairs, up to its limit, and adds the distance for each.</p>
   </>} />

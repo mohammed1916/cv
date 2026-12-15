@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecordStateTable from '../../components/shared/RecordStateTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -30,8 +31,7 @@ const definition = {
 
 const ROLE_TEXT = { taken: 'finished', ready: 'ready', waiting: 'waiting' }
 
-export default function ParallelCourses() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Courses" length={run.input.n} valueAt={i => `Course ${i + 1}`}
       roleAt={i => (step.roles ? ROLE_TEXT[step.roles[i]] : '')} />
     <RecordStateTable label="Prerequisite map: course -> must finish first" columns={['course', 'prerequisites', 'state']}
@@ -41,7 +41,18 @@ export default function ParallelCourses() {
         state: step.roles ? ROLE_TEXT[step.roles[i]] : '—',
       }))} />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ParallelCourses() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A set of finished courses is a bitmask. A course is ready when all its prerequisites are inside the mask.</p>
     <p>Finishing more courses never delays the rest, so each semester takes the largest allowed number of ready courses.</p>
   </>} />

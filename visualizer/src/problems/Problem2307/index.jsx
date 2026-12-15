@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function ContradictionsInEquations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Groups of names">
       <thead><tr><th scope="col">Name</th><th scope="col">Points to</th><th scope="col">Value relative to it</th></tr></thead>
       <tbody>{step.rows.map(row => <tr key={row.name} data-contradiction={step.contradiction ? 'true' : undefined}>
@@ -38,7 +38,18 @@ export default function ContradictionsInEquations() {
     </table>
     <output aria-label="Status">{step.contradiction ? 'contradiction' : 'consistent so far'}</output>
     <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function ContradictionsInEquations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each equation gives a ratio between two names. Keep the names in groups, and store each name's ratio to its group's root.</p>
     <p>When two names are already in one group, their ratio is known, and the new equation must match it within a small tolerance. Otherwise the two groups join.</p>
   </>} />

@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import WineryPipelineView from './WineryPipelineView'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const row = (id, country, points, winery) => ({ id, country, points, winery })
 
@@ -42,8 +43,23 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <WineryPipelineView run={run} step={step} />
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function TopThreeWineries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <WineryPipelineView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A winery can have many rows, so totals come first. Ranking the raw rows would compare single rows instead of whole wineries.</p>
     <p>Ranking runs inside each country, using total descending and then name. Grouping leaves each winery once per country, so this order has no ties and every place is unique.</p>
     <p>The last step turns up to three rows per country into one row with three columns. Grouping by country and picking each place with a conditional keeps countries with fewer wineries, and an absent place becomes NULL, which is replaced by the fixed phrase.</p>

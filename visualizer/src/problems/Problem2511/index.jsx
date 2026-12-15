@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -32,11 +33,7 @@ const definition = {
   ],
 }
 
-export default function MaximumEnemyForts() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <IndexedSequence
             label="Forts (1 yours, 0 enemy, -1 empty)"
@@ -48,7 +45,21 @@ export default function MaximumEnemyForts() {
           <output aria-label="Best capture so far">Best: {step.best}</output>
           <p role="status">{step.message}</p>
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumEnemyForts() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <>
         <p>l is the last boundary (a fort of yours or an empty cell). r is the position being read. Enemy forts between l and r can be captured only when the two boundaries are of opposite types.</p>
         <p>{step.message}</p>

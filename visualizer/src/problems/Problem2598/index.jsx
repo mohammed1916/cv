@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import HashMapView from '../../components/shared/HashMapView'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,13 +30,23 @@ const definition = {
   ],
 }
 
-export default function SmallestMissingMex() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p>{`Target m = ${step.target ?? 'not started'}, remainder ${step.target === null ? '-' : step.target % run.input.value} (mod ${run.input.value})`}</p>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => (step.target !== null && run.input.nums[i] % run.input.value === step.target % run.input.value ? 'group' : '')} />
     <HashMapView maps={step.maps} ops={step.ops} />
     <output aria-label="Current m">{step.phase === 'missing' ? `Answer: ${step.result}` : `Building m = ${step.target ?? 0}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestMissingMex() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Adding or subtracting value keeps a number’s remainder mod value fixed, so the numbers are sorted into remainder groups.</p>
     <p>Building 0, 1, 2, and so on, each target uses one number from its remainder group. The first target whose group is empty is the largest achievable answer.</p>
   </>} />

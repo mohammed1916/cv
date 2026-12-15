@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumRectanglesToCoverPoints() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const xs = run.xs
     const lo = xs.length ? Math.min(...xs) : 0
     const hi = xs.length ? Math.max(...xs) : 1
@@ -44,7 +44,18 @@ export default function MinimumRectanglesToCoverPoints() {
       </div>
       <output aria-label="Rectangle count">{`rectangles so far: ${step.count}${step.start !== null && step.start !== undefined ? `, current reach ${step.start} to ${step.end}` : ''}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumRectanglesToCoverPoints() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Heights never matter, so each rectangle is just an interval of width w on the x axis.</p>
     <p>Starting from the leftmost uncovered x makes that rectangle reach as far right as possible, which leaves the most room for later points.</p>
   </>} />

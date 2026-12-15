@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -38,8 +39,7 @@ const chip = (text, background) => <span key={text} style={{
   border: '1px solid var(--border)',
 }}>{text}</span>
 
-export default function DesignAFileSharingSystem() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { owners, uid, chunks, freed, chunk, holders, gives } = step.snapshot
     const phase = step.phase
     const ids = owners.map(([id]) => id)
@@ -78,7 +78,18 @@ export default function DesignAFileSharingSystem() {
       </section>}
       <output aria-label="Current step">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DesignAFileSharingSystem() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Freed ids are reused, so the next join always takes the smallest id that no user is holding.</p>
     <p>A request reports every owner of the chunk, the requester included, and only then records the chunk for the requester when another owner exists.</p>
   </>} />

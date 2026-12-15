@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import FrequencyScoreView from './FrequencyScoreView'
 import { buildTrace, code, parseInput, phases, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2968',
@@ -25,8 +26,23 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <FrequencyScoreView run={run} step={step} />
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function ApplyOperationsToMaximizeFrequencyScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FrequencyScoreView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>To make a group of values equal, every value should move as little as possible, so the group should be values that sit next to each other once sorted. A gap in the group could always be swapped for a closer value.</p>
     <p>For a fixed block, the median is the cheapest target: moving the target away from it adds more moves on one side than it saves on the other. The gaps drawn on the bars are exactly those moves.</p>
     <p>Dropping the leftmost value never raises the price of a window, so the left end only moves right. Prefix sums turn each gap total into one subtraction instead of a loop.</p>

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,15 +29,26 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const [from, to] = step.phase === 'done' ? run.keep : [step.i, step.j]
+  return <>
+    <IndexedSequence label="sorted nums" length={run.sorted.length} valueAt={i => run.sorted[i]} active={step.i >= 0 ? step.i : 0}
+      roleAt={i => (step.i >= 0 && i === from ? 'l' : step.i >= 0 && i === to - 1 ? 'r' : step.i >= 0 && i > from && i < to - 1 ? (step.phase === 'done' ? 'keep' : 'window') : '')} />
+    <output aria-label="Balance check">{`minimum ${step.i >= 0 ? run.sorted[step.i] : 'none'}, top of run ${step.i >= 0 ? run.input.k * run.sorted[step.i] + run.sorted[step.i] : 'none'}, best run ${step.best ?? 0}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumRemovalsToBalanceArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const [from, to] = step.phase === 'done' ? run.keep : [step.i, step.j]
-    return <>
-      <IndexedSequence label="sorted nums" length={run.sorted.length} valueAt={i => run.sorted[i]} active={step.i >= 0 ? step.i : 0}
-        roleAt={i => (step.i >= 0 && i === from ? 'l' : step.i >= 0 && i === to - 1 ? 'r' : step.i >= 0 && i > from && i < to - 1 ? (step.phase === 'done' ? 'keep' : 'window') : '')} />
-      <output aria-label="Balance check">{`minimum ${step.i >= 0 ? run.sorted[step.i] : 'none'}, top of run ${step.i >= 0 ? run.input.k * run.sorted[step.i] + run.sorted[step.i] : 'none'}, best run ${step.best ?? 0}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>After sorting, a run is balanced exactly when the spread between its largest and smallest value stays within k times the smallest, so the largest value may reach (k + 1) times the smallest. The smallest value is the left end, so the right end only moves forward.</p>
     <p>Each value is passed by the right pointer at most once, so the whole scan is linear after the sort.</p>
   </>} />

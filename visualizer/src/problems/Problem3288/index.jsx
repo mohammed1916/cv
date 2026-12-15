@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import ScatterView from './ScatterView'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function LongestIncreasingPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { coordinates, k } = run.input
     const values = new Map(step.memo.map(e => [e.index, e]))
     return <>
@@ -46,7 +46,18 @@ export default function LongestIncreasingPath() {
       </table>
       <output aria-label="Current step">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LongestIncreasingPath() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A path is strictly increasing in both coordinates, so the path through a fixed point splits into a chain rising from it and a chain falling into it.</p>
     <p>Each direction is memoized per point. Adding the two chains and subtracting one counts the required point once.</p>
   </>} />

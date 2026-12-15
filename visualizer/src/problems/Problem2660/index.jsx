@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,25 @@ const definition = {
   ],
 }
 
-export default function BowlingWinner() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Player 1 pins" length={run.input.player1.length} valueAt={i => run.input.player1[i]}
       active={step.turn} roleAt={i => (step.doubled1.includes(i) ? 'doubled' : '')} />
     <IndexedSequence label="Player 2 pins" length={run.input.player2.length} valueAt={i => run.input.player2[i]}
       active={step.turn} roleAt={i => (step.doubled2.includes(i) ? 'doubled' : '')} />
     <output aria-label="Scores">{`Player 1: ${step.score1}, player 2: ${step.score2}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function BowlingWinner() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>A pin count is doubled when the same player hit a ten on either of the two previous turns.</p>
     <p>Each turn only needs a look back two places, so the whole game is one pass.</p>
   </>} />

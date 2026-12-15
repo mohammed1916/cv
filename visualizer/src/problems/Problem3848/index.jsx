@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -37,8 +38,7 @@ function SortedDigits({ n, total, sortedN, sortedTotal }) {
   </div>
 }
 
-export default function CheckDigitorialPermutation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Digits of n (l and r are not used here; the current digit is marked)" length={String(run.input.n).length}
       active={step.terms.length - 1} valueAt={index => String(run.input.n)[index]} roleAt={index => index < step.terms.length ? 'added' : ''} />
     <div className="algorithm-sequence" aria-label="Digit factorials">
@@ -48,7 +48,18 @@ export default function CheckDigitorialPermutation() {
     </div>
     <SortedDigits n={run.input.n} total={step.total} sortedN={step.sortedN} sortedTotal={step.sortedTotal} />
     <output aria-label="Total">{`Total ${step.total}${step.sortedTotal ? ` · sorted total ${step.sortedTotal} vs sorted n ${step.sortedN}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CheckDigitorialPermutation() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Rearranging the digits never changes the sum of their factorials, so the sum is one fixed number.</p>
     <p>A digitorial arrangement must equal that sum, so the question becomes whether the sum uses exactly the digits of n.</p>
   </>} />

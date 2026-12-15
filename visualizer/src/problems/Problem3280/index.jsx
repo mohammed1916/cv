@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import BitPlaceView from './BitPlaceView'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function ConvertDateToBinary() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <BitPlaceView parts={step.parts} />
     <table aria-label="Date parts">
       <thead><tr><th>Part</th><th>Decimal</th><th>Binary</th></tr></thead>
@@ -38,7 +38,18 @@ export default function ConvertDateToBinary() {
       ))}</tbody>
     </table>
     <output aria-label="Joined result">{step.parts.length === 3 ? step.parts.map(p => p.binary).join('-') : 'Parts are still being converted'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConvertDateToBinary() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The three fields are independent, so each one is converted on its own, dropping leading zeros.</p>
     <p>Joining the parts with dashes gives the required format.</p>
   </>} />

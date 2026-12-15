@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function TaskSchedulerII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Tasks" length={run.input.tasks.length} valueAt={i => run.input.tasks[i]} active={step.at}
       roleAt={i => (i < step.at ? 'done' : '')} />
     <output aria-label="Calendar">{`day ${step.day}, task ${step.task ?? '-'}, last days ${Object.entries(step.last).map(([t, d]) => `${t}:${d}`).join(' ') || 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function TaskSchedulerII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Tasks run in order, one per day. A task may run again only when more than space days have passed since its last run.</p>
     <p>When it is too soon, the calendar jumps to the first allowed day instead of stepping one day at a time.</p>
   </>} />

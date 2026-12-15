@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,13 +30,23 @@ const definition = {
   ],
 }
 
-export default function MinimumScoreSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => run.input.s[i]} active={-1} />
     <IndexedSequence label="t" length={run.input.t.length} valueAt={i => run.input.t[i]} active={step.j >= 0 ? step.j : (step.l > 0 ? step.l - 1 : -1)}
       roleAt={i => (step.l >= 0 && i === step.l ? 'l' : step.j >= 0 && i === step.j ? 'r' : step.l >= 0 && i < step.l ? 'prefix' : step.j >= 0 && i > step.j ? 'suffix' : step.l >= 0 && step.j >= 0 && i > step.l && i < step.j ? 'removed' : '')} />
     <output aria-label="Cut">{step.l >= 0 && step.j >= 0 ? `Remove t[${step.l}..${step.j}), score ${step.j - step.l}` : 'Prefix from the left, suffix from the right.'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumScoreSubsequence() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Keep the characters of t that match s from the left, and those that match from the right. The removed span is whatever lies between them.</p>
     <p>For each prefix length, the earliest suffix that still fits after it gives the cheapest cut.</p>
   </>} />

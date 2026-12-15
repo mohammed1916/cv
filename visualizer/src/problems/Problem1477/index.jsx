@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function TwoNonOverlappingTargetWindows() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="arr" length={run.input.arr.length} valueAt={index => run.input.arr[index]} active={step.index}
       roleAt={index => {
         if (!step.window) return ''
@@ -37,7 +37,18 @@ export default function TwoNonOverlappingTargetWindows() {
       }} />
     <p>{step.window ? `Window found: arr[${step.window[0]}..${step.window[1]}] with length ${step.length}. The left pointer is l and the right pointer is r.` : 'No target window ends at this position.'}</p>
     <output aria-label="Best total">{`Best total so far: ${step.best ?? '(none)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TwoNonOverlappingTargetWindows() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A window sums to the target exactly when two prefix sums differ by the target, so a map of prefix sums finds each window ending at a position.</p>
     <p>The second window must end before the first one starts, so each new window is paired with the shortest window that finished earlier.</p>
   </>} />

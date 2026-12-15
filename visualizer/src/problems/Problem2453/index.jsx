@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2453',
@@ -29,14 +30,24 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
+    roleAt={i => (step.r !== null && run.input.nums[i] % run.input.space === step.r ? 'group' : '')} />
+  <FrequencyCountTable title="Targets per remainder" entries={step.counts} active={step.r} emptyText="No groups yet." />
+  <output aria-label="Best seed">{step.phase === 'done' ? `Answer ${run.result}` : `space = ${run.input.space}`}</output>
+  <p role="status">{step.message}</p>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DestroySequentialTargets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
-      roleAt={i => (step.r !== null && run.input.nums[i] % run.input.space === step.r ? 'group' : '')} />
-    <FrequencyCountTable title="Targets per remainder" entries={step.counts} active={step.r} emptyText="No groups yet." />
-    <output aria-label="Best seed">{step.phase === 'done' ? `Answer ${run.result}` : `space = ${run.input.space}`}</output>
-    <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two targets are destroyed by the same seed when they leave the same remainder modulo space. Each remainder is one group, and the seed that works for the largest group is the answer.</p>
     <p>Among tied groups, the smallest value in the group is the smallest seed, so each group only needs its minimum.</p>
   </>} />

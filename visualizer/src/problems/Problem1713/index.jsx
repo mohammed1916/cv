@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsSubsequence() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const searching = step.lo !== null && step.lo !== undefined
     // The search for the first run whose end is at least this position: l and r bound it, mid is tested.
     const roleAt = index => {
@@ -42,7 +42,18 @@ export default function MinimumOperationsSubsequence() {
         valueAt={i => (i < step.tails.length ? step.tails[i] : 'new')} roleAt={roleAt} />
       <output aria-label="Runs">{`Longest run so far: ${step.tails.length} of ${run.input.target.length}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsSubsequence() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only values that appear in target matter, and they must keep their target order to form a subsequence.</p>
     <p>The longest strictly increasing run of target positions is the most of target that can already be kept, so the rest must be inserted.</p>
   </>} />

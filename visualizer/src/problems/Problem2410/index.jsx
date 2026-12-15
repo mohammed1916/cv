@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function PlayersAndTrainers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Sorted players (next = weakest unmatched)" length={step.ps.length} valueAt={index => step.ps[index]}
       active={step.next < step.ps.length ? step.next : -1} roleAt={index => (index < step.next ? 'matched' : '')} />
     <IndexedSequence label="Sorted trainers (current trainer marked)" length={step.ts.length} valueAt={index => step.ts[index]}
       active={step.ts.indexOf(step.trainer)} roleAt={index => (index < step.ts.indexOf(step.trainer) ? 'passed' : '')} />
     <output aria-label="Trainer">{`Current trainer: ${step.trainer === -1 ? 'none' : step.trainer}; matches: ${step.matches}`}</output>
     <p>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PlayersAndTrainers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Matching the weakest player each trainer can handle keeps the strongest players available for the strongest trainers.</p>
     <p>A trainer who cannot train the weakest remaining player cannot train anyone else left, so skipping that trainer loses nothing.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function SuffixFlipsToOnes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Original array" length={run.input.length} valueAt={index => run.input[index]} active={step.index}
       roleAt={index => (index >= step.from && index <= step.to ? 'flipped' : '')} />
     <output aria-label="Suffix flips">{`Suffix flips so far: ${step.operations}. Suffix currently flipped: ${step.flipped ? 'yes' : 'no'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SuffixFlipsToOnes() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A suffix flip reaches every later value, so the scan only needs to track whether the suffix is flipped right now.</p>
     <p>A value that reads 0 under the current flip state forces a flip starting at that position, and that flip is the cheapest way to fix it.</p>
   </>} />

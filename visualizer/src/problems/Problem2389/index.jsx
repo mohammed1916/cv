@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function LongestSubsequenceLimitedSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Sorted numbers" length={run.nums.length} valueAt={i => step.sorted[i]} active={-1}
       roleAt={i => (step.phase === 'query' && i < (step.mid ?? step.count ?? 0) ? 'counted' : '')} />
     <IndexedSequence label="Prefix sums (index = count of smallest numbers)" length={step.prefix.length} valueAt={i => step.prefix[i]} active={step.mid ?? step.count ?? -1}
       roleAt={i => (step.lo !== null && i === step.lo ? 'lo' : step.hi !== null && i === step.hi ? 'hi' : '')} />
     {step.lo !== null && <AnswerRangeBar title="Count search" min={0} max={run.nums.length} low={step.lo} high={step.hi} probe={step.mid} verdict={step.fits} />}
     <output aria-label="Count">{`Query ${step.query ?? '-'}: count ${step.count ?? '-'}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function LongestSubsequenceLimitedSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Taking the smallest numbers first gives the most items for any sum, so the best subsequence is always a prefix of the sorted numbers.</p>
     <p>Prefix sums only grow, so the largest count within a limit is found by binary search: lo and hi bound the answer, and the middle count decides which half remains.</p>
   </>} />

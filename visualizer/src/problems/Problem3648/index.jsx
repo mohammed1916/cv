@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function SensorTiling({ run }) {
@@ -39,12 +40,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <SensorTiling run={run} />
+  <output aria-label="Grid">{`Grid ${run.input.n} by ${run.input.m}, k = ${run.input.k}`}</output>
+  <output aria-label="Bands">{`Rows: ${step.rows ?? '-'}, columns: ${step.cols ?? '-'}, sensors: ${step.result ?? '-'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumSensorsGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <SensorTiling run={run} />
-    <output aria-label="Grid">{`Grid ${run.input.n} by ${run.input.m}, k = ${run.input.k}`}</output>
-    <output aria-label="Bands">{`Rows: ${step.rows ?? '-'}, columns: ${step.cols ?? '-'}, sensors: ${step.result ?? '-'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A sensor covers every cell within Chebyshev distance k, which is a square of side 2k+1 centred on it.</p>
     <p>Squares of that side tile the grid, and the rows and columns can be counted separately, so the count is a product of two ceiling divisions.</p>
   </>} />

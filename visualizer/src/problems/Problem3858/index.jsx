@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3858,
   phases: [
     { id: 'start', label: 'All bits', description: 'Begin with every bit up to the highest set bit.' },
     { id: 'clear', label: 'Clear', description: 'Every row still has a value that fits, so this bit can be cleared.' },
@@ -28,14 +30,28 @@ const definition = {
   ],
 }
 
-export default function MinimumBitwiseOrGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const flat = run.input.grid.flat()
     return <>
       <IndexedSequence label="Grid values (row by row)" length={flat.length} valueAt={i => flat[i]} active={-1} />
       <output aria-label="Mask">{`Bit ${step.bit ?? '-'}, candidate ${step.candidate ?? '-'}, answer ${step.answer}`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumBitwiseOrGrid() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The check asks only whether each row has a value whose bits are all inside the candidate mask. Clearing the highest bit that still works first gives the smallest possible OR.</p>
   </>} />

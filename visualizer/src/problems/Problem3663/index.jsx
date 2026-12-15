@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function LeastFrequentDigit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const digits = String(run.input.n)
     return <>
       <IndexedSequence label="Digits of n" length={digits.length} valueAt={i => digits[i]} active={step.index}
@@ -37,8 +37,21 @@ export default function LeastFrequentDigit() {
       <FrequencyCountTable title="Digit counts" entries={step.counts} active={step.key} />
       <output aria-label="Best digit">{step.best === null ? 'No best digit yet.' : `Best digit so far: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const renderReasoning = () => <>
     <p>Only digits that appear are candidates, so the scan visits the distinct digits in increasing order.</p>
     <p>A digit replaces the best only when its count is strictly smaller, so ties keep the smaller digit.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function LeastFrequentDigit() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

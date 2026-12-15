@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LayeredCostView from './LayeredCostView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,19 @@ const definition = {
   ],
 }
 
+const renderVisual = ({ run, step }) => <LayeredCostView run={run} step={step} />
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function FindShortestPathWithKHops() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <LayeredCostView run={run} step={step} />}
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>Each node is split into one state per number of free hops already used. A free edge moves to the next column at the same cost; a paid edge stays in its column.</p>

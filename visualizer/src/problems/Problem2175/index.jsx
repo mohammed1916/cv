@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, sql, python, phases, sample } from './algorithm'
 import { meta } from './meta'
 import RankShiftView from './RankShiftView'
@@ -30,12 +31,22 @@ function RowTable({ rows, label }) {
   </table>
 }
 
-export default function ChangeInGlobalRankings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RankShiftView run={run} step={step} phases={phases} />
     <h3>Working table</h3>
     <RowTable rows={step.rows} label={`${meta.title} working table`} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ChangeInGlobalRankings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>This walkthrough uses invented sample tables.</p>
     <p>The ranking is done twice: once before the changes and once after. A tie in points is broken by name in both rankings.</p>
     <p>A positive rank difference means the team climbed, because its old rank number was larger than its new one.</p>

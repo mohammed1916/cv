@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function AdjacentRuns() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { k } = run.input
     const inFirst = index => step.start >= 0 && index >= step.start && index < step.start + k
     const inSecond = index => step.start >= 0 && index >= step.start + k && index < step.start + 2 * k
@@ -38,7 +38,18 @@ export default function AdjacentRuns() {
         roleAt={index => (inFirst(index) ? 'first run' : inSecond(index) ? 'second run' : '')} />
       <output aria-label="Pair result">{step.start < 0 ? 'Searching' : `Start ${step.start}: first run ${step.first ? 'increases' : 'does not'}, second run ${step.second ? 'increases' : 'does not'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AdjacentRuns() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two adjacent runs of length k share no elements, so the second run starts exactly k places after the first.</p>
     <p>A run is strictly increasing when each element is less than the next one, so one check per window is enough.</p>
   </>} />

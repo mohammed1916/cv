@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import * as model from './algorithm'
 
@@ -18,9 +19,7 @@ const definition = {
   examples: [{ label: 'Ones spread out', input: '{"nums":[0,1,1,0,0,1,0]}' }, { label: 'Single one', input: '{"nums":[0,0,1]}' }, { label: 'Single element', input: '{"nums":[1]}' }, { label: 'All zeros: no good split', input: '{"nums":[0,0,0,0]}' }, { label: 'Equal values: every item is 1', input: '{"nums":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]}' }, { label: 'Boundary: one 1 at the far end', input: '{"nums":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1]}' }, { label: 'Long run: 50 values', input: '{"nums":[0,0,1,0,0,0,1,0,0,1,1,0,1,1,0,0,1,1,1,1,1,0,1,1,0,0,1,1,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,0,1,1,1,0,1,0]}' }],
 }
 
-export default function ProblemVisual() {
-  return <AlgorithmWorkspace definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
       // ways[i] counts good splits of the first i items. Each cell is filled from earlier prefixes j,
       // and only those where nums[j..i-1] holds exactly one 1 contribute.
       const n = run.input.nums.length
@@ -36,6 +35,21 @@ export default function ProblemVisual() {
           roleAt={i => (l !== null && i === l ? 'l' : r !== null && i === r ? 'r' : l !== null && i > l && i < r ? 'inside' : '')} />
         <p style={{ color: 'var(--text)' }}>{step.message}</p>
       </>
-    }}
+    }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ProblemVisual() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition}
+    renderVisual={renderVisual}
     renderReasoning={() => <p>A split ends a good subarray at position i; the subarray starts after an earlier prefix j. Only subarrays containing exactly one 1 are allowed, so each allowed start adds its own ways.</p>} />
 }

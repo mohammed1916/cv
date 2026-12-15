@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MaxConsecutiveFloors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const specialSet = new Set(run.input.special)
     const span = new Set()
     if (step.from !== null) for (let f = step.from; f <= step.to; f++) span.add(f)
@@ -37,7 +37,18 @@ export default function MaxConsecutiveFloors() {
         roleAt={i => (specialSet.has(run.input.bottom + i) ? 'special' : span.has(run.input.bottom + i) ? 'run' : '')} />
       <output aria-label="Best run">{`Longest run so far: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxConsecutiveFloors() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Special floors split the range into runs. The longest run is the widest gap between neighbouring marks.</p>
     <p>Sentinels one below the bottom and one above the top make the first and last runs count the same way as the rest.</p>
   </>} />

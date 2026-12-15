@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, sql, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const phases = [
   { id: 'load', label: 'Sessions', description: 'Read the session durations, measured in seconds.' },
@@ -61,11 +62,21 @@ function StageTable({ run, step, phases }) {
   </section>
 }
 
-export default function CreateSessionBarChart() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p>{step.message}</p>
     <StageTable run={run} step={step} phases={definition.phases} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CreateSessionBarChart() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sample tables are invented for this walkthrough.</p>
     <p>A duration in seconds is compared with fixed bin edges. Each bin includes its lower edge and excludes its upper edge, so 300 seconds starts the second bin and 900 seconds starts the 15 or more bin.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function ShortestImpossibleRolls() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Rolls" length={run.input.rolls.length} valueAt={i => run.input.rolls[i]} active={step.index} roleAt={i => (i < step.index ? 'past' : '')} />
     <output aria-label="Faces in current block">{`Faces in current block: ${step.seen.join(', ') || 'none'}. Complete blocks: ${step.blocks}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function ShortestImpossibleRolls() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every sequence of length blocks+1 that uses each face in turn must skip some face in the last incomplete block, so the answer is one more than the number of complete blocks.</p>
     <p>Cutting greedily at the earliest point where all faces have appeared gives the most blocks, which is what makes the bound tight.</p>
   </>} />

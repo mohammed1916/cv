@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import OperationLog from '../../components/shared/OperationLog'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,15 +30,25 @@ const definition = {
   ],
 }
 
-export default function ImplementRouter() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const ops = run.ops.map(o => ({ name: o.name, args: o.args, returned: o.returned }))
     return <>
       <OperationLog title={`Operations (memory ${run.memory_limit})`} ops={ops} current={step.op} through={step.op} />
       <output aria-label="Stored packets">{`Stored, oldest first: ${step.queue.length ? step.queue.join(' | ') : 'none'}`}</output>
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ImplementRouter() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A packet is identified by its source, destination and timestamp. The router keeps stored packets in arrival order and a set of their identities.</p>
     <p>When memory is full, the oldest packet is removed before the new one is stored, so a removed packet no longer blocks a duplicate.</p>
   </>} />

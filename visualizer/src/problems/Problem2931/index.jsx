@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,12 +27,27 @@ const definition = {
   ],
 }
 
-export default function MaximumSpending() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => <>
     <IndexedSequence label="Purchase order (price)" length={step.bought.length} valueAt={i => step.bought[i]}
       active={step.day - 1} roleAt={i => `day ${i + 1}`} />
     <output aria-label="Spending so far">{`Day ${step.day}, total spending ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function MaximumSpending() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Prices are multiplied by the day they are bought, so the largest multipliers should go to the largest prices and the cheapest items should come first.</p>
     <p>Each shop lists its prices from highest to lowest, so its cheapest remaining item is always at the end and is always available.</p>
   </>} />

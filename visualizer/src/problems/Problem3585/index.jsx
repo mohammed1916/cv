@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Answers by query" length={run.result.length} valueAt={i => (step.phase === 'done' || (step.query && run.input.queries[i] === step.query) ? run.result[i] : '?')}
+    active={step.query ? run.input.queries.findIndex(q => q === step.query) : -1} />
+  <output aria-label="Median">{step.query ? `Median of ${step.query[0]} to ${step.query[1]}: node ${step.median}` : 'Choose a query'}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function WeightedMedianNode() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Answers by query" length={run.result.length} valueAt={i => (step.phase === 'done' || (step.query && run.input.queries[i] === step.query) ? run.result[i] : '?')}
-      active={step.query ? run.input.queries.findIndex(q => q === step.query) : -1} />
-    <output aria-label="Median">{step.query ? `Median of ${step.query[0]} to ${step.query[1]}: node ${step.median}` : 'Choose a query'}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>The median is the first node where the running weight from the start reaches half of the path weight, which the code checks with twice the running weight so no fractions appear.</p>
   </>} />

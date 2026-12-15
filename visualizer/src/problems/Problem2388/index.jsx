@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 
@@ -56,11 +57,21 @@ function Rows({ columns = [], rows = [], activeId = null }) {
   </div>
 }
 
-export default function PreviousValueFill() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <StageStrip phase={step.phase} />
     <Rows columns={step.columns} rows={step.rows} activeId={step.activeId ?? null} />
     {step.phase === 'carry' && <p>Carried drink: <strong>{step.carry}</strong></p>}
     <output aria-label="Query output">{step.phase === 'done' ? `Output rows: ${run.result.length}` : step.message}</output>
-  </>} renderReasoning={() => <p>The query reads rows in id order. A null drink takes the closest earlier non-null drink, so the view keeps the latest drink seen and fills each gap with it.</p>} />
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function PreviousValueFill() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <p>The query reads rows in id order. A null drink takes the closest earlier non-null drink, so the view keeps the latest drink seen and fills each gap with it.</p>} />
 }

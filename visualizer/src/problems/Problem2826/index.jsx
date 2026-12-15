@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
-export default function SortingThreeGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <DPTable title="Longest kept run ending at each value" values={[step.best.slice(1)]} rowLabels={['kept']}
       columnLabels={['1', '2', '3']} activeCell={step.value ? { row: 0, column: step.value - 1 } : null} />
     <output aria-label="Values">{`Values: ${run.input.nums.join(', ')}${step.value ? `; current ${step.value}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SortingThreeGroups() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The values left after deletions must be non-decreasing, so the task is to keep the longest such subsequence and delete the rest.</p>
     <p>Only three values exist, so the best kept run is tracked for each value, and each new value extends the best run among values at or below it.</p>
   </>} />

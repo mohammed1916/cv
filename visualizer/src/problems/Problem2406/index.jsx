@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -43,15 +44,25 @@ function GroupTimeline({ groups, sorted, placed, horizon }) {
   </section>
 }
 
-export default function IntervalGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <GroupTimeline groups={step.ends.length} sorted={step.sorted} placed={step.placed} horizon={Math.max(...step.sorted.map(([, r]) => r), 1)} />
     <IndexedSequence label="Intervals in sorted order" length={step.sorted.length} active={step.index}
       valueAt={i => `[${step.sorted[i][0]}, ${step.sorted[i][1]}]`} roleAt={i => (step.placed[i] !== undefined ? `group ${step.placed[i] + 1}` : '')} />
     <IndexedSequence label="Groups (last end time)" length={step.ends.length} active={step.group}
       valueAt={i => step.ends[i]} roleAt={i => `group ${i + 1}`} />
     <output aria-label="Groups">{`Groups open: ${step.ends.length}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function IntervalGroups() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Intervals in the same group must not overlap, so each group behaves like a timeline. Reusing the earliest-finishing free group is always at least as good as any other choice.</p>
   </>} />

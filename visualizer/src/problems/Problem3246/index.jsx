@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const sample = '{"TeamStats":[{"team_id":1,"team_name":"Ashford","matches_played":5,"wins":3,"draws":1,"losses":1},{"team_id":2,"team_name":"Brackley","matches_played":5,"wins":2,"draws":2,"losses":1},{"team_id":3,"team_name":"Cressy","matches_played":5,"wins":3,"draws":1,"losses":1},{"team_id":4,"team_name":"Dunmore","matches_played":4,"wins":0,"draws":2,"losses":2},{"team_id":5,"team_name":"Elmsby","matches_played":4,"wins":2,"draws":0,"losses":2}]}'
@@ -32,11 +33,21 @@ function RowsTable({ rows, caption }) {
   </table>
 }
 
-export default function PremierLeagueTableRanking() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RowsTable caption="Table so far" rows={step.rows} />
     <output aria-label="Result">{`${run.result.length} team row${run.result.length === 1 ? '' : 's'} in the final table`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PremierLeagueTableRanking() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each team earns 3 points per win and 1 point per draw. The points expression is computed once per team.</p>
     <p>RANK() gives tied teams the same position and skips the following positions. Two teams tied for first are both 1, and the next team is 3.</p>
   </>} />

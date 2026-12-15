@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LinkedListLane from '../../components/shared/LinkedListLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function DeleteNodes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const nodes = run.input.head.map((value, id) => ({ id, value }))
     const roles = {}
     nodes.forEach(node => { roles[node.id] = step.removed[node.id] ? 'removed' : 'kept' })
@@ -37,7 +37,18 @@ export default function DeleteNodes() {
       <LinkedListLane title="Linked list" nodes={nodes} roles={roles} />
       <output aria-label="Remaining">{`Remaining values: ${step.kept.join(', ') || 'none'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DeleteNodes() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Checking membership in a set takes constant time, so one pass over the list is enough.</p>
     <p>Only the removed nodes change the list, so the kept values keep their original order.</p>
   </>} />

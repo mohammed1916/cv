@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,22 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="Edge strengths" length={run.input.edges.length} valueAt={i => run.input.edges[i][2]} active={-1} />
+  <output aria-label="Threshold">{step.T === null ? `Best so far: ${step.best}` : `Testing ${step.T}: ${step.ok ? 'feasible' : 'not feasible'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SpanningTreeStability() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Edge strengths" length={run.input.edges.length} valueAt={i => run.input.edges[i][2]} active={-1} />
-    <output aria-label="Threshold">{step.T === null ? `Best so far: ${step.best}` : `Testing ${step.T}: ${step.ok ? 'feasible' : 'not feasible'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A threshold works when every tree edge can reach it, so the test is a Kruskal pass that uses the fewest upgrades.</p>
   </>} />

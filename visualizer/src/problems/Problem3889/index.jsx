@@ -1,7 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python, mirror } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3889,
   phases: [
     { id: 'count', label: 'Count', description: 'Count each character once.' },
     { id: 'pair', label: 'Pairs', description: 'Visit each mirror pair once.' },
@@ -39,8 +42,7 @@ function PairRows({ freq, pairs, current }) {
   </table>
 }
 
-export default function MirrorFrequencyDistance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const chars = [...new Set([...run.input.s, ...[...run.input.s].map(mirror)])]
     const seen = new Set()
     const pairs = []
@@ -55,7 +57,22 @@ export default function MirrorFrequencyDistance() {
       <PairRows freq={step.freq} pairs={pairs} current={step.pair} />
       <output aria-label="Running total">{`Total ${step.total}. ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function MirrorFrequencyDistance() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Every letter has a mirror in the alphabet and every digit has a mirror in 0 to 9. Each pair is counted once even though both members point at each other.</p>
     <p>The contribution of a pair is the gap between how often its two members appear.</p>
   </>} />

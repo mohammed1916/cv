@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import HashMapView from '../../components/shared/HashMapView'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,13 +30,24 @@ const definition = {
   ],
 }
 
-export default function PrefixCommonArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="A" length={run.input.A.length} valueAt={i => run.input.A[i]} active={step.index ?? -1} />
     <IndexedSequence label="B" length={run.input.B.length} valueAt={i => run.input.B[i]} active={step.index ?? -1} />
     <HashMapView maps={step.maps} ops={step.ops} />
     <output aria-label="Prefix common array so far">{`Result so far: [${step.result.join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function PrefixCommonArray() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each prefix count is the previous count plus the values that became common at this index. Each new value is checked against the other set once.</p>
     <p>Checking both orders at each index means a value that appears in both prefixes is counted exactly once, even when it sits at the same index in both arrays.</p>
   </>} />

@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,25 @@ const definition = {
   ],
 }
 
-export default function ApplyOperationsTwoStrings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Positions (s1 | s2)" length={run.input.s1.length} valueAt={i => `${run.input.s1[i]}|${run.input.s2[i]}`} active={step.index}
       roleAt={i => (run.input.s1[i] !== run.input.s2[i] ? 'differs' : '')} />
     {step.table.length > 0 && <DPTable title="Carry table (doubled cost)" values={step.table.map(row => row.map(v => (v === null ? '-' : v)))}
       rowLabels={step.table.map((_, j) => j)} columnLabels={['carry 0', 'carry 1']} activeCell={step.index >= 0 ? { row: step.index, column: 0 } : null} />}
     <output aria-label="Result">{step.result === null ? step.message : `Answer: ${step.result}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ApplyOperationsTwoStrings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A pair flip costs x and fixes any two mismatches. An adjacent flip costs 1 and moves a mismatch one step, so a chain of adjacent flips between two mismatches costs their distance.</p>
     <p>Each adjacent edge is used either zero or one time net, so the table records whether an open chain crosses into the next position.</p>
   </>} />

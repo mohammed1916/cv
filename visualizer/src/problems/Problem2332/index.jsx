@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function LatestTimeToCatchBus() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Passengers by arrival" length={run.sortedPassengers.length} valueAt={i => run.sortedPassengers[i]}
       roleAt={i => (i < step.boarded ? 'boarded' : '')} />
     <output aria-label="Bus status">{step.bus !== null ? `Bus ${step.bus} boards ${step.load} of ${run.input.capacity}. ` : ''}{`Candidate arrival: ${step.answer ?? 'not yet'}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function LatestTimeToCatchBus() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Passengers board greedily in arrival order, so the first passengers fill the earliest buses.</p>
     <p>You can board only if you arrive before someone who would take your seat, and you may not arrive at the same minute as a passenger.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function PathExistenceQueries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="Piece label per node" length={run.input.n} valueAt={i => step.comp[i]}
         active={step.query ? step.query[1] : -1} roleAt={i => (step.query && step.query.includes(i) ? 'in-query' : '')} />
       <output aria-label="Current step">{step.message}</output>
       <p>{`Node values: ${run.input.nums.join(', ')} (max difference ${run.input.max_diff})`}</p>
     </>
-  )} renderReasoning={() => (
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PathExistenceQueries() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Values are sorted, so two nodes connect through a chain of neighbours with gaps no larger than max_diff, and a gap that is too large splits the pieces.</p>
       <p>Each piece is a run of consecutive nodes, so a query is answered by comparing piece labels in constant time.</p>

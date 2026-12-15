@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,16 +30,27 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const { nums } = run.input
+  return <>
+    <IndexedSequence label="Array" length={nums.length} valueAt={i => nums[i]} active={step.index}
+      roleAt={i => (step.index >= 0 && i <= step.index ? 'seen' : '')} />
+    <FrequencyCountTable title="Frequencies" entries={step.counts} active={step.key} />
+    <output aria-label="Current check">{step.message}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function PrimeFrequency() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const { nums } = run.input
-    return <>
-      <IndexedSequence label="Array" length={nums.length} valueAt={i => nums[i]} active={step.index}
-        roleAt={i => (step.index >= 0 && i <= step.index ? 'seen' : '')} />
-      <FrequencyCountTable title="Frequencies" entries={step.counts} active={step.key} />
-      <output aria-label="Current check">{step.message}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Only the frequencies matter, so each distinct value is counted once and its count is tested for primality.</p>
     <p>Prime counts start at 2, so a value that appears once never counts as a prime frequency.</p>
   </>} />

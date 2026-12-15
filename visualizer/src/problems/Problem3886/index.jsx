@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3886,
   phases: [
     { id: 'block', label: 'Blocks', description: 'Find a rotation that matches each block to its sorted slice.' },
     { id: 'divisor', label: 'Divisor', description: 'Decide whether this block length is sortable.' },
@@ -26,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function SumOfSortableIntegers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     const n = run.input.nums.length
     const inBlock = index => step.start !== null && step.start !== undefined && index >= step.start && index < step.start + step.k
     return <>
@@ -39,7 +40,22 @@ export default function SumOfSortableIntegers() {
         valueAt={offset => step.want[offset]} roleAt={offset => step.rotation >= 0 ? `rotate ${step.rotation}` : 'no match'} />}
       <output aria-label="Sum so far">{`Total ${step.total}. ${step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumOfSortableIntegers() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Sorting the whole array means every block must hold exactly the sorted values for its positions, and it must be a rotation of them.</p>
     <p>A divisor counts only when every block works, and the answer sums those divisors.</p>
   </>} />

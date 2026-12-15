@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '3664',
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function TwoLetterCardGame() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <section className="algorithm-sequence" aria-label="Card groups">
       <h3>Groups for x = {run.input.x}</h3>
       <table>
@@ -41,8 +41,21 @@ export default function TwoLetterCardGame() {
     <output aria-label="Split check">{step.p < 0
       ? `Best total: ${step.best}`
       : `p = ${step.p} only-x cards pair with x-first cards, q = ${step.q} pair with x-second cards. Total ${step.total}, best so far ${step.best}.`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A card that contains x can pair only with another card in the same group or with an only-x card. Cards with x first never pair with cards with x second.</p>
     <p>Inside a group, two cards pair only when their other letters differ, so the largest letter class limits the pairs.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function TwoLetterCardGame() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

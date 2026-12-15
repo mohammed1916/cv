@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function GoodLeafPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     Object.keys(step.marks).forEach(id => { roles[id] = step.marks[id] === 'leaf' ? 'visited' : 'match' })
     if (step.node !== null) roles[step.node] = 'active'
@@ -37,7 +37,18 @@ export default function GoodLeafPairs() {
       <BinaryTreeLane title="Tree" root={run.root} roles={roles} tags={step.marks} />
       <output aria-label="Pairs">{`Good pairs so far: ${step.pairs}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GoodLeafPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each subtree reports how many leaves lie at each depth below it. Two leaves meet at their lowest common ancestor, so their distance is the sum of their depths measured from that node.</p>
     <p>Counting pairs at each meeting point, and never twice, gives the answer in one pass.</p>
   </>} />

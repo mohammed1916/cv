@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function RemoveTrailingZeros() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const num = run.input.num
     const end = step.end ?? num.length
     // Characters before the end pointer are kept; the ones at or after it are dropped.
@@ -37,5 +37,17 @@ export default function RemoveTrailingZeros() {
         roleAt={i => (i >= end ? 'dropped' : i === end - 1 ? 'end (kept)' : 'kept')} />
       <p style={{ color: 'var(--text)' }}>End pointer after index {end - 1}. Result: <code>{step.phase === 'done' ? JSON.stringify(run.result) : 'not yet'}</code></p>
     </>
-  }} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function RemoveTrailingZeros() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

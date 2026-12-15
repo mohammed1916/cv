@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumLinesLineChart() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const sorted = step.sorted
     const triple = step.index === null ? [] : [step.index - 1, step.index, step.index + 1]
     const points = sorted.map(([x, y], i) => ({ x, y, label: `${i}`, role: triple.includes(i) ? 'active' : undefined }))
@@ -36,7 +36,18 @@ export default function MinimumLinesLineChart() {
       <output aria-label="Lines">{`Lines so far: ${step.lines}`}</output>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumLinesLineChart() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A straight segment is a run of points with equal slopes. Two neighbouring segments with different slopes need two lines.</p>
     <p>Slopes are compared by cross multiplication, so no division or rounding is involved.</p>
   </>} />

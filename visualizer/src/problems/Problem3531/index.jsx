@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function Plot({ run, step }) {
@@ -46,15 +47,25 @@ const definition = {
   ],
 }
 
-export default function CountCoveredBuildings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <Plot run={run} step={step} />
     <ol aria-label="Buildings">
       {run.input.buildings.map(([x, y], index) => <li key={index} data-role={step.at === index ? 'current' : step.covered.includes(index) ? 'covered' : ''}>
         {`(${x}, ${y})`}{step.at === index ? ' checked' : ''}{step.covered.includes(index) ? ' covered' : ''}</li>)}
     </ol>
     <output aria-label="Covered count">{`covered = ${step.covered.length}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountCoveredBuildings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A building is covered only if it has a building to its left and right in its row, and one below and one above in its column.</p>
     <p>Those four facts are checked against the outermost buildings of its row and column, so no pair of buildings has to be compared.</p>
   </>} />

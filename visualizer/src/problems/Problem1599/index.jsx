@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,22 @@ const definition = {
   ],
 }
 
-export default function CentennialWheel() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Profit after each rotation" length={step.profits.length} valueAt={i => step.profits[i]}
       active={step.rotation - 1} roleAt={i => (i === step.bestRotation - 1 ? 'best' : '')} />
     <output aria-label="Queue">{`Rotation ${step.rotation}, waiting ${step.waiting}, best ${step.best} at rotation ${step.bestRotation}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CentennialWheel() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each rotation boards at most four people from the queue. The profit after each rotation is boarding income minus the running cost so far.</p>
     <p>A later rotation only replaces the answer when its profit is strictly larger, so ties keep the earliest rotation.</p>
   </>} />

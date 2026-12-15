@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function AppleBoxes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const ranked = [...run.input.capacity].sort((a, b) => b - a)
     return <>
       <IndexedSequence label="Boxes, largest first" length={ranked.length} valueAt={i => ranked[i]}
         roleAt={i => (i < step.count ? 'taken' : '')} />
       <output aria-label="Apples held">{`Held ${step.held} of ${step.need} apples`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function AppleBoxes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} template={template} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The number of boxes is what matters, so the largest boxes are always the best to use.</p>
     <p>Taking boxes in decreasing capacity order reaches the apple total with the fewest boxes.</p>
   </>} />

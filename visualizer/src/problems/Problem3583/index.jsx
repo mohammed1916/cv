@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,17 +28,28 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => {
+  const { nums } = run.input
+  return <>
+    <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.index}
+      roleAt={i => (step.index >= 0 && i < step.index ? 'left' : i > step.index && step.index >= 0 ? 'right' : '')} />
+    <FrequencyCountTable title="Left counts" entries={step.left} />
+    <FrequencyCountTable title="Right counts" entries={step.right} />
+    <output aria-label="Triplets so far">{`Triplets so far: ${step.total}${step.target !== undefined ? `. Target ${step.target}, adding ${step.contribution}` : ''}`}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SpecialTriplets() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const { nums } = run.input
-    return <>
-      <IndexedSequence label="nums" length={nums.length} valueAt={i => nums[i]} active={step.index}
-        roleAt={i => (step.index >= 0 && i < step.index ? 'left' : i > step.index && step.index >= 0 ? 'right' : '')} />
-      <FrequencyCountTable title="Left counts" entries={step.left} />
-      <FrequencyCountTable title="Right counts" entries={step.right} />
-      <output aria-label="Triplets so far">{`Triplets so far: ${step.total}${step.target !== undefined ? `. Target ${step.target}, adding ${step.contribution}` : ''}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>In a special triplet the middle value x pairs with two copies of 2x, one on each side.</p>
     <p>Sweeping left to right, the right side loses the current value and the left side gains it, so each product is ready in constant time.</p>
   </>} />

@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, sql, python, phases } from './algorithm'
 import NovemberCalendar from './NovemberCalendar'
+import edgeCaseData from './edgeCaseData.json'
 
 const inputLabel = 'Object with a Purchases table (user_id, purchase_date as YYYY-MM-DD, amount_spend)'
 const complexity = 'One filter pass plus one grouping pass: O(n) time with one entry per Friday. The visualizer caps the table at 20 rows.'
@@ -35,12 +36,27 @@ function Rows({ columns = [], rows = [] }) {
   </div>
 }
 
-export default function FridayPurchasesVisual() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <NovemberCalendar rows={step.rows} stage={step.phase} />
     <Rows columns={step.columns} rows={step.rows} />
     <output aria-label="Query output">{step.phase === 'done' ? `Output rows: ${run.result.length}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function FridayPurchasesVisual() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Filter to November 2023 first, then keep only Fridays. A December 1 purchase is a Friday but falls outside the month, so it is skipped.</p>
     <p>Week of month is the day number divided by seven, rounded up: days 1 to 7 are week 1, days 8 to 14 are week 2, and so on.</p>
   </>} />

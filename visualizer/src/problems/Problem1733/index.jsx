@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,13 +29,23 @@ const definition = {
   ],
 }
 
-export default function MinimumNumberOfPeopleToTeach() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Friendships" length={run.input.friendships.length}
       valueAt={i => run.input.friendships[i].join('-')} active={step.at}
       roleAt={i => (step.bad || []).includes(i) ? 'bad' : i <= step.at ? 'ok' : ''} />
     <output aria-label="Teaching count">{`needy users ${step.need}, language ${step.lang ?? '-'} covers ${step.count ?? '-'}, result ${step.result ?? 'pending'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumNumberOfPeopleToTeach() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A friendship fails only when the two users share no language. Both users of a failing friendship must learn one common language.</p>
     <p>Teaching one language L to the needy group costs the group size minus the number of needy users who already know L. Pick the language that covers the most.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function FindASafeWalkThroughAGrid() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid label="Grid (1 = unsafe)" matrix={run.input.grid} activeCell={step.at ? { row: step.at[0], col: step.at[1] } : null} />
     <MatrixGrid label="Cheapest unsafe count reaching each cell" matrix={step.cost.map(row => row.map(v => (v === Infinity ? '∞' : v)))} activeCell={step.at ? { row: step.at[0], col: step.at[1] } : null} />
     <p>{`Deque (front first): ${step.queue ? step.queue.map(([r, c]) => `(${r}, ${c})`).join(' ') || 'empty' : ''}`}</p>
     <output aria-label="Walk cost">{`${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindASafeWalkThroughAGrid() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each unsafe cell costs one health, so the cost of a route is the number of 1 cells on it.</p>
     <p>Because every step costs 0 or 1, a deque gives shortest costs: safe steps go to the front, unsafe steps to the back.</p>
   </>} />

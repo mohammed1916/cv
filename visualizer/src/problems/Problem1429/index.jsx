@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { parseInput, buildTrace, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '1429',
@@ -30,8 +31,7 @@ import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 
 const chip = { minWidth: 40, padding: '4px 8px', textAlign: 'center', fontFamily: 'monospace', border: '1px solid var(--border)', borderRadius: 6, color: 'var(--text)', background: 'var(--surface2)' }
 
-export default function FirstUniqueNumber() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const state = step.state || []
     const entries = state.map(line => {
       const match = /^(-?\d+) seen (\d+)x$/.exec(line)
@@ -48,7 +48,18 @@ export default function FirstUniqueNumber() {
       <p style={{ color: 'var(--text)' }}>First unique now: <strong>{firstUnique === null ? '-1' : firstUnique}</strong></p>
       <p style={{ color: 'var(--text)' }}>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FirstUniqueNumber() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p><strong>Arrival order:</strong> the first unique number is the earliest value whose count is still one, so the list keeps values in the order they first arrived.</p>
     <p><strong>Counts change:</strong> a repeat turns a value into a non-unique one, and the answer moves to the next value that still has a count of one.</p>
   </>} />

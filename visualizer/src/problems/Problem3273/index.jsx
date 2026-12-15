@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,14 +27,24 @@ const definition = {
   ],
 }
 
-export default function MinimumDamageToBob() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const attacks = run.input.health.map(h => Math.ceil(h / run.input.power))
     return <>
       <IndexedSequence label="Enemies (attacks needed / damage per second)" length={attacks.length} valueAt={i => `${attacks[i]} / ${run.input.damage[i]}`} active={step.index} roleAt={i => (step.order.includes(i) ? 'defeated' : '')} />
       <output aria-label="Elapsed time and damage">{`Second ${step.elapsed}, total damage ${step.total}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDamageToBob() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each enemy deals its damage every second until it dies. Swapping two adjacent enemies changes only their two terms, so the best order sorts by attacks needed over damage.</p>
     <p>An enemy with many attacks but little damage should wait; this is the classic exchange argument for minimizing weighted completion time.</p>
   </>} />

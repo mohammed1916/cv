@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -33,12 +34,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <DigitStrip candidate={step.candidate} />
+  <output aria-label="Candidate">{`Candidate ${step.candidate}`}</output>
+  <output aria-label="Palindromes checked">{`Palindromes checked: ${step.checked.join(', ') || 'none yet'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function NextSpecialPalindrome() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <DigitStrip candidate={step.candidate} />
-    <output aria-label="Candidate">{`Candidate ${step.candidate}`}</output>
-    <output aria-label="Palindromes checked">{`Palindromes checked: ${step.checked.join(', ') || 'none yet'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A special palindrome must read the same both ways, and each digit d in it must appear exactly d times, so digit 0 can never appear.</p>
   </>} />

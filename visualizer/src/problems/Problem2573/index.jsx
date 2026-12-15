@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function FindStringWithLcp() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid label="LCP" matrix={run.input.lcp} activeCell={step.at >= 0 ? { row: step.at, col: step.at } : null}
       highlightedCells={run.input.lcp.flatMap((row, r) => row.map((_, c) => ({ r, c }))).filter(({ r, c }) => step.word[r] && step.word[r] === step.word[c]).map(({ r, c }) => ({ row: r, col: c }))} />
     <ol aria-label="Letters assigned to each index" style={{ display: 'flex', gap: 6, listStyle: 'none', padding: 0, color: 'var(--text)' }}>
@@ -37,7 +37,18 @@ export default function FindStringWithLcp() {
     </ol>
     <output aria-label="Candidate word">{`word: ${step.word ? step.word.map(c => c || '_').join('') : ''}`}</output>
     <p role="status" style={{ color: 'var(--text)' }}>{step.message}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindStringWithLcp() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>If lcp[i][j] is positive, the letters at i and j must be equal. Greedy gives every such group its own letter.</p>
     <p>A given matrix can still be wrong, so the candidate is checked by rebuilding its LCP table and comparing every cell.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import LetterLevelsView from "./LetterLevelsView";
 import { buildTrace, code, parseInput, phases, python } from "./algorithm.js";
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: "2539",
@@ -27,11 +28,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <LetterLevelsView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountGoodSubsequences() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
       definition={definition}
-      renderVisual={({ run, step }) => <LetterLevelsView run={run} step={step} />}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ run, step }) => (
         <p>
           In a good subsequence every letter used appears the same number of times, say k. For each k, each letter either is left out or contributes exactly k of its positions, which is C(count, k) choices. Multiplying over letters counts every combination at that level, and subtracting the empty choice leaves the nonempty ones.

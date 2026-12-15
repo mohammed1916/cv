@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DigitWalkView from './DigitWalkView'
 import './DigitWalkView.css'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -37,8 +38,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <DigitWalkView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function CountNumbersWithUniqueDigitsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <DigitWalkView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Counting up to a bound, instead of testing every number, adds whole blocks at once: each smaller digit fixes a prefix, and the free places take any ordering of the unused digits.</p>
   </>} />

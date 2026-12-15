@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function RemoveLetterToEqualizeFrequency() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Word" length={run.input.length} valueAt={i => run.input[i]} roleAt={i => (step.letter === run.input[i] ? 'tried' : '')} />
     <FrequencyComparison leftTitle="Counts now" rightTitle="Counts before" left={step.counts} right={run.frames[0].counts} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RemoveLetterToEqualizeFrequency() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Removing one letter only changes that letter&apos;s count by one, so trying each distinct letter once is enough.</p>
     <p>Letters whose count drops to zero are no longer present, so they are ignored when comparing.</p>
   </>} />

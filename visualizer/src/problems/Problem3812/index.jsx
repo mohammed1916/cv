@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -72,8 +73,7 @@ function TreeView({ n, edges, need, chosen, active }) {
   </svg>
 }
 
-export default function MinimumEdgeToggles() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p className="tree-legend"><span>Filled node: matches its target</span> · <span>Hollow node: still differs</span> · <span>Thick edge: toggled</span></p>
     <TreeView n={run.input.n} edges={run.input.edges} need={step.need} chosen={step.chosen} active={step.at} />
     <table aria-label="Nodes">
@@ -83,7 +83,18 @@ export default function MinimumEdgeToggles() {
     </table>
     <ul aria-label="Edges">{run.input.edges.map(([a, b], i) => <li key={i} data-chosen={step.chosen.includes(i) ? 'yes' : undefined}>
       edge {i}: {a} – {b}{step.chosen.includes(i) ? ' (toggled)' : ''}</li>)}</ul>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumEdgeToggles() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Toggling an edge flips both endpoints, so each edge is useful at most once and the chosen set is fixed by the tree shape.</p>
     <p>Settling nodes from the leaves upward decides each parent edge exactly: a leaf that differs must use its parent edge, and nothing else can fix it.</p>
   </>} />

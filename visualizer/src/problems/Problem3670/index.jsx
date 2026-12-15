@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,15 +28,27 @@ const definition = {
   ],
 }
 
-export default function MaxProductNoCommonBits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const roleAt = i => (step.bestPair && step.bestPair.includes(i) ? 'best' : '')
     return <>
       <IndexedSequence label="nums" length={run.input.length} valueAt={i => run.input[i]} active={step.i} roleAt={roleAt} />
       <output aria-label="Pair">{`Pair under test: ${step.i >= 0 ? `[${step.i}, ${step.j}]` : 'none'}. Best product: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const renderReasoning = () => <>
     <p>Two values share no set bit exactly when their bitwise AND is zero. Only those pairs can be counted.</p>
     <p>The product of a qualifying pair is kept only if it beats the best so far, so the final value is the largest such product.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxProductNoCommonBits() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

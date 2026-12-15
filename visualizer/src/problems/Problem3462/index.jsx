@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,11 +30,21 @@ const definition = {
   ],
 }
 
-export default function MaximumSumWithAtMostKElements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <MatrixGrid label="Grid" matrix={run.input.grid} activeCell={step.row >= 0 ? { row: step.row, col: 0 } : null} />
     <output aria-label="Candidates">{`candidates: [${step.candidates.join(', ')}], total ${step.total}. ${step.message}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumSumWithAtMostKElements() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Inside one row, if j cells are taken, the j largest are always the best choice, so each row contributes only its top limits[i] values.</p>
     <p>Across rows the limits are already respected by the candidate list, so taking the k largest candidates gives the answer, as long as they stay positive.</p>
   </>} />

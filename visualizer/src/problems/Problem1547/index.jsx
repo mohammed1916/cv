@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumCostToCutStick() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const m = step.pts.length
     const [li, rj] = step.cell ?? [-1, -1]
     return <>
@@ -60,7 +60,18 @@ export default function MinimumCostToCutStick() {
       </table>
       <output aria-label="Current cut">{step.apex === -1 ? 'No cut in use' : `Cut at ${step.pts[step.apex]} for stretch ${step.pts[step.cell[0]]} to ${step.pts[step.cell[1]]}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostToCutStick() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each cut splits a stretch into two smaller stretches, and the cost of that cut is the length of the stretch being cut. The first cut made in a stretch decides the two sub-problems.</p>
     <p>Stretches are solved from short to long, so the best cost for each piece is ready before any larger stretch uses it.</p>
   </>} />

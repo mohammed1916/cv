@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function SafestPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const thieves = []
     run.input.grid.forEach((row, r) => row.forEach((v, c) => { if (v === 1) thieves.push({ row: r, col: c }) }))
     const active = step.cell ? { row: step.cell[0], col: step.cell[1] } : null
@@ -38,7 +38,21 @@ export default function SafestPath() {
       <DistanceMatrixView label={step.best ? 'Best safeness reaching each cell' : 'Distance to the nearest thief'} matrix={step.best ?? step.dist} activeCell={active} />
       <output aria-label="Safeness">{step.phase === 'done' ? `Maximum safeness: ${run.result}` : 'Searching...'}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SafestPath() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A path is only as safe as its closest cell to a thief, so each step keeps the smaller of the current safeness and the next cell’s distance. Expanding the largest value first finds the best achievable bottleneck.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -31,17 +32,27 @@ const definition = {
   ],
 }
 
-export default function SameColorVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
         <>
           <IndexedSequence label="Squares" length={2} active={step.square} valueAt={i => step.squares[i]} />
           <p>Column: {step.column ?? '-'} · Row: {step.row ?? '-'} · Parity: {step.parity ?? '-'}</p>
           <output aria-label="Same color result">{step.result === null ? 'Pending' : step.result ? 'Same color' : 'Different colors'}</output>
         </>
-      )}
+      )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SameColorVisualizer() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition}
+      renderVisual={renderVisualStep} edgeCases={edgeCases}
       renderReasoning={({ step }) => <p>{step.explanation}</p>}
     />
   )

@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3911,
   phases: [
     { id: 'start', label: 'Start', description: 'No query has been answered yet.' },
     { id: 'query', label: 'Query', description: 'Start with the k-th even, as if nothing were removed.' },
@@ -29,14 +31,28 @@ const definition = {
   ],
 }
 
-export default function KthSmallestRemainingEven() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderTrace = ({ run, step }) => {
     return <>
       <IndexedSequence label="nums (strictly increasing)" length={run.input.nums.length} valueAt={j => run.input.nums[j]} active={step.index} />
       <output aria-label="Running answer">{`Running answer: ${step.value ?? '-'}. ${step.message}`}</output>
       <output aria-label="Answers so far">{`Answers: [${step.answers.join(', ')}]`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthSmallestRemainingEven() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Without removals the k-th even is 2k. Each removed even that is at or below the running answer pushes the answer up by one even.</p>
     <p>The numbers are sorted, so the removed evens come in increasing order, and a single left-to-right pass is enough.</p>
   </>} />

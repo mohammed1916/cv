@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import StabilitySearchView from './StabilitySearchView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <StabilitySearchView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumStabilityFactor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <StabilitySearchView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Replacing a value with 1 is the strongest edit, because any window containing a 1 has gcd 1. So every edit is a 1, and the task is only about where to put them.</p>
     <p>If a limit can be reached with maxC edits, any larger limit can too, as it demands less. That monotone shape allows a binary search on the limit, so the question becomes: how many edits does a given limit need?</p>
     <p>Holding stable stretches to length L means no window of L + 1 values may be stable. Scanning from the left, the first stable window must lose a value, and its last position is the best choice: that position lies in every later window that any other position of this window would have broken. Everything up to it is now safe, so the scan jumps past it.</p>

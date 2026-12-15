@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { meta } from './meta'
 import { buildTrace, parseInput, code, python, phases, sql } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases, parse: parseInput, build: buildTrace, code, python,
@@ -29,8 +30,7 @@ function StageRail({ phases, active }) {
   </ol>
 }
 
-export default function FindLoyalCustomers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <StageRail phases={phases} active={step.phase} />
     <h2>{meta.title}</h2>
     <table aria-label="Customer counts in the window">
@@ -39,8 +39,21 @@ export default function FindLoyalCustomers() {
     </table>
     <output aria-label="Current step">{step.message}</output>
     <pre aria-label="SQL equivalent">{sql}</pre>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Teaching rule: a customer is loyal when at least minOrders purchases fall on days from asOf minus window plus 1 up to asOf.</p>
     <p>Count each customer's in-window purchases once, then keep the customers whose count reaches the minimum. The SQL uses a join, a date filter, a group and a HAVING test for the same steps.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindLoyalCustomers() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

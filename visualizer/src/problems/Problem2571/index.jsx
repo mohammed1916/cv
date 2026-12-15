@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function ReduceToZero() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const bits = step.value.toString(2).split('').reverse()
     return <>
       <IndexedSequence label="Bits of the current value (least significant first)" length={Math.max(1, bits.length)}
@@ -37,7 +37,18 @@ export default function ReduceToZero() {
       <output aria-label="Current value">{`Value ${step.value}, operations so far: ${step.ops}`}</output>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => (
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ReduceToZero() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>An even number is always halved for free, because the lowest bit is already cleared.</p>
       <p>On an odd number, either subtracting one or adding one clears the lowest bit; adding one is better when the two lowest bits are 11, since it turns a run of ones into a single carry.</p>

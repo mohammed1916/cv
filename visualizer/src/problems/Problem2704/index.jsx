@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code } from './algorithm'
 
 const definition = {
@@ -25,14 +26,25 @@ const definition = {
   ],
 }
 
-export default function ToBeOrNotToBe() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <output aria-label="Checked value" style={{ display: 'block', fontSize: 28, fontWeight: 700 }}>{`expect(${JSON.stringify(run.input.value)})`}</output>
     <ul aria-label="Check results" style={{ listStyle: 'none', padding: 0 }}>
       {step.results.map((r, i) => <li key={i} style={{ padding: '3px 0' }}>{`${r.label}: ${r.pass}`}</li>)}
       {step.results.length === 0 && <li>No checks yet.</li>}
     </ul>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ToBeOrNotToBe() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>The comparison is strict, so 5 and "5" are different. A failing check throws, which is how a test runner notices the failure.</p>
   </>} />
 }

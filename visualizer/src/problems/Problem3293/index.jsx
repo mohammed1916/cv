@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
 const sample = '{"Products":[{"product_id":1,"category":"food","price":1000},{"product_id":2,"category":"toys","price":250},{"product_id":3,"category":"food","price":333},{"product_id":4,"category":"books","price":999}],"Discounts":[{"category":"food","discount":10},{"category":"toys","discount":15}]}'
@@ -32,12 +33,22 @@ function RowsTable({ columns, rows, caption }) {
   </table>
 }
 
-export default function CalculateProductFinalPrice() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RowsTable caption="Products left-joined to discounts" columns={['product_id', 'category', 'discount', 'final']} rows={step.joined.map(r => ({ ...r, discount: r.discount ?? 'none (0)', final: r.final === null ? '-' : r.final.toFixed(2) }))} />
     <RowsTable caption="Final prices so far" columns={['product_id', 'final_price']} rows={step.rows} />
     <output aria-label="Result">{`${run.result.length} product row${run.result.length === 1 ? '' : 's'} in the final result`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CalculateProductFinalPrice() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A left join keeps every product. When a category has no discount row, COALESCE treats its discount as 0.</p>
     <p>Multiplying by (100 minus the discount) and dividing by 100 gives the exact final price.</p>
   </>} />

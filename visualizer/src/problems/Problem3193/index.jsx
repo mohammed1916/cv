@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function CountInversions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const cols = Math.max(1, step.row.length)
     return <>
       <p>{step.message}</p>
@@ -35,7 +35,18 @@ export default function CountInversions() {
         <tbody><tr><th>Arrangements</th>{step.row.map((w, j) => <td key={j} data-role={step.need === j ? 'required' : ''}>{w}</td>)}</tr></tbody>
       </table>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountInversions() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Building a permutation left to right, a new value can be larger than all but k earlier values, which adds exactly k inversions for k from 0 to i.</p>
     <p>A requirement on a prefix keeps only the counts that match it, so the table after the last position counts the valid permutations.</p>
   </>} />

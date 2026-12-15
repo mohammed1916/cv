@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function SumAtLeastK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <output aria-label="Candidate plan">{step.x === null ? `target k = ${run.input}` : `x = ${step.x}, copies = ${step.copies}, operations = ${step.ops}`}</output>
     <output aria-label="Best so far">{`best so far: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumAtLeastK() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every element except the first copy is made by a duplicate. The best plan raises one value to x and copies it until the sum reaches k.</p>
     <p>Trying each x gives the answer, because copies of one value give the smallest total cost for a given sum.</p>
   </>} />

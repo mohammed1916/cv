@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -30,8 +31,7 @@ const definition = {
   ],
 }
 
-export default function CountBowlSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.right >= 0 ? step.right : step.left}
       roleAt={i => {
         if (step.left < 0) return ''
@@ -41,8 +41,21 @@ export default function CountBowlSubarrays() {
         return ''
       }} />
     <output aria-label="Bowl count">{`bowls = ${step.total}${step.inner !== null && step.inner !== undefined && Number.isFinite(step.inner) ? `, interior max = ${step.inner}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A bowl subarray has at least three values, and both end values are greater than every value strictly between them.</p>
     <p>For a fixed left end, the interior maximum only grows as the right end moves outward. Once it reaches the left value, no farther right end can form a bowl, so that left end stops early.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountBowlSubarrays() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

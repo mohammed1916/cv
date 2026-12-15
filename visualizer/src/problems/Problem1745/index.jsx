@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function PalindromePartitioningIV() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Characters" length={run.input.s.length} valueAt={index => run.input.s[index]} active={step.b ?? -1}
       roleAt={index => {
         if (step.a === null) return ''
@@ -39,7 +39,18 @@ export default function PalindromePartitioningIV() {
         return 'third'
       }} />
     <output aria-label="Cuts">{step.a === null ? 'No cuts tried yet' : `Cuts at ${step.a} and ${step.b}: ${step.found ? 'three palindromes' : 'not three palindromes'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PalindromePartitioningIV() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome table answers, in constant time, whether any substring reads the same both ways.</p>
     <p>Two cuts split the string into three pieces. The answer is yes when some pair of cuts gives three palindromes.</p>
   </>} />

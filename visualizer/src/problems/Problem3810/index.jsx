@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsReachTargetArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => step.state?.[i] ?? run.input.nums[i]} active={step.at}
       roleAt={i => (step.state && step.state[i] !== run.input.target[i] ? 'window' : '')} />
     <IndexedSequence label="target" length={run.input.target.length} valueAt={i => run.input.target[i]} active={-1} />
     <output aria-label="Target array state">{`operations ${step.ops}${step.value !== null && step.value !== undefined ? `, chosen value ${step.value}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsReachTargetArray() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every position that is still wrong keeps its original value until something updates it. So each distinct wrong value must be chosen once.</p>
     <p>Choosing a value updates all positions that hold it, because every such position lies in some maximal run of that value.</p>
   </>} />

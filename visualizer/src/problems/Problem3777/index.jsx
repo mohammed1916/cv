@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,22 @@ const definition = {
   ],
 }
 
-export default function MinimumDeletionsAlternatingSubstring() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="s" length={run.input.s.length} valueAt={i => step.text?.[i] ?? run.input.s[i]} active={step.at >= 0 ? step.at : step.lo}
       roleAt={i => (step.lo >= 0 && i >= step.lo && i <= step.hi ? 'window' : '')} />
     <output aria-label="Alternating deletion state">{`range ${step.lo >= 0 ? `${step.lo}..${step.hi}` : '-'}, equal neighbours so far ${step.count ?? '-'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumDeletionsAlternatingSubstring() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A substring needs one deletion for every adjacent pair of equal letters inside it. Keeping the first letter of each run and removing the rest leaves an alternating string.</p>
     <p>Deleting one character can remove at most one equal adjacent pair, so this count is also a lower bound.</p>
   </>} />

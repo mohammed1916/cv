@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function CountSequencesToK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums in order (the element being applied is marked)" length={run.input.nums.length}
       active={step.index ?? -1} valueAt={index => run.input.nums[index]}
       roleAt={index => step.index !== undefined && index < step.index ? 'applied' : ''} />
@@ -38,7 +38,18 @@ export default function CountSequencesToK() {
         <th scope="row">{row.value}</th><td>{row.count}</td></tr>)}</tbody>
     </table>
     <output aria-label="Table status">{step.x === null ? 'Table of reachable values' : `Multiplying or dividing by ${step.x} gives ${step.table.length} values`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountSequencesToK() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each element can be skipped, multiplied in or divided out. Instead of listing every sequence, the table keeps one row per exact value and how many sequences reach it.</p>
     <p>Fractions are reduced so that equal values, such as 2/4 and 1/2, land in the same row.</p>
   </>} />

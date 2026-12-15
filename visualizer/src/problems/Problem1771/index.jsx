@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MaximizePalindromeLength() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const s = run.input.word1 + run.input.word2
     const [i, j] = step.cell ?? [-1, -1]
     return <>
@@ -37,7 +37,18 @@ export default function MaximizePalindromeLength() {
         roleAt={k => (k === i ? 'l' : k === j ? 'r' : k < run.input.word1.length ? 'word1' : 'word2')} />
       <output aria-label="Best so far">{`Best so far: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizePalindromeLength() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A palindrome built from a subsequence of each word has matching outer letters, one from word1 and one from word2, around a palindrome of the letters between them.</p>
     <p>The table gives the inner palindrome length for every span, so each cross pair is scored in constant time.</p>
   </>} />

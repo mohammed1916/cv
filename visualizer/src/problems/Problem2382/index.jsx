@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function MaximumSegmentSum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
     <>
       <IndexedSequence label="nums (present positions are in a segment)" length={run.input.nums.length} valueAt={i => run.input.nums[i]}
         active={step.index ?? -1} roleAt={i => (step.present.includes(i) ? 'present' : 'removed')} />
       <output aria-label="Answers so far">{`Best segment sum: ${step.best}. Answers: [${step.answers.join(', ')}]`}</output>
       <p>{step.message}</p>
     </>
-  )} renderReasoning={() => (
+  );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MaximumSegmentSum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => (
     <>
       <p>Removing values one by one only breaks segments, so reading the queries backwards turns the problem into adding values, which only merges segments.</p>
       <p>Each answer is the largest segment sum before the value added for the next query is restored, so it can be read off as the running maximum.</p>

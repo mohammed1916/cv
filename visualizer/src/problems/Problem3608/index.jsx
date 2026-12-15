@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function ComponentGraph({ run, step }) {
@@ -39,12 +40,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <ComponentGraph run={run} step={step} />
+  <output aria-label="Component count">{`Time ${step.time ?? '-'}: ${step.comps} components, need ${run.input.k}`}</output>
+  <output aria-label="Edges">{`Edges: ${run.input.edges.map(([u, v, t]) => `${u}-${v}@${t}`).join(', ') || 'none'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTimeKComponents() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <ComponentGraph run={run} step={step} />
-    <output aria-label="Component count">{`Time ${step.time ?? '-'}: ${step.comps} components, need ${run.input.k}`}</output>
-    <output aria-label="Edges">{`Edges: ${run.input.edges.map(([u, v, t]) => `${u}-${v}@${t}`).join(', ') || 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Removing edges can only add components, so the component count grows with time. The answer is the smallest time that reaches k.</p>
     <p>Working backward, the edges are added in decreasing time order with union-find, so the count before each group is known without rebuilding the graph.</p>
   </>} />

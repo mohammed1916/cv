@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <IndexedSequence label="arrangement" length={step.arrangement.length} valueAt={i => step.arrangement[i]} active={-1}
+    roleAt={() => ''} />
+  <output aria-label="Candidate check">{step.k === null ? 'no candidate yet' : `k = ${step.k}${step.ok === undefined ? '' : step.ok ? ' sorts' : ' is stuck'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumKToSortAPermutation() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="arrangement" length={step.arrangement.length} valueAt={i => step.arrangement[i]} active={-1}
-      roleAt={() => ''} />
-    <output aria-label="Candidate check">{step.k === null ? 'no candidate yet' : `k = ${step.k}${step.ok === undefined ? '' : step.ok ? ' sorts' : ' is stuck'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>A trade is allowed only when the bitwise AND of its pair is exactly k, so the answer is the largest k whose allowed trades can reach the sorted order.</p>
     <p>The visualization enumerates reachable arrangements by breadth-first search, which is exact but only practical for a few values.</p>
     <p>This teaching model is knowledge-derived and not verified against the official judge.</p>

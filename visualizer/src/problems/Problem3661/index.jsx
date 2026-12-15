@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 function WallLine({ run, step }) {
   const pts = [...run.positions.map(p => p.x ?? p), ...run.input.walls.map(w => w.x ?? w)]
@@ -41,8 +42,7 @@ const definition = {
   ],
 }
 
-export default function MaximumWallsDestroyedByRobots() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <WallLine run={run} step={step} />
     <section className="algorithm-sequence" aria-label="Robot ranges">
       <h3>Robots from left to right</h3>
@@ -59,8 +59,21 @@ export default function MaximumWallsDestroyedByRobots() {
       {o.side === 0 ? 'Fire left' : 'Fire right'} over {o.range} covers {o.walls} walls: {o.choices.map(c => `after ${c.prevSide === 0 ? 'left' : 'right'} ${c.value}${c.overlap ? ` (overlap ${c.overlap})` : ''}`).join(', ')}
     </li>)}</ul>}
     <output aria-label="Best totals">Best ending left: {step.best[0]}, ending right: {step.best[1]}{step.result !== null ? ` · Answer ${step.result}` : ''}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A bullet is stopped by the nearest robot on its side, so each robot's reach depends only on its neighbours' positions.</p>
     <p>Two neighbouring bullets can overlap only between their two robots. Subtracting that overlap keeps every wall counted once.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumWallsDestroyedByRobots() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

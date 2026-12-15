@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimumOperationsToEqualizeSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.at}
       roleAt={i => (step.span && i === step.span[0] ? 'l' : step.span && i === step.span[1] ? 'r' : step.span && i > step.span[0] && i < step.span[1] ? 'window' : '')} />
     {step.level && <IndexedSequence label="sorted levels (value divided by k)" length={step.level.length} valueAt={i => step.level[i]} active={Math.floor(step.level.length / 2)}
@@ -36,7 +36,18 @@ export default function MinimumOperationsToEqualizeSubarrays() {
     <output aria-label="Equalizing cost">{step.level
       ? `Levels ${step.level.join(', ')}; target ${step.mid}; cost ${step.answer}`
       : step.answer === -1 ? 'Remainders differ: -1' : `k = ${run.input.k}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumOperationsToEqualizeSubarrays() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each operation moves a value by k, so values can meet only when they share a remainder mod k. Dividing by k turns each value into a level.</p>
     <p>The median level minimizes the total distance to a common level, so its sum of distances is the cost.</p>
   </>} />

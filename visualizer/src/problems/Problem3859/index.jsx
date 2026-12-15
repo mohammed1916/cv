@@ -1,8 +1,11 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
+import { template } from './templates'
 
 const definition = {
+  number: 3859,
   phases: [
     { id: 'setup', label: 'Start', description: 'The count starts at zero.' },
     { id: 'extend', label: 'Extend', description: 'Add the next value to the window.' },
@@ -28,12 +31,26 @@ const definition = {
   ],
 }
 
-export default function CountSubarraysWithKDistinctIntegers() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={step.r ?? -1}
       roleAt={i => (step.l === null ? '' : i === step.l ? 'l' : i === step.r ? 'r' : i > step.l && i < step.r ? (step.ok ? 'valid' : 'window') : '')} />
     <output aria-label="Window counts">{step.l === null ? `Valid subarrays so far: ${step.count}` : `Window ${step.l} to ${step.r}: ${step.freq.map(([v, c]) => `${v} x${c}`).join(', ')} · total ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountSubarraysWithKDistinctIntegers() {
+  return <GuidedProblemWorkspace definition={definition} template={template} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>For each start, the window grows to the right and the program keeps a count for every value inside it.</p>
     <p>A window scores when its distinct count reaches k and none of those values shows up fewer than m times.</p>
   </>} />

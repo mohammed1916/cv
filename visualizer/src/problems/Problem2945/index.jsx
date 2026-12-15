@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,14 +28,29 @@ const definition = {
   ],
 }
 
-export default function NonDecreasingPieces() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ step }) => <>
     <DPTable title="ways[i][j]: most pieces for the first i numbers whose last piece starts at j"
       values={step.ways.map(row => row.map(v => (v === null ? '-' : v)))}
       rowLabels={step.ways.map((_, i) => i)}
       activeCell={step.start !== null && step.end > 0 ? { row: step.end, column: step.start } : null} />
     <output aria-label="Status">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function NonDecreasingPieces() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Merging neighbours is the same as cutting the array into contiguous pieces and replacing each piece by its sum.</p>
     <p>The last piece must not have a smaller sum than the piece before it, so the table remembers where the last piece starts.</p>
   </>} />

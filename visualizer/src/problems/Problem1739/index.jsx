@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -48,12 +49,22 @@ function Floor({ m, extra }) {
   </div>
 }
 
-export default function BuildingBoxes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <output aria-label="Box counts" style={{ display: 'block', fontFamily: 'monospace', marginBottom: 8 }}>{`n = ${run.input.n}, full pyramid height ${step.m}, floor boxes ${step.floor}, extra floor boxes ${step.extra}, boxes left ${step.remaining}`}</output>
     {step.m > 0 || step.extra > 0 ? <Floor m={step.m} extra={step.extra} /> : <p style={{ color: 'var(--text-muted, var(--text))' }}>No full pyramid fits yet.</p>}
     <p style={{ color: 'var(--text-muted, var(--text))', marginTop: 8 }}>Shaded cells are the floor. The highlighted cells are extra floor boxes added for the leftovers.</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function BuildingBoxes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A full pyramid of height m stacks m(m+1)(m+2)/6 boxes and needs m(m+1)/2 floor boxes. The largest such pyramid that fits is taken first.</p>
     <p>Any leftover boxes need extra floor boxes: the k-th extra floor box can support k more boxes, so the loop adds floor boxes until the leftovers are placed.</p>
   </>} />

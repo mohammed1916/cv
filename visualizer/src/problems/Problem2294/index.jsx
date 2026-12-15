@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function PartitionByDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Sorted values" length={[...run.input.nums].sort((a, b) => a - b).length} valueAt={index => [...run.input.nums].sort((a, b) => a - b)[index]} active={step.value === -1 ? -1 : [...run.input.nums].sort((a, b) => a - b).indexOf(step.value)} />
     <output aria-label="Groups">{`Groups so far: ${step.groups}; current group starts at ${step.start}`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function PartitionByDifference() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorted values let each group be a contiguous run, so the greedy choice is to extend the current group as far as k allows.</p>
     <p>A value that is more than k above the group start cannot join it, and starting a new group there is never worse.</p>
   </>} />

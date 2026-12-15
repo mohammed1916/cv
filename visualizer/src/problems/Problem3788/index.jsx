@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SplitScoreView from './SplitScoreView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -31,8 +32,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <SplitScoreView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaximumScoreOfASplit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <SplitScoreView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A split after index k leaves the prefix nums[0..k] and the suffix nums[k+1..]. The score subtracts the smallest suffix value, not the suffix sum.</p>
     <p>suffix_min is filled from the right, so each split reads one precomputed cell. The prefix sum grows from the left while the retained optimum keeps the best split seen so far.</p>
     <p>With [10,-1,3,-4,-5] the best split is after index 2 (prefix 12, suffix min -5, score 17). The later split after index 3 scores 13 and does not replace it.</p>

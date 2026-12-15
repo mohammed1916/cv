@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3881,
   phases: [
     { id: 'sides', label: 'Sides', description: 'Split the people around pos.' },
     { id: 'sum', label: 'Split count', description: 'Choose how many visible people come from each side.' },
@@ -48,8 +50,7 @@ function SplitTable({ left, right, k, current }) {
   </table>
 }
 
-export default function DirectionAssignmentsWithExactlyKVisiblePeople() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <div className="algorithm-sequence" aria-label="Line of people">
       <h3>Line of people</h3>
       <div className="algorithm-sequence__cells">{Array.from({ length: run.input.n }, (_, i) => (
@@ -59,7 +60,22 @@ export default function DirectionAssignmentsWithExactlyKVisiblePeople() {
     </div>
     <SplitTable left={step.left} right={step.right} k={run.input.k} current={step.a} />
     <output aria-label="Count so far">{`Sides ${step.left} and ${step.right}; sum so far ${step.total}${step.a >= 0 ? `; split ${step.a}+${step.b}` : ''}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function DirectionAssignmentsWithExactlyKVisiblePeople() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Only people on the left of pos who pick L and people on the right who pick R are visible. So the visible count is a split between the two sides.</p>
     <p>Each split is counted with binomial coefficients, and the free person at pos doubles the total.</p>
   </>} />

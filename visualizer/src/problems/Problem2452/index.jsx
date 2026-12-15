@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2452',
@@ -32,19 +33,29 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const query = step.q >= 0 ? run.input.queries[step.q] : ''
+  const word = step.w >= 0 ? run.input.dictionary[step.w] : ''
+  return <>
+    <IndexedSequence label="query" length={run.input.queries[0].length} valueAt={i => query[i] ?? ''} active={step.at}
+      roleAt={i => (query && word && query[i] !== word[i] ? 'differs' : '')} />
+    <IndexedSequence label="dictionary" length={run.input.dictionary.length} valueAt={i => run.input.dictionary[i]} active={step.w}
+      roleAt={i => (step.q >= 0 && i === step.w && step.phase === 'record' ? 'kept' : '')} />
+    <output aria-label="Edit count">{`query ${query || '-'}, word ${word || '-'}, differences ${step.diff}`}</output>
+    <p role="status">{step.message}</p>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function WordsWithinTwoEdits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const query = step.q >= 0 ? run.input.queries[step.q] : ''
-    const word = step.w >= 0 ? run.input.dictionary[step.w] : ''
-    return <>
-      <IndexedSequence label="query" length={run.input.queries[0].length} valueAt={i => query[i] ?? ''} active={step.at}
-        roleAt={i => (query && word && query[i] !== word[i] ? 'differs' : '')} />
-      <IndexedSequence label="dictionary" length={run.input.dictionary.length} valueAt={i => run.input.dictionary[i]} active={step.w}
-        roleAt={i => (step.q >= 0 && i === step.w && step.phase === 'record' ? 'kept' : '')} />
-      <output aria-label="Edit count">{`query ${query || '-'}, word ${word || '-'}, differences ${step.diff}`}</output>
-      <p role="status">{step.message}</p>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A query belongs in the answer when some dictionary word matches it in at most two positions. Words are the same length, so compare position by position.</p>
     <p>As soon as one dictionary word works, the query is kept and the remaining words are skipped.</p>
   </>} />

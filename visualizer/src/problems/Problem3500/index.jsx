@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function MinimumCostToDivideArrayIntoSubarrays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label={`Best cost with ${step.layer} subarray${step.layer === 1 ? '' : 's'}, by end index`}
       length={run.input.nums.length + 1} valueAt={i => (step.cur[i] === Infinity ? '∞' : step.cur[i])}
       active={step.end >= 0 ? step.end : -1} roleAt={i => (step.start >= 0 && i === step.end ? 'cut' : '')} />
     <output aria-label="Layer state">{step.result !== null ? `Minimum total ${step.result}` : step.candidate !== null
       ? `Subarray from ${step.start} to ${step.end}: candidate ${step.candidate}` : step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumCostToDivideArrayIntoSubarrays() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each subarray is priced by the sum of the prefix of nums up to its end, shifted by k times its position, multiplied by its own cost sum.</p>
     <p>A layer stores, for each end index, the cheapest way to finish that prefix with exactly the layer’s number of subarrays. The answer is the best final entry across layers.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function MaximumGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Students (grades, not yet placed)" length={run.input.grades.length} valueAt={i => run.input.grades[i]} active={run.input.grades.length - step.left} roleAt={i => (i >= run.input.grades.length - step.left ? '' : 'grouped')} />
     <output aria-label="Groups so far">{`Groups: ${step.groups}. Students left: ${step.left}. Next group needs ${step.size}.`}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MaximumGroups() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each group must have strictly more students than the one before it, so the smallest possible sizes are 1, 2, 3 and so on.</p>
     <p>Using the smallest size that still fits each time leaves the most students for later groups, so the greedy count is the largest possible.</p>
   </>} />

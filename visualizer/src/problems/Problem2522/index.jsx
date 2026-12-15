@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function PartitionIntoValuesAtMostK() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Digits of s (the current piece is marked)" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.end - 1}
       roleAt={i => {
         if (step.start < 0) return ''
@@ -40,7 +40,18 @@ export default function PartitionIntoValuesAtMostK() {
     <IndexedSequence label="Fewest pieces for each prefix (- = unset)" length={step.dp.length} valueAt={i => (step.dp[i] === null || step.dp[i] === Infinity ? '-' : step.dp[i])} active={step.end}
       roleAt={i => (step.start >= 0 && i === step.start ? 'from' : '')} />
     <output aria-label="Piece">{step.start >= 0 ? `Piece ${run.input.s.slice(step.start, step.end)} covers digits ${step.start} to ${step.end - 1}` : `String ${run.input.s}, k = ${run.input.k}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function PartitionIntoValuesAtMostK() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>A piece is valid when its first digit is not 0 and its value is at most k. Each prefix is split by choosing its last piece.</p>
     <p>The fewest pieces for a prefix is one more than the fewest for the prefix before that last piece. The l and r markers bound the piece being tested.</p>
   </>} />

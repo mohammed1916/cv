@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function StepsToMakeNonDecreasing() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums } = run.input
     const roleOf = index => (step.steps[index] > 0 ? `removed at step ${step.steps[index]}` : '')
     return <>
@@ -36,7 +36,18 @@ export default function StepsToMakeNonDecreasing() {
       <output aria-label="Stack of indices">{`Stack (indices): ${step.stack.join(', ') || '(empty)'}`}</output>
       <output aria-label="Answer so far">{`Largest step count so far: ${step.answer}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function StepsToMakeNonDecreasing() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An element is removed in the round after its nearest surviving larger-or-equal predecessor, so its step count is one more than the best of the elements it pops.</p>
     <p>A monotonic stack keeps the candidates for that predecessor, so each index is pushed and popped once.</p>
   </>} />

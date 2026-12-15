@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,11 +26,21 @@ const definition = {
   ],
 }
 
-export default function NiceDivisors() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Parts of the budget" length={step.parts.length} valueAt={index => step.parts[index]} active={step.parts.length - 1} />
     <output aria-label="Parts">{`Parts: ${step.parts.join(' x ') || 'none yet'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NiceDivisors() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each prime's exponent in the nice number is at least one, so a divisor count of the product of parts a, b, c is a times b times c, with a plus b plus c equal to the budget.</p>
     <p>Parts of 3 give the largest product, with a 2 or a 4 to finish when the budget is not a multiple of 3.</p>
   </>} />

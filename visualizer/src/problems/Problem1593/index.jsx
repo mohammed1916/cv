@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RecursiveCallTree from '../../components/shared/RecursiveCallTree'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -31,8 +32,7 @@ const definition = {
   ],
 }
 
-export default function UniqueSplit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const inPiece = index => step.piece !== null && index >= step.start && index < step.end
     return <>
       <IndexedSequence label="Text" length={run.input.s.length} active={step.start < run.input.s.length ? step.start : -1}
@@ -47,7 +47,18 @@ export default function UniqueSplit() {
         emptyLabel="No choices yet."
       />
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UniqueSplit() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every cut position is a choice, so the search tries each split and backtracks when a piece repeats.</p>
     <p>A split is recorded only when the text is fully consumed, and the largest count among recorded splits is the answer.</p>
   </>} />

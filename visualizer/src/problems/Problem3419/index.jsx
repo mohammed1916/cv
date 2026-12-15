@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { code, python, parseInput, buildTrace } from './algorithm'
@@ -33,15 +34,25 @@ const definition = {
   ],
 }
 
-export default function MinimizeMaximumEdgeWeight() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <GraphTraversalView title="Reverse search toward node 0" n={run.input.n} edges={step.usable} directed
       current={step.current} neighbour={step.neighbour} visited={step.seen} frontier={step.queue} frontierKind="queue" />
     {step.weights && <AnswerRangeBar title="Candidate limits (distinct edge weights)" min={step.weights[0]} max={step.weights[step.weights.length - 1]}
       low={step.weights[step.lo] ?? step.weights[0]} high={step.weights[Math.min(step.hi, step.weights.length - 1)] ?? step.weights[0]}
       probe={step.mid !== null && step.mid !== undefined ? step.weights[step.mid] : null} verdict={step.probeOk} />}
     <p>{step.limit === null ? 'Choosing a limit' : `Current limit: ${step.limit}`}</p>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeMaximumEdgeWeight() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each node keeps one outgoing edge, the one that leads toward node 0. That meets any threshold of 1 or more, so the threshold never changes the answer.</p>
     <p>Binary search works because a larger limit keeps every edge a smaller limit kept, so reachability to node 0 can only improve.</p>

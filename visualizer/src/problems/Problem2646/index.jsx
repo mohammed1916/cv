@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function MinimizeTripPrice() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const roles = {}
     if (step.node >= 0) roles[step.node] = 'focus'
     step.path.forEach(v => { roles[v] = 'target' })
@@ -36,7 +36,19 @@ export default function MinimizeTripPrice() {
       <RootedTreeDiagram root={run.root} roles={roles} title="Tree rooted at 0" />
       <output aria-label="Tree DP">{step.keep === null ? `Trip path: ${step.path.join(' ') || '(none)'}` : `Node ${step.node}: keep ${step.keep}, halve ${step.halve}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeTripPrice() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Each node’s total use is the number of trips passing through it. Halving a node saves half of that cost on every trip.</p>
     <p>Because halved nodes cannot be adjacent, the tree DP keeps two values per node: the best cost when it is kept, and the best cost when it is halved.</p>
   </>} />

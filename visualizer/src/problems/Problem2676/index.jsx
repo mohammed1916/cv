@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { parseInput, buildTrace, code, python } from './algorithm'
 
 const definition = {
@@ -27,8 +28,7 @@ const definition = {
   ],
 }
 
-export default function Throttle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     // A time axis: runs are solid markers, the current call is a ring, and the pending run is a dashed marker.
     const end = Math.max(...run.input.calls, step.pendingAt ?? 0, ...run.result, 1)
     const pct = t => `${(t / end) * 100}%`
@@ -44,5 +44,17 @@ export default function Throttle() {
       </div>
       <p style={{ margin: 0, color: 'var(--text)' }}>{step.message} Runs so far: <code>{JSON.stringify(step.runs)}</code></p>
     </section>
-  }} renderReasoning={({ step }) => <p>{step.message}</p>} />
+  }
+
+// Edge cases: each case is drawn at its final frame, using the same visual as the trace.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function Throttle() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={({ step }) => <p>{step.message}</p>} />
 }

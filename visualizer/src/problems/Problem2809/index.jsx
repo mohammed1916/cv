@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,13 +30,26 @@ const definition = {
   ],
 }
 
-export default function MinimumTimeArraySum() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Growth per second (nums2)" length={run.input.nums2.length} valueAt={i => run.input.nums2[i]} active={step.index} />
     <DPTable title="Best reduction with t zeroings" values={[step.best]} columnLabels={step.best.map((_, t) => t)}
       activeCell={step.time >= 0 ? { row: 0, column: step.time } : null} />
     <output aria-label="Sum">{step.phase === 'done' ? `Answer: ${step.total}` : `Time ${step.time >= 0 ? step.time : '-'}, sum ${step.total}, limit ${run.input.x}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumTimeArraySum() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Zeroing an index at second s leaves it with (T minus s) times its growth at time T, so later zeroings remove more.</p>
     <p>Indexes that grow slowly are zeroed last, so the table adds them in increasing order of growth.</p>
   </>} />

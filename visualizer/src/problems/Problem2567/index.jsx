@@ -1,8 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import TabSwitch from "../../components/shared/TabSwitch";
 import "./MinimumScore.css";
+import edgeCaseData from "./edgeCaseData.json";
 import {
   code,
   python,
@@ -278,6 +279,34 @@ function Reasoning({ approach, step }) {
   );
 }
 
+const renderVisualStep = ({ run, step, approach }) => (
+  <>
+    {approach === "tracker" ? (
+      <TrackerStage nums={run.input.nums} step={step} />
+    ) : (
+      <IndexedSequence
+        label="Sorted values"
+        length={step.values.length}
+        active={step.pair.length ? step.pair[1] : -1}
+        valueAt={index => step.values[index]}
+        roleAt={index => (step.pair.includes(index) ? `${step.candidate} pair` : "")}
+      />
+    )}
+    {step.spanOptions && step.spanOptions.length > 0 && step.domain && (
+      <SpanBoard options={step.spanOptions} domain={step.domain} active={step.candidate} chosen={step.phase === "pick" || step.phase === "done" ? step.best : null} />
+    )}
+  </>
+);
+
+// Edge cases run through the sort solution, so their visuals use the sort view.
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === "requirements"),
+  strategy: edgeCaseData.cases.filter(item => item.origin === "strategy"),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1), approach: "sort" }),
+};
+
 export default function MinimumScoreVisualizer() {
   const [approach, setApproach] = useState("sort");
   const definition = useMemo(() => makeDefinition(approach), [approach]);
@@ -293,27 +322,11 @@ export default function MinimumScoreVisualizer() {
           { value: "tracker", label: "Solution 2 · Three smallest and largest" },
         ]}
       />
-      <AlgorithmWorkspace
+      <GuidedProblemWorkspace
         key={approach}
+        edgeCases={edgeCases}
         definition={definition}
-        renderVisual={({ run, step }) => (
-          <>
-            {approach === "tracker" ? (
-              <TrackerStage nums={run.input.nums} step={step} />
-            ) : (
-              <IndexedSequence
-                label="Sorted values"
-                length={step.values.length}
-                active={step.pair.length ? step.pair[1] : -1}
-                valueAt={index => step.values[index]}
-                roleAt={index => (step.pair.includes(index) ? `${step.candidate} pair` : "")}
-              />
-            )}
-            {step.spanOptions && step.spanOptions.length > 0 && step.domain && (
-              <SpanBoard options={step.spanOptions} domain={step.domain} active={step.candidate} chosen={step.phase === "pick" || step.phase === "done" ? step.best : null} />
-            )}
-          </>
-        )}
+        renderVisual={args => renderVisualStep({ ...args, approach })}
         renderReasoning={({ step }) => <Reasoning approach={approach} step={step} />}
       />
     </div>

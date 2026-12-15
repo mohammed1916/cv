@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,8 @@ const definition = {
   ],
 }
 
-export default function DisjointIntervalPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => {
     const starts = run.input.intervals.map(([s]) => s).sort((a, b) => a - b)
     const boundary = step.k === null || step.k === undefined ? -1 : starts.length - step.k
     const endNow = step.index >= 0 ? run.input.intervals[step.index][1] : null
@@ -42,7 +43,22 @@ export default function DisjointIntervalPairs() {
         roleAt={i => (boundary >= 0 && i >= boundary ? 'after end' : boundary >= 0 ? 'not after' : '')} />
       <output aria-label="Disjoint">{`Disjoint pairs so far: ${step.disjoint}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function DisjointIntervalPairs() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Two intervals are disjoint when one ends before the other starts. Each disjoint pair has exactly one such order.</p>
     <p>Counting starts above each end and subtracting from n(n − 1) / 2 gives the intersecting pairs.</p>
   </>} />

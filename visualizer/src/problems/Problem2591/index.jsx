@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
-export default function DistributeMoneyMaximumChildren() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Dollars per child" length={run.input.children} valueAt={index => step.alloc[index]} active={step.index} roleAt={index => (step.alloc[index] === 8 ? 'eight' : '')} />
     <output aria-label="Money left">{`Dollars left to hand out: ${step.left}, children with 8: ${step.eights}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function DistributeMoneyMaximumChildren() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each child must get at least one dollar, and nobody may get exactly four. Starting with one dollar each, the rest is handed out in blocks of seven, which turns a child into exactly 8.</p>
     <p>If every child already has 8 and money is left over, or only one child is left and exactly three dollars remain, one 8 has to give way.</p>
   </>} />

@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,18 +28,33 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
+  const n = run.input.grid.length
+  const isNeighbour = (r, c) => (step.neighbours || []).some(x => x.at[0] === r && x.at[1] === c)
+  const isCell = (r, c) => step.cell && step.cell[0] === r && step.cell[1] === c
+  return <>
+    <div role="table" aria-label="Grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 56px)`, gap: 6, margin: '12px 0' }}>
+      {run.input.grid.flatMap((row, r) => row.map((v, c) => <div key={`${r}-${c}`} role="cell" style={{ height: 56, display: 'grid', placeItems: 'center', borderRadius: 6, border: '2px solid #be185d', background: isCell(r, c) ? '#be185d' : isNeighbour(r, c) ? 'rgba(190,24,93,0.25)' : 'transparent', color: isCell(r, c) ? '#fff' : 'inherit', fontWeight: 600 }}>{v}</div>))}
+    </div>
+    <output aria-label="Neighbour sums">{`answers: ${step.answers.map(a => (a === null ? 'null' : a)).join(', ')}${step.sum !== null && step.sum !== undefined ? ` (this sum: ${step.sum})` : ''}`}</output>
+  </>
+}
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function DesignNeighborSumService() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const n = run.input.grid.length
-    const isNeighbour = (r, c) => (step.neighbours || []).some(x => x.at[0] === r && x.at[1] === c)
-    const isCell = (r, c) => step.cell && step.cell[0] === r && step.cell[1] === c
-    return <>
-      <div role="table" aria-label="Grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 56px)`, gap: 6, margin: '12px 0' }}>
-        {run.input.grid.flatMap((row, r) => row.map((v, c) => <div key={`${r}-${c}`} role="cell" style={{ height: 56, display: 'grid', placeItems: 'center', borderRadius: 6, border: '2px solid #be185d', background: isCell(r, c) ? '#be185d' : isNeighbour(r, c) ? 'rgba(190,24,93,0.25)' : 'transparent', color: isCell(r, c) ? '#fff' : 'inherit', fontWeight: 600 }}>{v}</div>))}
-      </div>
-      <output aria-label="Neighbour sums">{`answers: ${step.answers.map(a => (a === null ? 'null' : a)).join(', ')}${step.sum !== null && step.sum !== undefined ? ` (this sum: ${step.sum})` : ''}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The grid never changes, so the only expensive part, finding a value, is done once when the object is built.</p>
     <p>Each query then looks at at most eight cells around one position, and checks the bounds before reading each one.</p>
   </>} />

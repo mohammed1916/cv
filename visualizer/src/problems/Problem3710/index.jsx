@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,15 +27,27 @@ const definition = {
   ],
 }
 
-export default function MaximumPartitionFactor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Points" length={step.points.length} valueAt={i => `${step.points[i][0]},${step.points[i][1]}`}
       active={-1} roleAt={i => (step.colors ? (step.colors[i] === 0 ? 'group A' : 'group B') : '')} />
     <output aria-label="Partition status">{step.probe === null
       ? `${step.candidates.length} candidate factors`
       : `factor ${step.probe}: ${step.ok === false ? 'two groups are impossible' : step.phase === 'done' ? 'maximum found' : 'two groups are possible'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A split with factor at least d is exactly a split where every pair closer than d goes across the two groups. That is a two-coloring of the closeness graph, so each probe is a bipartiteness test.</p>
     <p>The best factor is a pairwise distance, and a larger candidate can only be harder to achieve, so binary search finds the largest candidate that still passes.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumPartitionFactor() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

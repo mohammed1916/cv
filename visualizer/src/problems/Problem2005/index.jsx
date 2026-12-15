@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FibonacciTreeView from './FibonacciTreeView'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,8 +28,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <FibonacciTreeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SubtreeRemovalFibonacciTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <FibonacciTreeView run={run} step={step} />} renderReasoning={({ step }) => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Removing a branch never affects the other branches, so a tree's value is the XOR of its child branch values. A branch whose subtree has value v contributes v plus 1, and a value of 0 for the whole tree means the first player loses.</p>
   </>} />

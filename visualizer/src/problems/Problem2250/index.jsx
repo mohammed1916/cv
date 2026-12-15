@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function CountRectanglesContainingPoints() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Rectangles placed (length, height)" length={run.input.rectangles.length} active={step.rect}
       valueAt={i => `(${run.input.rectangles[i][0]}, ${run.input.rectangles[i][1]})`} />
     <IndexedSequence label="Points (x, y) and rectangles containing them" length={run.input.points.length} active={step.point}
       valueAt={i => (step.counts[i] === undefined ? `(${run.input.points[i][0]}, ${run.input.points[i][1]})` : step.counts[i])} />
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountRectanglesContainingPoints() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A rectangle contains a point when the point’s x is at most the length and its y is at most the height. Grouping by height lets each point skip every rectangle that is too short.</p>
   </>} />

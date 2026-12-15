@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function MaximizeActiveSectionWithTradeI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Runs" length={step.runs.length} valueAt={i => `${step.runs[i].ch}×${step.runs[i].len}`}
       active={step.run >= 0 ? step.run : -1}
       roleAt={i => (step.run >= 0 && (i === step.run - 1 || i === step.run + 1) ? 'zeros' : '')} />
     <output aria-label="Trade state">{step.result !== null ? `Active sections ${step.result}` : `Ones ${step.total}, best gain ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeActiveSectionWithTradeI() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A trade converts one run of ones into zeros and then fills the zeros it created, together with both neighbouring zero runs, with ones.</p>
     <p>So the net gain from a run of ones is the length of the zero run on its left plus the zero run on its right.</p>
   </>} />

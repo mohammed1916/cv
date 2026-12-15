@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function NumberOfEffectiveSubsequences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} active={-1}
       roleAt={i => (step.sub !== null && step.sub !== undefined && (run.input.nums[i] & ~step.sub) === 0 ? 'window' : '')} />
     <output aria-label="Submask check">{step.phase === 'done'
@@ -35,7 +35,18 @@ export default function NumberOfEffectiveSubsequences() {
       : step.inside === null
         ? `Strength ${step.total} (binary ${step.total.toString(2)})`
         : `Submask ${step.sub.toString(2)}: ${step.inside} numbers fit, sign ${step.sign > 0 ? '+' : '-'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function NumberOfEffectiveSubsequences() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A removal is effective exactly when the remaining numbers miss at least one bit of the strength, so the count is all subsets minus those whose remainder still has the full strength.</p>
     <p>Inclusion-exclusion over the submasks of the strength counts the subsets that cover every bit, with alternating signs.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,23 @@ const definition = {
   ],
 }
 
-export default function SumKDigitNumbers() {
-  const digits = run => Array.from({ length: run.input.r - run.input.l + 1 }, (_, i) => run.input.l + i)
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const digits = run => Array.from({ length: run.input.r - run.input.l + 1 }, (_, i) => run.input.l + i)
+
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Allowed digits" length={digits(run).length} valueAt={i => digits(run)[i]} active={-1} />
     <output aria-label="Sum">{`k = ${run.input.k}, digit sum ${step.digitSum}, ways ${step.ways ?? '-'}, result ${step.result ?? 'pending'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumKDigitNumbers() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Every position is equally likely to hold each allowed digit, so the total is the digit sum times the number of combinations times the place-value total.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MiddleModeView from './MiddleModeView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -24,8 +25,18 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <MiddleModeView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function SubsequencesWithUniqueMiddleModeII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <MiddleModeView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Fix the middle element and call its value x. A pick takes two elements from the left and two from the right, so only one question matters: how many of those four are also x?</p>
     <p>Zero extra copies never works, because x appears once and any other value ties it. Two or more extra copies always work, because x appears at least three times and only two other elements remain. One extra copy works only when the other three elements all differ, since any repeat would tie x at two.</p>
     <p>The nine-cell grid applies those rules. Most cells are plain multiplication. The two cells with exactly one extra copy need the count of differing triples, and the table beneath shows that count value by value. Expanding that sum leaves only totals of L², R², L·R, L·R² and L²·R, which change in constant time when one element moves across the middle.</p>

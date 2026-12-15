@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ step }) => <>
+  <IndexedSequence label="Digits of the candidate" length={String(step.candidate).length} valueAt={i => String(step.candidate)[i]} active={-1} roleAt={() => ''} />
+  <output aria-label="Candidate digit sum">{`Candidate ${step.candidate} has digit sum ${step.sum}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumAdditionBeautiful() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <IndexedSequence label="Digits of the candidate" length={String(step.candidate).length} valueAt={i => String(step.candidate)[i]} active={-1} roleAt={() => ''} />
-    <output aria-label="Candidate digit sum">{`Candidate ${step.candidate} has digit sum ${step.sum}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Lowering the digit sum means making trailing digits zero. For each power of ten, the smallest number at or above n that is a multiple of it has the smallest digit sum in its block.</p>
     <p>So checking the rounded-up candidates in order finds the smallest valid number, and the answer is that number minus n.</p>
   </>} />

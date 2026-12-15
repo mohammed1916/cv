@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,24 @@ const definition = {
 
 const STATUS_LABEL = { critical: 'critical', pseudo: 'pseudo', '': 'none' }
 
-export default function CriticalPseudoEdges() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Edges by index" length={run.input.edges.length}
       valueAt={index => `${run.input.edges[index][0]}-${run.input.edges[index][1]} (${run.input.edges[index][2]})`}
       active={step.index} roleAt={index => step.status[index] || ''} />
     <output aria-label="Base weight">{`Minimum spanning tree weight: ${step.base}`}</output>
     <output aria-label="Statuses">{step.status.map((s, i) => `${i}: ${STATUS_LABEL[s]}`).join(' · ')}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CriticalPseudoEdges() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>An edge is critical when every minimum spanning tree uses it, and that is detected by removing it and seeing the weight rise.</p>
     <p>An edge is pseudo-critical when some minimum spanning tree uses it: forcing it in first keeps the base weight.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function MinimumAreaOnesII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const highlighted = []
     for (const b of step.boxes) for (let r = b.r1; r < b.r2; r++) for (let c = b.c1; c < b.c2; c++) highlighted.push({ row: r, col: c })
     return <>
@@ -35,7 +35,18 @@ export default function MinimumAreaOnesII() {
       <output aria-label="Total area">{step.total === null ? 'No split yet' : `Total area: ${step.total}; best ${step.best}`}</output>
       <p>{step.message}</p>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumAreaOnesII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Any three non-overlapping rectangles can be separated by straight cuts, so only the splits into three strips, or a cut followed by a cut on one side, need checking.</p>
     <p>Each part is boxed around its own 1s, which is the smallest rectangle that part can use.</p>
   </>} />

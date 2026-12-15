@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2460',
@@ -30,12 +31,22 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="array" length={step.state.length} valueAt={i => step.state[i]} active={step.at}
+    roleAt={i => (step.phase === 'zero' && i === step.at ? 'zeroed' : step.phase === 'compare' && (i === step.at || i === step.at + 1) ? 'pair' : '')} />
+  <p role="status">{step.message}</p>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ApplyOperationsToArray() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="array" length={step.state.length} valueAt={i => step.state[i]} active={step.at}
-      roleAt={i => (step.phase === 'zero' && i === step.at ? 'zeroed' : step.phase === 'compare' && (i === step.at || i === step.at + 1) ? 'pair' : '')} />
-    <p role="status">{step.message}</p>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Scanning left to right, an equal adjacent pair becomes a doubled left value and a zero on the right. The doubled value is not compared again, because the scan has already moved past it.</p>
     <p>Moving every nonzero value to the front keeps their order, and the zeros fill the rest.</p>
   </>} />

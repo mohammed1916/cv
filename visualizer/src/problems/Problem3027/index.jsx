@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import CoordinatePlane from '../../components/shared/CoordinatePlane'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -31,8 +32,8 @@ const definition = {
   ],
 }
 
-export default function PlacePeopleII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <CoordinatePlane title="Points and the fence" points={run.input.map(([x, y]) => {
       const isA = step.a && step.a[0] === x && step.a[1] === y
       const isB = step.b && step.b[0] === x && step.b[1] === y
@@ -41,7 +42,22 @@ export default function PlacePeopleII() {
     })} rects={step.a && step.b ? [{ x1: step.a[0], y1: step.b[1], x2: step.b[0], y2: step.a[1], label: 'fence', role: step.phase === 'block' ? 'excluded' : 'active' }] : []} />
     <output aria-label="Pair being checked">{step.a ? `Alice = (${step.a[0]}, ${step.a[1]})${step.b ? `, Bob = (${step.b[0]}, ${step.b[1]})` : ''}, highest blocker = ${step.topBlock === -Infinity ? 'none' : step.topBlock}` : 'no pair yet'}</output>
     <output aria-label="Valid pairs">{`valid pairs: ${step.count} of ${run.input.length} points`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function PlacePeopleII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Sorting by column means that when Bob is checked, every blocker that could sit inside Alice's fence has already been seen.</p>
     <p>Only the highest such blocker matters: Bob's height must be strictly above it to leave the fence empty.</p>
   </>} />

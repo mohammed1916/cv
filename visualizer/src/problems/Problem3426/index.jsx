@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { code, python, parseInput, buildTrace } from './algorithm'
 
@@ -32,8 +33,7 @@ const definition = {
   ],
 }
 
-export default function ManhattanDistancesOfArrangements() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     {step.axis
       ? <IndexedSequence label={`Gap terms 2·d·(L − d) on the ${step.axis} axis`} length={step.length}
           valueAt={index => 2 * index * (step.length - index)} active={step.d}
@@ -41,7 +41,18 @@ export default function ManhattanDistancesOfArrangements() {
       : <p>{step.message}</p>}
     <p>Pair total so far: {step.pairTotal === null ? 'not yet' : String(step.pairTotal)}</p>
     <p>Grid {run.input.m} × {run.input.n} with {run.input.k} pieces</p>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ManhattanDistancesOfArrangements() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Two pieces at cells a and b are in the same arrangement exactly when the other k − 2 pieces fill the remaining cells, so each pair's distance is counted C(mn − 2, k − 2) times.</p>
   </>} />

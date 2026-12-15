@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function SortStudentsByKthScore() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <table className="kth-score-table" aria-label="Scores in input order">
       <thead><tr><th>Student</th>{run.input.score[0].map((_, j) => <th key={j}>{j === run.input.k ? `Exam ${j} (sort)` : `Exam ${j}`}</th>)}</tr></thead>
       <tbody>{run.input.score.map((row, i) => <tr key={i} data-role={step.picked === i ? 'active' : step.taken.includes(i) ? 'taken' : ''}>
@@ -35,7 +35,18 @@ export default function SortStudentsByKthScore() {
       </tr>)}</tbody>
     </table>
     <output aria-label="Result so far">{`Placed so far: ${step.result.map(r => `[${r.join(', ')}]`).join(' ') || '(none yet)'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SortStudentsByKthScore() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only the chosen column decides the order, so each step picks the best remaining row for that column.</p>
     <p>Rows are moved whole, so every student keeps all of their exam scores.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FontFitView from './FontFitView'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -36,10 +37,7 @@ const definition = {
   ],
 }
 
-export default function MaxFontToFit() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
       const { sizes } = run.input
       const low = step.lo >= 0 && step.lo < sizes.length ? sizes[step.lo] : sizes[sizes.length - 1]
       const high = step.hi >= 0 && step.hi < sizes.length ? sizes[step.hi] : sizes[0]
@@ -48,7 +46,20 @@ export default function MaxFontToFit() {
           probe={step.size ?? null} verdict={step.verdict === 'fit'} />
         <FontFitView run={run} step={step} />
       </>
-    }}
+    }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxFontToFit() {
+  return <GuidedProblemWorkspace
+    definition={definition}
+    renderVisual={renderVisualStep} edgeCases={edgeCases}
     renderReasoning={({ step }) => <>
       <p>{step.message}</p>
       <p>The width and height both grow with the font size, so a size that fits makes every smaller size fit too, and the search can halve the range each probe.</p>

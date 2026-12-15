@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import HeapView from '../../components/shared/HeapView'
 import OperationLog from '../../components/shared/OperationLog'
 import LayerStackView from './LayerStackView'
@@ -25,14 +26,25 @@ const definition = {
   ],
 }
 
-export default function Matrix3DLayerTracking() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <div style={{ display: 'grid', gap: 14 }}>
+const renderVisualStep = ({ step }) => <div style={{ display: 'grid', gap: 14 }}>
     <LayerStackView step={step} />
     <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', alignItems: 'start' }}>
       {step.heap && <HeapView {...step.heap} />}
       <OperationLog title="Calls" ops={step.ops} current={step.current} through={step.current < 0 ? (step.phase === 'done' ? step.ops.length - 1 : -1) : step.current} />
     </div>
-  </div>} renderReasoning={() => <>
+  </div>
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Matrix3DLayerTracking() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Only one number per layer matters: how many 1s it holds. A count array answers updates at once, but scanning it on every query repeats work when queries are frequent.</p>
     <p>A heap keeps the leader on top, yet it cannot edit an entry deep inside it. So every change just pushes a new entry, and old ones are recognised later because their count no longer matches the true count. Each layer's newest entry is always correct, so the heap never runs out, and seeding every layer at 0 makes the empty grid answer n minus 1 with no special case.</p>
   </>} />

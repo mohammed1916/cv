@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,11 +27,21 @@ const definition = {
   ],
 }
 
-export default function MinimumTimeCompleteTasks() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <IndexedSequence label="Seconds 1 to the last deadline (on = filled)" length={step.on.length - 1} valueAt={i => (step.on[i + 1] ? 'on' : 'off')} indexOffset={1} active={step.index >= 1 ? step.index - 1 : -1} roleAt={i => (step.on[i + 1] ? 'on' : '')} />
     <output aria-label="Seconds on">{`Seconds on so far: ${step.count}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumTimeCompleteTasks() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>While the computer is on it can run every task whose window contains that second, so only the number of on-seconds inside each window matters.</p>
     <p>Handling tasks by deadline and placing new on-seconds as late as possible leaves earlier seconds free for tasks that end sooner.</p>
   </>} />

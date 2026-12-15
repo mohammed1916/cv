@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,13 +27,23 @@ const definition = {
   ],
 }
 
-export default function MinimumDeletionsDivisible() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <p><strong>Gcd of nums_divide:</strong> {step.g}</p>
     <IndexedSequence label="Sorted nums" length={run.sorted.length} valueAt={i => run.sorted[i]} active={step.index}
       roleAt={i => (step.index >= 0 && i < step.index ? 'deleted' : '')} />
     <output aria-label="Result">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MinimumDeletionsDivisible() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The kept minimum must divide every value in nums_divide, which is the same as dividing their gcd.</p>
     <p>Scanning sorted values from the smallest, the first divisor of the gcd is the best kept minimum, and every smaller value has to go.</p>
   </>} />

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '3655',
@@ -28,13 +29,25 @@ const definition = {
   ],
 }
 
-export default function XorAfterRangeMultiplicationQueriesII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="nums" length={step.values.length} valueAt={i => step.values[i]} active={step.at}
       roleAt={i => (step.query && i >= step.query.l && i <= step.query.r ? ((i - step.query.l) % step.query.k === 0 ? 'touched' : 'in range') : '')} />
     <output aria-label="Query">{step.query ? `Query ${step.query.index + 1}: range ${step.query.l} to ${step.query.r}, stride ${step.query.k}, factor ${step.query.v}` : `Final XOR: ${run.result}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Each query only visits the indices l, l + k, l + 2k and so on up to r. Every visited value is multiplied by v modulo 1000000007.</p>
     <p>The answer is the XOR of the final values, computed once after all queries have run.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function XorAfterRangeMultiplicationQueriesII() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

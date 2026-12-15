@@ -1,5 +1,6 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,15 +27,27 @@ const definition = {
   ],
 }
 
-export default function CoprimeRowChoices() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <table aria-label="Matrix with entries divisible by d" style={{ borderCollapse: 'collapse' }}>
       <tbody>{run.input.mat.map((row, r) => <tr key={r}>{row.map((v, c) => <td key={c} data-divisible={step.d && v % step.d === 0 ? 'yes' : undefined}
         style={{ border: '1px solid var(--surface2)', padding: '4px 8px', textAlign: 'center', color: 'var(--text)', background: step.d && v % step.d === 0 ? 'var(--primary)' : 'transparent' }}>{v}</td>)}</tr>)}</tbody>
     </table>
     <output aria-label="Divisor">{`d = ${step.d || '-'}, mu = ${step.mu}, picks divisible by d (product): ${step.ways}, running answer: ${step.answer}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Counting the picks with gcd exactly 1 directly is hard. Counting the picks where every chosen entry is divisible by d is easy: multiply the per-row counts.</p>
     <p>Mobius inversion turns those counts into exact counts by adding mu(d) times the count for each d.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function CoprimeRowChoices() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

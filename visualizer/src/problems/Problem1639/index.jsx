@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function TargetWays() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { target, words } = run.input
     const length = words[0].length
     return <>
@@ -66,7 +66,18 @@ export default function TargetWays() {
       <p style={{ color: 'var(--text-muted)' }}>Outlined cell: the cell being filled. Blue: the cell to its left, meaning skip this column. Green: the cell diagonally up-left, meaning use this column for the newest target letter.</p>
       <output aria-label="Current step" style={{ display: 'block', color: 'var(--text)' }}>{step.result !== undefined ? `Answer: ${step.result}` : step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TargetWays() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>The characters of the target are taken from increasing columns, so a cell can either skip the newest column or use it for the newest target letter.</p>
     <p>Each use multiplies by the number of words that have that letter in that column, since any such word can supply it.</p>
   </>} />

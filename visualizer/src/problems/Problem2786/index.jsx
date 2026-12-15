@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,12 +28,25 @@ const definition = {
   ],
 }
 
-export default function VisitArrayPositions() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Best score ending at each position" length={run.input.nums.length} valueAt={i => (step.best[i] === null ? '-' : step.best[i])}
       active={step.index} roleAt={i => (step.from >= 0 && i === step.from ? 'from' : '')} />
     <output aria-label="Move">{step.from >= 0 ? `Position ${step.index} comes from ${step.from}` : `Values ${run.input.nums.join(', ')} with penalty ${run.input.x}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only the cases whose input parses with this problem's parser are shown.
+const parsesInput = text => { try { definition.parse(text); return true } catch { return false } }
+const edgeCaseList = edgeCaseData.cases.filter(item => parsesInput(item.inputExample))
+const edgeCases = {
+  requirements: edgeCaseList.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseList.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => definition.build(definition.parse(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function VisitArrayPositions() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Moving forward from an earlier position adds the current value, and changing parity costs x. The best score at a position comes from the best earlier position after its penalty.</p>
     <p>Keeping the best score per position means each choice reuses a result that is already known.</p>
   </>} />

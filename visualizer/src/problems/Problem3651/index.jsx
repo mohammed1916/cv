@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,16 +29,28 @@ const definition = {
   ],
 }
 
-export default function TeleportPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisual = ({ run, step }) => {
     const active = step.cell ? { row: step.cell[0], col: step.cell[1] } : null
     return <>
       <MatrixGrid matrix={run.input.grid} label="Grid values" activeCell={active} cellWidth={44} cellHeight={40} />
       <DistanceMatrixView label={step.layer >= 0 ? `Cheapest cost with ${step.layer} teleport(s) used` : 'Final layer'} matrix={step.matrix} activeCell={active} />
       <output aria-label="Best">{`Best so far: ${step.best === Infinity ? '∞' : step.best} (teleports allowed: ${run.input.k})`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const renderReasoning = ({ step }) => <>
     <p>{step.message}</p>
     <p>Each teleport layer is a copy of the grid. A teleport adds one to the count and costs nothing, so layers are processed in order and the cheapest arrival per layer is kept.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function TeleportPath() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

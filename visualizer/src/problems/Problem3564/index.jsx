@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const WORK_COLUMNS = ['sale_id', 'sale_date', 'category', 'revenue', 'season']
@@ -63,12 +64,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ step }) => <>
+  <StageRail phases={definition.phases} active={step.phase} />
+  <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
+  <RowTable label="Leaders so far" rows={step.result} columns={RESULT_COLUMNS} />
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function SeasonalSalesAnalysis() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
-    <StageRail phases={definition.phases} active={step.phase} />
-    <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
-    <RowTable label="Leaders so far" rows={step.result} columns={RESULT_COLUMNS} />
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each sale becomes revenue (quantity times price) and a season named from its month. Totals are kept per season and category.</p>
     <p>Within a season the highest total wins. When totals tie, the alphabetically earlier category is chosen, which is the same order the SQL uses.</p>
   </>} />

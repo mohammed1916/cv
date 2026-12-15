@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function GridHappiness() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const cells = run.input.m * run.input.n
     return <>
       <DPTable title="Profiles kept after each cell (row-major)" values={[step.counts.map(v => (v === null ? '–' : v))]}
@@ -35,7 +35,18 @@ export default function GridHappiness() {
         activeCell={step.cell ? { row: 0, column: step.cell[0] * run.input.n + step.cell[1] } : null} />
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function GridHappiness() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Only the cell above and the cell to the left can touch a new person, so the state is the last n cells plus how many of each type are placed.</p>
     <p>Every new neighbour pair adds the effect on both people: introverts lose 30 and extroverts gain 20 for each neighbour.</p>
   </>} />

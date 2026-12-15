@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function TreeOfCoprimes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     if (step.node >= 0) roles[step.node] = 'focus'
     if (step.target >= 0) roles[step.target] = 'target'
@@ -38,7 +38,18 @@ export default function TreeOfCoprimes() {
       <RootedTreeDiagram root={run.root} roles={roles} title="Tree (node ids)" />
       <output aria-label="Answers">{`Answers so far: [${step.answer.join(', ')}]`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function TreeOfCoprimes() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A depth-first walk keeps the ancestors of the current node on a stack, nearest last.</p>
     <p>Scanning that stack from the top finds the nearest ancestor that shares no factor with the current value.</p>
   </>} />

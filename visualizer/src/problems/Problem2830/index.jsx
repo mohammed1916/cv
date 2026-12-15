@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,13 +29,24 @@ const definition = {
   ],
 }
 
-export default function SalesmanProfit() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <DPTable title="best[h]: gold from the first h houses" values={[step.best]} rowLabels={['best']}
       activeCell={step.house === -1 ? null : { row: 0, column: step.house + 1 }} />
     <output aria-label="Status">{step.message}</output>
     {step.offer && <p aria-label="Offer">{`Offer houses ${step.offer[0]} to ${step.offer[1]} for ${step.offer[2]} gold (n = ${run.input.n})`}</p>}
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SalesmanProfit() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each house is either skipped or is the last house of one offer. The best total up to a house is the better of skipping it and taking an offer that ends there, plus the best total before that offer starts.</p>
   </>} />
 }

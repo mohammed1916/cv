@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2451',
@@ -30,13 +31,23 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="words" length={run.input.words.length} valueAt={i => run.input.words[i]} active={step.at}
+    roleAt={i => (step.phase === 'done' && i === step.at ? 'odd' : '')} />
+  <FrequencyCountTable title="Difference patterns" entries={step.counts} active={step.key} emptyText="No pattern counted yet." />
+  <output aria-label="Odd string check">{step.message}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function OddStringDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="words" length={run.input.words.length} valueAt={i => run.input.words[i]} active={step.at}
-      roleAt={i => (step.phase === 'done' && i === step.at ? 'odd' : '')} />
-    <FrequencyCountTable title="Difference patterns" entries={step.counts} active={step.key} emptyText="No pattern counted yet." />
-    <output aria-label="Odd string check">{step.message}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two words are alike when every adjacent pair of letters moves by the same amount. The difference pattern captures that movement, and it does not depend on the starting letter.</p>
     <p>Count each pattern in a map. Exactly one word has a pattern that appears once, and that word is the answer.</p>
   </>} />

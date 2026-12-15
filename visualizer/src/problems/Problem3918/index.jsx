@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 
 const definition = {
+  number: 3918,
   phases: [
     { id: 'start', label: 'Reverse', description: 'Reverse the digits of n.' },
     { id: 'range', label: 'Range', description: 'Take the range between n and its reverse.' },
@@ -29,13 +31,27 @@ const definition = {
   ],
 }
 
-export default function SumPrimesReverse() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     {step.low != null && step.high != null ? <AnswerRangeBar title="Range of numbers" min={0} max={Math.max(1, run.input.n)} low={step.low} high={step.high} /> : null}
     <output aria-label="Range">{`n = ${run.input.n}, reverse = ${step.r ?? '-'}, range = ${step.r === null || step.r === undefined ? '-' : `[${step.low}, ${step.high}]`}`}</output>
     <output aria-label="Current number">{`Checking: ${step.x ?? '-'}. Running total: ${step.total}.`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function SumPrimesReverse() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>The reverse of n is computed once, and the range is the span between n and its reverse, in either order.</p>
     <p>The range never exceeds 1000 under the constraints, so testing each number for primality is fast enough.</p>
   </>} />

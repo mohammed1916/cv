@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function RescheduleMeetings() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <table aria-label="Free gaps">
       <thead><tr><th>Gap</th><th>Free time</th><th>Role</th></tr></thead>
       <tbody>{step.gaps.map((g, i) => {
@@ -38,7 +38,18 @@ export default function RescheduleMeetings() {
       })}</tbody>
     </table>
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RescheduleMeetings() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Meetings keep their order and their durations. Moving a run of consecutive meetings lets the free time on both sides of the run join into one block.</p>
     <p>The best run is the one whose merged gaps add up to the most, and a run may contain at most k meetings.</p>
   </>} />

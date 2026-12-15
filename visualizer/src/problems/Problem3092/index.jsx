@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import FrequencyComparison from '../../components/shared/FrequencyComparison'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function MostFrequentIds() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Step ID" length={run.input.nums.length} valueAt={i => `${run.input.nums[i]} ${run.input.freq[i] > 0 ? '+' : ''}${run.input.freq[i]}`} active={step.index} roleAt={i => (i < step.index ? 'applied' : '')} />
     <FrequencyComparison leftTitle="Counts now" rightTitle="Counts before" left={step.counts} right={step.before} />
     <output aria-label="Answers so far">{`Answers so far: [${step.answer.join(', ')}]`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MostFrequentIds() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each step changes one ID by a known amount, so a running count per ID is enough.</p>
     <p>An ID whose count returns to zero must leave the table, otherwise it would still be considered as a maximum.</p>
   </>} />

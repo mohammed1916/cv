@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IntervalView from '../../components/shared/IntervalView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -33,14 +34,24 @@ function RowsTable({ columns, rows, caption }) {
   </table>
 }
 
-export default function FindOverlappingShiftsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IntervalView title="Shifts on a minute line, one track per employee" intervals={step.intervals} marker={step.marker}
       markerLabel="sweep position" note="Bars are shifts. The marker is the minute the current event happens, and the active label shows shifts covering it." />
     <p>{step.currentEmployee !== undefined ? `Employee ${step.currentEmployee} is being updated.` : 'Pairs of shifts are compared below.'}</p>
     <RowsTable caption="Peak and overlap minutes so far" columns={['employee_id', 'max_overlapping_shifts', 'total_overlap_duration']} rows={step.rows} />
     <output aria-label="Result">{`${run.result.length} employee row${run.result.length === 1 ? '' : 's'} in the final result`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindOverlappingShiftsII() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Each shift becomes a start event (+1) and an end event (-1). Ends sort before starts at the same minute, so back-to-back shifts never overlap.</p>
     <p>The running total per employee gives the peak. Each pair where one shift starts before another ends adds the shared minutes to the total.</p>

@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3940,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin with an empty answer.' },
     { id: 'keep', label: 'Keep', description: 'This value has fewer than k kept copies, so keep it.' },
@@ -27,12 +29,26 @@ const definition = {
   ],
 }
 
-export default function LimitOccurrences() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Input (sorted)" length={run.input.nums.length} valueAt={j => run.input.nums[j]} active={step.index} />
     <IndexedSequence label="Answer so far" length={step.answer.length} valueAt={j => step.answer[j]} active={step.answer.length - 1} />
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function LimitOccurrences() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Equal values are adjacent in a sorted array, so each value's copies arrive together and the first k are the ones to keep.</p>
     <p>Counting how many copies of the current value were kept is enough to decide each step.</p>
   </>} />

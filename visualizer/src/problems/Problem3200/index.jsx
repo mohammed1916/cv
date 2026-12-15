@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,11 +29,21 @@ const definition = {
   ],
 }
 
-export default function MaximumHeightTriangle() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <output aria-label="Current start">{step.first ? `starting with ${step.first}` : 'choosing a start'}</output>
     <output aria-label="Height">{`height ${step.height}, used red ${step.usedA ?? '-'} and blue ${step.usedB ?? '-'}, best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumHeightTriangle() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Row r has r balls, all of one colour, and adjacent rows differ. Odd rows take the chosen starting colour and even rows take the other, so each row is paid from that colour's remaining balls.</p>
     <p>Trying both starting colors and growing the triangle while the totals fit gives the answer.</p>
   </>} />

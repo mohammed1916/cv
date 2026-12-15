@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -38,8 +39,8 @@ function SeriesRow({ label, series, t, pointerRole }) {
     roleAt={index => index === pointer ? `${pointerRole} · ${series[index][0] === t ? 'exact match' : 'next later entry'}` : index < pointer || (pointer < 0 && t !== null && series[index][0] < t) ? 'passed' : ''} />
 }
 
-export default function AggregateTwoTimeSeries() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for a recorded frame; the trace and the edge-case panel both draw with it.
+const renderVisual = ({ run, step }) => <>
     <SeriesRow label="series1 (timestamp: value); l is its pointer" series={run.input.series1} t={step.t} pointerRole="l" />
     <SeriesRow label="series2 (timestamp: value); r is its pointer" series={run.input.series2} t={step.t} pointerRole="r" />
     <table aria-label="Aggregated series">
@@ -48,7 +49,22 @@ export default function AggregateTwoTimeSeries() {
       <caption>{`${run.input.series1.length} + ${run.input.series2.length} input entries`}</caption>
     </table>
     {step.t !== null && step.t !== undefined && <output aria-label="Current timestamp">{`Timestamp ${step.t}: series 1 contributes ${step.v1}, series 2 contributes ${step.v2}`}</output>}
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases whose example input parses with this folder's parseInput; the rest are left out.
+const parseableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = {
+  requirements: parseableCases.filter(item => item.origin === 'requirements'),
+  strategy: parseableCases.filter(item => item.origin !== 'requirements'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function AggregateTwoTimeSeries() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisual} renderReasoning={() => <>
     <p>Both series are sorted, so two pointers can walk through the timestamps once.</p>
     <p>A missing timestamp takes the value of the next later entry in that series, and 0 once a series has no later entry.</p>
   </>} />

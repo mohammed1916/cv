@@ -1,7 +1,9 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3950,
   phases: [
     { id: 'start', label: 'Start', description: 'Begin at the lowest bit.' },
     { id: 'scan', label: 'Scan', description: 'Read the next bit and compare it with the previous one.' },
@@ -26,11 +28,25 @@ const definition = {
   ],
 }
 
-export default function ExactlyOneConsecutiveSetBits() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderTrace = ({ step }) => <>
     <output aria-label="Binary form">{`Binary of n: ${step.bits}. Pairs so far: ${step.pairs}.`}</output>
     <output aria-label="Step message">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function ExactlyOneConsecutiveSetBits() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={() => <>
     <p>Two neighbouring positions are both set exactly when the bit and the one before it are both 1.</p>
     <p>Counting those positions and checking for exactly one answers the question in one pass over the bits.</p>
   </>} />

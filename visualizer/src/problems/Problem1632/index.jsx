@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -30,13 +31,23 @@ const definition = {
 
 const toCell = ([row, col]) => ({ row, col })
 
-export default function RankTransform() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => (
+const renderVisualStep = ({ step }) => (
     <>
       <MatrixGrid matrix={step.ranks} label="Ranks assigned so far (0 is not yet set)" highlightedCells={step.group.map(toCell)} />
       <output aria-label="Current step">{step.message}</output>
     </>
-  )} renderReasoning={() => (
+  )
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RankTransform() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => (
     <>
       <p>Cells in one row or column keep their order, so a cell must be ranked above every smaller cell that shares its row or column.</p>
       <p>Equal values that are linked through a shared row or column must share one rank, which is why they are joined before ranking.</p>

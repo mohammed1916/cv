@@ -1,4 +1,6 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
+import { template } from "./templates";
 import { code, python, parseInput, buildTrace } from "./algorithm.js";
 import FrequencyListView from "./FrequencyListView";
 
@@ -32,11 +34,21 @@ const definition = {
   ],
 };
 
+const renderVisualStep = ({ run, step }) => <FrequencyListView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem3063Visualizer() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace edgeCases={edgeCases} template={template}
       definition={definition}
-      renderVisual={({ run, step }) => <FrequencyListView run={run} step={step} />}
+      renderVisual={renderVisualStep}
       renderReasoning={({ step }) => <p>{step.message}</p>}
     />
   );

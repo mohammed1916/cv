@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from "../../components/shared/IndexedSequence";
 import { code, python, pythonLineMap, parseInput, buildTrace, phases } from "./algorithm";
 
@@ -47,11 +48,7 @@ const definition = {
   ],
 };
 
-export default function CountUnhappyFriendsVisualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => (
+const renderVisualStep = ({ run, step }) => (
         <>
           <IndexedSequence
             label={`Friends (n = ${run.input.n}); each cell shows the current partner`}
@@ -62,7 +59,21 @@ export default function CountUnhappyFriendsVisualizer() {
           />
           <PairCheck preferences={run.input.preferences} pairs={run.input.pairs} partner={step.snapshot.partner} x={step.snapshot.x} u={step.snapshot.u} />
         </>
-      )}
+      );
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountUnhappyFriendsVisualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>{`Unhappy friends found so far: ${step.snapshot.unhappy.filter(Boolean).length} of ${run.input.n}.`}</p>
       )}

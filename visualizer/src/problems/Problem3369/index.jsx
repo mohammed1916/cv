@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import TrackerView from './TrackerView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 
@@ -22,8 +23,19 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ step }) => <TrackerView step={step} />
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function DesignAnArrayStatisticsTracker() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <TrackerView step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>No single structure answers everything. The queue remembers arrival order for removal, the total gives the mean, the sorted list gives the median by position, and the ranking gives the mode.</p>
     <p>Each add or remove touches all four, so they never disagree. Ranking on the pair (highest count, smallest value) makes a tie resolve itself, and an even count naturally lands on the larger middle value at position count // 2.</p>
   </>} />

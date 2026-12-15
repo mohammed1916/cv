@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import ConversionView from './ConversionView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   number: '2886', phases,
@@ -24,8 +25,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ step }) => <ConversionView step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ChangeDataType() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <ConversionView step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A float column prints as 64.0 even when the value is whole. Asking pandas for the integer type changes how the column is stored, and only that column is assigned back.</p>
     <p>The conversion cuts off anything after the point instead of rounding, so 79.9 becomes 79. The steps visit one row at a time for clarity, though pandas handles the whole column in a single call.</p>
   </>} />

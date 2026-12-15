@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -25,8 +26,7 @@ const definition = {
   ],
 }
 
-export default function MinimumScoreTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums, edges } = run.input
     const [u, v] = step.pair ?? [-1, -1]
     return <>
@@ -35,7 +35,18 @@ export default function MinimumScoreTree() {
       <output aria-label="Edges">{`Edges: ${edges.map(([a, b]) => `${a}-${b}`).join(', ')}`}</output>
       <output aria-label="Current cut">{step.parts ? `Cutting above ${u} and ${v} gives xors ${step.parts.join(', ')}; score ${step.score}.` : `Total xor ${step.total}. Best so far: ${step.best ?? 'none'}.`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MinimumScoreTree() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two cut edges split the tree into three parts. If one cut lies above the other, the parts are a lower subtree, the middle part, and the rest.</p>
     <p>Subtree XORs make each part a single value, so each pair of cuts is scored in constant time.</p>
   </>} />

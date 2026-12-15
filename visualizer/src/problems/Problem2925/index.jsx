@@ -1,7 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import RootedTreeDiagram from '../../components/shared/RootedTreeDiagram'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,8 +29,8 @@ const definition = {
   ],
 }
 
-export default function MaximumScoreAfterOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => {
     const roles = {}
     if (step.current !== null) roles[step.current] = 'focus'
     return <>
@@ -38,7 +39,18 @@ export default function MaximumScoreAfterOperations() {
         valueAt={index => step.best[index] ?? '-'} active={step.current ?? -1}
         roleAt={index => (step.best[index] !== null ? 'set' : '')} />
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumScoreAfterOperations() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Every leaf path must keep some positive value. Keeping a node covers every path through it, so the choice is either keep this node, or cover each child subtree separately.</p>
     <p>The score is the total of all values minus the smallest total that must be kept.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import LetterBudget from './LetterBudget'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,12 +29,22 @@ const definition = {
   ],
 }
 
-export default function MaximumPalindromes() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <LetterBudget words={run.input} step={step} />
     <output aria-label="Letter budget">{`letters used ${step.usedLen} of ${step.total}, pairs used ${step.usedPairs} of ${step.pairs ?? '?'}`}</output>
     <output aria-label="Palindromes counted">{`palindromes counted: ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximumPalindromes() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Swaps can move any letter to any position in any word, so only the multiset of letters matters. A palindrome of length L needs floor(L / 2) pairs, and the total letters must cover the chosen words.</p>
     <p>Taking the shortest words first is best, so the answer is the longest prefix of sorted lengths that fits both budgets.</p>
   </>} />

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 function RideTimeline({ run, step }) {
@@ -44,12 +45,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <RideTimeline run={run} step={step} />
+  <output aria-label="Ride pair">{`land ${step.land >= 0 ? step.land : 'none'}, water ${step.water >= 0 ? step.water : 'none'}`}</output>
+  <output aria-label="Best finish">{`best = ${Number.isFinite(step.best) ? step.best : 'infinity'}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function EarliestFinishTimeRidesI() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <RideTimeline run={run} step={step} />
-    <output aria-label="Ride pair">{`land ${step.land >= 0 ? step.land : 'none'}, water ${step.water >= 0 ? step.water : 'none'}`}</output>
-    <output aria-label="Best finish">{`best = ${Number.isFinite(step.best) ? step.best : 'infinity'}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Both rides must be used, and either one can go first. Waiting is allowed, so each ride starts at the later of its own start time and the moment the previous ride ends.</p>
     <p>Trying every land and water pair in both orders covers every plan, and the smallest finish time is the answer.</p>
   </>} />

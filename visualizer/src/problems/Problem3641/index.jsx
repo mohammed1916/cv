@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import SemiWindowView from './SemiWindowView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
 import IndexedSequence from '../../components/shared/IndexedSequence'
@@ -28,10 +29,20 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <><IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => i === step.window[0] ? 'l' : i === step.window[1] ? 'r' : i > step.window[0] && i < step.window[1] ? 'window' : ''} /><SemiWindowView run={run} step={step} /></>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function Problem3641Visualizer() {
-  return <AlgorithmWorkspace
-    definition={definition}
-    renderVisual={({ run, step }) => <><IndexedSequence label="nums" length={run.input.nums.length} valueAt={i => run.input.nums[i]} roleAt={i => i === step.window[0] ? 'l' : i === step.window[1] ? 'r' : i > step.window[0] && i < step.window[1] ? 'window' : ''} /><SemiWindowView run={run} step={step} /></>}
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases}
+    renderVisual={renderStateVisual}
     renderReasoning={({ step }) => <p>{step.message}</p>}
   />
 }

@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,26 @@ const definition = {
   ],
 }
 
-export default function SmallestPalindromeAboveTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="Target letters" length={run.input.target.length} valueAt={i => run.input.target[i]}
       active={(step.half || '').length} roleAt={i => i < (step.half || '').length ? 'chosen half' : ''} />
     <output aria-label="Half">{`Half letters: ${step.half || '(none)'}`}</output>
     <output aria-label="Candidate">{`Candidate palindrome: ${step.candidate || '(none)'}. Target: ${run.input.target}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A palindrome is fixed by its first half, so only the first half needs to be chosen and the rest is a mirror image.</p>
     <p>If the target's first half is itself usable, that palindrome may or may not beat the target. Otherwise the smallest larger half gives the answer.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function SmallestPalindromeAboveTarget() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

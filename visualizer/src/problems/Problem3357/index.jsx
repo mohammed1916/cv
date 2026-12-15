@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -28,8 +29,7 @@ const definition = {
   ],
 }
 
-export default function MinimizeMaxAdjacentDifference() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => {
+const renderVisualStep = ({ step }) => {
     const assignment = step.assignment || step.nums
     return <>
       <div aria-label="Filled array" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -47,7 +47,19 @@ export default function MinimizeMaxAdjacentDifference() {
       <p>{step.x !== null ? `Pair (${step.x}, ${step.y}) with largest gap ${step.cost}.` : 'Collecting the range of known values.'}</p>
       <output aria-label="Best so far">{step.best ? `Best so far: ${step.best.cost} using (${step.best.x}, ${step.best.y}).` : ''}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimizeMaxAdjacentDifference() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each -1 may take either x or y, so the order of choices matters. A dynamic program over positions tracks the lowest largest gap reachable with each choice.</p>
     <p>Clamping x and y into the range of known values never makes the largest gap worse, so only pairs inside that range need checking.</p>
   </>} />

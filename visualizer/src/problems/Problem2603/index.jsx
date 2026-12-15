@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,12 +30,22 @@ const definition = {
   ],
 }
 
-export default function CollectCoins() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Coins by node" length={run.input.coins.length} valueAt={i => run.input.coins[i]}
       active={step.current} roleAt={i => (step.alive[i] ? '' : 'removed')} />
     <output aria-label="Edges">{`Edges: ${run.input.edges.map(([a, b]) => `${a}-${b}`).join(' ')}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function CollectCoins() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A walk that returns to its start can collect every coin within distance two of each stop. Trim the tree first: coinless leaves go, and then two more layers go, because a collector two steps away from a leaf can still reach it.</p>
     <p>What remains is a tree that must be walked out and back, so each remaining edge costs two steps.</p>
   </>} />

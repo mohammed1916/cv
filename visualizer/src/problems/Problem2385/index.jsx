@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import edgeCaseData from './edgeCaseData.json'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,8 +27,7 @@ const definition = {
   ],
 }
 
-export default function InfectBinaryTree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const roles = {}
     const tags = {}
     for (const [id, minute] of Object.entries(step.infected)) {
@@ -39,7 +39,18 @@ export default function InfectBinaryTree() {
       <BinaryTreeLane title="Tree (infection minute)" root={run.root} roles={roles} tags={tags} />
       <output aria-label="Minute">{`Minute ${step.minute ?? 0}: ${Object.keys(step.infected).length} infected`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function InfectBinaryTree() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Infection moves along parent and child links, so the tree is treated as an undirected graph.</p>
     <p>Breadth-first search from the start visits nodes in order of their distance, which is the minute they are infected.</p>
   </>} />

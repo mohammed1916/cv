@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,13 +28,23 @@ const definition = {
   ],
 }
 
-export default function UniqueXorTripletsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="Distinct values" length={step.values.length} valueAt={index => step.values[index]} active={-1} />
     <output aria-label="Pair count">{`Distinct pair XORs: ${step.pairs}`}</output>
     <output aria-label="Triple count">{`Distinct triple XORs: ${step.triples}`}</output>
     <p>{`Input size: ${run.input.nums.length} entries.`}</p>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UniqueXorTripletsII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Repeated entries do not add new triple values, so only the distinct values matter. Two values with equal XOR cancel, so pairs and triples can be built from sets.</p>
     <p>Building the pair set first, then XORing each pair with each value, gives every triple value without looping over index triples.</p>
   </>} />

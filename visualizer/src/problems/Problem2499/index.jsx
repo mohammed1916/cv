@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,11 +28,21 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => <>
+  <IndexedSequence label="Positions (nums1 / nums2)" length={run.input.nums1.length} valueAt={i => `${run.input.nums1[i]} / ${run.input.nums2[i]}`} active={step.index} roleAt={i => (step.extra.includes(i) ? 'borrowed' : run.input.nums1[i] === run.input.nums2[i] ? 'clash' : '')} />
+  <output aria-label="Running cost">{`Cost so far: ${step.cost}`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MinimumTotalCostUnequal() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <IndexedSequence label="Positions (nums1 / nums2)" length={run.input.nums1.length} valueAt={i => `${run.input.nums1[i]} / ${run.input.nums2[i]}`} active={step.index} roleAt={i => (step.extra.includes(i) ? 'borrowed' : run.input.nums1[i] === run.input.nums2[i] ? 'clash' : '')} />
-    <output aria-label="Running cost">{`Cost so far: ${step.cost}`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Every position where the arrays match must receive a new value, and swaps among clashing positions cost their indices.</p>
     <p>If one value clashes more than half the time, extra positions that hold neither that value are needed; the smallest such indices are the cheapest to borrow.</p>
   </>} />

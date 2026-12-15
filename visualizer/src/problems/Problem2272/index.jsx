@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function SubstringWithLargestVariance() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const [a, b] = step.pair || []
     return <>
       <IndexedSequence label="Letters" length={run.input.s.length} valueAt={i => run.input.s[i]} active={step.index}
         roleAt={i => (a && run.input.s[i] === a ? 'a (+1)' : b && run.input.s[i] === b ? 'b (-1)' : '')} />
       <output aria-label="Variance">{step.pair ? `Pair a=${a}, b=${b}: opened ${step.opened}, paired ${step.paired}, best ${step.best}` : `Best variance so far: ${step.best}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function SubstringWithLargestVariance() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>The variance of a substring is its largest letter count minus its smallest. Fixing the pair a and b turns the question into the largest sum of +1 for a and -1 for b.</p>
     <p>The window must contain b, because a window without b is not a valid pair. The paired value tracks only windows that include b.</p>
   </>} />

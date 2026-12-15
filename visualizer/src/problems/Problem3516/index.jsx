@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -42,15 +43,25 @@ function NumberLine({ run, step }) {
   </svg>
 }
 
-export default function FindClosestPerson() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <NumberLine run={run} step={step} />
     <ol aria-label="Positions on a line">
       {[['Person 1', run.input.x, step.d1], ['Person 2', run.input.y, step.d2], ['Person 3', run.input.z, null]].map(([label, at, distance]) =>
         <li key={label} data-role={label}><strong>{label}</strong> at {at}{distance !== null && distance !== undefined ? `, distance ${distance}` : ''}</li>)}
     </ol>
     <output aria-label="Closest person">{step.phase === 'done' ? `answer ${step.result}` : 'comparing distances'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindClosestPerson() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Both people walk toward person 3 at the same speed, so the one with the shorter distance arrives first. Equal distances mean they arrive together.</p>
     <p>Only the two absolute differences matter, so the answer takes constant time.</p>
   </>} />

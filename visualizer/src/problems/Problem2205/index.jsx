@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { meta } from './meta'
 import StageStrip from './StageStrip'
 import { buildTrace, parseInput, code, python, sql, phases } from './algorithm'
@@ -38,8 +39,7 @@ const definition = {
   examples,
 }
 
-export default function UsersEligibleForDiscount() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <StageStrip phases={phases} step={step} />
     <p>Interval {run.input.startDate} to {run.input.endDate}, minAmount {run.input.minAmount}.</p>
     <table aria-label="Purchase rows">
@@ -50,5 +50,16 @@ export default function UsersEligibleForDiscount() {
       </tr>)}</tbody>
     </table>
     <output aria-label="Distinct users so far">{`Distinct users: ${step.users.length ? step.users.join(', ') : 'none'}`}</output>
-  </>} renderReasoning={() => reasoning} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function UsersEligibleForDiscount() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => reasoning} />
 }

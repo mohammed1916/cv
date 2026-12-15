@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { DPTable } from '../../components/shared/AlgorithmStatePrimitives'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -26,12 +27,23 @@ const definition = {
   ],
 }
 
+// The problem visual: drawn at each trace frame and, through edgeCases, for each edge case.
+const renderStateVisual = ({ run, step }) => <>
+  <DPTable title="Cheapest total (rows: pieces, columns: values used)" values={step.table}
+    activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
+  <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Splitting into ${run.input.k} pieces`}</output>
+</>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStateVisual({ run, step: run.frames.at(-1) }),
+}
+
 export default function PartitionArrayMinimizeXor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
-    <DPTable title="Cheapest total (rows: pieces, columns: values used)" values={step.table}
-      activeCell={step.cell ? { row: step.cell[0], column: step.cell[1] } : null} />
-    <output aria-label="Result">{step.phase === 'done' ? `Answer: ${run.result}` : `Splitting into ${run.input.k} pieces`}</output>
-  </>} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderStateVisual} renderReasoning={() => <>
     <p>Each piece costs the XOR of its values, and the pieces are contiguous and non-empty.</p>
     <p>The cell for p pieces and e values tries every start for the last piece and adds that piece's XOR to the best split before it.</p>
   </>} />

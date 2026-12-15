@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import { buildTrace, parseInput, code, python } from './algorithm'
 import DistanceLayers from './DistanceLayers'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,8 +28,8 @@ const definition = {
   ],
 }
 
-export default function EqualWithOperations() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <>
     <dl aria-label="Search state">
       <dt>Target y</dt><dd>{run.input.y}</dd>
       <dt>Current value</dt><dd>{step.value ?? '-'}</dd>
@@ -38,7 +39,22 @@ export default function EqualWithOperations() {
     {step.seen && <DistanceLayers seen={step.seen} current={step.value} target={run.input.y} />}
     {step.moves && <output aria-label="Moves">{`Moves from here: ${step.moves.join(', ')}`}</output>}
     <output aria-label="Current step">{step.message}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
+export default function EqualWithOperations() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Each operation changes the value by one or divides it by 5 or 11, so a breadth-first search explores values in order of how many operations they need.</p>
     <p>The first time y is taken from the queue, its distance is the fewest operations. Values are kept inside a bounded range so the search finishes.</p>
   </>} />

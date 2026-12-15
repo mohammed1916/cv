@@ -1,8 +1,10 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
+  number: 3883,
   phases: [
     { id: 'start', label: 'Position 0', description: 'Values with the first digit sum start with one way each.' },
     { id: 'position', label: 'Next position', description: 'Each allowed value inherits the total of ways from smaller values.' },
@@ -27,11 +29,25 @@ const definition = {
   ],
 }
 
-export default function CountNonDecreasingDigitSums() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderTrace = ({ run, step }) => <>
     <IndexedSequence label="Digit sums per position" length={run.input.digit_sum.length} valueAt={i => run.input.digit_sum[i]} active={step.position} />
     <output aria-label="Ways">{`Position ${step.position}, ways ${step.total ?? '-'}, result ${step.result ?? 'pending'}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+// Edge cases: only cases whose inputExample parses with this folder's parseInput are shown.
+const parses = item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+}
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements' && parses(item)),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy' && parses(item)),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (_item, run) => renderTrace({ run, step: run.frames.at(-1) }),
+}
+
+export default function CountNonDecreasingDigitSums() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderTrace} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A value at one position may follow any value that is no larger at the previous position. The running total supplies that count in one pass.</p>
   </>} />

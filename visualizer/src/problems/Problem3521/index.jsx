@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const WORK_COLUMNS = ['user_id', 'product_id', 'category']
@@ -62,12 +63,22 @@ const definition = {
   ],
 }
 
-export default function FindProductRecommendationPairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <StageRail phases={definition.phases} active={step.phase} />
     <RowTable label="Working rows" rows={step.rows} columns={WORK_COLUMNS} />
     <RowTable label="Result so far" rows={step.result} columns={RESULT_COLUMNS} />
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function FindProductRecommendationPairs() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Each product gets a set of buyers. A pair is kept only when both products share a category and at least two different users appear in both buyer sets.</p>
     <p>Counting distinct users, not purchase rows, stops one buyer who purchased a product several times from inflating the count.</p>
   </>} />

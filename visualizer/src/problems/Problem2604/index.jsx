@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json'
 import HenReachView from "./HenReachView";
 import AnswerRangeBar from "../../components/shared/AnswerRangeBar";
 import { code, python, parseInput, buildTrace, pythonLineMap, phases } from "./algorithm.js";
@@ -30,16 +31,26 @@ const definition = {
   ],
 };
 
-export default function Problem2604Visualizer() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
         {step.view && step.view.lo !== null && step.view.lo !== undefined && (
           <AnswerRangeBar title="Time search" min={0} max={2 * Math.max(...run.input.hens, ...run.input.grains)} low={step.view.lo} high={step.view.hi} probe={step.view.mid} />
         )}
         <HenReachView run={run} step={step} />
-      </>}
+      </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function Problem2604Visualizer() {
+  return (
+    <GuidedProblemWorkspace edgeCases={edgeCases}
+      definition={definition}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Final answer: ${run.result}.` : ""}

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from "../../components/shared/AlgorithmWorkspace";
+import GuidedProblemWorkspace from "../../components/shared/GuidedProblemWorkspace";
+import edgeCaseData from './edgeCaseData.json';
 import AnswerRangeBar from "../../components/shared/AnswerRangeBar";
 import HullLinesView from "./HullLinesView";
 import { code, python, parseInput, buildTrace, phases } from "./algorithm.js";
@@ -28,14 +29,24 @@ const definition = {
   ],
 };
 
-export default function MaximumArrayHoppingScoreII() {
-  return (
-    <AlgorithmWorkspace
-      definition={definition}
-      renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
         <HullLinesView run={run} step={step} />
         {step.lo >= 0 && step.hi >= step.lo && <AnswerRangeBar title="Hull search range (positions on the hull)" min={0} max={Math.max(1, step.hull.length - 1)} low={step.lo} high={step.hi} />}
-      </>}
+      </>;
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+};
+
+export default function MaximumArrayHoppingScoreII() {
+  return (
+    <GuidedProblemWorkspace
+      definition={definition} edgeCases={edgeCases}
+      renderVisual={renderVisualStep}
       renderReasoning={({ run, step }) => (
         <p>
           {step.message} {run ? `Final answer: ${run.result}.` : ""}

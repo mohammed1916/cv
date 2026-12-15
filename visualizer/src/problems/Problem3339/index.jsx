@@ -1,5 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PairCountView from './PairCountView'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -28,11 +30,28 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => <PairCountView run={run} step={step} />;
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true; } catch { return false; }
+});
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === "requirements"),
+  strategy: usableCases.filter(item => item.origin === "strategy"),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined;
+
 export default function KEvenArrays() {
   return (
-    <AlgorithmWorkspace
+    <GuidedProblemWorkspace
+      template={template}
+      edgeCases={edgeCases}
       definition={definition}
-      renderVisual={({ run, step }) => <PairCountView run={run} step={step} />}
+      renderVisual={renderStep}
       renderReasoning={({ step }) => (
         <>
           <p>Each new entry either makes the pair with the previous one good (only an even entry after an even entry) or not. The table tracks the two parities separately, so the transition is a pair of sums.</p>

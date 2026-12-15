@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import GraphTraversalView from '../../components/shared/GraphTraversalView'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,17 +29,27 @@ const definition = {
   ],
 }
 
+const renderVisualStep = ({ run, step }) => {
+  const tags = Object.fromEntries(Object.entries(step.dist).map(([id, d]) => [id, `level ${d}`]))
+  const visited = Object.keys(step.dist).map(Number)
+  return <>
+    <GraphTraversalView title="Graph (labels 1 to n)" n={run.input.n} edges={run.shifted || run.input.edges.map(([a, b]) => [a - 1, b - 1])}
+      labels={Array.from({ length: run.input.n }, (_, i) => String(i + 1))}
+      current={step.start} visited={visited} tags={tags} showFrontier={false} />
+    <output aria-label="Group state">{step.message}</output>
+  </>
+}
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function MaxGroups() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const tags = Object.fromEntries(Object.entries(step.dist).map(([id, d]) => [id, `level ${d}`]))
-    const visited = Object.keys(step.dist).map(Number)
-    return <>
-      <GraphTraversalView title="Graph (labels 1 to n)" n={run.input.n} edges={run.shifted || run.input.edges.map(([a, b]) => [a - 1, b - 1])}
-        labels={Array.from({ length: run.input.n }, (_, i) => String(i + 1))}
-        current={step.start} visited={visited} tags={tags} showFrontier={false} />
-      <output aria-label="Group state">{step.message}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Neighbouring nodes must be in adjacent groups, so each connected piece has to be layered like a bipartite graph.</p>
     <p>Starting from every node and counting levels finds the layering with the most groups; a same-level edge means an odd cycle and the answer is -1.</p>
   </>} />

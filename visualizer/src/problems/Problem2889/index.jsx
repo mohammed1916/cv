@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import PivotView from './PivotView'
 import { buildTrace, parseInput, code, python, phases } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const row = (city, month, temperature) => ({ city, month, temperature })
 
@@ -31,8 +32,19 @@ const definition = {
   ],
 }
 
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <PivotView run={run} step={step} />
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
 export default function ReshapeDataPivot() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <PivotView run={run} step={step} />} renderReasoning={() => <>
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>Each input row already states three facts: which month, which city and what temperature. A pivot gives each fact a job. The month chooses the table row, the city chooses the column and the temperature fills the cell.</p>
     <p>Labels come out in text order, not calendar order, so August comes before July. A month and city pair with no input row stays missing rather than becoming zero.</p>
     <p>In pandas the whole reshape is <code>weather.pivot(index='month', columns='city', values='temperature')</code>. The code panel spells out what that call does so each step can be followed.</p>

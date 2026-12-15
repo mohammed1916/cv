@@ -1,6 +1,8 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import BinaryTreeLane from '../../components/shared/BinaryTreeLane'
 import IndexedSequence from '../../components/shared/IndexedSequence'
+import { template } from './templates'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -27,17 +29,32 @@ const definition = {
   ],
 }
 
+// Visual for one run frame; the page and the edge-case panel draw with it.
+const renderStep = ({ run, step }) => {
+  const roles = {}
+  step.perfectIds.forEach(id => { roles[id] = 'match' })
+  if (step.current !== null) roles[step.current] = 'active'
+  return <>
+    <BinaryTreeLane title="Binary tree (subtree sizes)" root={run.root} roles={roles} tags={step.tags} />
+    <IndexedSequence label="Perfect subtree sizes found" length={step.sizes.length} valueAt={index => step.sizes[index]} active={-1} />
+    <output aria-label="Perfect sizes">{`Perfect subtrees found: ${step.perfectIds.length}`}</output>
+  </>
+}
+
+// Only cases whose inputExample parses with this folder's parseInput become edge cases.
+const usableCases = edgeCaseData.cases.filter(item => {
+  try { parseInput(item.inputExample); return true } catch { return false }
+})
+const edgeCases = usableCases.length ? {
+  requirements: usableCases.filter(item => item.origin === 'requirements'),
+  strategy: usableCases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags.filter(tag => usableCases.some(item => item.tag === tag)),
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+} : undefined
+
 export default function KthLargestPerfectSubtree() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
-    const roles = {}
-    step.perfectIds.forEach(id => { roles[id] = 'match' })
-    if (step.current !== null) roles[step.current] = 'active'
-    return <>
-      <BinaryTreeLane title="Binary tree (subtree sizes)" root={run.root} roles={roles} tags={step.tags} />
-      <IndexedSequence label="Perfect subtree sizes found" length={step.sizes.length} valueAt={index => step.sizes[index]} active={-1} />
-      <output aria-label="Perfect sizes">{`Perfect subtrees found: ${step.perfectIds.length}`}</output>
-    </>
-  }} renderReasoning={() => <>
+  return <GuidedProblemWorkspace template={template} edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>A perfect subtree has every leaf at one depth and every other node with exactly two children. Measuring each subtree from the leaves up tests this in a single pass.</p>
     <p>The answer is the k-th largest size among the perfect subtrees, or -1 when there are fewer than k of them.</p>
   </>} />

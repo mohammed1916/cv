@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,14 +28,24 @@ const definition = {
   ],
 }
 
-export default function WaitingRoomChairs() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <IndexedSequence label="events" length={run.input.length} valueAt={i => run.input[i]} active={step.at} roleAt={i => (i === step.at ? 'event' : '')} />
     <div aria-label="Waiting count over time" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, height: 90 }}>
       {(step.history ?? []).map((value, i) => <div key={i} title={`after event ${i}: ${value}`} style={{ width: 14, height: `${(value / Math.max(1, step.best)) * 100}%`, background: 'var(--primary)' }} />)}
     </div>
     <output aria-label="Waiting count">{`waiting now ${step.current}, peak ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function WaitingRoomChairs() {
+  return <GuidedProblemWorkspace definition={definition} edgeCases={edgeCases} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Chairs must cover the largest number of people waiting at the same moment. Each E raises the count, each L lowers it, and the running peak is the answer.</p>
   </>} />
 }

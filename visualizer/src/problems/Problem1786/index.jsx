@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import WeightedGraphView from '../../components/shared/WeightedGraphView'
 import { wgraphState } from '../../components/shared/wgraphModel.js'
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function RestrictedPaths() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <WeightedGraphView {...wgraphState({
       labels: Array.from({ length: run.input.n }, (_, i) => String(i + 1)),
       edges: run.input.edges.map(([u, v, w]) => [u - 1, v - 1, w]),
@@ -38,7 +38,18 @@ export default function RestrictedPaths() {
       title: `Graph with distance to node ${run.input.n}`,
     }).wgraph} />
     <IndexedSequence label="Restricted path counts by node" length={run.input.n} indexOffset={1} active={step.current - 1} valueAt={i => step.ways[i] || '0'} />
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function RestrictedPaths() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>A restricted path moves only to nodes strictly closer to node n. Counting nodes from closest to farthest means every neighbour that a node may step to already has its count.</p>
   </>} />

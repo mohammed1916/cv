@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import FrequencyCountTable from '../../components/shared/FrequencyCountTable'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -27,15 +28,26 @@ const definition = {
   ],
 }
 
-export default function LargestOutlier() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const { nums } = run.input
     return <>
       <IndexedSequence label="Values" length={nums.length} valueAt={i => nums[i]} active={-1} roleAt={i => (nums[i] === step.key ? 'candidate' : '')} />
       <FrequencyCountTable title="Value counts" entries={step.counts} active={step.key} />
       <output aria-label="Outlier check">{`Total ${step.total}. ${step.key === null ? `Best so far: ${step.best ?? 'none'}` : step.message}`}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function LargestOutlier() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>If x is the outlier, the other values are the special numbers plus one sum value, and they sum to exactly twice that sum value.</p>
     <p>So each candidate needs only an even remainder and a matching value present among the rest.</p>
   </>} />

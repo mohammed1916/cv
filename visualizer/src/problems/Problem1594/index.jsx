@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -29,8 +30,7 @@ const definition = {
 
 const show = table => table.map(row => row.map(v => (v === null ? '·' : v)))
 
-export default function MaxNonNegativeProduct() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const active = { row: step.row, col: step.col }
     return <>
       <MatrixGrid matrix={run.grid} label="Grid" activeCell={active} />
@@ -38,7 +38,18 @@ export default function MaxNonNegativeProduct() {
       <MatrixGrid matrix={show(step.small)} label="Smallest product reaching each cell (· = not yet)" activeCell={active} />
       <output aria-label="Status">{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxNonNegativeProduct() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Multiplying by a negative value swaps the roles of the largest and smallest products, so each cell keeps both.</p>
     <p>A product can end up non-negative from two negatives, so the smallest product is needed, not only the largest.</p>
   </>} />

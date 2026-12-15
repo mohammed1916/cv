@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import AnswerRangeBar from '../../components/shared/AnswerRangeBar'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function ClosestToTarget() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const arr = run.input.arr
     const l = step.l ?? -1
     const inRange = index => l >= 0 && step.lo !== undefined && index >= l && index <= (step.mid ?? step.first ?? l)
@@ -56,7 +56,18 @@ export default function ClosestToTarget() {
         min={l} max={arr.length - 1} low={step.lo} high={step.hi} probe={step.mid ?? null} verdict={step.value !== undefined ? step.value <= run.input.target : null} />}
       <output aria-label="Best distance">{`Best distance so far: ${Number.isFinite(step.best) ? step.best : '∞'}`}</output>
     </>
-  }} renderReasoning={() => <>
+  };
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function ClosestToTarget() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Taking AND over a longer subarray can only clear bits, so the value falls as r grows. Binary search finds the first r where it is at most the target.</p>
     <p>The sparse table answers any AND range in constant time, because the two overlapping power-of-two blocks cover the range and AND is idempotent.</p>
   </>} />

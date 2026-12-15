@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -53,8 +54,7 @@ function DayAxis({ events, current, prevCount, lastDay }) {
   </div>
 }
 
-export default function MaxEventsII() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const current = step.phase === 'cell' ? step.i : null;
     const prevCount = current !== null ? step.prev[current] : 0;
     const lastDay = Math.max(...step.events.map(e => e[1]), 1);
@@ -72,7 +72,18 @@ export default function MaxEventsII() {
       </table>
       <output aria-label="Step" style={{ display: 'block', marginTop: 8 }}>{step.message}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaxEventsII() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Sorting by end day lets each event look back to the last event that ends before it starts.</p>
     <p>Two events conflict when one starts on or before the other ends, so an attended event must start after the previous one ends.</p>
   </>} />

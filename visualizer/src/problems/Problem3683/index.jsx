@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -25,13 +26,25 @@ const definition = {
   ],
 }
 
-export default function EarliestTimeToFinishOneTask() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="tasks" length={run.input.tasks.length} valueAt={i => `[${run.input.tasks[i].join(', ')}]`} active={step.at}
       roleAt={i => (i === step.bestIndex ? 'best' : '')} />
     <output aria-label="Best finish">{step.finish === null ? `earliest finish ${step.best}` : `task ends at ${step.finish}; best ${step.best}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>A task finishes once start plus duration units have passed. Nothing else matters for this question, so the answer is the smallest such sum.</p>
     <p>Tracking a running minimum lets one pass over the list answer it.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function EarliestTimeToFinishOneTask() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

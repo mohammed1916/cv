@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import RecurrenceGrid from '../../components/shared/RecurrenceGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,14 +29,24 @@ const definition = {
   ],
 }
 
-export default function KthAncestor() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const renderVisualStep = ({ run, step }) => <>
     <RecurrenceGrid label="Jump tables: up[j][node] is the node 2^j steps above" rowLabels={run.tables.map((_, j) => `2^${j}`)}
       columnLabels={run.input.parent.map((_, v) => `node ${v}`)} row={Math.max(0, step.jump)} column={Math.max(0, step.node)}
       valueAt={(r, c) => (run.tables[r][c] === -1 ? '—' : run.tables[r][c])}
       roleAt={(r, c) => (r === step.jump && c === step.node ? 'current' : r === step.jump ? 'window' : '')} />
     <output aria-label="Jump">{step.jump >= 0 ? `Jump table ${1 << step.jump} step(s)` : 'Parents only'}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KthAncestor() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>A jump of 2^j steps composed from two jumps of 2^(j-1) steps, so every table is cheap to build from the one before.</p>
     <p>Any k is a sum of distinct powers of two, so each query applies at most log k jumps.</p>
   </>} />

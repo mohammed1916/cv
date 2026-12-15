@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
@@ -27,15 +28,25 @@ const definition = {
   ],
 }
 
-export default function MergeCloseCharacters() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const [l, r] = step.pair ?? [-1, -1]
     return <>
       <IndexedSequence label={`Current string (k = ${run.input.k}; l is the left letter, r the right one that merges)`} length={[...step.cur].length}
         active={r} valueAt={index => step.cur[index]} roleAt={index => index === l ? 'l' : index === r ? `r, ${r - l} apart` : ''} />
       <output aria-label="Merge status">{step.pair ? `Pair ${l} and ${r} is close: distance ${r - l} is at most ${run.input.k}` : step.cur}</output>
     </>
-  }} renderReasoning={() => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MergeCloseCharacters() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderVisualStep} renderReasoning={() => <>
     <p>Two equal letters merge when their indices are at most k apart. The right one is removed, and the indices after it shift left.</p>
     <p>Each search takes the smallest left index first, then the smallest right index, so the order of merges is fixed.</p>
   </>} />

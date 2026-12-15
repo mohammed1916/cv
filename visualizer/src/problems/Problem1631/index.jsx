@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import DistanceMatrixView from '../../components/shared/DistanceMatrixView'
 import MatrixGrid from '../../components/shared/MatrixGrid'
 import { buildTrace, parseInput, code, python } from './algorithm'
@@ -28,15 +29,25 @@ const definition = {
   ],
 }
 
-export default function MinimumEffortPath() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => {
+const renderVisualStep = ({ run, step }) => {
     const active = step.cell ? { row: step.cell[0], col: step.cell[1] } : null
     return <>
       <MatrixGrid matrix={run.input.heights} label="Heights" activeCell={active} cellWidth={44} cellHeight={40} />
       <DistanceMatrixView label="Least effort to reach each cell" matrix={step.matrix} activeCell={active} />
       <output aria-label="Effort">{step.phase === 'done' ? `Minimum effort: ${run.result}` : `Current effort: ${step.value}`}</output>
     </>
-  }} renderReasoning={({ step }) => <>
+  }
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MinimumEffortPath() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={({ step }) => <>
     <p>{step.message}</p>
     <p>Effort is a maximum rather than a sum, but it still never decreases along a path. Expanding the cell with the least effort so far is therefore exact, the same argument as Dijkstra.</p>
   </>} />

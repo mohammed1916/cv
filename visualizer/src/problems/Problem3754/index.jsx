@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -28,13 +29,26 @@ const definition = {
   ],
 }
 
-export default function ConcatenateNonZeroDigitsI() {
-  const digitsOf = run => String(run.input.n).split('')
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+const digitsOf = run => String(run.input.n).split('')
+
+const renderVisual = ({ run, step }) => <>
     <IndexedSequence label="digits of n" length={digitsOf(run).length} valueAt={i => digitsOf(run)[i]} active={step.at} />
     <output aria-label="Accumulators">{`x = ${step.x}, digit sum = ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const renderReasoning = () => <>
     <p>Concatenating a nonzero digit d onto x is the same as x * 10 + d, so x is built left to right.</p>
     <p>Zeros add nothing to the digit sum but are not appended to x.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function ConcatenateNonZeroDigitsI() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }

@@ -1,4 +1,5 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
+import edgeCaseData from './edgeCaseData.json'
 import { buildTrace, parseInput, code, python } from './algorithm'
 
 const definition = {
@@ -29,8 +30,7 @@ const definition = {
   ],
 }
 
-export default function KeyCardAlerts() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisualStep = ({ step }) => <>
     <section aria-label="Swipe times">
       <h3>{step.name ? `Worker: ${step.name}` : 'All workers'}</h3>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -51,7 +51,18 @@ export default function KeyCardAlerts() {
       {step.span !== undefined && <p>{`Window from l to r spans ${step.span} minutes. Alert when it is at most 60.`}</p>}
     </section>
     <output aria-label="Alerted workers">{`Alerts so far: ${step.alerts.length ? step.alerts.join(', ') : 'none'}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisualStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function KeyCardAlerts() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisualStep} edgeCases={edgeCases} renderReasoning={() => <>
     <p>Sorting a worker’s swipes puts any three swipes within an hour next to each other, so checking every run of three consecutive times is enough.</p>
     <p>The window is inclusive: swipes exactly sixty minutes apart still count as within one hour.</p>
   </>} />

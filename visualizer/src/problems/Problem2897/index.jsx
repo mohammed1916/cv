@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -27,12 +28,23 @@ const definition = {
   ],
 }
 
-export default function MaximizeSumOfSquares() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ run, step }) => <>
+// One recorded frame, drawn by the trace stage and by the edge-case stage.
+const renderStep = ({ run, step }) => <>
     <IndexedSequence label="Values" length={run.nums.length} valueAt={index => run.nums[index]} active={-1} />
     <output aria-label="Bit counts">{`Bits still available (bit 0 first): ${step.counts.join(', ')}`}</output>
     <output aria-label="Total">{`Sum of squares so far: ${step.total}`}</output>
-  </>} renderReasoning={() => <>
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderStep({ run, step: run.frames.at(-1) }),
+}
+
+export default function MaximizeSumOfSquares() {
+  return <GuidedProblemWorkspace edgeCases={edgeCases} definition={definition} renderVisual={renderStep} renderReasoning={() => <>
     <p>The operation only moves set bits between two positions: for each bit, the number of values with that bit set never changes.</p>
     <p>So the goal is to pack the bit counts into k numbers as large as possible. Each number takes every bit that still has copies left, which keeps the squares large.</p>
   </>} />

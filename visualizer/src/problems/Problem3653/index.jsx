@@ -1,6 +1,7 @@
-import AlgorithmWorkspace from '../../components/shared/AlgorithmWorkspace'
+import GuidedProblemWorkspace from '../../components/shared/GuidedProblemWorkspace'
 import IndexedSequence from '../../components/shared/IndexedSequence'
 import { buildTrace, parseInput, code, python } from './algorithm'
+import edgeCaseData from './edgeCaseData.json'
 
 const definition = {
   phases: [
@@ -26,13 +27,25 @@ const definition = {
   ],
 }
 
-export default function XorAfterMultiplications() {
-  return <AlgorithmWorkspace definition={definition} renderVisual={({ step }) => <>
+const renderVisual = ({ step }) => <>
     <IndexedSequence label="Values" length={step.nums.length} valueAt={i => step.nums[i]} active={step.index}
       roleAt={i => (step.touched.includes(i) ? 'changed' : '')} />
     <output aria-label="Answer">{step.answer === null ? 'XOR not yet computed' : `XOR: ${step.answer}`}</output>
-  </>} renderReasoning={({ step }) => <>
+  </>
+
+const renderReasoning = ({ step }) => <>
     <p>{step.message}</p>
     <p>Each query touches the indices l, l + k, l + 2k, and so on up to r. Multiplication is done modulo 1000000007 at each touched index.</p>
-  </>} />
+  </>
+
+const edgeCases = {
+  requirements: edgeCaseData.cases.filter(item => item.origin === 'requirements'),
+  strategy: edgeCaseData.cases.filter(item => item.origin === 'strategy'),
+  tags: edgeCaseData.tags,
+  build: text => buildTrace(parseInput(text)),
+  renderVisual: (item, run) => renderVisual({ run, step: run.frames.at(-1) }),
+}
+
+export default function XorAfterMultiplications() {
+  return <GuidedProblemWorkspace definition={definition} renderVisual={renderVisual} renderReasoning={renderReasoning} edgeCases={edgeCases} />
 }
